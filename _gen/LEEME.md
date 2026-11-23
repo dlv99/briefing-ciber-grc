@@ -987,3 +987,307 @@ también puede equivocarse por exceso.
    porque hace invisible una sección entera.
 4. **Las dos escalas de color del mapa** (punto 3) siguen pendientes de confirmación.
 5. **La lista de destinatarios de los dos correos** sigue incompleta: dijo «y algunos más».
+
+## Lo aprendido y lo pendiente de la edición 014 (23/11/2026)
+
+### `contador.py` SE HA TOCADO, y aquí está el porqué
+
+La tarea del lunes lleva una comprobación que dice que `contador.py` **no debe aparecer** en
+`git status` antes del commit. **Esta semana aparece, y es correcto que aparezca.** El motivo es
+el que este propio LEEME autoriza expresamente en dos sitios: es plantilla y no se toca «salvo
+que cambie un hecho verificado (una sentencia, un número de asunto nuevo, una transposición)», y
+el bloque fijo del contador dice que si algún lunes aparecen el número de asunto y las cuantías
+de NIS2, «se rellenan en `contador.py` y **eso es asunto propio de portada**».
+
+Es lo que ha pasado. El **16 de noviembre de 2026** se publicó el aviso del **asunto C-1080/26**,
+Comisión contra España por el artículo 41 de NIS2, con sus tres cifras. `NIS2["asunto"]`,
+`NIS2["diario"]`, `NIS2["minimo"]` y `NIS2["coercitiva"]` dejan de ser `None`. Se ha añadido
+además `NIS2_OTROS` con los asuntos de Irlanda y Francia, que no se usan en el bloque pero
+evitan volver a buscarlos y prueban que el mínimo es cifra fija por Estado.
+
+**Regla para quien venga:** la comprobación de la tarea protege contra meter *contenido de la
+semana* en la plantilla. Cambiar una fecha ancla o una cuantía verificada no es contenido de la
+semana: es el hecho que el módulo existe para custodiar. Si se vuelve a tocar, hay que decirlo
+en el commit y aquí, como se ha hecho.
+
+### Dos cifras del contador que hay que dar con cuidado
+
+- **El tanto alzado es «el importe más elevado de los dos»**, nunca la suma del diario y del
+  mínimo. Lo dicen los dos avisos con esas palabras.
+- **Divergencia real de un día entre los avisos.** El aviso español de NIS2 computa el diario
+  «entre **la fecha límite de transposición** y la fecha de subsanación»; los de Irlanda y
+  Francia dicen «entre **el día siguiente a la expiración** del plazo». `dias()` cuenta desde el
+  día siguiente, que es el literal del C-616/26 de CER, de modo que **para NIS2 devuelve la
+  cifra menor de las dos lecturas posibles**. Es deliberado: se publica la conservadora. Queda
+  escrito en el docstring del módulo.
+- **Las dos multas coercitivas difieren en exactamente el 10 %** (183.781,44 en CER frente a
+  204.201,60 en NIS2) mientras el diario y el mínimo coinciden. **Ninguno de los dos avisos
+  explica el cálculo**, ni menciona coeficiente de gravedad o de duración. La ratio de 0,9 es
+  compatible con un coeficiente específico por asunto, pero eso es inferencia aritmética y **no
+  se publica como explicación**. Se enuncia la diferencia y se dice que los avisos no la explican.
+- **Fechas que no coinciden entre fuentes oficiales:** la nota de prensa de la Comisión del
+  8/07/2026 data la carta de emplazamiento el **28** de noviembre de 2024 y el aviso del DOUE
+  dice **27**. Manda el aviso, que es la fuente procesal. El módulo guarda el 27.
+
+### La corrección que más daño habría hecho, y la pilló el pase adversarial
+
+Iba a publicarse que **«Francia notificó quince medidas de NIS2 y aun así fue demandada: notificar
+no sirve»**. Es **falso tal cual**. Abiertas las quince fichas del registro de medidas una a una,
+**ninguna es posterior al plazo de transposición**: la más reciente es de **agosto de 2023**, y
+entre ellas hay artículos del código de defensa, circulares, instrucciones interministeriales y
+las dos normas que transpusieron la **primera** NIS en 2018. Las quince llevan
+`declaration_of_transposition` vacía. Lo que no detiene un recurso es notificar **textos
+preexistentes como cobertura parcial**.
+
+Y existe el caso simétrico que lo demuestra, y que también faltaba: la Comisión decidió el
+8/07/2026 demandar a **cuatro** Estados y solo se interpusieron **tres** recursos, porque
+**Países Bajos notificó el 16 de julio**, ocho días después de la decisión y antes de la
+interposición, tres medidas de las que dos son de julio de 2026. **Notificar transposición
+completa dentro de esa ventana sí detiene el recurso.** No se puede decir «la Comisión demandó a
+tres Estados» ni «nunca hubo nada contra Países Bajos»: hubo decisión contra cuatro y uno se
+salvó notificando.
+
+**Aviso de literalidad del aviso francés:** no explica por qué se demanda a un Estado que
+notificó. Directamente afirma que «Francia aún no ha adoptado las medidas de transposición ni las
+ha comunicado». No hay nada que deducir de ahí.
+
+### El Real Decreto 1032/2026, y las cuatro cosas que el pase corrigió
+
+Norma nueva y en vigor desde el **22/11/2026**. Su **artículo 5** impone soberanía digital a los
+centros de datos que alojen sistemas **ENS de categoría ALTA**, y lo verificado es esto:
+
+1. **Sí hay régimen sancionador.** Es el **artículo 10**, y no crea tipos ni cuantías propias
+   sino que **remite**: Ley 24/2013 del sector eléctrico, Ley 18/2014 para eficiencia, y **para
+   soberanía digital al Real Decreto-ley 7/2026, de 20 de marzo**. Se iba a publicar que no lo
+   tenía. **Ese cuadro sancionador no se ha leído: no se citen cuantías sin leerlo.** Es el
+   pendiente número uno de la edición 015.
+2. **El artículo 5 no tiene umbral de potencia, y eso se sostiene**: el art. 2.1 abre el párrafo
+   con «Sin perjuicio de lo previsto en el apartado 3 y en el artículo 5» mientras el resto exige
+   10 MW. Pero **no es «cualquier centro de datos»**: el perímetro subjetivo son los que hayan
+   solicitado o vayan a solicitar permisos de acceso conforme al RD 1183/2020, con las exclusiones
+   del 2.4. Dígase «sin umbral de potencia», no «a cualquier centro».
+3. **No se tomen los plazos de la nota de prensa de La Moncloa, que están mal.** Dice seis meses
+   para los proyectos «en tramitación»; el articulado da **tres** (DT 3ª), **tres** para las
+   suspendidas por concurso (DT 4ª), **seis** para permisos otorgados y no conectados con
+   **caducidad y ejecución de garantías** (DT 5ª ¶2, que **excluye** el art. 5), y **doce** para
+   la adaptación al art. 5.2 y la declaración del 5.5 (DT 5ª ¶3), que expresamente **no** causa
+   caducidad ni ejecución de garantías. El articulado manda.
+4. **La exclusión de metadatos viene con cláusula antielusión.** El art. 3.i) la limita a los
+   metadatos «relativos a la gestión técnica del servicio», y el cierre del art. 3 dice que el
+   contenido conserva su consideración «aunque se incorporen a registros de actividad, metadatos
+   o datos de telemetría, o se presenten como tales» y que **su cifrado no la modifica**.
+
+Y dos matices menores: la palabra «extraordinario» **no está en el BOE** (solo consta en la
+referencia de La Moncloa), y los **diez días** del art. 5.3 no son un deber general de
+comunicación sino la condición para conservar la exoneración por incumplimiento no imputable.
+Hay otro plazo distinto, de **un mes**, en el 5.5, para cambios de titularidad.
+
+### La hoja de ruta postcuántica no crea obligaciones, y lo dice ella
+
+La hoja de ruta del CCN del 19/11/2026 **declara expresamente** que «no crea por sí misma
+obligaciones jurídicas» y que en el ENS será exigible «en la medida en que lo recoja su normativa
+reguladora». Sus hitos están en **condicional** («deberían estar establecidos») y 2030 es
+«horizonte» y «se priorizará». Además, a 31/05/2027 lo exigible es tener los pilotos
+**planificados**, no iniciados, y el hito de 2035 **también cubre el riesgo bajo**. Publicar los
+tres hitos como plazos exigibles convertiría una recomendación en obligación.
+
+Y el encaje europeo, con el matiz honesto: el hito del Grupo de Cooperación NIS del **31/12/2026**
+tiene **dos** elementos, establecer la hoja de ruta nacional e **iniciar** la planificación y los
+pilotos. España cumple el primero con seis semanas de margen; en el segundo **su propio calendario
+lo desplaza a mayo de 2027**. «Cumple con margen» a secas se queda corto.
+
+### El `#res` del filtro de incidentes está vacío, y no es de esta edición
+
+Probado con Playwright sobre la página generada **y sobre la publicada de la edición 013**: el
+elemento `<span class="res" id="res">` está **vacío en las dos**, antes y después de filtrar. Es
+un elemento latente de `web.py`, no una regresión. **El recuento que sí funciona y sí cuadra es el
+de cada opción del desplegable**: marcar «Administración pública», que anuncia 31, deja
+exactamente **6 fichas y 25 filas, 31 visibles**. Como un lunes no toca maqueta, se deja. Si algún
+día se arregla, es poblar `#res` desde la misma función que ya calcula los contadores por opción.
+
+**Lo demás del filtro, verificado y correcto:** los **cinco** desplegables abren y se pintan
+(`b-sec`, `b-tip`, `b-vec`, **`b-niv`** y `b-fec`); «Todo el histórico» devuelve **125**, que es
+exactamente el total del banco; fichas y filas se ocultan a la vez; ninguna fila de historial
+queda visible sin su fila; al desmarcar se vuelve al total; **sin desbordamiento horizontal a
+380 px** y el panel cabe en pantalla; **cero errores de consola**.
+
+**Nota de nombres para quien escriba la prueba:** la Confirmación es **`b-niv`**, no `b-conf`; las
+opciones son **`button.opt`** con `data-f` y `data-v`, **no casillas**; el desplegable de fecha usa
+**`button.per`** con `data-p`; la sección de incidentes es **`section#t-incidentes` con `hidden`**
+y hay que abrirla antes con `button[data-t="incidentes"]`; y en `table.tabi` **las filas de datos
+no llevan clase** y solo las de historial llevan `det`. Contar `tr.fil` da cero.
+
+### Trampas de fecha y de método aprendidas el 23/11/2026
+
+- **La numeración de los paquetes de infracción da saltos: no se extrapola.** El de noviembre es
+  **INF/26/2269**, muy por encima de la banda que sugería partir del 1760 del 1 de octubre. Un
+  sondeo de diez en diez entre 1860 y 1950 devolvió **diez HTTP 200 con cuerpo vacío**,
+  indistinguibles de «no existe paquete». La vía fiable es
+  `presscorner/api/search?text=infringement%20package&language=en`, que lo devuelve con `refCode`
+  y `eventDate`. **Regla: ante un 200 de cuerpo vacío en presscorner, prueba de control
+  obligatoria con una referencia conocida** (INF/26/1760 da 134.714 bytes; INF/25/2000, que no
+  existe, da 0).
+- **El predicado de país de las medidas nacionales de ejecución no vincula.**
+  `cdm:measure_national_implementing_country` no da error: devuelve filas con país vacío, que es
+  como se fabrica un falso «España no aparece». El bueno es
+  **`cdm:measure_national_implementing_implemented_by_country`**. Va junto a los dos ya
+  documentados (`..._transposes_resource_legal` y `cdm:work_date_document`).
+- **El observatorio legislativo del Parlamento SÍ funciona por referencia exacta**, lo que corrige
+  el falso negativo de las dos ediciones anteriores:
+  `oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0360%28COD%29`. Dos
+  condiciones: host **sin** el prefijo `secure` (el seguro devuelve 307) y `%2F`, `%28` y `%29`
+  codificados. Y sus tablas tienen la columna de comisión **vacía en la mayoría de filas**: un
+  parseo del texto aplanado **desplaza las fechas una fila** en silencio. Hay que parsear
+  `<tr>`/`<td>`.
+- **Tercer patrón de cero ambiguo**, que se suma a los dos conocidos: `europarl.europa.eu/doceo`
+  devuelve **HTTP 202 con cuerpo de 0 bytes** para los documentos que no sirve. No es 404 y no es
+  contenido.
+- **Cellar devuelve 303, no solo 300, y `-L` es obligatorio.** Para una Comunicación de la serie C,
+  `publications.europa.eu/resource/celex/52026XC06013` con `Accept: application/xhtml+xml` y
+  `Accept-Language` devuelve **303** hacia `.../cellar/<uuid>.0006.03/DOC_1`. Sin `-L`, `curl -s`
+  da un éxito silencioso de **0 bytes**.
+- **`digital-strategy.ec.europa.eu` sirve el artículo vecino** si se ancla en el primer bloque
+  fechado: son los bloques de «Related content» y de elemento anterior y siguiente, que llevan sus
+  propias fechas. Hay que anclar en «NEWS ARTICLE | Publication <fecha>».
+- **El artículo de la Comisión sobre las normas del CRA nombra las normas solo dentro de un
+  `href`**: en el cuerpo visible dice «the first standard». Un extractor de texto pierde
+  **EN 40000-1-1** y **EN 40000-1-2**.
+- **GANANCIA QUE MATA UNA TRAMPA: hay un canal RSS por ficha en el espejo del catálogo de ISO.**
+  `committee.iso.org/sites/isoorg/contents/data/standard/<AA>/<BB>/<FICHA>.detail.rss`, con AA y BB
+  los dos primeros y los dos siguientes dígitos de la ficha rellenada a seis cifras (61007 →
+  `06/10/61007`). Devuelve en una línea «This document reached stage 60.60 on 2026-11-11, TC/SC:
+  …, ICS: …» más un `pubDate`. **Barridas 650 fichas de SC 27 y SC 42 en una sola pasada, ninguna
+  sin fecha.** Sustituye a abrir el ciclo de vida ficha por ficha. Catálogo por comité:
+  `committee.iso.org/committee/<ID>/x/catalogue/p/0/u/1/w/1/d/1`, con **SC 27 = 45306** (556
+  fichas) y **SC 42 = 6794475** (94). Y `committee.iso.org/home/jtc1sc42` da **400** mientras
+  `/home/jtc1sc27` responde: al SC 42 se llega por `committee/6794475`.
+- **Fichas ISO reales verificadas:** 82875 (27001), 81230 (42001), 44545 (42005), 44546 (42006),
+  **61007 (27028, publicada en 60.60 el 11/11/2026)**. La trampa de la dirección por número de
+  norma **sigue viva**: `/standard/42001.html` devuelve conos huecos y `/standard/27000.html`
+  vehículos de carretera, las dos con 200.
+- **La trampa del CEPD es sistemática, no ocasional: siete de siete.** Las siete fichas de
+  National News publicadas del 17 al 19/11 tenían fecha de decisión **fuera de la ventana**, entre
+  el 23/09 y el 13/11. Publicar la fecha del listado habría metido siete cifras falsas de golpe.
+  Y **el Meta de 805 millones es del 13/11, no del 14**: el 14 es la fecha de la nota del Garante.
+  Corregida la edición 013.
+- **La página de noticias del CEPD omite documentos definitivos.** Las **Directrices 1/2024 sobre
+  interés legítimo** se adoptaron en versión definitiva el **10/11/2026** según su propia ficha, y
+  **no hay ninguna entrada de noticia sobre ellas**. El hecho afloró por una autoridad nacional.
+  Hay que cruzar la página de noticias con las autoridades nacionales.
+- **La nota de prensa del SREP fue corregida el 20/11 a las 17:15 y la cifra que cambió es la de
+  ciber**, de **92 a 96 %**, con aviso incrustado. Quien la capturó antes cita una cifra retirada.
+  Y la nota **no dice lo que dice el documento**: la nota habla de entidades «revelando
+  deficiencias» y el documento, apartado 5.4, de entidades «con puntuación de riesgo medio-alto».
+  **Citar el documento.**
+- **Dos cifras del BCE sobre el peso de los terceros, con un día de diferencia, y van a chocar.**
+  El informe de estabilidad financiera del 18/11 dice «**una quinta parte** de los
+  **ciberincidentes**»; Buch ante el Parlamento el 19/11 dice «**40 %** de los **incidentes
+  notificados bajo DORA**». No son contradictorias: son de ámbito distinto, y el segundo incluye
+  fallos de sistema y eventos externos, que según la EBA son mayoritarios. **Al citar hay que
+  decir cuál es cuál.**
+- **La alerta de la JERS sobre IA de frontera se cita con dos fechas distintas en el mismo
+  informe del BCE** (notas al pie 142 y 160: 25 de junio y 7 de julio de 2026). Cadena correcta:
+  **adoptada el 25/06/2026** (ESRB/2026/3), **anunciada el 07/07/2026** por nota de prensa (el
+  mismo día que la carta «Dear CEO» del BCE), **publicada en el DOUE como C/2026/3795 el
+  16/07/2026**. Cita defendible: «Alerta JERS/2026/3, de 25 de junio de 2026, DOUE C/2026/3795».
+- **Las series de ciberataques de la EBA de junio y de otoño apuntan en sentido contrario.** El
+  FSR del 18/11 usa las de **junio** (bancos con once o más ataques **suben** del 7 al 11 %) y el
+  informe de otoño del 19/11 dice que **bajan** del 11 al 5 %. Usar el de otoño y decir el
+  semestre. Y el propio informe de otoño tiene una incoherencia interna: fecha un 93 % «en el
+  segundo semestre de **2025**» dentro de una sección sobre 2026.
+- **Las tres copias de la página «DORA Oversight» no son iguales.** EBA y ESMA llevan el apartado
+  de la lista de proveedores críticos y **citan el artículo 31(8)**, que es el equivocado; **la de
+  EIOPA no tiene el apartado en absoluto** y por eso no comete el error, aunque afirma que «la
+  lista se publica en los sitios web de las AES». Para verificar la lista hay que ir a EBA o ESMA.
+  **Detector barato de que por fin se publique la de 2026: el `Last-Modified` de los dos PDF**, que
+  a 23/11/2026 sigue siendo **18/11/2025 09:24 y 09:38 UTC**, o sea **370 días**.
+- **Rutas nuevas que funcionan y conviene fichar:** la DGSFP también vive en
+  **`dgsfp.mineco.gob.es`** (el `.mineco.es` cortó la conexión en ocho intentos) y su listado sale
+  de la API REST de SharePoint,
+  `…/es/_api/web/lists/getbytitle('P%C3%A1ginas')/items?$select=Title,PortalDGS_Sumario,EncodedAbsUrl,Modified&$orderby=Modified%20desc`
+  con `Accept: application/json;odata=nometadata` (**`FirstPublishedDate` no existe** y da 400:
+  ordenar por `Modified`). La JERS es **`esrb.europa.eu/rss/press.xml`** (las rutas al estilo BCE
+  dan 404). Las **alertas por correo de la EBA (`/node/NNNNN`) son carcasas de 47.040 bytes
+  idénticas**: el canal que sirve es `eba.europa.eu/news-press/news/rss.xml`, y **el primer ítem
+  de `eba.europa.eu/rss.xml` está fechado en junio de 2024** porque ese feed no va por fecha. **El
+  RSS de ESMA trae `pubDate` vacío**: la fecha hay que abrirla ítem a ítem. **Las rutas RSS de
+  notas informativas del Banco de España están muertas** (404): hay que cribar el HTML con límite
+  de palabra. Y **`administracionelectronica.gob.es` NO publica cifras de certificación del ENS**:
+  el portal con números es **`gobernanza.ccn-cert.cni.es/certificados`**.
+- **El contador de portada del portal del ENS parece ir una semana por detrás del registro.** La
+  edición 013 dio 3.518 frente a 3.455; **hoy el portal marca exactamente 3.455**, que es el
+  número que daba el registro hace una semana, y el registro da **3.415**. Si se confirma el lunes
+  que viene, la regla es **citar siempre el registro de gobernanza** y tratar el contador de
+  portada como dato caducado. **Y ojo: el registro ha bajado de 3.455 a 3.415 en una semana**, lo
+  que apunta a certificados vencidos sin renovar. Merece seguimiento.
+- **La API del BOE puede devolver 503 transitorio.** El 20/11 dio `Server-unavailable!` al primer
+  intento y 200 con 406.721 bytes al reintentar. Sin el reintento se habría perdido un día con 282
+  asuntos, incluido el único con raíz «ciber» de la semana. **Un 503 no es ausencia de edición.**
+- **La trampa de «dora» dentro de otra palabra, medida otra vez:** **36 falsos positivos** en el
+  BOE de la semana sin límite de palabra y **cero** con él. En el sitio del Banco de España, 24
+  coincidencias y cero reales. Límite de palabra siempre.
+- **Dos piezas antiguas servidas con mobiliario de 2026**, que es la trampa más rentable del
+  barrido de incidentes: una de **enero de 2019** que multiplica por diez la brecha de Amadeus
+  («más de 140 aerolíneas»: eran las que *usaban* el sistema) y una de **noviembre de 2025** sobre
+  Iberia que se confunde con el racimo de 2026 y es un incidente distinto por otro producto.
+
+### Pendientes concretos para la edición 015
+
+- **Leer el cuadro sancionador del Real Decreto-ley 7/2026, de 20 de marzo**, al que remite el
+  artículo 10 del RD 1032/2026 para los requisitos de soberanía digital. Es lo primero que
+  preguntará un cliente y **no se puede citar ninguna cuantía hasta leerlo**.
+- **Seguir el C-1080/26 y el C-616/26.** Hoy los dos están «Pending» con un único documento cada
+  uno, su aviso de recurso. Lo que cambiaría la naturaleza del bloque: conclusiones, vista
+  señalada o sentencia. Recordatorio de alcance: `curia.europa.eu` no es consultable de forma
+  automatizada, de modo que **una vista señalada y no publicada no se vería**.
+- **Vigilar si España transpone por real decreto-ley antes del 23 de diciembre.** El vehículo está
+  probado: ocho usos en la semana del 16 al 22 de noviembre, siete convalidaciones el 18 y dos
+  reales decretos-leyes nuevos el 20.
+- **Resultado de la votación sueca del 25 de noviembre** en el pleno del Riksdag sobre la
+  transposición de CER. Si sale adelante, Suecia deja de estar a cero y España se queda con
+  Bulgaria.
+- **Comprobar si se publica la lista de proveedores críticos de TIC de 2026** por el
+  `Last-Modified` de los dos PDF. Lleva 370 días.
+- **El hito del artículo 35.2 del CRA es el 11 de diciembre** y a 23/11 hay **cero organismos
+  notificados**, afirmado por la propia página de política de la Comisión. El censo sigue
+  inalcanzable y **no se eludirá por iniciativa propia**: o David autoriza esa consulta, o se
+  arrastra el cero con su cita de la Comisión.
+- **Arrastres de incidentes:** si la AEPD abre actuación por Renfe y si aparece cifra de
+  afectados; si algún grupo reivindica el caso de Salvamento Marítimo y si su sistema de
+  emergencias se recupera; la resolución de la autoridad letona; el comunicado propio del banco
+  francés y si confirma la notificación a su autoridad prudencial; la advertencia del equipo de
+  respuesta de las instituciones europeas del 5 de noviembre, que sostiene toda la atribución
+  periodística del caso de la Comisión y **no se ha leído**; los canales propios de las siete
+  cadenas de distribución, **tercera edición pidiéndolo**; la nota hib 899/2026 del Bundestag,
+  **sexto fallo**, con dos vías sin probar, el archivo de textos y el sistema de documentación
+  parlamentaria; y dos pistas con cifra grande sin verificar, un operador aeroportuario británico
+  con 8,7 millones y la clínica polaca cotizada.
+- **Mirar `adif`, `adifrenfe` y `renfe`.** La hipótesis de que sean un único suceso **se ha
+  reforzado mucho** esta semana, porque Renfe ha datado el acceso el 24 de septiembre, que es la
+  fecha de las tres entradas, y la prensa sitúa el origen en servidores de la gestora de
+  infraestructura. No se han fusionado porque esa conexión la sostiene un medio y no las
+  entidades. Queda con la hipótesis nombrada en el `act` de `renfe`.
+- **Duplicado nuevo detectado y no tocado: `hsz-bw` y `hszbw`**, las dos del mismo centro de
+  servicios universitario de Baden-Wurtemberg, con fechas distintas (17/10 y 09/10) y ediciones
+  distintas (13 y 9). Es el mismo patrón del duplicado de refrigeración que se fusionó el
+  03/11/2026. **Hay que mirarlo y fusionar en la que tenga la prosa publicada.**
+- **Resolver la identidad de la ficha `comtf`**, pendiente desde la edición 013.
+- **El peso de la página va por 905 KB con 125 incidentes**, frente a 833 KB con 107. Sube unos
+  72 KB por cada dieciocho entradas. **El umbral de decisión de los 150 incidentes de este LEEME
+  se alcanza en una o dos ediciones**, y a 905 KB la página ya es grande. Conviene preparar la
+  carga aparte de la prosa de las entradas antiguas **antes** de la edición 016.
+
+### Decisiones que siguen necesitando a David
+
+1. **El censo NANDO del Reglamento de Ciberresiliencia.** Sin autorización expresa, el cero de
+   organismos notificados se arrastra. Ahora hay una cita mejor que la del censo, la propia página
+   de política de la Comisión, así que el bloqueo ya no impide publicar el dato.
+2. **Los cuatro `%%` del CSS de `web.py`** (punto 5) siguen sin tocar. Reconfirmados esta semana
+   en la salida generada: son esos cuatro y ninguno más.
+3. **El defecto de `BULOS` ensombrecido** sigue sin arreglar, y sigue siendo el más consecuente,
+   porque hace invisible una sección entera. La lista de `contenido.py` se ha mantenido al día de
+   todos modos, para que el día que se arregle no haya que reconstruirla.
+4. **El `#res` vacío del filtro de incidentes**, descrito arriba. No es regresión y es un arreglo
+   de pocas líneas, pero toca `web.py`.
+5. **Las dos escalas de color del mapa** (punto 3) siguen pendientes de confirmación.
+6. **La lista de destinatarios de los dos correos** sigue incompleta: dijo «y algunos más».

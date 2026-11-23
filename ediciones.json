@@ -1,5 +1,15 @@
 [
  {
+  "n": 14,
+  "iso": "2026-11-23",
+  "fecha": "23 de noviembre de 2026",
+  "titular": "España ya tiene dos asuntos abiertos en Luxemburgo y no uno, porque el recurso por NIS2 salió del anonimato con sus cifras: 52,4 millones pedidos entre los dos y 68.258 euros más cada día, y la misma semana el Gobierno en funciones aprobó por real decreto la soberanía digital de los centros de datos que alojan sistemas ENS de categoría alta, que entró en vigor el domingo",
+  "entrada": "El <b>16 de noviembre</b> se cerró el hueco que este boletín llevaba cinco ediciones declarando. La remisión de España al Tribunal de Justicia por <b>NIS2</b> se decidió el 8 de julio y durante meses no tuvo número de asunto ni importes: ya los tiene. Es el <b>asunto C-1080/26</b>, interpuesto el <b>1 de octubre</b>, con <b>34.129,20 euros diarios</b> a tanto alzado y una multa coercitiva de <b>204.201,60 euros diarios</b> desde la sentencia. Sumado al C-616/26 de entidades críticas, España acumula hoy <b>52.354.193 euros</b> pedidos y la cifra sube <b>68.258,40 euros cada día</b>. Y la semana trae el contraste más elocuente del año: con las Cortes disueltas, el <b>20 de noviembre</b> un Consejo de Ministros extraordinario aprobó el <b>Real Decreto 1032/2026</b>, que impone a los centros de datos requisitos de soberanía digital cuando alojan sistemas de <b>categoría ALTA del Esquema Nacional de Seguridad</b>, <b>sin umbral de potencia</b> y con el <b>titular del centro</b> como sujeto obligado; entró en vigor el <b>domingo 22</b>. Dos días antes, la <b>Diputación Permanente convalidó siete reales decretos-leyes de una sentada</b>. O sea: el vehículo normativo funciona de extremo a extremo en plena disolución, se usó ocho veces en una semana, y ninguna fue para transponer. En la Unión, la Comisión publicó en el Diario Oficial su <b>primera guía interpretativa del Reglamento de Ciberresiliencia</b> y llegaron las dos primeras normas europeas del CRA, que todavía <b>no dan presunción de conformidad</b>. Y el supervisor bancario puso por escrito lo que nadie quería leer: el <b>96 por ciento</b> de las entidades significativas tiene puntuación de riesgo medio-alto en riesgo operacional y de TIC, con las deficiencias atribuidas expresamente a <b>la implantación de DORA</b>.",
+  "periodo": "del 16 al 22 de noviembre de 2026",
+  "asuntos": 40,
+  "plazos": 17
+ },
+ {
   "n": 13,
   "iso": "2026-11-16",
   "fecha": "16 de noviembre de 2026",
