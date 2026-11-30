@@ -1,5 +1,15 @@
 [
  {
+  "n": 15,
+  "iso": "2026-11-30",
+  "fecha": "30 de noviembre de 2026",
+  "titular": "Suecia aprobó el 25 de noviembre su ley de entidades críticas y España se queda como el único Estado de la Unión que no ha notificado ni una medida de NIS2 ni de entidades críticas, con 52,8 millones ya pedidos entre sus dos asuntos de Luxemburgo; el hito de organismos notificados del Reglamento de Ciberresiliencia vence en once días y la Comisión sigue escribiéndolo en futuro; y el Diario Oficial corrigió la norma técnica de las pruebas de penetración de DORA ampliando a cualquier proveedor la regla de independencia del probador",
+  "entrada": "La semana no trae normativa española de ciberseguridad, y eso es un cero verificado sobre <b>1.589 asuntos del Boletín Oficial del Estado</b> y el texto íntegro de los 244 de sus dos secciones normativas. Trae otras tres cosas. La primera es europea y mueve el tablero de la transposición: el <b>25 de noviembre</b> el Parlamento sueco <b>aprobó por aclamación</b> su ley de resiliencia de entidades críticas, de modo que, en cuanto la promulgue y la notifique, <b>España se queda con Bulgaria</b> en el grupo de los que no han notificado nada de la Directiva de entidades críticas. Y hay un dato peor, reverificado hoy en el registro europeo de medidas nacionales: con <b>305 medidas de NIS2 de 25 Estados</b> y <b>221 de entidades críticas de 24</b>, <b>España es el único Estado ausente de las dos listas a la vez</b>. El contador de las dos demandas va por <b>52.832.002 euros</b> y sube <b>68.258,40 euros cada día</b>. La segunda es la que más va a doler a un fabricante: el <b>artículo 35.2 del Reglamento de Ciberresiliencia</b> vence el <b>11 de diciembre</b>, dentro de once días, y la página de política de la Comisión, <b>actualizada el 23 de noviembre</b>, sigue redactando en futuro la existencia de organismos notificados: «<b>once available</b>» y «<b>link available soon</b>». La tercera es financiera y es el único acto de ciberseguridad publicado en el Diario Oficial en toda la ventana: el <b>26 de noviembre</b> salió una <b>corrección de errores de la norma técnica de las pruebas de penetración basadas en amenazas de DORA</b>, y dos de sus cuatro correcciones son de fondo. Y en lo institucional español, el <b>29 de noviembre</b> se celebraron elecciones generales: desde ese día el Gobierno está <b>en funciones</b> y el artículo 21.5.b) de la Ley 50/1997 le prohíbe presentar proyectos de ley, con las Cámaras sin constituirse hasta el <b>23 de diciembre a las diez horas</b>. Dos días antes, la <b>Diputación Permanente convalidó cinco reales decretos-leyes</b> con las Cortes disueltas: la vía rápida funciona de extremo a extremo y <b>ninguno de los nueve aprobados desde la disolución ha sido para transponer</b>.",
+  "periodo": "del 23 al 29 de noviembre de 2026",
+  "asuntos": 29,
+  "plazos": 19
+ },
+ {
   "n": 14,
   "iso": "2026-11-23",
   "fecha": "23 de noviembre de 2026",

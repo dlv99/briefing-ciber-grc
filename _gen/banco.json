@@ -254,6 +254,11 @@
      "ed": 14,
      "fecha": "2026-11-23",
      "nota": "<b>Dos hechos nuevos y uno es judicial, con lo que se cierra el «movimiento posterior sin verificar en primaria» de la edición anterior.</b> El <b>12 de noviembre de 2026</b> el Departamento de Justicia estadounidense anunció que obtuvo <b>autorización judicial para incautar o bloquear más de 1.200 millones de dólares</b> de lo sustraído, parte de <b>más de 2.700 millones</b> congelados por autoridades y empresas privadas, y atribuye el robo a un grupo de atacantes militares norcoreanos, cifrando lo robado en más de 6.000 millones «alrededor del 29 de octubre». El <b>15 de noviembre</b> el FBI lo confirmó públicamente. Y hacia el <b>14 de noviembre</b> Binance anunció la finalización del reembolso de los 6.340 millones afectados. <b>Hallazgo colateral que entra al banco como ficha propia:</b> en la misma acción se incautó la infraestructura de una campaña vinculada a <b>más de 400 millones de dólares</b> en dieciocho meses, cuyo método es invitar a la víctima a una videollamada con <b>grabaciones o ultrafalsificaciones de personas que conoce</b>, simular un problema técnico e inducirla a instalar programa malicioso; el FBI incautó más de 900 vídeos de cámara web de víctimas. Es la continuación natural del vector de la entrevista de trabajo falsa. <b>Pendientes:</b> la nota de prensa del Departamento de Justicia no se ha podido abrir, de modo que la acción consta por tres medios independientes y por la confirmación del FBI pero <b>no por el documento primario</b>; y el <b>centro de anuncios de Binance no se ha alcanzado esta semana</b>, de modo que el informe posterior al incidente sigue sin localizarse."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>El informe posterior al incidente sigue sin publicarse. Cuarta edicion pidiendolo, y el compromiso consta por escrito</b> en la propia actualizacion de Binance del 30 de octubre: «Publishing an incident post mortem report: We are conducting a full security review and we will provide a detailed technical report outlining what happened, the lessons learned and the additional safeguards being implemented». Un mes después, no esta. <b>Dos movimientos en la ventana, los dos en su centro de anuncios.</b> El <b>26 de noviembre</b> declaró terminada la recuperación de reintegros, cuatro semanas después del robo, con el literal «Our withdrawal recovery work is completed». Y el <b>28 de noviembre a las 06:00</b> público un ajuste del fondo de garantía: <b>salen 7.500 bitcoines del fondo hacia la tesoreria propia y entran 500 millones de dólares en moneda estable de la tesoreria al fondo</b>. Lo describe como reasignación interna sin efecto de mercado, con el literal «This is an internal reallocation, not a sale», y anade la frase que vale para un boletin de gobierno: <b>«This change meets a regulatory requirement»</b>. <b>No dice qué regulador ni qué exigencia</b>, y queda como pendiente. <b>Hallazgo de metodo que corrige el aviso de este registro en los dos sentidos:</b> el aviso de buscar en el centro de anuncios y no en el blog era correcto, pero <b>el índice del centro de anuncios no sirve el incidente</b>. Sus cinco artículos recientes son competiciones, programas de afiliados y dividendos, y el anuncio del incidente vive en una <b>pagina de detalle que el índice no lista</b>. Hay que buscar la pagina de detalle, no paginar el índice. <b>Y la cautela de cifras, porque circulan cuatro magnitudes distintas como si fueran la misma:</b> unos 6.340 millones de dólares sustraidos, unos 2.850 a 3.000 millones congelados o interceptados, más de 6.340 millones de fondos corporativos comprometidos para cubrir las pérdidas, y la reposicion completada el 19 de noviembre con instantanea de prueba de reservas generada el 14. <b>Importe sustraido, importe congelado e importe restituido son tres cosas distintas</b>"
     }
    ]
   },
@@ -541,6 +546,11 @@
      "ed": 12,
      "fecha": "2026-11-09",
      "nota": "<b>No reconfirmado, y con sospecha de identidad equivocada.</b> Las busquedas dirigidas al colegio de medicos de la provincia y a prensa canaria <b>no han devuelto ninguna pieza</b> sobre un ciberataque o una brecha en esa entidad. Lo que si existe en la misma provincia y puede ser el origen de la anotacion es una pieza de junio de 2026 sobre el <b>colegio de enfermeria</b> de Santa Cruz de Tenerife, y otra de mayo de 2026 sobre el ayuntamiento de Santa Cruz. <b>Hay que resolver la identidad de esta ficha antes de volver a citarla</b>, y si lo que se ficho fue el colegio de enfermeria, corregir nombre, sector y fecha. Se deja la entrada en el registro, con este aviso, porque borrarla destruiria el rastro del error."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Tercera edicion sin poder reconfirmar la identidad de esta entidad, y conviene decir en voz alta que esto ya no es una laguna de busqueda.</b> Las busquedas dirigidas siguen sin devolver nada que sostenga el caso tal como esta fichado, y sigue existiendo un caso de junio de 2026 en el <b>colegio de enfermeria</b> de la misma provincia, que es la confusion más probable. <b>No se borra, porque borrar destruye rastro, y no se cita hasta resolverla.</b> Decisión que necesita David: o se reinvestiga a fondo con fuentes locales, o se marca la entrada como no sostenida"
     }
    ]
   },
@@ -716,6 +726,11 @@
      "ed": 14,
      "fecha": "2026-11-23",
      "nota": "<b>Cero ataques nuevos entre el 9 y el 23 de noviembre, y es un cero buscado expresamente:</b> es el primer intervalo de dos semanas sin ataque nuevo desde que empezó la campaña. Todo el movimiento de la ventana es institucional, forense y de recuento. <b>Avance sustancial en el pendiente de las cifras por cadena</b>, que llevaba tres ediciones pedido: Coop Suecia <b>7 de sus 800 tiendas</b>, Carrefour Bélgica <b>15 de sus 700</b>, Musgrave en Irlanda <b>13 tiendas</b> y el incidente «completamente resuelto», Intermarché en Portugal <b>7</b>, Selver en Estonia <b>una</b>, ICA en Suecia varias tiendas de un formato concreto, y Kesko en Finlandia las que no están cubiertas por protección centralizada, con su jefe de seguridad nominado. Países Bajos, 17 tiendas pequeñas. Entra además <b>Italia con cadena nombrada</b>, al menos cuatro tiendas de una cooperativa en Sicilia. <b>Aviso de procedencia, y es la razón de que el pendiente no se cierre:</b> todas esas cifras llegan por prensa que cita a cada entidad, <b>no por el canal propio de cada cadena</b>, que sigue sin abrirse una a una. Es laguna arrastrada, no cero. <b>Tres fuentes nuevas, y una es española:</b> el <b>Centro Vasco de Ciberseguridad</b> publicó nota el 11 de noviembre, nombra cinco Estados y seis cadenas y <b>no nombra ninguna entidad española afectada</b>; la <b>agencia italiana</b> y la Presidencia del Gobierno italiano declararon el impacto en Italia «fuertemente limitado» y publicaron guía urgente de seis pasos para distribuidores, operadores de cadena de frío y empresas de mantenimiento, con lo que <b>se cierra la laguna de Italia abierta tres ediciones</b>; y dos casas de investigación dan por fin la cifra de exposición que faltaba, <b>al menos 2.667 direcciones públicas distintas</b> con interfaces de gestión de refrigeración expuestas, y de una muestra de 547 confirmadas, <b>356 exponían además otros servicios</b> como escritorio remoto, cámaras o redes privadas. Valoran la campaña como <b>técnicamente simple</b>: sistemas expuestos con credenciales por defecto o débiles, sin programa malicioso ni exploits nuevos. Y advierten de algo que conviene anotar: <b>el informe francés no publica artefactos forenses que permitan verificación independiente</b>. <b>Pendiente parcialmente resuelto:</b> los supermercados de Rusia e Israel de 2022 ya tienen cifra citable, 16 rusos y 40 tiendas israelíes, pero sigue sin ser la web propia del fabricante y sin fecha exacta de publicación, de modo que no se dan de alta."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>La semana que cambia el estatuto documental de la campaña sin que haya un ataque nuevo, y hay que separar cuatro cosas que van a circular juntas.</b> <b>Una, el fabricante registro un CVE propio el 20 de noviembre.</b> Danfoss, que es su propia autoridad de numeración, público <b>CVE-2026-129713</b>: desbordamiento de bufer en pila en un <b>manejador CGI sin autenticar</b> del AK-SM 8xxA, <b>CVSS 9,3 en versión 4.0 según Danfoss</b>, todas las versiones hasta la 5.4.0 incluida, <b>sin parche</b>, corrección prevista en la futura 5.5.x, y con el compromiso de <b>eliminar la opcion de que el cliente desactive el modo estricto</b>. Hallazgo de metodo que es noticia por si mismo: el registro del CVE apunta a una ficha de aviso <b>que no aparece en el propio índice público de avisos de Danfoss</b>, que sigue listando cinco avisos y el más reciente de diciembre de 2025. Lo que la empresa registra y lo que la empresa enseña en su escaparate no coinciden. <b>Dos, la agencia estadounidense público su aviso industrial el 24 de noviembre</b>, ICSA-26-328-03, con <b>CVSS 9,8 en versión 3.1</b>, categoría CWE-121, crédito al investigador que lo encontró, y la frase literal que hay que conservar: <b>«No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time»</b>. Aviso de aritmetica para no confundir a nadie: <b>el 9,8 es de la agencia en versión 3.1 y el 9,3 es del fabricante en versión 4.0</b>. Son dos emisores con dos baremos, no un emisor con dos puntuaciones. <b>Tres, y es lo más duro: tres CVE antiguos de Danfoss entraron en el catalogo de vulnerabilidades explotadas el 25 de noviembre.</b> CVE-2023-25914 y CVE-2023-25915, con plazo el 28 de noviembre, y <b>CVE-2025-41450, con plazo el 9 de diciembre</b>. Son las <b>tres únicas</b> entradas de Danfoss de todo el catalogo, y <b>no hay ni una de Copeland, Dixell, Emerson, Carel ni Bitzer</b> en toda su historia. <b>Y cuatro, la cautela que sostiene todo lo anterior y qué no se relaja:</b> <b>nadie vincula nada de esto con los ataques a los supermercados</b>. El catalogo no menciona alimentacion ni refrigeracion <b>en ninguna de sus 1.808 entradas</b>, y las notas de los tres CVE remiten solo a avisos del fabricante de 2023 y 2025. La agencia estadounidense clasifica el aviso nuevo en <b>instalaciones comerciales</b>, no en alimentacion. El organismo federal alemán dijo que no tiene información de explotación de los seis fallos. Lo que si se puede decir, y es nuevo, es que <b>dos autoridades sostienen hoy cosas distintas sobre el mismo equipo</b>, y mantenerlas separadas es el trabajo. <b>Seis fallos, un solo CVE.</b> El investigador describió <b>seis</b> desbordamientos de pila previos a autenticación y estan <b>registrados colectivamente bajo un único CVE</b>: los otros cinco no tienen identificador propio. Y la cronología importa, porque cuando los equipos de respuesta nacionales publicaron <b>todavia no existia ningún CVE</b>: el equipo irlandes lo dice literalmente, «CVE identifiers have not been assigned», en su aviso del 13 de noviembre. <b>Discrepancia de versiones afectadas entre autoridades, sin resolver:</b> el equipo irlandes dice «hasta la 5.3.2 incluida» y el fabricante, la agencia estadounidense y el investigador dicen <b>5.4.0</b>. <b>La alerta francesa sigue congelada, sexta edicion preguntandolo.</b> Verificadas las dos cosas, el array de revisiones y el cuerpo del resumen: <b>tres revisiones y la última del 16 de octubre de 2026</b>, <b>sin cerrar</b>, <b>array de CVE vacio</b> incluso ahora que el CVE existe, y el cuerpo <b>sin ninguna marca de actualizacion</b>. Cuarenta y cinco días sin tocarse. Lo citable sigue siendo «última revisión del 16 de octubre». <b>Cero ataques nuevos por tercera semana consecutiva</b> en las fuentes alcanzables, con el matiz de que no se ha podido cerrar la ventana en el equipo de respuesta neerlandes. Y sigue vigente en el cuerpo de la alerta francesa: «Des campagnes d attaques sont probablement toujours en cours visant ces equipements». <b>El pendiente de tres ediciones, por fin con respuesta publicable:</b> se han leido enteras las salas de prensa de <b>tres</b> de las ocho cadenas de distribucion afectadas, y las tres dan <b>cero limpio</b>: la belga, la finlandesa y la sueca. <b>Ninguna de las ocho ha publicado un comunicado propio sobre la campaña en su sala de prensa.</b> Todo lo qué se sabe de las cifras por cadena viene de declaraciones a agencia. Y un hallazgo de metodo dentro del hallazgo: la sala de prensa corporativa de la cadena sueca <b>esta congelada desde mayo de 2026</b>, y sin embargo la empresa si hablo, por su canal social y a una agencia, donde dijo que la temperatura de los frigorificos se había fijado en 50 grados y que las tiendas afectadas usaban equipo de Danfoss. <b>Una sala de prensa muerta no significa que la empresa calle: significa que habla en otro sitio.</b> Cinco canales propios siguen sin ser alcanzables y se declaran como laguna, no como cero. <b>Y la pieza más accionable del seguimiento, que es de un instalador y no de una autoridad:</b> el consejero delegado de una empresa belga de frio declaró a agencia que <b>una actualizacion de software no basta y que el equipo necesita además una modificación física</b>. Es prensa sectorial citando a un proveedor, y es el dato más útil que ha dado nadie sobre la remediación real"
     }
    ]
   },
@@ -799,6 +814,11 @@
      "ed": 12,
      "fecha": "2026-11-09",
      "nota": "<b>No reconfirmado en fuente primaria esta semana, y es laguna, no ausencia.</b> No se ha localizado canal propio del centro de servicios con publicacion en la ventana. Lo unico disponible es prensa sectorial educativa cuya fecha solo consta por la ruta de la direccion web, de modo que <b>no esta verificada</b>. Hallazgo colateral que puede ser el mismo caso o no: la <b>Hochschule Heilbronn</b> tiene pagina propia de preguntas frecuentes sobre un ciberataque, y la relacion con este expediente <b>esta sin determinar</b>. Queda pendiente, y se nombra para que no se pierda, la lectura del informe anual de 2026 del Tribunal de Cuentas de Baden-Wurtemberg, que dedica una contribucion a la seguridad de la informacion y podria ser la fuente oficial de este caso y del conjunto del sistema universitario del Land."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Duplicado fusionado, y queda constancia para no perder el rastro.</b> El registro tenía dos entradas del mismo centro de servicios universitario de Baden-Wurtemberg, esta y otra dada de alta en la edicion 013 con fecha del 17 de octubre. Son el mismo suceso contado dos veces, igual que ocurrió con el duplicado de la campaña de refrigeracion que se fusiono el 3 de noviembre de 2026. <b>Se conserva esta, que es la que tiene la prosa publicada y la ficha desarrollada, y se retira la otra.</b> Pendiente del LEEME cerrado"
     }
    ]
   },
@@ -1400,7 +1420,13 @@
    "url": "https://www.escudodigital.com/ciberseguridad/ciberataque-renfe-adif-comunicado-ia.html",
    "obl": "Artículo 33 del RGPD ante la AEPD, y artículo 34 si se apreciara alto riesgo: con nombre y correo el riesgo dominante es el phishing dirigido, y no comunicar individualmente puede ser defendible, pero exige una evaluación documentada y enseñable. ENS de aplicación plena en ambas, con notificación al CCN-CERT, que ya está implicado. Las dos son entidades esenciales del sector transporte a efectos de NIS2, pero sin ley española de transposición no hay notificación adicional por esa vía; sí siguen rigiendo el RDL 12/2018 y el RD 43/2021.",
    "lec": "El caso enseña dos cosas a la vez. La primera es buena: la segregación entre red corporativa y red de explotación funcionó, y ese es exactamente el argumento que sostiene la continuidad del servicio ante un regulador. La segunda incomoda: el vector estaba en una entidad y el dato afectado era de clientes de la otra. La pregunta de diligencia debida que hay que llevarse a cada cliente es esa: qué datos míos viven en sistemas de un tercero interconectado, y quién notifica si el incidente empieza allí. Conviene pactarlo por contrato antes, no durante.",
-   "act": []
+   "act": [
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>La hipótesis de que las tres entradas de ferrocarril español del 24 de septiembre sean un único suceso se refuerza otra vez, y sigue sin fusionarse.</b> Con el acceso a los sistemas de venta datado por la propia operadora el 24 de septiembre, que es la fecha de las tres entradas, y con un detenido en octubre, el caso apunta cada vez más a un suceso con tres victimas. <b>No se fusionan</b> porque la conexión la sostiene un medio y no las entidades, y fusionar sobre prensa destruiría el rastro de lo que cada entidad declaró por separado. Queda con la hipótesis nombrada, cuarta edicion"
+    }
+   ]
   },
   {
    "id": "adif",
@@ -1483,6 +1509,11 @@
      "ed": 14,
      "fecha": "2026-11-23",
      "nota": "Reclasificado de fila de tabla a <b>ficha desarrollada</b>, porque por primera vez la entidad publica categorías de datos y porque ha notificado a la AEPD y comunicado individualmente a los afectados. La prosa anterior no se reescribe: no había, era entrada de tabla. <b>Avance en un pendiente declarado desde la edición 012:</b> este registro arrastra tres entradas con la misma fecha, <b>renfe</b>, <b>adif</b> y <b>adifrenfe</b>, señaladas como posible mismo caso contado tres veces. Con la comunicación del 20 de noviembre, que data el acceso el <b>24 de septiembre de 2026</b>, y con la atribución de prensa al origen en servidores de la gestora de infraestructura, <b>la hipótesis de que sean un único suceso se refuerza mucho</b>. No se fusionan todavía porque la conexión entre las dos entidades la sostiene un medio y no las entidades, y fusionar sobre prensa destruiría rastro. Queda como pendiente con la hipótesis ya nombrada."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Dos novedades en la ventana, y una de ellas cambia la etiqueta del caso.</b> <b>Hay un detenido:</b> la Guardia Civil detuvo en <b>octubre de 2026</b> al presunto autor, y Renfe lo comunica individualmente a sus clientes el <b>24 de noviembre</b>. Con actuaciones judiciales en marcha, el caso pasa a tener confirmación de la naturaleza más fuerte que existe en este registro. <b>Y Renfe detalla por fin a quién notificó:</b> al Centro Criptológico Nacional, a la Oficina de Coordinación de Ciberseguridad, al Centro Nacional de Protección de Infraestructuras Críticas, a la Guardia Civil y a la Agencia Española de Protección de Datos. Cinco destinatarios, <b>ninguna fecha</b>, de modo que sigue sin poder afirmarse plazo ni del artículo 23 de NIS2 ni del 33 del RGPD. <b>Los dos seguimientos que este registro llevaba abiertos se cierran, y los dos en negativo.</b> Primero: <b>la Agencia Española de Protección de Datos no ha abierto ninguna actuación conocida</b>; no hay ni una publicación suya sobre el caso en la ventana, y lo único que consta es la notificación de Renfe, por declaración de Renfe. Segúndo, y es mejor dato que un silencio: <b>no ha aparecido cifra de afectados, ha aparecido una negativa expresa a darla</b>. Preguntada directamente por un medio, Renfe <b>«ha rechazado comunicar el número total de clientes cuyos datos se han visto comprometidos»</b>. Eso ya no es una laguna del barrido: es una posicion de la entidad, y se pública como tal. <b>Aviso de vector, porque circula y no vale:</b> prensa sectorial escribe que «no se descarta que un error humano facilitara el acceso inicial». Es una hipótesis periodistica, no un dato de la entidad, y <b>no entra en el filtro</b>. La pieza que la contiene es además un artículo acumulativo publicado originalmente en enero de 2026 y reescrito cada semana: sirve para pistas y nunca para fechar"
     }
    ]
   },
@@ -1884,6 +1915,11 @@
      "ed": 12,
      "fecha": "2026-11-09",
      "nota": "Sin movimiento propio en la ventana. Se mantiene como el primer capitulo conocido de la campana, con el hecho confirmado por escrito por el Departamento de Defensa en agosto de 2026 y la causa sostenida por prensa desde el 29 de octubre. La declaracion conjunta de la Union del 4 de noviembre <b>no menciona Estados Unidos ni este episodio</b>, de modo que el enlace entre capitulos sigue siendo del boletin y no de una autoridad."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Sin conclusión, sin atribución oficial y sin cifra de pérdidas. Nada nuevo en la ventana, y van tres meses.</b> La pieza más reciente localizada sigue siendo de principios de noviembre, y su propio titular lo resume: dos meses después de los cortes, el Pentagono sigue investigando y callado sobre la causa. <b>Las etiquetas no se mueven:</b> el hecho sigue <b>oficial</b>, porque el Departamento de Defensa confirmó por escrito el corte de refrigeracion, y la causa sigue <b>en prensa</b>, porque quien dice que el Pentagono lo trata como presunto ciberataque es una agencia de noticias y <b>nadie la ha elevado</b>. <b>Y el blog de fuente abierta que dio la noticia dos meses antes que la agencia esta parado:</b> comprobado, su entrada es del 28 de agosto de 2026 y no tiene ni una linea de noviembre. Sigue siendo fuente buena para agosto y <b>no es fuente para noviembre</b>, aunque aparezca en las busquedas como si estuviera vivo. Dato suyo que conviene conservar porque no esta en la agencia: por recuento propio del autor hubo avisos de corte en <b>catorce instalaciones de once estados</b>, de los que <b>seis</b> estan confirmados por fuente oficial. Y un aviso de cifra: el único importe que aparece en ese blog son <b>5.509 dólares, y es el precio de venta de un controlador</b>, no una pérdida"
     }
    ]
   },
@@ -2139,6 +2175,11 @@
      "ed": 0,
      "fecha": "2026-08-13",
      "nota": "El regulador polaco anuncia formalmente la inspección sobre la empresa."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>El racimo sanitario polaco sigue creciendo y esta semana entran dos proveedores más, fichados aparte.</b> Y hay movimiento de autoridad, aunque no de la autoridad que se esperaba: el <b>26 de noviembre</b> el vicepresidente del Gobierno y ministro de Digitalización público que <b>más empresas privadas de software médico habían notificado incidentes a instituciones estatales</b> y advirtio de controles y sanciones. <b>Es gobierno, no autoridad de protección de datos</b>, y la autoridad polaca no ha publicado nada en la ventana. <b>Aviso de cifras que hay que repetir cada vez que esto sale, porque se mezclan tres casos polacos distintos:</b> los <b>19 millones de personas y unas 12.000 organizaciones sanitarias</b> son la cifra de las autoridades polacas sobre <b>esta</b> empresa; los <b>5 millones de pacientes y 8 millones de fotos privadas</b> son una reclamacion de atacante sobre <b>otro</b> proveedor, que el propio medio que la difundio declaró <b>no haber podido verificar</b>; y los <b>más de 20.000 pacientes</b>, en torno al 3 por ciento de la base, son la estimacion del consejo de administración de una <b>clínica cotizada</b>, que es un tercer caso, de septiembre de 2026 y fuera de ventana. <b>Las tres cifras no son del mismo sitio y no se suman</b>"
     }
    ],
    "retro": false,
@@ -3373,6 +3414,11 @@
      "ed": 14,
      "fecha": "2026-11-23",
      "nota": "<b>Cuatro novedades y una corrección.</b> Primera, y es la que faltaba: la <b>autoridad letona de protección de datos confirmó el 16 de noviembre que recibió de airBaltic una notificación de violación de datos personales</b> y que abrirá una revisión para esclarecer las circunstancias. Es <b>la primera notificación a un regulador de todo el racimo acreditada por el propio regulador</b>, y detalla unos 618.000 registros de reserva de compras en línea entre el 18 de julio y el 12 de noviembre de 2026, de los que unos 11.800 son de vuelos no realizados, con nombre, apellidos, número de reserva e información de vuelo, y sin datos de pago ni de documento de viaje. La autoridad habla de un proveedor externo de servicios de TI <b>sin nombrar a Amadeus</b>. Segunda: tres operadores más, con <b>Caribbean Airlines</b> declarándolo en comunicado propio el 15 de noviembre, que es el octavo en confirmarlo por su propio canal. <b>Corrección a la ficha:</b> los unos 92.000 clientes japoneses son de <b>Japan Airlines y Japan Transocean Air conjuntamente</b>, no solo de la primera. Tercera, y cierra el pendiente con un no en firme: <b>no aparece ninguna aerolínea española en el racimo</b>, ni Iberia, ni Vueling, ni Air Europa, ni Volotea, ni Binter; la única europea sigue siendo Condor, citada sin cifra. Iberia aparece solo en un incidente distinto que es <b>de noviembre de 2025</b> y que entra en este banco por separado. Y cuarta: barridos los dos registros de la CNMV del 16 al 22 de noviembre, 125 registros y 63 emisores distintos, <b>Amadeus no aparece ni una vez</b>, con lo que su silencio ante el mercado queda verificado <b>del 1 al 22 de noviembre de 2026</b>. Sigue abierto: su declaración propia continúa fechada solo «October 2026», sin día, y <b>su página no se ha podido abrir por tercera semana</b>; y no consta notificación a la AEPD."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Seguimiento cerrado tras tres ediciones, y la conclusión es un hecho sobre la calidad de la divulgacion, no un fallo del barrido.</b> Se ha abierto y leido la declaración propia integra, y <b>el documento solo declara mes</b>: su encabezado es «Amadeus Statement» seguido de <b>«October 2026»</b>, y la descripcion de la propia pagina lo repite. <b>No hay día, no hay historial de versiones y no hay sello de fecha.</b> La redaccion que queda fijada para citarla es <b>«fechada por su emisor únicamente como octubre de 2026»</b>. Su contenido entero son seis frases: una vulnerabilidad en un entorno de visualizacion de reservas, «Certain booking-display data was accessible through the vulnerability», sin evidencia de acceso a datos de pago o financieros, sin indicios de uso para ransomware, medidas correctoras y supervisión reforzada, y dialogo directo con clientes y autoridades. <b>Sin fechas, sin recuentos y sin lista de aerolineas:</b> todo eso esta solo en los avisos de las aerolineas, cada una con su propia cifra. <b>El segúndo extremo del seguimiento también se cierra, y en negativo: ninguna aerolinea española ha divulgado exposición en el racimo.</b> Comprobadas las tres principales. Pero conviene decir el matiz que si importa y que se pierde si solo se mira a las aerolineas: <b>la española es la proveedora</b>, cotizada en el índice selectivo, de modo que el angulo español del caso es la cadena de suministro y no el transporte. Las dos aerolineas de la Unión que si estan en el racimo son la finlandesa, con unas <b>116.000 reservas</b> confirmadas por ella misma, y una alemana. <b>Y una discrepancia de causa que es publicable y que nadie ha señalado:</b> Amadeus habla en su declaración de <b>«una vulnerabilidad»</b>, y una aerolinea asiática afectada pública que la parte no autorizada uso <b>credenciales asignadas a una cuenta de sistema de Amadeus</b>, citando a Amadeus. <b>Dos descripciones distintas de la causa de la misma cadena de hechos</b>, una de ellas atribuida a la propia Amadeus por un tercero"
     }
    ],
    "cifra_pag": "",
@@ -3452,6 +3498,11 @@
      "ed": 14,
      "fecha": "2026-11-23",
      "nota": "<b>Corrección de fecha de conocimiento público y confirmación de lo que la edición anterior dejó abierto.</b> La fecha de conocimiento se corrige del 15 al <b>10 de noviembre de 2026</b>: hay una pieza <b>seis días anterior</b> a la que primero apareció, publicada a las 00:43 del 10, con la comunicación interna a la plantilla y con fuentes policiales que la confirman, y la declaración de la propia entidad a un medio nacional es del <b>15 de noviembre a las 21:56</b>. Queda declarado aquí en vez de reescribir la prosa. Hitos nuevos: detección en la <b>madrugada del 4 de noviembre</b>; sistemas desconectados <b>SIGO</b>, que centraliza la información de emergencias de los centros de coordinación, <b>SIMAN</b> de mantenimiento de flota y el de administración y contabilidad; y <b>a 17 de noviembre, casi quince días después, SIGO seguía sin recuperarse</b>, con registro manual de la información operativa y volcado posterior pendiente. <b>Cifra nueva, con procedencia distinta de un rescate:</b> el <b>5 de noviembre</b>, un día después de la detección, la entidad adjudicó un contrato de <b>679.973,88 euros</b> para sustituir su sistema de administración, cuya versión es de 2017 y cuyo soporte extendido del fabricante acaba el 12 de enero de 2027. <b>Ningún grupo ha reivindicado el ataque:</b> se apunta a un grupo de doble extorsión surgido en julio de 2026, pero la atribución es de la comunicación interna y de la investigación de la entidad con el CCN-CERT, y <b>la entidad no figura entre las víctimas publicadas en su portal de filtraciones</b>, comprobado. Sigue sin haber comunicado propio ni del organismo ni del ministerio. El sindicato mayoritario exigió el 16 de noviembre información y garantías sobre el alcance, en especial sobre los datos personales de los trabajadores."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Tercera semana sin ninguna novedad publicada, y eso es el dato.</b> El último estado verificable sigue siendo el del 17 de noviembre: <b>nadie lo ha reivindicado</b> y el sistema de información de emergencias de los centros de coordinación <b>seguia sin recuperarse casi quince días después</b> del ataque de la madrugada del 4 de noviembre. La investigación de la entidad y del Centro Criptológico Nacional apunta a un grupo concreto, pero ese grupo <b>no ha reivindicado públicamente</b>: es una atribución de investigación, no una reivindicación, y la distincion importa. Comunicaciones y emergencias no afectadas, rescates con normalidad y datos de operaciones registrados a mano. La entidad y el equipo de respuesta mantienen que, por ahora, «no consta robo de información». <b>Sigue abierto para la próxima edicion: tres semanas de silencio público sobre un sistema de emergencias marítimas que no se ha recuperado es, en si mismo, información</b>"
     }
    ],
    "cifra_pag": "",
@@ -3492,6 +3543,11 @@
      "ed": 14,
      "fecha": "2026-11-23",
      "nota": "<b>Sigue sin resolución, pero avanza mucho y con nombres.</b> El <b>12 de noviembre a las 17:14</b> la autoridad letona de protección de datos <b>abrió inspección de oficio</b>. Su directora en funciones declaró que «claramente algo no está en orden, al menos por lo que se escribe en estos portales» y que las capturas sugieren que hubo datos personales afectados, y precisó que <b>la autoridad no había recibido ninguna notificación de violación de datos</b> y que conforme al RGPD debería habérsele notificado. <b>El encargado sigue sin notificar</b> y dice que todavía está evaluando el impacto para decidir si debe informar; su director comercial declaró que «había un puerto abierto, y se ha cerrado». La empresa sostiene que no encontró prueba de fuga ni de copia de datos de clientes. <b>Corrección a la ficha, con fuente de la propia entidad:</b> no fue el banco el que usaba el servicio, sino <b>su fondo de pensiones</b>, y solo para mensajes generales del tercer pilar, aunque había facilitado teléfonos de clientes; dice haber contactado con la autoridad. El otro banco sigue investigando, <b>ha suspendido la cooperación</b> con el proveedor y recomienda a sus clientes pasar de mensajes de texto a notificaciones por aplicación. Y una distinción de fuentes que se mantiene: el artículo de la radiotelevisión pública letona <b>no menciona el número de emergencias</b>; esa mención venía de otro medio. <b>Es el caso más limpio del año para explicar que el plazo de 72 horas del artículo 33 no se suspende mientras se evalúa</b>, porque aquí hay una autoridad de control declarando por escrito que no ha recibido notificación y un encargado declarando por escrito que aún está decidiendo si notifica."
+    },
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>No hay resolución ni sanción, y hay que corregir una premisa que este registro traia mal.</b> Leida la pagina de la autoridad letona, publicada el 13 de noviembre: <b>«ha iniciado la aclaracion de las circunstancias del incidente»</b>, solicitando información y queriendo determinar si ha afectado a datos personales. <b>La pagina no dice que la actuación sea de oficio</b>, y no usa ninguna formula equivalente: retirese esa palabra. <b>Y la premisa que estaba al reves:</b> este registro decia que «el operador declaró no haber recibido notificación alguna». Lo que consta es lo contrario en un extremo y matizado en el otro. Por un lado, un medio regional pública que <b>la autoridad si ha recibido un informe de violacion de datos</b> relacionado con la fuga. Por otro, el <b>canal propio del operador</b> dice que esta evaluando el impacto del incidente <b>«para valorar la comunicación a la autoridad conforme a la regulacion»</b>, en colaboracion con el equipo nacional de respuesta. O sea: <b>el operador estaba todavia decidiendo si notificaba</b>. Eso no es lo mismo que decir que no había recibido notificación, y queda arreglado. <b>Cifra, con procedencia:</b> <b>más de 125 millones de mensajes de texto</b>, dato de <b>tercero</b>, un medio de investigación, reproducido por la radiotelevision pública y por la propia autoridad como «información que ha trascendido en el espacio público». Periodo de octubre de 2022 a septiembre de 2026, con más de tres millones de mensajes solo en septiembre de 2026, y conteniendo <b>el texto completo de cada mensaje</b> además de metadatos de enrutamiento. Entre los remitentes hay dos bancos, una aerolinea, una cadena de distribucion y una aseguradora. <b>Vector:</b> quien describe una base de datos sin cifrar expuesta en internet es el medio de investigación, <b>no la entidad ni el regulador</b>; el operador habla de «deficiencias de seguridad» subsanadas. <b>Se mantiene sin determinar.</b> <b>Y un hallazgo del tipo que este boletin busca:</b> una de las aseguradoras remitentes <b>público su propia nota</b> sobre el incidente de su proveedor el 12 de noviembre. Es exactamente el canal propio de un tercero afectado, y es donde esta lo bueno"
     }
    ],
    "cifra_pag": "",
@@ -3766,40 +3822,6 @@
    "lec": ""
   },
   {
-   "id": "hsz-bw",
-   "ent": "Hochschulservicezentrum Baden-Württemberg",
-   "pais": "Alemania",
-   "sec": "edu",
-   "tips": [
-    "cont",
-    "acc",
-    "sum"
-   ],
-   "vec": [
-    "desc"
-   ],
-   "hecho": "oficial",
-   "causa": "oficial",
-   "cifra": "",
-   "cifra_org": "ninguna",
-   "afec": "",
-   "afec_org": "ninguna",
-   "conf": "2026-10-17",
-   "ed": 13,
-   "detalle": "tabla",
-   "url": "https://www.news4teachers.de/2026/10/verheerender-cyberangriff-auf-hochschulen-noten-und-stundenplaene-offline/",
-   "cifra_pag": "",
-   "conf_aprox": false,
-   "retro": false,
-   "act": [],
-   "estado": "",
-   "fecha": "",
-   "sabe": "",
-   "quien": "",
-   "obl": "",
-   "lec": ""
-  },
-  {
    "id": "expedia",
    "ent": "Expedia Group",
    "pais": "Estados Unidos",
@@ -3824,7 +3846,13 @@
    "cifra_pag": "",
    "conf_aprox": false,
    "retro": false,
-   "act": [],
+   "act": [
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>El mismo proveedor vuelve a aparecer, y ya son dos ediciones consecutivas.</b> El grupo atacante que reclamo este caso ha reclamado también el de un gran banco estadounidense y dos redes de tarjetas, fichado esta semana, y el proveedor sospechado es el mismo: una empresa de análisis de datos en nube. Ninguna de las entidades afectadas lo ha confirmado, de modo que no se afirma. <b>Lo que si se repite literalmente es el mecanismo que el atacante describe, y es contractual y no técnico:</b> <b>los roles de identidad que concedian acceso al proveedor seguian vivos, incluso en antiguos clientes que nunca revocaron los permisos</b>. Un proveedor que se va deja la llave puesta. <b>Conviene mirar las dos fichas juntas</b> y, si se confirma el proveedor, unificarlas en una sola de cadena de suministro"
+    }
+   ],
    "estado": "",
    "fecha": "",
    "sabe": "",
@@ -4024,7 +4052,13 @@
    "ed": 14,
    "detalle": "ficha",
    "url": "https://www.politico.eu/article/european-commission-ai-generated-cyberattack-hr-systems/",
-   "act": []
+   "act": [
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>El 23 de noviembre la Comision concreto por fin que se robo, y es más estrecho de lo que parecia:</b> <b>nombres y direcciones de correo electrónico de usuarios externos de su plataforma de formación en linea</b>. Lo dijo su portavoz de digital en la rueda de prensa del mediodia, hablando de «leak of personal data of EU Academy users». Varias aplicaciones se retiraron preventivamente y «most of them have since then been restored». <b>Y el dato de obligaciones que faltaba: el Supervisor Europeo de Protección de Datos ha sido notificado</b>, aunque <b>sin fecha</b>, de modo que sigue sin poder afirmarse plazo. Recuerdese el régimen, porque es la parte que casi todo el mundo se equivoca: las instituciones de la Unión no se rigen por el RGPD sino por el <b>Reglamento (UE) 2018/1725</b>, cuya autoridad de control es ese Supervisor, y no por NIS2 sino por el <b>Reglamento (UE, Euratom) 2023/2841</b>. <b>Pendiente de dos ediciones, cerrado: el aviso del equipo de respuesta de las instituciones europeas del 5 de noviembre esta localizado y leido.</b> Se titula «From Penetration Testing to Cyber Threat: Beware of ARTEX» y <b>no estaba donde se buscaba</b>: no esta en avisos de seguridad ni en inteligencia de amenazas, <b>esta en el blog</b>. Qué dice, y es exactamente lo que sostiene toda la atribución periodistica de este caso: <b>«CERT-EU has observed similar instances of AI-driven activities against its constituency»</b>, y esas actividades <b>«highly likely involved the use of ARTEX»</b>. Juicio de probabilidad, no certeza. <b>Qué NO dice, y es la parte que la prensa rellena:</b> <b>no menciona explicitamente a la Comision Europea</b>, habla de instituciones, órganos y agencias de la Unión en general; <b>no atribuye a ningún actor ni a ningún Estado</b>, habla de «several threat actors around the world»; y <b>no pública ni un indicador de compromiso</b>, ni direcciones, ni dominios, ni resumenes, solo tres técnicas del marco de referencia. <b>El puente entre el aviso y la Comision lo construye la prensa, no el equipo de respuesta.</b> <b>Qué es el utillaje, en su propia definicion:</b> «an open-source, LLM-driven autonomous penetration testing platform», que recibe un objetivo en lenguaje natural, lo descompone en metas y ejecuta pruebas con herramientas reales. <b>No lleva modelo propio</b>: se conecta a proveedores externos. Su autor original <b>retiro el repositorio en octubre de 2026</b>, de modo que lo que circula son bifurcaciones independientes, lo que hace inutil cualquier bloqueo por origen. Y la recomendacion que mejor se escribe para un cuadro de mando de GRC: <b>«Retain all findings, including non-severe ones, in the remediation cycle»</b>, porque una herramienta autonoma encadena fallos menores que un analista habria cerrado como irrelevantes"
+    }
+   ]
   },
   {
    "estado": "Declarado por el banco y calificado por él como «hoy dominado». Investigación judicial abierta",
@@ -4054,7 +4088,13 @@
    "ed": 14,
    "detalle": "ficha",
    "url": "https://www.boursorama.com/actualite-economique/actualites/credit-mutuel-arkea-victime-d-une-cyberattaque-ayant-permis-des-operations-frauduleuses-7a25b65f08450c07e9ea616dca1bfc71",
-   "act": []
+   "act": [
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Seguimiento cerrado, y la respuesta a la pregunta concreta que este registro llevaba dos ediciones haciendo es NO.</b> Leido el comunicado propio en PDF en su propio dominio, fechado «Brest, le 4/11/2026»: <b>no confirma por nombre la notificación a su autoridad prudencial</b>. El literal es que el Grupo se dirigio a <b>«des instances competentes et de supervisión, afin de les informer de la situation»</b>. <b>No nombra a la autoridad prudencial francesa. No nombra a la autoridad de protección de datos. No nombra a nadie.</b> Por tanto, sobre el <b>artículo 19 de DORA</b> solo cabe decir que es pertinente y que <b>no consta</b> ni la clasificación como incidente grave ni los informes que exige. <b>La cifra, con su procedencia y su cautela, porque circulan tres números distintos:</b> hay titulares con 130 millones de dólares, otros con 100 millones de euros, y el dato que se puede sostener es <b>133 millones de dólares, unos 118 millones de euros, calculados por un investigador en cadena de bloques</b>, o sea <b>cifra de tercero</b>. <b>Arkea no confirma el importe:</b> literal, <b>«Nous pouvons simplement valider l ordre de grandeur»</b>, y anade que es demasiado pronto para un importe definitivo y que parte de los fondos pudo bloquearse. Si se pública, va con esa frase pegada. <b>Vector:</b> el banco habla de «une attaque sophistiquee venant de l exterieur», <b>descarta el error humano</b>, menciona <b>«la plateforme d un prestataire»</b> sin nombrarlo y descarta su filial en linea como via de entrada. Los atacantes usaron <b>la cuenta propia de la entidad</b>, no cuentas de clientes. Con eso, el vector más defendible sería tercero o proveedor, pero lo sostiene una declaración a prensa y sin nombre de proveedor: <b>se mantiene sin determinar y se escribe el matiz</b>, que es exactamente la disciplina que hace fiable este filtro"
+    }
+   ]
   },
   {
    "estado": "Declarado en la sala de prensa propia y cerrado por la propia entidad: en su actualización del 20 de noviembre el ataque «se ha detenido ya»",
@@ -4533,9 +4573,1772 @@
    "afec_org": "judicial",
    "conf": "2026-11-12",
    "url": "https://theblock.co/news/business/2026-11-12-doj-seize-1-2-billion-binance-hack-north-korea-facestealer-439065",
-   "act": [],
+   "act": [
+    {
+     "ed": 15,
+     "fecha": "2026-11-30",
+     "nota": "<b>Corrección de fecha al propio registro, y localizado el documento primario que faltaba.</b> El barrido del 16 de noviembre anoto la accion judicial de incautacion como <b>del 14 de noviembre</b>, sobre tres medios y el aviso de la policía federal. <b>El documento primario es del 12 de noviembre de 2026</b>: nota de prensa número 26-1356 de la oficina de asuntos públicos del Departamento de Justicia, publicada a las 16:20 hora del este. Los medios son del 13 y del 14. <b>La accion es del 12 y queda corregida.</b> <b>Lo qué dice el documento, y las cifras son judiciales:</b> incautacion y bloqueo <b>autorizados judicialmente de más de 1.200 millones de dólares</b> en criptoactivos procedentes del robo a la casa de cambio; <b>más de 6.000 millones</b> robados; <b>más de 2.700 millones congelados</b> por esfuerzo combinado público y privado; y una cifra nueva y distinta, <b>más de 400 millones robados en los últimos dieciocho meses</b> por esta campaña de ingenieria social. La policía federal incauto por mandamiento <b>más de 900 videos de camara web</b> de victimas. <b>Lo desconocido, y es relevante:</b> el documento <b>no nombra el juzgado</b> ni el tipo exacto de resolución, solo «court-authorized», y <b>no anuncia acusacion contra nadie</b>. <b>Y el dato que a un cliente europeo le toca directamente:</b> la campaña apunta expresamente a <b>desarrolladores de software libre</b>, no solo a gente de criptoactivos, con el mismo patron de la entrevista de trabajo falsa, video pregrabado y falsificacion profunda. Es replicable contra cualquier equipo de desarrollo europeo. Y una proporción útil para dimensionar expectativas en un siniestro de este tipo: <b>2.700 sobre 6.000 millones es el 45 por ciento congelado</b>"
+    }
+   ],
    "ed": 14,
    "detalle": "tabla"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "chu-guadeloupe",
+   "ent": "Centre Hospitalier Universitaire de la Guadeloupe",
+   "pais": "Francia",
+   "sec": "san",
+   "tips": [
+    "ran",
+    "cont",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. No se sabe todavia si se robaron datos personales o médicos",
+   "afec_org": "entidad",
+   "conf": "2026-11-23",
+   "url": "https://cyberattaque.infos-transfertchug.com/",
+   "estado": "Abierto. Plan blanco activado, vuelta al papel y recuperación estimada en varios días. Investigación de la agencia nacional francesa en curso y causa penal abierta",
+   "fecha": "Los cortes empezaron el <b>sabado 21 de noviembre de 2026</b> por la tarde. El director lo declaró públicamente el <b>lunes 23</b>, la agencia nacional de seguridad se pronuncio el <b>martes 24</b> y la fiscalía de París abrio investigación el mismo <b>24 de noviembre</b>",
+   "sabe": "<b>Confirmado, y lo sostiene el propio hospital en su pagina dedicada al incidente y en su canal propio:</b> cifrado de las bases de datos; <b>plan blanco activado</b>; cirugias, consultas y pruebas de imagen canceladas al menos hasta el viernes; <b>radioterapia suspendida por motivos de seguridad</b> y <b>quimioterapias del lunes canceladas</b>; urgencias, dialisis y procedimientos cardiacos urgentes mantenidos; historia clínica electrónica inaccesible el martes, con prescripciones y resultados tramitados a mano y mensajeros llevando papel entre servicios. Literal del director: <b>«We are back to pen and paper»</b>. <b>Confirmado por la autoridad, con cautela de literalidad:</b> la agencia nacional dijo el 24 que el incidente <b>«appeared to involve ransomware»</b>, o sea <b>«parece», no «es»</b>. <b>Desconocido:</b> el autor, porque <b>nadie lo ha reivindicado</b>; si hubo exfiltración; la via de entrada; y la fecha de recuperación completa. <b>La linea de investigación declarada, que no es un vector confirmado:</b> la agencia esta examinando si los atacantes entraron <b>por un proveedor de servicios informáticos no identificado, comprometido varios meses antes</b>. Mientras eso no se confirme, el vector va sin determinar",
+   "quien": "El <b>propio hospital</b>, en su web, en una pagina dedicada al incidente y en su canal social; la <b>agencia nacional de seguridad de los sistemas de información</b> de Francia; y la <b>fiscalía de París</b>, que abrio investigación el 24 de noviembre. Tres fuentes oficiales de tres naturalezas distintas",
+   "obl": "<b>Rigor, porque aquí es donde un cliente actua.</b> Un centro hospitalario universitario francés es entidad del ámbito de <b>NIS2</b>, y la intervencion de la agencia nacional es coherente con ese régimen, pero <b>no consta ninguna notificación formal fechada</b>, de modo que <b>no cabe afirmar</b> el cumplimiento del plazo del artículo 23. Sobre el <b>artículo 33 del RGPD</b>: el hospital dice que <b>todavia no sabe</b> si hubo acceso a datos personales y qué notificara a quien resulte afectado; <b>no consta notificación a la autoridad francesa de protección de datos</b>. Y sobre el rescate, dicho por la entidad y no por nadie más: la dirección declaró el lunes 23 que <b>no había recibido peticion de rescate</b> y que descartaba pagarlo",
+   "lec": "Este es el supuesto que la Directiva de resiliencia de entidades críticas y NIS2 vinieron a cubrir, y conviene llevarlo entero a una conversacion de consejo: no es una brecha de datos, es <b>continuidad asistencial</b>. El dano esta medido en pacientes y no en registros: quimioterapia cancelada y radioterapia suspendida. El hospital es el mayor de una isla de unos 380.000 habitantes y estaba en plena mudanza a su nueva sede, lo que anade el factor que casi nunca se modela en un ejercicio de crisis, <b>un incidente que cae encima de un proyecto de transformación</b>. Y la linea de investigación del proveedor comprometido meses antes es, si se confirma, el argumento de cadena de suministro del año en sanidad europea",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "chu-bordeaux",
+   "ent": "CHU de Bordeaux",
+   "pais": "Francia",
+   "sec": "san",
+   "tips": [
+    "acc",
+    "rgpd"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. El hospital esta determinando si se robo información",
+   "afec_org": "entidad",
+   "conf": "2026-11-23",
+   "url": "https://www.chu-bordeaux.fr/Espace-m%C3%A9dia/Actualit%C3%A9s/INFORMATION-CYBERINCIDENT-%E2%80%93-POINT-DE-SITUATION-DU-MARDI-24-NOVEMBRE-%C3%80-9H30/",
+   "estado": "Abierto. Compromiso del sistema de información confirmado por la entidad, con celula de crisis y sin afectacion a la atención de pacientes",
+   "fecha": "<b>22 de noviembre de 2026:</b> un grupo de extorsion lo lista en su sitio de fuga. <b>23 de noviembre:</b> el hospital dice que dos de sus buzones se usaron fraudulentamente para envios masivos al personal, <b>pero que no ha encontrado indicio de compromiso de su sistema de información</b>. <b>24 de noviembre por la mañana:</b> su propio punto de situación, titulado «du mardi 24 novembre a 9h30», declara que los investigadores han <b>confirmado un compromiso</b> del sistema de información",
+   "sabe": "<b>Lo confirmado, y lo sostiene el hospital en su propio espacio de prensa:</b> compromiso del sistema de información; celula de crisis constituida; corte del acceso exterior a un servidor; información a la agencia nacional de seguridad; <b>declaración a la autoridad francesa de protección de datos</b>; anuncio de querella; y <b>la atención a pacientes no se ha visto afectada</b>. <b>Lo que el hospital NO confirma:</b> las afirmaciones del atacante. El grupo reclama identidades de pacientes y números de seguridad social, historiales médicos, prescripciones, resultados de laboratorio, ficheros de personal y credenciales; el hospital no lo valida. <b>Desconocido:</b> si se robaron datos y cuales, cuántas personas, la via de entrada y la veracidad de la lista del atacante. <b>Aviso sobre el síntoma y el vector, que no son lo mismo:</b> lo que consta es como se descubrio, dos direcciones de correo propias usadas para envios masivos a los empleados. Eso no identifica la via de entrada y no es una etiqueta del registro",
+   "quien": "El <b>propio hospital</b>, en dos comunicaciones consecutivas de su espacio de prensa, el 23 y el 24 de noviembre de 2026. El grupo de extorsion <b>solo sostiene su propia reclamacion</b>, y el grupo esta rastreado únicamente desde octubre de 2026, lo que le resta historial",
+   "obl": "<b>Consta</b> notificación a la agencia nacional de seguridad y <b>declaración a la autoridad de protección de datos</b>, por declaración propia de la entidad, pero <b>sin fechas exactas de registro</b>. Es coherente con el <b>artículo 33 del RGPD</b> y con el régimen de <b>NIS2</b>, y precisamente por eso hay que decirlo con precision: <b>sin fecha no se puede afirmar plazo</b>. El hospital tampoco afirma todavia que haya habido exfiltración de datos personales, de modo que el <b>artículo 34</b> no esta disparado por nada que conste",
+   "lec": "<b>Esta es la ficha que mejor explica por qué este registro separa el hecho de la causa, y conviene contarla en dos frases:</b> una negativa categórica el día uno se convirtió en una confirmación el día dos, por escrito y en el canal propio de la entidad. Lo que hay que llevarse no es que el hospital se equivocara, es que <b>una primera comunicación de alcance no es una conclusión</b>, y que el que la repite como si lo fuera se queda sin margen veinticuatro horas después. Para un plan de comunicación de crisis, la lección operativa es evitar el absoluto: «no hemos encontrado indicios» envejece bien, «no ha habido compromiso» envejece en un día",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "laliga",
+   "ent": "Liga Nacional de Futbol Profesional (LALIGA)",
+   "pais": "España",
+   "sec": "com",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. La entidad dice «usuarios registrados en servicios digitales de LALIGA y de algunos Clubes» y que sigue analizando el alcance",
+   "afec_org": "entidad",
+   "conf": "2026-11-23",
+   "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
+   "estado": "Contenido. Plataforma afectada aislada y alcance en análisis",
+   "fecha": "Ataque <b>entre el 14 y el 16 de noviembre de 2026</b> y contención el <b>16</b>, las dos fechas declaradas por la entidad. Nota de prensa propia el <b>lunes 23 de noviembre de 2026</b>, fechada por la entidad como «LUN 23.11.2026»",
+   "sabe": "<b>Lo confirmado, y es la propia entidad quién lo sostiene en nota de prensa fechada:</b> <b>«un ciberdelincuente accedio de forma ilegitima a esta plataforma y extrajo datos personales»</b>; el incidente esta limitado a esa plataforma y <b>no afecto al resto de sistemas ni a la competicion</b>; se comunicó a la <b>Agencia Española de Protección de Datos</b>; se denuncio ante la <b>Unidad Central de Ciberdelincuencia de la Policía Nacional</b>; y se informo a los clubes afectados. <b>Lo desconocido:</b> el número de afectados, las categorías exactas de datos, la via de entrada, la identidad del atacante y si hay exfiltración publicada en algún sitio de fuga",
+   "quien": "La <b>propia LALIGA</b>, en nota de prensa en su web, con fecha, cronología, medida de contención y destinatarios de la notificación. Es fuente oficial y de la entidad afectada a la vez",
+   "obl": "<b>Consta</b> notificación a la Agencia Española de Protección de Datos por declaración propia de la entidad. <b>No consta la fecha de esa notificación</b>, de modo que <b>no se puede afirmar</b> si se cumplió el plazo de setenta y dos horas del <b>artículo 33 del RGPD</b>. Si hubo extracción de datos personales, el <b>artículo 34</b> abre la comunicación a los afectados; <b>no consta</b> que se haya hecho de forma individual. Y una cautela de perímetro: <b>LALIGA no es entidad del ámbito de NIS2 en ninguna lectura evidente</b>, así que no se afirma NIS2",
+   "lec": "Guardese esta nota como <b>modelo de divulgacion</b>, porque es el contraste exacto con el caso ferroviario español que este registro arrastra desde septiembre. En una sola pagina y en el canal propio: <b>fecha del ataque, fecha de la contención, perímetro afectado, perímetro no afectado, autoridad notificada y denuncia presentada</b>. Lo que falta, el número de afectados, lo dice declaradamente: sigue analizando el alcance. Eso es exactamente lo que el artículo 33.4 del RGPD contempla, información por fases, y es defendible. Un aviso de taxonomia que conviene que David decida: <b>el registro no tiene categoría de deporte, medios ni ocio</b>, y esta entrada va en distribucion y comercio por ser servicio digital al consumidor",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "renta4",
+   "ent": "Renta 4 Banco, S.A.",
+   "pais": "España",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. La entidad no precisa cuántos clientes se han visto afectados ni qué datos personales concretos. Declara que solo se obtuvieron datos de identificación personal, y qué no se vieron afectados datos financieros ni credenciales",
+   "afec_org": "entidad",
+   "conf": "2026-11-26",
+   "url": "https://www.europapress.es/economia/finanzas-00340/noticia-renta-detecta-acceso-sistemas-exposicion-datos-personales-20261126133410.html",
+   "estado": "Contenido. Acceso bloqueado el mismo día de la detección y alcance sin cuantificar",
+   "fecha": "Acceso detectado en la <b>madrugada del lunes 23 de noviembre de 2026</b> y contenido <b>esa misma mañana</b>, las dos fechas por declaración de la entidad. Se conocio públicamente el <b>jueves 26 de noviembre</b>, cuando la comunicación por correo a clientes llegó a la prensa económica",
+   "sabe": "<b>Lo confirmado por la entidad en su comunicación a clientes:</b> detección de <b>«un acceso no autorizado»</b> por sus propios sistemas de protección en la madrugada del 23; bloqueo y contención esa misma mañana; los atacantes solo obtuvieron <b>datos de identificación personal</b>; y la entidad informo al <b>Banco de España</b> y a la <b>Agencia Española de Protección de Datos</b>. <b>Lo desconocido:</b> qué campos exactos, cuántos clientes, la via de entrada, si hubo exfiltración efectiva, si hubo comunicación individual a los afectados y si se comunicó algo a la Comision Nacional del Mercado de Valores",
+   "quien": "La <b>propia entidad</b>, por correo a sus clientes, recogido el 26 de noviembre por agencia y por dos diarios economicos. No hay publicación propia en su sala de prensa localizada, lo que importa: <b>la via de divulgacion fue el correo al cliente, no el canal público</b>",
+   "obl": "<b>Aquí es donde hay que ser más estricto de todo el registro, porque es una entidad financiera supervisada y es donde un cliente de David actua.</b> <b>Consta</b>, por declaración propia, notificación al Banco de España y a la Agencia Española de Protección de Datos; <b>no consta la fecha de ninguna de las dos</b>, luego no cabe afirmar cumplimiento del plazo del <b>artículo 33 del RGPD</b>. Sobre el <b>artículo 19 de DORA</b>: Renta 4 Banco es entidad financiera en el ámbito del Reglamento y la notificación al Banco de España es <b>coherente</b> con ese régimen, pero <b>no consta públicamente</b> que el incidente se haya clasificado como grave ni que se hayan presentado los informes inicial, intermedio y final que el artículo 19 exige. <b>No se afirma DORA sobre la base de una nota a clientes.</b> Y <b>no consta</b> comunicación de otra información relevante al supervisor de valores, con la laguna de cobertura declarada en el apartado de fuentes",
+   "lec": "Es el primer incidente de la ventana que plantea la pregunta de DORA de forma limpia, y la respuesta honesta es que <b>no se puede responder desde fuera</b>, que es justo el punto que conviene explicarle a un cliente: bajo DORA las notificaciones de incidentes graves van a la autoridad competente y <b>no son públicas</b>, de modo que la ausencia de noticia no es ausencia de notificación ni de incidente. Dos cosas si son accionables. Una: la entidad detectó y contuvo <b>el mismo día</b>, y eso es lo que separa un incidente de una crisis. Dos: notificar a dos autoridades y no dar cifra es una posicion sostenible al tercer día, pero el artículo 33.4 obliga a completar; <b>la cifra es un pendiente, no una opcion</b>",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "hospital-del-mar",
+   "ent": "Consorci Hospital del Mar",
+   "pais": "España",
+   "sec": "san",
+   "tips": [
+    "acc",
+    "rgpd",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. Se esta determinando el alcance de los datos de investigación accedidos",
+   "afec_org": "entidad",
+   "conf": "2026-11-27",
+   "url": "https://www.hospitaldelmar.cat/ca/noticies/view.php?ID=255",
+   "estado": "Abierto. Servidor afectado aislado, actividad asistencial con normalidad y alcance en determinación",
+   "fecha": "Incidente <b>detectado el 26 de noviembre de 2026</b> y hecho público por el propio hospital el <b>27 de noviembre</b>",
+   "sabe": "<b>Lo confirmado por el hospital en su propia noticia:</b> incidente de ciberseguridad en el servidor que aloja <b>REDCap</b>, el sistema de gestión documental que usa para recogida y almacenamiento de datos de investigación; afecto <b>solo a ese servidor</b>; no se comprometieron otros sistemas, ni los de atención clínica ni los de operación diaria; la actividad asistencial, las citas y los tratamientos siguen con normalidad; trabaja con la <b>Agencia de Ciberseguridad de Cataluña</b>; ha denunciado ante los <b>Mossos d Esquadra</b>; y ha avisado de riesgo de phishing a los usuarios. <b>Lo desconocido:</b> la via de entrada, qué datos de investigación se accedieron, cuántos sujetos y si ha notificado a la autoridad catalana o a la estatal de protección de datos, porque <b>no consta ninguna de las dos</b>. <b>El contexto que no es atribución y hay que decirlo así:</b> <b>CVE-2026-90817</b>, de REDCap, entró en el catalogo estadounidense de vulnerabilidades explotadas el <b>18 de noviembre de 2026</b> con plazo federal el <b>21</b>, afectando a versiones por debajo de 16.0.49, 17.3.10 y 17.4.4. El hospital <b>no ha dicho</b> que esa fuera la via, y la asociacion la hace la prensa local a partir del catalogo. Por eso el vector de esta ficha va <b>sin determinar</b>: el filtro de vectores de este registro solo es fiable si no se rellena con inferencias",
+   "quien": "El <b>propio hospital</b>, en su web, con la Agencia de Ciberseguridad de Cataluña acompanando y denuncia ante la policía autonomica. El dato del catalogo de vulnerabilidades explotadas lo sostiene <b>la agencia estadounidense</b>, y la conexión entre las dos cosas <b>no la sostiene nadie oficialmente</b>",
+   "obl": "Datos de investigación sanitaria son, con alta probabilidad, <b>categorías especiales del artículo 9 del RGPD</b>, lo que hace muy pertinente el <b>artículo 33</b>; pero <b>no consta notificación a ninguna autoridad de protección de datos</b>, ni a la catalana ni a la estatal. El consorcio es entidad del sector público catalán, de modo que el <b>Esquema Nacional de Seguridad</b> es pertinente y la <b>Instruccion Técnica de Seguridad de Notificación de Incidentes</b> sería el cauce; <b>no consta nada sobre ninguna de las dos cosas</b>. <b>No se afirma ningún plazo.</b>",
+   "lec": "Es el argumento de parcheo más potente que ha dado este boletin, y hay que contarlo con su cautela puesta para que no se caiga: <b>una vulnerabilidad entra en el catalogo de explotadas el 18 de noviembre con plazo el 21, y el 26 hay un incidente en ese mismo producto en un hospital español</b>. Ocho días entre el aviso y el incidente. Lo que no se puede decir es que fuera esa la via, porque la entidad no lo ha dicho. Lo que si se puede decir, y basta, es que el catalogo <b>es el mejor predictor disponible y que su plazo de tres días no es una sugerencia</b>. Dos avisos más de perímetro que casi nadie tiene inventariado: <b>un servidor de investigación no es un sistema clínico, pero puede llevar datos del artículo 9</b>, y las plataformas de recogida de datos de ensayos y estudios suelen estar fuera del alcance de la auditoria del ENS",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "plaid-karte",
+   "ent": "PLAID Inc., plataforma KARTE",
+   "pais": "Japón",
+   "sec": "tec",
+   "tips": [
+    "rgpd",
+    "sum",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>570 empresas clientes</b> con datos de clientes filtrados, <b>754</b> con claves de integracion expuestas y <b>45.816</b> contactos propios de ventas y soporte, las tres cifras declaradas por PLAID. La suma de las notificaciones propias de las empresas victimas ronda los <b>181 millones de registros</b>, pero esa cifra es agregacion de tercero, admite solapamientos y mezcla registros, cuentas y personas: no es un recuento de personas distintas",
+   "afec_org": "entidad",
+   "conf": "2026-11-16",
+   "url": "https://www.blastradius.news/stories/2026/11/19/plaid/",
+   "estado": "Investigación cerrada por el proveedor y notificación en cascada en curso. La plataforma sigue fuera de linea, con reinicio previsto para mediados de enero de 2027",
+   "fecha": "Primer aviso de PLAID el <b>16 de noviembre de 2026</b>, con 79.249 correos de cuentas divulgados. <b>19 de noviembre:</b> declara terminada su investigación. <b>20 de noviembre:</b> pública resultados, con las 570 empresas. <b>24 de noviembre:</b> fecha prevista para enviar a los clientes los resultados detallados. <b>26 y 27 de noviembre:</b> dos victimas elevan sus cifras. <b>La fecha de intrusión y la de descubrimiento no las da ninguna fuente localizada</b>",
+   "sabe": "<b>Lo confirmado, y cada pieza tiene su dueno:</b> que hubo acceso no autorizado y lectura de datos de clientes cargados en la plataforma lo sostiene <b>PLAID en documento propio</b>; <b>cada cifra individual la sostiene la empresa afectada en su propio aviso</b>. Entre las victimas, tres bancos japoneses, una electrica, un diario económico y marcas que un cliente europeo reconoce al instante. <b>El literal del fallo, y es el dato que no encaja en ninguna etiqueta de este registro:</b> PLAID habla de <b>«a flaw in the internal processing of part of a public data-retrieval path»</b>, un fallo en su propio código, <b>ni un CVE conocido ni un día cero declarado como tal</b>. Por eso el vector va sin determinar, y conviene decir en voz alta que <b>la lista de vectores no tiene casilla para «fallo en la aplicación propia del proveedor»</b>. <b>Un detalle con consecuencias contractuales serias, declarado por el propio proveedor:</b> los datos filtrados <b>incluian clientes antiguos cuyos datos ya deberían haber sido borrados</b> conforme a sus propias condiciones. <b>Desconocido:</b> fecha de intrusión, fecha de descubrimiento, identidad del atacante y si la autoridad japonesa de protección de datos ha intervenido, que ninguna fuente localizada afirma",
+   "quien": "<b>PLAID Inc.</b> en tres documentos propios consecutivos, y <b>cada una de las empresas victimas</b> en su propio aviso. Ninguna autoridad se ha pronunciado en lo localizado, y el total de 181 millones <b>no lo pública nadie</b>: es una suma hecha por terceros",
+   "obl": "Es un caso de pais tercero, de modo que aquí el interés no es el plazo sino <b>el espejo</b>, y hay tres lecturas que si son de aplicación directa en la Unión. Primera, <b>artículo 33.2 del RGPD</b>: el encargado notificó el 16 y entrego resultados detallados el 24, <b>ocho días que se comen el plazo de setenta y dos horas de cada responsable</b>, porque el plazo del responsable corre desde que el encargado le avisa y no desde que el encargado termina de investigar. Segúnda, <b>artículo 21.2.d) de NIS2</b>, seguridad de la cadena de suministro: <b>754 clientes con claves de integracion expuestas</b> es el riesgo residual de verdad, porque una clave vale para la próxima intrusión y no para esta. Tercera, <b>artículo 5.1.e)</b>: datos de clientes antiguos que debian estar borrados, incumplimiento de limitacion del plazo de conservación <b>declarado por el propio proveedor</b>",
+   "lec": "Cuentese junto al caso del proveedor español de reservas de viaje que este registro ya tiene fichado, porque son <b>gemelos exactos</b> y el par vale más que cada uno por separado: un encargado del tratamiento con centenares de responsables detras, que descubre, investiga y notifica en cascada, y donde <b>cada responsable pública su propia cifra y nadie pública un total</b>. Y hay una cuarta lectura que casi nadie ve: <b>la plataforma no vuelve hasta mediados de enero de 2027</b>, casi dos meses caida. Eso no es una brecha de datos, es <b>continuidad de proveedor</b>, y se gestiona con clausulas de nivel de servicio y de salida, no con un informe forense",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "bendigo",
+   "ent": "Bendigo and Adelaide Bank",
+   "pais": "Australia",
+   "sec": "fin",
+   "tips": [
+    "mul",
+    "acc",
+    "frau"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "cifra": "<b>8.000.000 de dólares australianos</b> de sanción pecuniaria impuesta por el Tribunal Federal de Australia. Del ataque de 2023: unos <b>490.000 dólares australianos</b> en operaciones no autorizadas, de los que unos <b>140.000 no se pudieron recuperar</b>",
+   "cifra_org": "judicial",
+   "afec": "acceso a unas <b>257 cuentas de clientes</b> y <b>286 operaciones no autorizadas</b>, que afectaron a <b>87 clientes</b> de la marca filial. Todos los clientes fueron reembolsados",
+   "afec_org": "judicial",
+   "conf": "2026-11-24",
+   "url": "https://www.cyberdaily.au/security/14492-bendigo-bank-to-pay-8m-penalty-for-breaching-obligations-following-2023-cyber-attack",
+   "estado": "Cerrado con sanción firme. El tribunal aceptó la sanción propuesta por el supervisor prudencial",
+   "fecha": "El ataque fue de <b>marzo de 2023</b>. El supervisor prudencial australiano inició el procedimiento en <b>2026</b> y el Tribunal Federal impuso la sanción, conocida públicamente el <b>24 de noviembre de 2026</b>. La marca filial afectada esta hoy <b>extinta</b>",
+   "sabe": "<b>Lo confirmado, y lo sostiene un tribunal, que es la etiqueta de confirmación más fuerte que existe:</b> el juez aceptó la sanción propuesta por el supervisor prudencial y declaró que el banco incumplio sus obligaciones del régimen de responsabilidad de los directivos bancarios. El tribunal declaró que el banco <b>no tuvo</b>: controles adecuados de autenticación de clientes, literal, <b>«adequate customer authentication controls for the prevention and detection of unauthorised access»</b>; un <b>programa de pruebas sistematicas</b>; gobierno y gestión de riesgos apropiados para la seguridad de la información del sistema que daba acceso digital a la marca filial; ni <b>cobertura de las operaciones informáticas de esa filial en las declaraciones de responsabilidad de las personas responsables</b>. <b>Lo desconocido, y se declara:</b> la pieza localizada <b>no nombra la ley concreta ni la fecha exacta de la resolución</b>, y <b>no se ha leido ni la sentencia ni la nota propia del supervisor</b>. Laguna declarada",
+   "quien": "El <b>Tribunal Federal de Australia</b>, a instancia del <b>supervisor prudencial australiano</b>. Cita de registro de la vicepresidenta del supervisor: <b>«banks, insurers and superannuation trustees must take their cyber security obligations very seriously»</b>",
+   "obl": "No hay obligación europea disparada: es un caso de pais tercero y entra por el umbral de este registro, no por régimen aplicable. <b>Lo que si hay es la correspondencia, y es casi literal.</b> Leanse los cuatro incumplimientos declarados por el tribunal con DORA al lado: controles de autenticación; programa de pruebas, que es el capítulo de los <b>artículos 24 a 27</b>; gobierno y gestión del riesgo de las tecnologías de la información, que es el <b>artículo 5</b>; y asignacion nominal de responsabilidad a personas concretas, que es el <b>artículo 5, apartados 2 y 3</b>. No se afirma que un tribunal europeo resolvería igual; se señala que el cuadro de incumplimientos es el mismo que DORA exige documentar",
+   "lec": "<b>Es la pieza con más valor comercial y de consejo del barrido, y se resume en una proporción:</b> el dano directo fue de unos <b>490.000 dólares australianos</b> y la sanción es de <b>8 millones</b>, <b>dieciseis veces el dano</b>. El coste no estuvo en el incidente: estuvo en <b>no poder demostrar el gobierno</b>. Y dos matices que lo hacen todavia más útil. Uno: <b>no sanciona la autoridad de protección de datos, sanciona el supervisor prudencial</b>, y no por la brecha sino por el gobierno de la seguridad de la información. Dos: el cuarto incumplimiento es el que nadie documenta, <b>que las declaraciones de responsabilidad de los directivos no cubrian las operaciones informáticas de la filial</b>. Cualquier grupo con filiales y servicios compartidos tiene ese agujero y no lo sabe"
+  },
+  {
+   "detalle": "ficha",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "cloudone-usaf",
+   "ent": "Cloud One, plataforma de nube de la Fuerza Aérea de Estados Unidos",
+   "pais": "Estados Unidos",
+   "sec": "def",
+   "tips": [
+    "acc",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "prensa",
+   "causa": "prensa",
+   "afec": "sin cifra. La agencia no pública nada y el medio declara expresamente que no pudo establecer el alcance ni si se robaron datos",
+   "afec_org": "prensa",
+   "conf": "2026-11-27",
+   "url": "https://www.defensenews.com/pentagon/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform/",
+   "estado": "Abierto y sin confirmación oficial. La entidad afectada no reconoce el incidente",
+   "fecha": "La intrusión se descubrio, según el medio, <b>«within the past month or so»</b> durante una actualizacion. Se hizo pública el <b>27 de noviembre de 2026</b> en una exclusiva de agencia, republicada por dos medios especializados en defensa. <b>Ninguna fecha la confirma la entidad</b>",
+   "sabe": "<b>Lo poco que esta sostenido, y lo sostiene una agencia con tres personas conocedoras del asunto y cinco fuentes bajo anonimato:</b> atacantes penetraron la plataforma de nube insignia de la Fuerza Aérea; el descubrimiento causo perturbacion en toda la plataforma. <b>La agencia declara expresamente que no pudo establecer la identidad de los atacantes, el alcance completo ni si se robaron datos.</b> <b>Lo único que esta en registro oficial es una negativa a comentar:</b> un portavoz no nombrado dijo que la Fuerza Aérea <b>«does not comment on the security posture, vulnerabilities or operational status of specific networks and systems»</b>. El Pentagono no emite declaración, el mando ciber no responde y los dos contratistas, el saliente y el actual, no responden o remiten a la Fuerza Aérea. <b>La perturbacion descrita, que es lo más útil del caso:</b> se pauso la migracion de aplicaciones de gestión; <b>se bloquearon las actualizaciones de las aplicaciones ya alojadas</b>, de modo que el personal <b>no pudo aplicar correcciones de vulnerabilidades recien divulgadas</b>; y a algunos usuarios se les revocaron derechos de administrador. <b>Lo que aloja, según el medio, y hay que leerlo en condicional:</b> aplicaciones de datos de personal, nomina, logística y mantenimiento, más un sistema que agrega datos de radar de defensa aérea y otro que controla municiones en más de doscientas ubicaciones. El artículo dice que la brecha <b>«could jeopardize»</b> esos datos y <b>no confirma que se accediera a ellos</b>. No se convierte el condicional en hecho",
+   "quien": "<b>Nadie en registro oficial.</b> Lo sostiene una agencia de noticias y sus republicaciones. La entidad afectada no lo confirma ni lo desmiente: se acoge a no comentar la postura de seguridad de sistemas concretos",
+   "obl": "Ninguna obligación europea en juego. Se incluye por el umbral de sector crítico y victima reconocible, y <b>sobre todo por su valor de metodo</b>: es el caso donde <b>ni el hecho tiene fuente oficial</b>, de modo que las dos etiquetas de confirmación van en prensa. Dejar constancia de eso es el trabajo; afirmar más sería inventar",
+   "lec": "<b>Dos cosas, y la segúnda es la razón por la que esta ficha existe.</b> La primera es de gobierno y vale para cualquier ejercicio de crisis: <b>el bloqueo de actualizaciones durante la respuesta dejó a las aplicaciones alojadas sin poder parchearse</b>. Es el efecto de segúndo orden que nadie modela: <b>contener crea una ventana de exposición nueva</b>, y conviene meterlo en el próximo ejercicio de mesa tal cual. La segúnda: aquí ni el hecho esta confirmado oficialmente, y sin embargo el caso es grande. Es el mejor ejemplo disponible para explicar por qué este registro separa las dos preguntas, y por qué <b>una ficha con el hecho en prensa no es una ficha débil, es una ficha honesta</b>. La alternativa, que era la regla de este boletin hasta la edicion 011, era no contarlo",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Contenido. Restablecimiento forzado de contrasenas y alcance sin cuantificar",
+   "fecha": "Hecho público el <b>24 de noviembre de 2026</b>, con aviso mostrado a usuarios de uno de sus hospitales públicos de gestión privada en Madrid",
+   "sabe": "<b>Confirmado:</b> robo de direcciones de correo de pacientes; el ataque se situa en el <b>portal web del grupo en Colombia</b>; la empresa dice que ese portal <b>no contiene datos clínicos ni médicos</b>; forzó restablecimiento de contrasenas; y notificó a la Agencia Española de Protección de Datos y a las fuerzas de seguridad. <b>La causa va en prensa y no en oficial:</b> la identificación del marco de intrusión asistida por inteligencia artificial procede de la investigación forense citada por el medio, <b>no de un comunicado público de la empresa</b>. <b>Y un aviso de taxonomia que importa:</b> usar un marco de inteligencia artificial ofensiva <b>no es un vector</b>, dice como se automatizo y no por donde se entró. La empresa no pública la via de entrada, así que el vector va sin determinar",
+   "quien": "La <b>propia empresa</b> para el hecho, por aviso a usuarios y declaraciones de fuentes oficiales del grupo. El medio <b>elDiario.es</b> para la causa y para la identificación del utillaje",
+   "obl": "<b>Consta</b> notificación a la Agencia Española de Protección de Datos por declaración propia. Si el tratamiento se hizo desde Colombia para pacientes de la Unión, hay además una cuestión de <b>transferencia internacional del capítulo V del RGPD</b> que <b>no consta resuelta</b> públicamente. Sobre <b>NIS2</b>: un grupo hospitalario privado puede ser entidad esencial o importante según la transposición española, que no existe, y <b>no consta notificación a ningún equipo de respuesta</b>. Sobre el <b>Esquema Nacional de Seguridad</b>, los hospitales en concesion prestan servicio público y <b>no consta nada</b>",
+   "lec": "Es la <b>segúnda aparicion europea del mismo utillaje de intrusión asistida por inteligencia artificial</b> en un mes, después del caso de la Comision Europea. El hilo ya tiene tres apariciones y da para pieza propia. Y el detalle que cualquier cliente con filiales debe mirar hoy: <b>el portal comprometido esta en otro continente y los afectados son pacientes de hospitales públicos de gestión privada en Madrid</b>",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "quironsalud",
+   "ent": "Quironsalud (Grupo Quironsalud)",
+   "pais": "España",
+   "sec": "san",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "prensa",
+   "afec": "sin cifra. Direcciones de correo electrónico de pacientes. La empresa dice que el portal no contiene datos clínicos ni médicos",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://www.eldiario.es/tecnologia/ciberataque-ia-quironsalud-roba-correos-pacientes-sanidad-publica_1_13689349.html",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Contenido. Aviso general a toda la clientela y alcance sin determinar",
+   "fecha": "Incidente detectado el <b>23 de noviembre de 2026</b> y aviso propio a clientes el <b>24</b>",
+   "sabe": "<b>Confirmado por la empresa:</b> «un acceso no autorizado» a uno de sus sistemas «que permitio a terceros obtener información personal»; datos bancarios y de tarjetas de pago <b>no comprometidos</b>; aviso de riesgo de suplantacion y phishing. <b>Desconocido:</b> número de afectados, via de entrada, si notificó a la autoridad de protección de datos y si hay reivindicación",
+   "quien": "La <b>propia empresa</b>, en aviso a todos sus clientes",
+   "obl": "Hay datos identificativos y <b>DNI</b>, de modo que el <b>artículo 33 del RGPD</b> es pertinente, pero <b>no consta notificación a la Agencia Española de Protección de Datos</b>. El aviso general a clientes es compatible con el <b>artículo 34</b>, aunque la empresa no lo encuadra así. No se afirma nada más",
+   "lec": "Avisar a toda la clientela porque todavia no sabes a quien afecto es una decisión defendible y poco frecuente, y conviene reconocerlo. El riesgo que crea, y que la empresa gestiona bien al advertirlo, es que <b>un aviso masivo de brecha es el mejor cebo de phishing que existe</b>",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "ktuin",
+   "ent": "K-tuin",
+   "pais": "España",
+   "sec": "com",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra, y el dato es relevante: la empresa aviso a toda su clientela precisamente porque aun no sabe a cuántos afecto. Datos expuestos: nombre y apellidos, teléfono, DNI y correo, más datos de pedidos web con importes, estado y metodos de pago y envio",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://nuevecuatrouno.com/2026/11/24/un-acceso-no-autorizado-expone-datos-de-clientes-de-k-tuin/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto. Notificado a la autoridad de protección de datos y comunicado a los usuarios por mensaje de texto",
+   "fecha": "Ataque el <b>10 de noviembre de 2026</b>; reivindicación del grupo de extorsion el 9 y el 10; <b>notificación a la Agencia Española de Protección de Datos el 13 de noviembre</b>; aviso por mensaje de texto a los usuarios el <b>19</b>; conocido públicamente el <b>26 de noviembre</b>",
+   "sabe": "<b>Confirmado, pero NO por la empresa:</b> quién lo confirma es la <b>consejeria autonomica de familias</b> como administración contratante. <b>DomusVi no ha publicado nada propio</b>, y es la tercera entidad grande de esta edicion que no habla en su canal. <b>La causa va en atribuido:</b> un grupo de extorsion lo reivindico en su sitio, y ni la empresa ni la administración confirman la autoria. <b>Desconocido:</b> confirmación de la propia empresa, si los datos se han publicado, la via de entrada y si la cifra de 1.105 es definitiva",
+   "quien": "La <b>consejeria autonomica de familias</b> del Govern balear, no la empresa. El grupo de extorsion sostiene solo su propia reivindicación",
+   "obl": "<b>Aquí si consta la fecha, y es el único caso de la edicion en que se puede hacer la cuenta:</b> notificación a la Agencia Española de Protección de Datos el <b>13 de noviembre</b> frente a un ataque del <b>10</b>, lo que es <b>coherente con el plazo de setenta y dos horas del artículo 33</b>, con la cautela de que la fecha de «conocimiento» a efectos de ese artículo no es necesariamente la del ataque. El aviso por mensaje de texto del 19 es coherente con el <b>artículo 34</b>. <b>Lo sostiene el Govern, no la empresa.</b> Y hay encargo de tratamiento en servicio público: <b>artículos 28 y 32 del RGPD</b>, más el angulo de contratación pública",
+   "lec": "Es el caso de la edicion que mejor sirve para hablar de <b>contratación pública</b>: el servicio es de la administración, el tratamiento es del contratista, los datos son de salud y de cuenta bancaria, y <b>quien informa al ciudadano es la administración porque el contratista no habla</b>. Cualquier pliego con encargo de tratamiento debería llevar la obligación de comunicación pública del incidente, y casi ninguno la lleva",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "domusvi",
+   "ent": "DomusVi (Geriavi SAU), servicio de ayuda a domicilio de Baleares",
+   "pais": "España",
+   "sec": "san",
+   "tips": [
+    "ran",
+    "rgpd"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "atribuido",
+   "afec": "<b>1.105 personas potencialmente afectadas</b>, estimacion de la consejeria autonomica contratante. Datos potencialmente expuestos: nombre, DNI, teléfono, dirección, correo, <b>datos bancarios y de salud</b>",
+   "afec_org": "regulador",
+   "conf": "2026-11-26",
+   "url": "https://www.europapress.es/illes-balears/noticia-ataque-informatico-domusvi-podria-afectar-mas-1000-usuarios-servicio-ayuda-domicilio-20261126122754.html",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Intrusión detenida según la entidad, con dos sitios web fuera de servicio",
+   "fecha": "Comunicado propio del instituto el <b>lunes 23 de noviembre de 2026</b> en su canal social",
+   "sabe": "<b>Confirmado por el instituto:</b> un ciberataque <b>comprometio información personal</b> y dejó <b>fuera de servicio dos de sus sitios web</b>; dice haber detenido la intrusión. <b>Desconocido:</b> cuántos afectados, qué información, la via de entrada y si guarda relación con los dos hospitales universitarios franceses afectados la misma semana, lo que el propio instituto declara <b>expresamente desconocido</b>",
+   "quien": "El <b>propio instituto</b>, agencia sanitaria estatal francesa, en comunicado en su canal social",
+   "obl": "Organismo público francés con datos personales: el <b>artículo 33 del RGPD</b> es pertinente, pero <b>no consta notificación a la autoridad francesa</b>. No se afirman plazos",
+   "lec": "Tercer organismo sanitario francés afectado en la misma semana, con los otros dos. <b>Que el propio instituto declare que no sabe si estan relacionados es la respuesta correcta y poco habitual</b>: el reflejo natural habria sido negarlo o afirmarlo",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "inca-francia",
+   "ent": "Institut National du Cancer",
+   "pais": "Francia",
+   "sec": "adm",
+   "tips": [
+    "acc",
+    "rgpd",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. El instituto no ha dicho cuántas personas ni qué información",
+   "afec_org": "entidad",
+   "conf": "2026-11-23",
+   "url": "https://therecord.media/guadeloupe-ransomware-hospital-cyber",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto. Acceso al repositorio restringido, flujos de desarrollo pausados y claves de firma sustituidas, según prensa",
+   "fecha": "Un semanario alemán rompio la noticia el <b>jueves 26 de noviembre de 2026</b> y SAP confirmó a agencia el <b>27</b>",
+   "sabe": "<b>Lo confirmado por SAP:</b> detección de «actividad sospechosa»; medidas para proteger a clientes y asegurar servicios; <b>sin evidencia de acceso no autorizado a datos de negocio de clientes</b>. <b>Lo sostenido por prensa y NO por SAP:</b> robo de <b>tokens de autenticación de empleados</b>; <b>código fuente copiado y alterado</b> en su entorno de repositorios; acceso restringido, flujos de desarrollo automatizados pausados y <b>claves de firma sustituidas</b>. <b>Desconocido:</b> el alcance, si el código alcanzado era público o privado y qué repositorios, si código alterado llegó a software entregado a clientes, lo que <b>ninguna fuente afirma</b>, la via de entrada, y si SAP ha notificado a alguna autoridad",
+   "quien": "<b>SAP</b> para el hecho, en confirmación a agencia. <b>Prensa alemana</b> para el mecanismo, citando una nota interna y fuentes internas. SAP no ha confirmado el mecanismo",
+   "obl": "SAP esta en la <b>lista de proveedores terceros críticos de servicios de tecnologías de la información y la comunicación</b> designados a escala de la Unión, lo que lo coloca bajo el marco de supervisión del capítulo V de DORA, y es entidad del ámbito de <b>NIS2</b> en Alemania. <b>No consta ninguna notificación a ninguna autoridad</b>, ni al organismo federal alemán ni a ninguna autoridad de protección de datos. <b>No se afirma ningún plazo.</b> Lo que si es accionable y verificable: la sustitucion de claves de firma y la pausa de los flujos de desarrollo son el tipo de medida que obliga al cliente a revisar su propia cadena de suministro",
+   "lec": "Es el proveedor de software empresarial de media Europa y esta en la lista de proveedores críticos de DORA, de modo que esto <b>no es noticia de tecnologia, es noticia de cadena de suministro en el origen</b>. La pregunta que un cliente financiero tiene que poder responder esta semana no es si SAP fue atacado: es <b>si su registro de información del artículo 28 de DORA identifica qué funciones esenciales dependen de SAP y con que plan de salida</b>",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "sap-2026",
+   "ent": "SAP SE",
+   "pais": "Alemania",
+   "sec": "tec",
+   "tips": [
+    "acc",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "prensa",
+   "afec": "no procede en terminos de personas. SAP declara: «Based on our investigation to date, we have found no evidence of unauthorized access to customer business data»",
+   "afec_org": "entidad",
+   "conf": "2026-11-26",
+   "url": "https://www.reuters.com/technology/sap-flags-security-incident-says-no-evidence-unauthorized-access-customer-data-2026-11-27/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto, con alcance en determinación",
+   "fecha": "Acceso no autorizado el <b>24 de noviembre de 2026</b>, conocido públicamente el <b>29</b> al recogerse el comunicado",
+   "sabe": "<b>Confirmado por las dos empresas en comunicado:</b> el incidente ocurrió el 24 de noviembre y el acceso no autorizado fue <b>en el proveedor externo de atención telefonica, no en el centro médico</b>. <b>Desconocido:</b> número de pacientes, via de entrada y si se notificó a la autoridad polaca, que no consta",
+   "quien": "El <b>centro médico y su proveedor</b>, en comunicado propio recogido por prensa especializada polaca",
+   "obl": "Número de identificación nacional e información de salud, de modo que <b>artículo 9</b> y <b>artículo 33</b> del RGPD muy pertinentes, más <b>artículo 28</b> por la relación de encargo. <b>No consta notificación a la autoridad polaca.</b> Contexto regulatorio, que no es notificación de esta entidad: el <b>26 de noviembre</b> el vicepresidente del Gobierno polaco y ministro de Digitalización público que más empresas privadas de software médico habían notificado incidentes a instituciones estatales y advirtio de controles y sanciones",
+   "lec": "Grabaciones de llamadas con información de salud en un proveedor de atención telefonica es un activo que casi nadie inventaria y que concentra lo peor de dos mundos: categoría especial del artículo 9 y tratamiento por encargado. <b>Y es el cuarto proveedor de software o servicios médicos polaco afectado en tres meses</b>: ya no es una serie de casos, es un patron sectorial",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "centermed",
+   "ent": "CenterMed y Healthicate p.s.a.",
+   "pais": "Polonia",
+   "sec": "san",
+   "tips": [
+    "acc",
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. Pudo afectar a <b>grabaciones de llamadas</b> con número de teléfono, nombre, número de identificación nacional e información de salud",
+   "afec_org": "entidad",
+   "conf": "2026-11-29",
+   "url": "https://spidersweb.pl/2026/11/czarny-listopad-wycieki-skala.html",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto. La empresa dice que la información se ira entregando por partes",
+   "fecha": "Conocido públicamente el <b>29 de noviembre de 2026</b>. <b>La empresa no da fecha del incidente</b>",
+   "sabe": "<b>Confirmado por la empresa en comunicado a sus clientes:</b> violacion con certificados de la seguridad social, datos de acceso al sistema de verificación de aseguramiento y datos personales; la información <b>se ira entregando sucesivamente</b>. <b>Desconocido:</b> fecha del incidente, número de consultas y de pacientes afectados, y la via de entrada",
+   "quien": "La <b>propia empresa</b>, en comunicado a sus clientes, recogido por prensa especializada polaca",
+   "obl": "Certificados de la seguridad social y credenciales del sistema de verificación de aseguramiento son material de impacto altisimo: <b>artículos 32 y 33 del RGPD</b> muy pertinentes. <b>No consta notificación a la autoridad polaca.</b>",
+   "lec": "Lo robado no son datos, son <b>credenciales institucionales</b>: certificados de la seguridad social y accesos al sistema nacional de verificación de aseguramiento. Eso no se gestiona con una comunicación a afectados, se gestiona <b>revocando y reemitiendo</b>, y es el proveedor quien tiene que hacerlo",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "proassist",
+   "ent": "Proassist",
+   "pais": "Polonia",
+   "sec": "san",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra. Violacion con <b>certificados de la seguridad social polaca</b>, datos de acceso al sistema de verificación de aseguramiento y datos personales",
+   "afec_org": "entidad",
+   "conf": "2026-11-29",
+   "url": "https://spidersweb.pl/2026/11/czarny-listopad-wycieki-skala.html",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Cerrado en lo documental. Informe final presentado al regulador de privacidad",
+   "fecha": "Ataque <b>detectado el 26 de septiembre de 2026</b>, con corte de conexiones de red ese mismo día. Avisos propios el 26 de septiembre, el 16 y el 21 de octubre. <b>Informe preliminar al regulador el mismo 26 de septiembre</b> e <b>informe final el 24 de noviembre de 2026</b>",
+   "sabe": "<b>Confirmado por la entidad, y con una distincion que casi nadie hace:</b> separa <b>«puede haberse expuesto», 10,63 millones</b>, de <b>«filtración confirmada», unos 12.000</b>. Declara <b>no haber registrado pérdidas económicas ni uso indebido</b> vinculados al ataque. <b>Lo que sostiene el atacante y no la entidad:</b> un grupo de ransomware lo incluyo en su sitio de filtraciones el 15 de octubre con 27 imagenes; <b>Keio no nombra al grupo en ninguno de sus avisos</b> y el medio que lo recoge declara no haber verificado el material",
+   "quien": "La <b>propia Keio</b>, en cuatro avisos propios y en dos informes al regulador japonés de privacidad. El grupo de ransomware sostiene solo su reivindicación",
+   "obl": "Caso de pais tercero, pero el <b>patron de notificación es el mejor espejo del año de lo que piden el artículo 33 del RGPD y el artículo 23 de NIS2</b>: informe <b>preliminar el mismo día de la detección</b> e informe <b>final a los dos meses</b>. Eso es, punto por punto, el esquema de alerta temprana, notificación e informe final. <b>Se señala como ejemplo, no como cumplimiento de norma europea</b>",
+   "lec": "Tres cosas, y la primera vale para cualquier consejo. Una: <b>10,63 millones «pueden» frente a 12.000 confirmados</b> son tres ordenes de magnitud, y la entidad <b>pública las dos</b>. Es el mejor ejemplo del año para explicar por qué la primera cifra de una brecha no es la cifra. Dos: <b>1,6 millones de copias de pasaporte de huespedes extranjeros</b>; cualquier hotel español con clientela internacional tiene ese mismo activo y casi nunca lo tiene inventariado como categoría de riesgo propia. Tres: el ciclo preliminar y final ejecutado de libro, y sin señalar a nadie de casa",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "keio",
+   "ent": "Keio Corporation",
+   "pais": "Japón",
+   "sec": "tra",
+   "tips": [
+    "ran",
+    "rgpd",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "afec": "<b>unos 10,63 millones</b> de clientes y socios comerciales cuyos datos <b>pueden</b> haberse expuesto, más unos 360.000 solicitantes de empleo y unos 77.000 empleados, antiguos empleados y familiares; una misma persona puede figurar en más de un grupo. <b>Unos 1,6 millones de copias de pasaporte</b> de huespedes extranjeros de cuatro hoteles del grupo. <b>Filtración confirmada, mucho más estrecha: unos 12.000 empleados y familiares, unos 160 solicitantes y unos 150 arrendatarios</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://breachnews.com/ransomware/keio-ransomware-attack-10-million-customers-qilin/"
+  },
+  {
+   "estado": "Contenido. Sin impacto en servicios a clientes",
+   "fecha": "Incidente el <b>17 de noviembre de 2026</b> y declaración propia el <b>20</b>",
+   "sabe": "<b>Confirmado por Bell:</b> «Bell is investigating a cybersecurity incident that occurred on November 17»; «There has been no impact to customer services»; «immediately contained the incident and secured our systems»; y preguntada por el autor, <b>«We currently do not know the attribution»</b>. Sistemas afectados: un <b>entorno de preproduccion</b> del sistema de pedido y aprovisionamiento de conexiones de red. <b>La palabra, y es de la entidad:</b> Bell usa <b>«agentic threat actor»</b>. El medio sugiere que significa herramientas asistidas por inteligencia artificial y <b>declara que Bell no lo ha confirmado</b>. No se pone en boca de Bell más de lo qué dice",
+   "quien": "La <b>propia Bell Canadá</b>, en declaración y en notificación a clientes empresariales",
+   "obl": "Bell dice compartir indicadores de compromiso e información de caza con sus clientes empresariales y con el centro nacional canadiense de ciberseguridad. <b>No consta notificación a la autoridad canadiense de privacidad en ninguna fuente leida, y no se afirma.</b> Y un dato que conviene señalar: <b>Bell no ha publicado los indicadores</b> y no respondio a la peticion de compartirlos",
+   "lec": "Dos cosas accionables. Una: el activo comprometido fue un <b>entorno de preproduccion</b>, y preproduccion con datos reales de clientes empresariales es una de las brechas de control más comunes y menos auditadas que existen. Dos: una operadora qué dice compartir indicadores con sus clientes y con el centro nacional <b>pero no los pública</b> deja a los clientes europeos de esa cadena sin poder cazar. Si su cliente depende de una operadora extranjera, la clausula que falta en el contrato es <b>la de entrega de indicadores en plazo</b>",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "bell-canada",
+   "ent": "Bell Canadá",
+   "pais": "Canadá",
+   "sec": "tel",
+   "tips": [
+    "acc",
+    "rgpd"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "Bell <b>no revela</b> cuántos clientes empresariales ni qué volumen de datos. Datos: nombres, cargos, correos corporativos, teléfonos y direcciones de empresa, información en títulos de incidencia, algunas direcciones de red e información contextual limitada. Declara que el conjunto <b>no</b> incluia credenciales, información personal muy sensible ni ficheros adjuntos",
+   "afec_org": "entidad",
+   "conf": "2026-11-20",
+   "url": "https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Contenido. Cuenta desactivada, credenciales rotadas y análisis de causa raiz prometido",
+   "fecha": "Investigación iniciada el <b>19 de noviembre de 2026</b> y entrada propia de actualizacion el <b>25</b>",
+   "sabe": "<b>Confirmado por la entidad en su propio blog:</b> «an attacker gained access to an employee s corporate GitHub account»; uso de esa cuenta para acceder al código fuente y <b>empujar código malicioso a servicios de servidor</b>, que entonces descargaron datos administrativos de clientes; descarga de registros de cuenta de un subconjunto de usuarios, con nombres y correos, identificadores, <b>claves públicas</b>, parámetros del protocolo de contrasena remota segura y <b>testigos incluidos en ciertos correos de invitacion, aprovisionamiento y recuperación</b>; copia de <b>código fuente de repositorios privados</b>; y acceso al <b>sistema de integracion y despliegue continuos, que contiene secretos de infraestructura</b>. <b>Lo que la entidad niega expresamente:</b> «Your vault data, the items in them, and the keys that protect them are safe and were not affected» y «At no time were customer vault contents accessed by, or available to, the attacker». <b>Desconocido, y es lo importante:</b> <b>como se comprometio esa cuenta</b>. Por eso el vector va sin determinar: es una cuenta, no un equipo, y la entidad pública el que y no el como",
+   "quien": "La <b>propia 1Password</b>, en entrada de blog propia, con nivel de detalle muy por encima de la media",
+   "obl": "<b>La entrada no menciona notificación a ningún regulador</b>, y no se afirma ninguna. Lo que si hay es correspondencia con NIS2 para quien la tenga en su cadena: empujar código desde un repositorio a servicios de servidor convierte una brecha de identidad en una <b>brecha de cadena de suministro propia</b>, que es el <b>artículo 21.2.e) y 21.2.i)</b> en un caso real",
+   "lec": "Es la mejor pieza del barrido para explicar que <b>un testigo de desarrollador es una identidad</b>, y que la frontera del perímetro pasa hoy por la cuenta de repositorio corporativa de un empleado y por el sistema de despliegue continuo, no por el cortafuegos. Y el detalle más accionable es de manual: <b>los códigos de invitacion y recuperación eran de seis digitos y ahora son de diez caracteres</b>. Seis digitos es un espacio de busqueda de un millón, adivinable. Cualquiera con flujos de invitacion o recuperación por código corto tiene esa misma deuda hoy",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "1password",
+   "ent": "1Password (AgileBits)",
+   "pais": "Canadá",
+   "sec": "tec",
+   "tips": [
+    "rgpd",
+    "acc",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>1Password no da número.</b> Dice «a subset of our users» y, para la exposición de testigos, «a small number of users were affected and have been individually notified»",
+   "afec_org": "entidad",
+   "conf": "2026-11-25",
+   "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Corregido del lado del servidor el 19 de noviembre. Sin recuento publicado",
+   "fecha": "Fallo <b>introducido el 23 de julio de 2026</b>, <b>descubierto el 9 de noviembre</b>, <b>corrección de servidor desplegada el 19</b> y notificación a administradores el <b>20 de noviembre</b>. <b>Cuatro meses de ventana.</b>",
+   "sabe": "<b>Confirmado por Microsoft:</b> el fallo <b>fue explotado</b>; revisada la telemetría de llamadas no autorizadas, <b>no halla cambios de configuración no autorizados</b>. Literal de la notificación a administradores: <b>«unauthorized read-only access to tenant-level metadata associated with your organization had occurred»</b>. Declara <b>no</b> expuestas contrasenas, resumenes, testigos, claves criptograficas validas, topologia local ni datos de suscripcion. <b>Desconocido:</b> quien lo exploto, cuando empezaron los ataques y cuántos inquilinos. <b>Sin CVE asignado en ninguna fuente leida</b>",
+   "quien": "<b>Microsoft</b>, por notificación privada a administradores y por portavoz. <b>No hay aviso de su centro de respuesta ni entrada de blog</b> en lo localizado: el incidente <b>solo existe en el canal privado del inquilino y en la cola de salud del servicio</b>",
+   "obl": "No consta notificación a ninguna autoridad y no se afirma ninguna. Para un cliente europeo con este servicio, el <b>artículo 33.2 del RGPD</b> es la via: Microsoft es encargado y la notificación al responsable es la que dispara el plazo del responsable. <b>No consta la fecha en que cada cliente recibio el aviso</b>",
+   "lec": "Dos lecturas. Una, de riesgo: <b>cuatro meses de ventana en una interfaz de metadatos de identidad</b> es suficiente para construir un mapa de inquilinos, y lo expuesto, correos de administrador, identificadores de inquilino y estado de sincronizacion, es <b>material de reconocimiento perfecto para la siguiente campaña</b>, no un dano en si. Dos, de gobierno, y es la que hay que convertir en control: si su proveedor le notifica <b>solo por la cola de salud del servicio y por un correo al administrador</b>, su detección de incidentes de proveedor depende de que alguien lea esa cola. Eso es un control, tiene que tener dueno, y casi nadie lo tiene asignado",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "msft-entra-health",
+   "ent": "Microsoft, API de Entra Connect Health",
+   "pais": "Estados Unidos",
+   "sec": "tec",
+   "tips": [
+    "acc",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "proveedor",
+   "causa": "proveedor",
+   "afec": "<b>Microsoft no da recuento</b> de inquilinos ni de organizaciones. Datos accedidos según Microsoft: correos de contacto administrativo y técnico, identificadores de inquilino, nombres, dominios iniciales, códigos de pais, nivel de licencia, estado de sincronizacion de directorio con marca de la última, estado de incorporacion y <b>un certificado caducado y sin uso</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-20",
+   "url": "https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Sistema de pago desactivado como precaucion. Naturaleza y alcance sin determinar",
+   "fecha": "Correo propio a clientes a principios de la semana y conocido públicamente el <b>25 de noviembre de 2026</b>. <b>El día exacto del correo no esta verificado en el documento</b>",
+   "sabe": "<b>Confirmado por el aeropuerto:</b> su proveedor externo, <b>nombrado</b>, le comunicó un «unauthorised access» al sistema de pagos; el sistema automático de pago de la tasa de dejada de pasajeros <b>ha sido desactivado</b> «as a precaution and to help protect affected accounts»; los conductores pueden seguir usando las zonas de dejada y pagar por otros medios. El aeropuerto declara que <b>la naturaleza y el alcance siguen sin determinar</b>. <b>Desconocido:</b> como se produjo el acceso, cuántos clientes y las fechas de la brecha",
+   "quien": "El <b>propio aeropuerto</b>, en correo a clientes, citando a su proveedor por su nombre. <b>El vector va en tercero o proveedor porque lo pública la entidad</b>, no porque se infiera",
+   "obl": "<b>No consta notificación a la autoridad británica de protección de datos</b>: el aeropuerto dice solo que «relevant authorities had been informed». <b>No se afirma la notificación.</b> Es Reino Unido, de modo que no hay obligación de la Unión en juego; entra por umbral de sector crítico y victima reconocible",
+   "lec": "Lo que cae no es el aeropuerto, es <b>el cobro de la dejada de pasajeros en la puerta</b>, operado por un tercero. Es un recordatorio exacto del alcance del <b>artículo 28 del RGPD</b> y del <b>21.2.d) de NIS2</b>: el perímetro de un operador de transporte incluye al que le cobra el aparcamiento. Y una nota de calidad que merece reconocerse: <b>el aeropuerto nombra a su proveedor</b>, lo que es poco frecuente y permite que los demas clientes de ese proveedor se miren",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "gatwick",
+   "ent": "London Gatwick Airport, sistema AutoPay",
+   "pais": "Reino Unido",
+   "sec": "tra",
+   "tips": [
+    "rgpd",
+    "sum",
+    "acc"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>no revelado.</b> Datos potencialmente robados: nombres, códigos postales, datos de contacto, datos del vehiculo y registros de pago; y «in some isolated cases», <b>marca de tarjeta, últimos cuatro digitos y fecha de caducidad</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-25",
+   "url": "https://www.thenationalnews.com/business/aviation/2026/11/25/gatwick-airport-hacked-cyber-attack-may-have-exposed-customers-bank-details/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto. Sistemas retirados de linea por precaucion y plazos ampliados a los sujetos obligados",
+   "fecha": "Aviso propio publicado el <b>martes 24 de noviembre de 2026</b> por la tarde, como banner en su sitio de presentación",
+   "sabe": "<b>Confirmado por la entidad:</b> investiga un incidente que «resulted in unauthorized access to a limited subset of its systems»; ha retirado sistemas de linea por precaucion; algunos servicios pueden quedar temporalmente indisponibles; <b>el sitio de presentación sigue operativo</b>. Un portavoz no nombrado dice que la policía federal y la agencia de ciberseguridad participan en la investigación y que, de momento, <b>no hay evidencia de brecha de las bases de datos principales ni de titularidad real</b>. <b>Medidas con efecto en el sector regulado:</b> amplia plazos a los sujetos obligados afectados y pide a las entidades financieras que llamen a una linea directa si necesitan remitir informes de actividad sospechosa. <b>Desconocido:</b> qué sistemas, cuando ocurrió el acceso, qué datos, la via de entrada y cuando volveran. <b>Nadie ha reivindicado la autoria</b>",
+   "quien": "La <b>propia unidad de inteligencia financiera</b>, en aviso propio, y un portavoz no nombrado del departamento",
+   "obl": "No hay obligación europea en juego. El interés es el inverso del habitual: <b>es el regulador el que cae, y es el regulador el que amplia plazos a sus obligados</b>",
+   "lec": "<b>Esta es la ficha que hay que llevar al próximo ejercicio de mesa, y el escenario no esta en casi ningún plan:</b> la unidad de inteligencia financiera de un pais amplia los plazos de presentación por un incidente propio. El reflejo inmediato para un cliente financiero español es la pregunta: <b>qué pasa con mis obligaciones de prevencion del blanqueo y con mis remisiones si el que cae es el canal obligatorio y no yo</b>. Y vale igual para el buzon de notificación de incidentes de NIS2, para la sede electrónica de la autoridad de protección de datos y para el canal del supervisor financiero. <b>Indisponibilidad del canal de notificación obligatoria</b>: ponga eso en el próximo ejercicio",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "fincen",
+   "ent": "Financial Crimes Enforcement Network (FinCEN)",
+   "pais": "Estados Unidos",
+   "sec": "adm",
+   "tips": [
+    "acc",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://therecord.media/treasury-fincen-takes-systems-offline-after-cyber-incident",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto tras tres semanas. Sin calendario definitivo de restauración completa",
+   "fecha": "<b>6 de noviembre de 2026:</b> un fallo electrico apago los centros de datos y, al reiniciar los servidores, se detectó una intrusión de ransomware con el atacante borrando datos. <b>24 de noviembre:</b> restaurada la plataforma de gestión de tráfico de camiones. <b>26 de noviembre:</b> sin calendario definitivo",
+   "sabe": "<b>Confirmado por la autoridad portuaria:</b> intrusión de ransomware detectada al reiniciar servidores tras un corte electrico, con <b>borrado de datos</b> y software administrativo danado; pasó a procedimientos manuales. <b>Quedaron fuera:</b> los <b>controles electrónicos de acceso de seguridad</b>, las plataformas de facturación, la cita previa de camiones y la gestión documental digital. Se endurecio la seguridad física: más personal en puertas, inspecciones ampliadas y autorizacion previa para areas restringidas. <b>Las operaciones físicas de carga no se vieron afectadas.</b> <b>Desconocido:</b> la via de entrada, que el artículo no da, y el autor, sin atribuir. <b>No se infiere del corte electrico.</b>",
+   "quien": "La <b>propia autoridad portuaria</b>, a traves de prensa sectorial de carga. Dato de contexto de tercero, no de Santos: una casa de seguridad industrial estima al menos 82 ataques de ransomware reclamados públicamente contra empresas industriales en Sudamerica en el tercer trimestre de 2026",
+   "obl": "Caso de pais tercero sin obligación europea. Entra por sector crítico y por ser nodo de exportacion agroalimentaria hacia Europa",
+   "lec": "<b>Cayeron los controles electrónicos de acceso de seguridad de un puerto y la respuesta fue poner personas en las puertas.</b> Es el mejor ejemplo del barrido de que el plan de continuidad de un activo logístico tiene que incluir <b>el modo manual de la seguridad física</b>, no solo el de la facturación. Y para cualquier naviera o cargador español con tráfico allí: <b>tres semanas de cita previa de camiones y gestión documental degradadas es retraso contractual</b>, y eso se gestiona con clausulas, no con parches",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "santos",
+   "ent": "Autoridade Portuaria de Santos",
+   "pais": "Brasil",
+   "sec": "tra",
+   "tips": [
+    "ran",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "sin cifra de datos ni de usuarios",
+   "afec_org": "entidad",
+   "conf": "2026-11-26",
+   "url": "https://breakbulk.news/santos-port-battles-weeks-of-it-disruption-after-ransomware-attack/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Contenido según las tres entidades, sin interrupcion de servicio",
+   "fecha": "El atacante reclamo el ataque el <b>11 de noviembre de 2026</b> y filtro datos el <b>16</b>. Las tres entidades se pronunciaron el <b>20 de noviembre</b>. Según el relato del atacante, el acceso fue <b>entre el 14 y el 26 de octubre de 2026</b>",
+   "sabe": "<b>Confirmado, y las tres minimizan en terminos distintos, lo que ya es dato:</b> <b>Chase</b> pública que «third parties who provide services to the firm were the target of a cyber attack» y que cree que los atacantes accedieron a ciertos datos de marketing en poder de esos proveedores, <b>y declara expresamente que el incidente no guarda relación con una interrupcion de servicio anterior</b>. <b>Visa</b>: «Visa s systems were not involved and were not impacted» y «No payments data such as card numbers were affected», y situa el incidente en un proveedor tercero en Asia-Pacifico. <b>Mastercard</b>: correos de un subconjunto pequeño y «There is no impact to the Mastercard payment network». <b>El proveedor NO esta confirmado por ninguna de las tres:</b> el grupo atacante reclamo un ataque a una empresa de análisis de datos en nube, que es el proveedor sospechado. <b>No se afirma.</b> <b>El mecanismo, según el atacante y solo según el atacante:</b> credenciales comprometidas del proveedor para entrar en los entornos de nube de los clientes <b>a traves de roles de identidad que las empresas habían configurado para dar acceso al proveedor</b>. Como se comprometieron esas credenciales no se dice",
+   "quien": "Las <b>tres entidades</b>, cada una en su canal, para el hecho y para el vector de tercero. El <b>atacante</b> para el proveedor, el mecanismo y los volumenes, y nada de eso esta verificado",
+   "obl": "Para un cliente europeo la lectura es contractual: <b>artículo 28.3.g) del RGPD</b> y, para financieras, <b>artículo 28 de DORA</b> y su estrategia de salida. No hay plazo europeo que afirmar",
+   "lec": "<b>Es el mismo proveedor que el caso de la agencia de viajes en linea que este registro ya tiene fichado</b>, y la lección es identica y es contractual, no técnica: <b>los roles de identidad que concedian acceso al proveedor seguian vivos, incluso en antiguos clientes que nunca revocaron los permisos</b>. Un proveedor que se va deja la llave puesta. Eso es una clausula de salida y un control de revocación de accesos de terceros, y es exactamente lo que piden el artículo 28 del RGPD y el 28 de DORA. <b>Dos casos del mismo proveedor en dos ediciones</b>: conviene mirarlos juntos",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "chase-qubole",
+   "ent": "JPMorgan Chase, Visa y Mastercard",
+   "pais": "Estados Unidos",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "sum",
+    "acc"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>ninguna de las tres entidades da número de afectados.</b> Chase habla de «certain marketing data» con algunos nombres y correos; Mastercard de «exposure of limited amount of email addresses» de un subconjunto de titulares de un programa concreto. El atacante reclama 53,9 gigabytes en 30.743 ficheros y «casi un petabyte» de las redes de clientes del proveedor: <b>reclamaciones sin verificar</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-20",
+   "url": "https://www.bleepingcomputer.com/news/security/vendor-data-breach-exposes-chase-visa-mastercard-customer-info/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto y sin confirmación oficial",
+   "fecha": "Publicado por un diario estadounidense el <b>24 de noviembre de 2026</b>. <b>Las dos agencias no respondieron</b> a las peticiones de detalle",
+   "sabe": "<b>Lo único citado textualmente es de una fuente anonima:</b> «The hack did not involve our classified networks or classified information, and no other systems are currently at risk». <b>Nadie en registro oficial, ningún nombre, ninguna fecha de brecha, ningún actor atribuido y ningún volumen.</b> Se cita el mismo marco de intrusión asistida por inteligencia artificial que aparece en otros dos casos europeos de este registro, pero eso es la <b>herramienta</b>, no la via de entrada, y no se infiere. <b>Dato que el artículo anota y que conviene separar:</b> la red clasificada de otra agencia sufrio una caida de varios días la semana anterior y <b>esa agencia la atribuyo a mantenimiento programado</b>. No unirlo",
+   "quien": "Un <b>diario estadounidense</b> y sus republicaciones. Nadie más",
+   "obl": "Ninguna obligación europea. Entra por sector crítico, victima reconocible y técnica novedosa",
+   "lec": "Lo que cierra esta ficha es el <b>hilo del utillaje de intrusión asistida por inteligencia artificial</b>, que este registro tiene abierto desde la edicion 012 y que ya suma el aviso del equipo de respuesta de las instituciones europeas, la Comision Europea, un grupo hospitalario español, un aviso de la policía federal estadounidense, un caso en una operadora canadiense y ahora tres agencias de inteligencia. <b>Ya no es un hilo, es el asunto de la temporada</b>, y la conclusión operativa es la del propio aviso europeo: <b>«Retain all findings, including non-severe ones, in the remediation cycle»</b>, porque una herramienta autonoma encadena fallos menores que un humano habria descartado",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "cia-odni-nga",
+   "ent": "Sistema de análisis de inteligencia de fuentes abiertas de la CIA, con afectacion declarada a la ODNI y a la NGA",
+   "pais": "Estados Unidos",
+   "sec": "def",
+   "tips": [
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "prensa",
+   "causa": "prensa",
+   "afec": "sin cifra",
+   "afec_org": "prensa",
+   "conf": "2026-11-24",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Abierto. La compañía declara que no puede estimar razonablemente el impacto",
+   "fecha": "Incidentes del <b>16 de noviembre de 2026</b> y formulario ante el supervisor de valores estadounidense el <b>18</b>",
+   "sabe": "<b>Confirmado en el formulario:</b> la compañía emitio una nota de prensa para informar de «the occurrence of cybersecurity incidents in Japan on November 16, 2026», remite a un anexo para los detalles y declara que <b>«is currently unable to reasonably estimate the financial and other impacts of the incidents»</b>. <b>El formulario no describe el tipo de ataque, ni los sistemas, ni los datos.</b> <b>Desconocido:</b> todo lo material",
+   "quien": "La <b>propia compañía</b>, en formulario ante el supervisor de valores estadounidense. La cifra de 1,62 millones y el almacenamiento sin cifrar los sostiene un resumen sectorial de tercero, <b>no el formulario</b>",
+   "obl": "No hay obligación europea. <b>El matiz de metodo es lo que vale la ficha:</b> el formulario se presenta bajo el apartado de <b>«otros hechos»</b> y <b>no bajo el de incidentes materiales de ciberseguridad</b>, y <b>no contiene ninguna determinación de materialidad</b>. Consecuencia operativa para este barrido, y queda anotada: <b>no se puede barrer el supervisor de valores estadounidense buscando solo el apartado de incidentes materiales</b>. Un incidente material de un emisor puede entrar por el apartado generico, sin materialidad declarada y sin ninguna cifra",
+   "lec": "Dos cosas. <b>Contrasenas almacenadas sin cifrar en un grupo de clínicas</b> es el artículo 32 del RGPD en su forma más elemental, y con datos de categoría especial de por medio. Y la segúnda, para quien lea cuentas: una cotizada que informa al mercado <b>sin declarar materialidad y sin cifra</b>, nueve días antes de que el alcance se conozca por otra via, es el patron que un inversor y un asegurador leen con lupa",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "sbc-medical",
+   "ent": "SBC Medical Group Holdings Inc.",
+   "pais": "Japón",
+   "sec": "san",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "el formulario ante el supervisor de valores <b>no da ninguna cifra</b>. Por otra via, unos <b>1,62 millones de personas</b>, con <b>contrasenas almacenadas sin cifrar</b>: cifra no verificada en el documento",
+   "afec_org": "tercero",
+   "conf": "2026-11-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001930313/000149315226053135/form8-k.htm",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "Impacto económico publicado en las cuentas anuales de la propia agencia",
+   "fecha": "Actividad sospechosa identificada en <b>abril de 2025</b>; sistemas desconectados el <b>16 de mayo de 2025</b> tras recibir una notificación del atacante; impacto económico conocido el <b>24 de noviembre de 2026</b> al publicarse las cuentas anuales del ejercicio",
+   "sabe": "<b>Confirmado en el informe anual y las cuentas de la propia agencia:</b> acceso no autorizado a los sistemas y a «a large amount of information relating to legal aid applicants»; 18,8 millones de libras de coste de respuesta en el ejercicio; 1,9 millones de pérdida de activos; y 74,3 millones provisionados por litigios, cuyo coste el informe califica de incertidumbre «significant». <b>Laguna declarada:</b> <b>no se ha abierto el informe anual</b> en el portal oficial, de modo que la fecha de publicación del documento y el literal exacto del desglose <b>no estan verificados en primaria</b>; la cifra se tiene por una pieza que cita el informe",
+   "quien": "La <b>propia agencia</b>, en su informe anual y cuentas, citado por una publicación jurídica especializada",
+   "obl": "Reino Unido, sin obligación de la Unión. Entra por cifra grande de procedencia oficial y sector crítico",
+   "lec": "<b>Es la cifra que sirve en cada conversacion de cuantificación, y conviene llevarla con el desglose completo:</b> una agencia pública pública en sus propias cuentas <b>18,8 millones de libras de coste de respuesta en un ejercicio</b>, más 1,9 de pérdida de activos, más <b>74,3 provisionados por litigios</b>. Es decir, <b>el litigio provisionado es casi cuatro veces el coste de respuesta</b>. Cualquier ejercicio de cuantificación que modele una brecha de datos de solicitantes de un servicio público tiene aquí un anclaje real, citable y desglosado. Y es un recordatorio de para que sirve la poliza: <b>coste de respuesta y coste de litigio son partidas distintas con sublimites distintos</b>",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "legalaid-uk",
+   "ent": "Legal Aid Agency, Ministerio de Justicia británico",
+   "pais": "Reino Unido",
+   "sec": "adm",
+   "tips": [
+    "rgpd",
+    "acc",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "cifra": "<b>más de 20 millones de libras</b>, desglosados en <b>18,8 millones gastados en responder al ataque en el ejercicio 2025/26</b> y <b>1,9 millones de pérdidas</b> relativas a activos informáticos y digitales. Además, los costes de administración casi se duplicaron, de 104,4 a 200,6 millones de libras, sobre todo por <b>74,3 millones provisionados para litigios en curso</b>",
+   "cifra_org": "entidad",
+   "afec": "la pieza no da número de personas afectadas",
+   "afec_org": "prensa",
+   "conf": "2026-11-24",
+   "url": "https://www.thejusticegap.com/legal-aid-agency-reveals-20-million-financial-impact-of-cyber-attack/"
+  },
+  {
+   "estado": "Servicios en linea de prestaciones y pensiones fuera de linea más de 48 horas",
+   "fecha": "Declaración del ministro de Pensiones el <b>27 de noviembre de 2026</b>",
+   "sabe": "<b>Confirmado:</b> servicios en linea de prestaciones y pensiones fuera de linea <b>más de cuarenta y ocho horas</b>, y el ministro declara que <b>no hay evidencia de brecha de datos</b>. <b>La causa va en desconocida, y es deliberado:</b> el ministro habla de «cyber incident», lo que confirma <b>el hecho</b> de la indisponibilidad, no la <b>causa</b>. Mientras nadie diga que fue un ataque, la causa es desconocida",
+   "quien": "El <b>ministro de Pensiones</b> británico, en declaración pública",
+   "obl": "Reino Unido, sin obligación de la Unión. Entra por sector crítico y servicio esencial a ciudadanos",
+   "lec": "Esta ficha esta aquí sobre todo por rigor de etiqueta, y es un buen ejemplo del error que este registro vino a corregir: <b>«incidente ciber» en boca de un ministro no es «ciberataque»</b>. Dos días de prestaciones y pensiones fuera de linea es consecuencia material suficiente para entrar; la causa, hasta que alguien la sostenga, es desconocida",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "dwp-uk",
+   "ent": "Department for Work and Pensions",
+   "pais": "Reino Unido",
+   "sec": "adm",
+   "tips": [
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "desconocida",
+   "afec": "sin cifra",
+   "afec_org": "entidad",
+   "conf": "2026-11-27",
+   "url": "https://www.thenews.com.pk/latest/1425441-no-evidence-of-data-breach-in-uk-dwp-cyber-incident-pensions-minister-says",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "flightcentre",
+   "ent": "Flight Centre",
+   "pais": "Australia",
+   "sec": "tra",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "«significant number» de registros de clientes, con posibles <b>datos de pasaporte</b>. Sin número",
+   "afec_org": "entidad",
+   "conf": "2026-11-26",
+   "url": "https://securityaffairs.com/204049/data-breach/australias-flight-centre-data-breach-exposes-customer-records-and-passport-details.html",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "prudential-hk",
+   "ent": "Prudential Hong Kong",
+   "pais": "Hong Kong",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "números de documento de identidad y de poliza expuestos. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-29",
+   "url": "https://www.dimsumdaily.hk/prudential-hong-kong-suffers-data-breach-exposing-customer-identity-card-and-policy-numbers/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "next-uk",
+   "ent": "Next",
+   "pais": "Reino Unido",
+   "sec": "com",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "«some shopper data» por ataque a un proveedor. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-29",
+   "url": "https://www.birminghammail.co.uk/whats-on/shopping/next-warns-shoppers-data-accessed-34953728",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "bithumb",
+   "ent": "Bithumb",
+   "pais": "Corea del Sur",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "identificadores, cuentas bancarias y direcciones de monedero expuestas, con la brecha <b>sin detectar durante quince días</b>. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-25",
+   "url": "https://biz.chosun.com/en/en-finance/2026/11/25/IBIBLSKBQ5GRBDTFWXOYWO4PJM/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "rakuten-sec",
+   "ent": "Rakuten Securities",
+   "pais": "Japón",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>11,98 millones de cuentas</b> y <b>4,41 millones de registros de datos personales</b>, de los que unos 1,19 millones de no titulares. El supervisor financiero japonés le ordeno informar",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://news.az/news/japan-s-rakuten-securities-suffers-major-customer-data-breach",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "towerrecords-jp",
+   "ent": "Tower Records Japan",
+   "pais": "Japón",
+   "sec": "com",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>unos 11 millones</b>, con <b>resumenes de contrasena de 10,21 millones</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-21",
+   "url": "https://japancyberwatch.com/articles/japan-cyber-week-2026-11-28",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "nikkei-karte",
+   "ent": "Nikkei",
+   "pais": "Japón",
+   "sec": "tec",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>5.399.986 registros</b> de su identificador de usuario, por la brecha de su proveedor de analítica de marketing",
+   "afec_org": "entidad",
+   "conf": "2026-11-28",
+   "url": "https://www.tokyoreporter.com/japan-news/nikkei-hit-by-massive-data-breach-5-4-million-user-records-exposed-in-cyberattack/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "newbalance-jp",
+   "ent": "New Balance Japan",
+   "pais": "Japón",
+   "sec": "com",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>unos 3,74 millones de registros</b>, por la brecha de su proveedor de analítica de marketing",
+   "afec_org": "entidad",
+   "conf": "2026-11-26",
+   "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "axa-jp",
+   "ent": "AXA General Insurance (Japón)",
+   "pais": "Japón",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>unos 494.000 registros</b>, por el contratista de asistencia en carretera",
+   "afec_org": "entidad",
+   "conf": "2026-11-27",
+   "url": "https://japancyberwatch.com/articles/japan-cyber-week-2026-11-28",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "mcdonalds-jp",
+   "ent": "McDonald s Japan",
+   "pais": "Japón",
+   "sec": "com",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "historial de compras, direcciones de red y <b>datos de localizacion del dispositivo</b>. Nombres, correos y datos de tarjeta <b>no</b> incluidos. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-20",
+   "url": "https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "collegeboard",
+   "ent": "College Board",
+   "pais": "Estados Unidos",
+   "sec": "edu",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "brecha confirmada tras <b>cambios de contrasena no autorizados</b>. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-28",
+   "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "herringbank",
+   "ent": "Herring Bank",
+   "pais": "Estados Unidos",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>más de 306.000 personas</b>, con números de la seguridad social",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://www.claimdepot.com/data-breach/herring-bank-2026-11",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "bostonscientific",
+   "ent": "Boston Scientific",
+   "pais": "Estados Unidos",
+   "sec": "san",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>117.789 personas notificadas</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-27",
+   "url": "https://wisevoter.com/world/us/ma/boston/2026/11/27/boston-scientific-data-breach-117789-people",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "colorado",
+   "ent": "Estado de Colorado y aplicación myColorado",
+   "pais": "Estados Unidos",
+   "sec": "adm",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>hasta 150.000 personas</b> por la aplicación, que se ha cerrado, y <b>unas 100.000</b> por la brecha estatal",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://therecord.media/mycolorado-app-down-data-breach",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "koreapost",
+   "ent": "Korea Post (Internet Post Office)",
+   "pais": "Corea del Sur",
+   "sec": "adm",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>más de 113.000 clientes</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-28",
+   "url": "https://www.koreaherald.com/article/10952405",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "cic-hk",
+   "ent": "Construction Industry Council",
+   "pais": "Hong Kong",
+   "sec": "adm",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>unos 500.000 trabajadores registrados</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-28",
+   "url": "https://www.dimsumdaily.hk/data-breach-at-construction-industry-council-app-exposes-personal-details-of-around-500000-registered-workers/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "kofst",
+   "ent": "Korean Federation of Science and Technology Societies",
+   "pais": "Corea del Sur",
+   "sec": "edu",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "prensa",
+   "causa": "prensa",
+   "afec": "<b>210.000 registros de socios</b>, con números de residencia y domicilios",
+   "afec_org": "tercero",
+   "conf": "2026-11-27",
+   "url": "https://shattered.io/kofst-hack-210000-member-records-resident-numbers-home-addresses-nov-27/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "aircreebec",
+   "ent": "Air Creebec",
+   "pais": "Canadá",
+   "sec": "tra",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "información personal de pasajeros, clientes y empleados, <b>hallada en la web oscura</b>. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-27",
+   "url": "https://www.cbc.ca/news/canada/sudbury/air-creebec-airline-cyber-attack-hacking-dark-web-personal-information-breach-security-9.7438193",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "mext-jp",
+   "ent": "Ministerio de Educacion de Japón",
+   "pais": "Japón",
+   "sec": "adm",
+   "tips": [
+    "acc",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "brecha del <b>sistema de contratación pública</b>. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-27",
+   "url": "https://therecord.media/japan-education-ministry-cyberattack",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "gleneagles-hk",
+   "ent": "Gleneagles Hospital Hong Kong",
+   "pais": "Hong Kong",
+   "sec": "san",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "brecha de datos de pacientes, con el registro en el sistema público de salud electrónica <b>suspendido</b>. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://www.thestandard.com.hk/news/article/349493/Gleneagles-Hospital-suspends-app-after-patient-data-breach",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "carnegie",
+   "ent": "Carnegie Endowment for International Peace",
+   "pais": "Estados Unidos",
+   "sec": "edu",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "información de <b>donaciones</b> filtrada por un tercero. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-24",
+   "url": "https://therecord.media/carnegie-endowment-data-breach",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "tigerfish",
+   "ent": "Tigerfish",
+   "pais": "Estados Unidos",
+   "sec": "tec",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "cfg"
+   ],
+   "hecho": "prensa",
+   "causa": "prensa",
+   "afec": "<b>transcripciones de interrogatorios policiales, video de camara corporal y facturas de clientes</b> en un servidor de almacenamiento en nube sin contrasena. Sin recuento",
+   "afec_org": "tercero",
+   "conf": "2026-11-20",
+   "url": "https://techcrunch.com/2026/11/20/a-transcription-firm-used-by-police-prosecutors-and-tech-giants-exposed-customer-data-online/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "todoist",
+   "ent": "Todoist (Doist)",
+   "pais": "Resto del mundo",
+   "sec": "tec",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>en torno al 6 por ciento de los clientes</b>, con correos, resumenes antiguos y fechas de creacion, y <b>en torno al 0,001 por ciento de usuarios</b> con tareas y adjuntos registrados en busca de credenciales",
+   "afec_org": "entidad",
+   "conf": "2026-11-25",
+   "url": "https://techcrunch.com/2026/11/25/todoist-confirms-6-of-customers-details-were-stolen-in-data-breach/",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "samsungsec",
+   "ent": "Samsung Securities",
+   "pais": "Corea del Sur",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>ampliada a 12.168 clientes</b> tras confirmar 3.927 más",
+   "afec_org": "entidad",
+   "conf": "2026-11-27",
+   "url": "https://en.sedaily.com/market/2026/11/27/samsung-securities-data-breach-widens-to-12168-customers",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "sahomeloans",
+   "ent": "South African Home Loans",
+   "pais": "Sudáfrica",
+   "sec": "fin",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "afec": "<b>segúnda brecha en tres meses</b>, con datos de cuenta bancaria expuestos. Sin recuento",
+   "afec_org": "entidad",
+   "conf": "2026-11-25",
+   "url": "https://mybroadband.co.za/news/security/679913-south-african-home-loans-giant-hit-by-second-data-breach-in-3-months-with-customer-bank-account-details-exposed.html",
+   "cifra": "",
+   "cifra_org": "ninguna"
+  },
+  {
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "detalle": "tabla",
+   "ed": 15,
+   "act": [],
+   "cifra_pag": "",
+   "conf_aprox": false,
+   "retro": false,
+   "id": "rnz",
+   "ent": "Radio New Zealand y diarios neozelandeses",
+   "pais": "Nueva Zelanda",
+   "sec": "tec",
+   "tips": [
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "desconocida",
+   "afec": "sin cifra. Investigación de una «potential cyber breach»: <b>no hay causa establecida</b>",
+   "afec_org": "entidad",
+   "conf": "2026-11-25",
+   "url": "https://www.1news.co.nz/2026/11/25/rnz-investigates-potential-cyber-breach-newspapers-also-hit/",
+   "cifra": "",
+   "cifra_org": "ninguna"
   }
  ]
 }
