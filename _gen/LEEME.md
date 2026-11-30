@@ -1291,3 +1291,458 @@ no llevan clase** y solo las de historial llevan `det`. Contar `tr.fil` da cero.
    de pocas líneas, pero toca `web.py`.
 5. **Las dos escalas de color del mapa** (punto 3) siguen pendientes de confirmación.
 6. **La lista de destinatarios de los dos correos** sigue incompleta: dijo «y algunos más».
+
+## Lo aprendido y lo pendiente de la edición 015 (30/11/2026)
+
+### `contador.py` NO se ha tocado esta semana, y es lo correcto
+
+La semana pasada sí se tocó, y con razón, porque apareció el número del asunto de NIS2. Esta
+semana **no ha cambiado ningún hecho verificado**: sin sentencia, sin conclusiones, sin auto, sin
+número de asunto nuevo y sin transposición española. El módulo se ha usado y no se ha editado, y
+`git status --short` antes del commit solo mostró `banco.json`, `contenido.py`, `incidentes.py`,
+`mapa.py`, `ediciones.json`, `index.html` y el fichero de la edición. Es el estado normal.
+
+### La corrección que más daño habría hecho era nuestra, y era de la edición pasada
+
+La edición 014 publicó que el aviso español de NIS2 computa los días «entre la fecha límite de
+transposición» mientras los de Irlanda y Francia dicen «el día siguiente a la expiración del
+plazo», y lo encuadró como **divergencia entre España y los demás**. El hecho es cierto; el
+encuadre es falso y **se refuta en un clic**: el propio aviso español de CER, el C-616/26, usa
+también «el día siguiente a la expiración del plazo de transposición». Tres de los cuatro avisos
+coinciden y **el único discrepante es el C-1080/26, anómalo incluso frente al otro aviso
+español**. Al contarlo hay que decir «variación de redacción aislada en el aviso de C-1080/26»,
+nunca «criterio de la Comisión frente a España». El efecto material sigue siendo un día de
+cómputo, 34.129,20 euros, y la lectura conservadora que publica `contador.py` sigue siendo la
+correcta. Corregido en los bulos de la 015.
+
+**Regla que sale de aquí:** cuando se describa una divergencia entre documentos paralelos, hay que
+abrir **todos** los documentos del grupo, incluidos los del propio Estado en otras directivas. Se
+abrieron tres de cuatro y el que faltaba era el que tumbaba la tesis.
+
+### Las cuentas de días se recalculan cada lunes, no se copian
+
+La 014 publicó «a dieciocho días» del hito del artículo 35.2 del CRA. Era correcto el 23 de
+noviembre y se arrastró sin recalcular: el 30 de noviembre son **once**. Es un error que cualquier
+lector comprueba con un calendario. **Toda cuenta de días que vaya en el texto se recalcula.**
+
+### Dos correcciones de fondo sobre el CRA que estaban sobrevendidas
+
+1. **«Para producto crítico del anexo IV el organismo notificado es obligatorio y no hay vía de
+   tercero» es inexacto.** El artículo 32.4 remite al 32.3, que ofrece **tres** vías, y la letra c)
+   es un esquema europeo de certificación a nivel al menos sustancial, que **no pasa por organismo
+   notificado**; el considerando lo dice expresamente. La formulación correcta, y es más fuerte:
+   para el anexo IV **la autoevaluación está excluida**, solo hay dos caminos de tercero y **hoy
+   ninguno de los dos está operativo**, porque la vía de certificación exige un acto delegado del
+   artículo 27.9 que no consta adoptado.
+2. **El «cero organismos notificados» es una inferencia, no una declaración.** La página de política
+   de la Comisión escribe en futuro («once available», «link available soon») y de ahí se deduce el
+   cero; **no lo afirma**. El censo NANDO, que lo acreditaría, sigue bloqueado por la política del
+   entorno y **no se elude**. Hay que decir «la Comisión sigue redactándolo en futuro», no «la
+   Comisión acredita que hay cero».
+
+Dato de encuadre que evita alarmas falsas y que faltaba: el **capítulo IV del CRA, donde vive el
+artículo 35, está en aplicación desde el 11 de junio de 2026**, pero la evaluación de la
+conformidad del fabricante (artículo 32) no muerde hasta el **11 de diciembre de 2027**. Es un
+problema de oferta y de preparación, no un incumplimiento de fabricantes hoy.
+
+### La hipótesis del contador del ENS queda REFUTADA, y arrastraba un error encima
+
+La 014 propuso que el contador de portada del portal del ENS era el registro de gobernanza **con
+una semana de retraso**. Predicción para hoy: 3.415. Valor real: **3.580**, o sea **158 más, no
+menos**. Y el desglose lo remata: el portal va muy por encima en básica (97 frente a 74) y en
+perfil específico (567 frente a 406) y **por debajo** en media y alta. **Un desfase temporal no
+puede mover categorías en signos opuestos a la vez**: desplaza en el tiempo, no reclasifica. Son
+dos métricas distintas, probablemente «publicados» acumulado frente a «en vigor», aunque **ninguno
+de los dos portales publica la definición de su contador**.
+
+**Y arrastraba un error encima:** la 014 dijo que el registro había **bajado** de 3.455 a 3.415 en
+una semana, lo que apuntaba a certificados vencidos sin renovar. Era **un artefacto de comparar
+las dos fuentes distintas**. La serie del registro de gobernanza **sube**: 3.415 a **3.422**.
+
+**Dos reglas:** citar siempre el registro de gobernanza, y **fechar la captura con hora**, porque
+es un contador vivo que se movió una unidad entre el pase de investigación y el de verificación.
+
+### Lo que NO se ha publicado esta semana, y por qué
+
+**El reparto de escaños del 29N.** El portal oficial del Ministerio del Interior,
+`resultados.29neleccionesgenerales.es`, **devuelve 403 de CloudFront desde este entorno** en todas
+sus rutas, incluido el fichero de datos y el `robots.txt`, y lo mismo `interior.gob.es` e
+`infoelectoral.interior.gob.es`. Probado con tres captadores. El pase de investigación sí trajo
+cifras concretas; el **pase adversarial no pudo reproducirlas** y yo tampoco. Por la regla del
+boletín, una afirmación que no sobrevive al pase adversarial **no se publica**, y menos en
+portada. Queda como «no reconfirmado en fuente primaria esta semana».
+
+Dos correcciones de ruta que salen de aquí:
+- **El dominio `resultados.generales26.es` que traía este LEEME no existe**: no resuelve en DNS.
+  El portal oficial es `29neleccionesgenerales.es`, anunciado por el Ministerio el 20/10/2026.
+- **Hubo elección a ambas Cámaras** (art. 2 del RD 806/2026). Si no hay dato del Senado, es laguna
+  del portal, **no ausencia de elección**.
+
+Lo decisivo para el boletín **no depende del resultado**: el bloqueo de la vía ordinaria sale del
+art. 21.5.b) de la Ley 50/1997 y del calendario del RD 806/2026, no de quién haya ganado.
+
+### Suecia: aprobar no es notificar, y el campo de fecha del Riksdag miente
+
+El 25/11/2026 el Riksdag **aprobó por aclamación** la prop. 2025/26:303 (CER), sobre el dictamen
+2026/27:FöU4. Tres cautelas, las tres de abrir el expediente:
+- **No está promulgada** y no tiene número SFS. El `rskr` (escrito del Parlamento al Gobierno),
+  paso previo a la promulgación, **figura vacío**.
+- La entrada en vigor va en condicional: «**föreslås** träda i kraft den 1 januari 2027».
+- **Aprobar no es notificar.** Suecia sigue con **cero medidas de CER** notificadas. Prueba de
+  control de que el cero es real: **sí aparece en NIS2 con trece medidas**.
+
+**Dos trampas nuevas del Riksdag, y la primera habría dejado el hecho fuera de la ventana:**
+1. **El campo `datum` del expediente es la fecha de la licencia de imprenta (`Trycklov`), no la de
+   la decisión.** En FöU4, `datum` = 2026-11-18 y hay un `dokaktivitet` con `kod = TRY` de ese
+   mismo día. La fecha buena está en `dokaktivitet` con `kod = BES` y en `dokuppgift/beslutdatumtid`,
+   las dos 2026-11-25. El `systemdatum` (2026-11-25 20:54) es otro indicio.
+2. **Una decisión por aclamación no deja rastro de votación nominal:** `beslutstyp` =
+   «acklamation», sin `votering_id` ni `votering_url_xml`. Buscar el recuento de votos y no
+   encontrarlo es un **cero falso**. El resultado está en `rdbeslut` («Kammaren biföll utskottets
+   förslag») y en `vinnare` («utskottet»).
+
+Laguna: `svenskforfattningssamling.se` da **403**. Suplido con el conjunto SFS de datos abiertos
+del Riksdag (`doktyp=sfs`), cuyo registro más reciente es de 2026-11-12, más el `rskr` vacío.
+
+### El único acto de ciberseguridad del DOUE de la semana, y la trampa que lo habría borrado
+
+**Corrección de errores del Reglamento Delegado (UE) 2025/1190** (RTS de TLPT de DORA), DOUE L
+**2026/91002, de 26/11/2026**. Cuatro correcciones, y el recuento de «dos de fondo» hay que
+rehacerlo:
+- **De fondo de verdad, art. 7.1.f).iv):** «un proveedor de inteligencia sobre amenazas» pasa a
+  «un proveedor». **Amplía la regla de independencia del probador a cualquier proveedor** que haga
+  equipo azul. Toca a proveedores de SOC, de detección y respuesta gestionada y de consultoría
+  defensiva.
+- **De fondo por reparación, anexo VIII a).vi).2:** la remisión al «artículo 5, apartado 3, párrafo
+  segundo» pasa al «artículo 7, apartado 2, párrafo segundo». **El artículo 5 del Reglamento solo
+  tiene dos apartados**: la remisión anterior apuntaba a una disposición **inexistente**. Y el
+  destino nuevo es la excepción que permite contratar probadores que **no cumplen** los requisitos.
+  **Ese campo del formulario solo se vuelve operable con esta corrección.** Es más de fondo que la
+  del considerando 10.
+- **Sobrevendida, art. 2.2.f).ii):** está dentro del artículo que identifica a las entidades
+  obligadas a TLPT, pero **no mueve el perímetro**: no toca el umbral del **5 %**, ni los dos años
+  naturales, ni ninguna de las cinco clases de instrumento, y los puntos 3 a 5 **ya remitían** a
+  definiciones. Su único efecto sustantivo es importar el encabezamiento del art. 4.1.44 de MiFID
+  II, que **acota** (negociables en mercado de capitales, excluidos instrumentos de pago).
+- Cosmética, considerando 10: «consejo de administración» pasa a «órgano de dirección».
+
+> **TRAMPA CRÍTICA, y habría hecho desaparecer el único acto de ciberseguridad de la ventana:** en
+> Cellar, los CELEX de corrección de errores llevan paréntesis y **hay que codificarlos en
+> porcentaje**. `celex/32025R1190R(02)` devuelve **404** con el cuerpo «Resource not found», que se
+> lee exactamente como inexistencia; `celex/32025R1190R%2802%29` devuelve **200**. Idéntico con
+> `32026D2296R%2801%29`.
+
+### El conflicto Danfoss, y la regla que sale de él
+
+Dos investigadores se contradijeron y el pase adversarial lo resolvió. Uno leyó el **índice público
+de avisos de Danfoss** (cinco avisos, el más reciente de diciembre de 2025) y concluyó que no había
+publicado nada. El otro afirmaba un aviso nuevo del 20/11. **Tenía razón el segundo**, y la prueba
+no está en la web de Danfoss:
+
+- **Danfoss es su propia CNA** y registró **CVE-2026-129713** ella misma, `datePublished`
+  2026-11-20T10:49:40Z, con CVSS 4.0 **9,3 CRITICAL**, CWE-121, afectados AK-SM8xxA `<= 5.4.0`,
+  corrección en «upcoming software version 5.5.x» y el compromiso de «remove the option that
+  customers can disable the product Strict mode». La **única referencia del registro** es la ficha
+  `dsa-2026-12-01`, **que no aparece en su propio índice**.
+- **CISA referencia esa misma ficha** en su CSAF.
+
+> **REGLA: para un fabricante que es autoridad de numeración (CNA), el registro del CVE es más
+> fiable que su propio índice de avisos.** El índice de Danfoss produce **falsos negativos**. Y la
+> inalcanzabilidad de una ficha **no es prueba de inexistencia**: `dsa-2026-08-01`, que existe con
+> certeza, también devuelve error.
+
+**Las cuatro cosas de Danfoss de esta semana, que van a circular fundidas:**
+1. CVE-2026-129713 registrado por el fabricante el **20/11**, 9,3 en v4.0, **sin parche**.
+2. **ICSA-26-328-03** de CISA del **24/11** (leído en el CSAF), **9,8 en v3.1**, crédito a Carlo
+   Meijer de Midnight Blue, y el literal «No known public exploitation specifically targeting these
+   vulnerabilities has been reported to CISA at this time». **No está en el KEV.**
+3. **Tres CVE antiguos SÍ entraron en el KEV el 25/11:** CVE-2023-25914 y CVE-2023-25915 (plazo
+   28/11) y **CVE-2025-41450 (plazo 9/12)**. Son las **tres únicas** entradas de Danfoss del
+   catálogo; **cero de Copeland, Dixell, Emerson, Carel y Bitzer** en toda su historia.
+4. **Nadie vincula nada con la campaña.** El KEV **no menciona `food`, `grocery`, `supermarket`,
+   `refrigerat`, `cold chain` ni `agriculture` en ninguna de sus 1.808 entradas**; las notas de los
+   tres CVE remiten a DSA de 2023 y 2025, **no al aviso nuevo**; CISA clasifica el aviso nuevo en
+   **«Commercial Facilities»**; y el BSI dice que no tiene información de explotación de los seis.
+
+**Aritmética que no hay que mezclar:** el **9,8 es de CISA en v3.1** y el **9,3 es de Danfoss en
+v4.0**. El vector v4.0 es idéntico en los dos, pero **CISA nunca imprime 9,3 y Danfoss nunca
+imprime 9,8**. Y en NVD solo hay `cvssMetricV40`, sin v3.1.
+
+**Cronología correcta, porque la secuencia importa:** seis días cero sin CVE (11 a 13/11, y el NCSC
+irlandés lo dice literalmente, «CVE identifiers have not been assigned»), **un CVE agregado el
+20/11** para los seis, y aviso de CISA el **24/11**. Los otros cinco fallos **no tienen CVE
+propio**. Discrepancia sin resolver: el NCSC irlandés dice «hasta la 5.3.2 incluida» y el
+fabricante, CISA y el investigador dicen **5.4.0**.
+
+### Cambios medidos en el catálogo de explotadas (KEV)
+
+- Campo nuevo **`forensicTriage`** en las **1.808** entradas, **retroactivo a todo el histórico**
+  (el `dateAdded` más antiguo con el campo es 2021-11-03). Reparto: **123 «Yes», 1.685 «No»**.
+- **BOD 26-04 en 191 entradas, BOD 22-01 en 340, y 1.277 sin citar ninguna** (fórmula genérica).
+  **191 + 340 no son el universo**: decir «la nueva en 191 mientras 340 siguen con la antigua»
+  sugiere una migración sobre 531 y es atacable. El reparto real es **191 / 340 / 1.277**.
+- Plazos de las **42 altas de noviembre de 2026**: solo **3 días (32)** o **14 días (10)**. **El
+  plazo NO se deriva del triaje:** cinco entradas con triaje «No» tienen plazo de 3 días
+  (CVE-2026-120705, CVE-2026-129243, CVE-2026-133324, CVE-2026-133275, CVE-2025-42884).
+- Consecuencia editorial que vale la pena publicar: **con plazos de 3 días, casi todas las altas de
+  una ventana semanal llegan al boletín ya vencidas**. La tabla de plazos deja de ser una lista de
+  tareas y pasa a ser **un registro de incumplimientos**.
+- **Las notas del KEV nombran eslabones que el catálogo no contiene.** En GeoServer, CISA cita
+  cinco CVE encadenables y **solo tiene dos**; el que falta y es «Critical» según el propio proyecto
+  es CVE-2026-129245. **Leer el campo `notes` y comprobar cada CVE citado contra el catálogo.**
+
+### Cisco: no es «la misma frase», es una fórmula depurada
+
+- **BroadWorks** (CVE-2026-20320, 7,5): v1.1 el 12/11 «**Updated** to reflect known active
+  exploitation» y v1.2 el 13/11 «**Corrected** to state that this vulnerability was added to the
+  CISA KEV. Cisco does not have direct evidence of active exploitation». Dos pasos: afirmó y se
+  desdijo.
+- **Expressway** (CVE-2026-76466, 9,8): v1.1 el **23/11**, «**Updated** to state that…», con la
+  misma frase final. **Se salta el paso en falso**: entra directamente con la fórmula de
+  distanciamiento, sin haber afirmado nunca explotación.
+
+No es repetición, es **cambio de política de comunicación**, y es más interesante. Los dos CVE
+siguen en el KEV y Cisco no ha vuelto a tocar nada tras el 23. Matiz: **el título del aviso de
+Cisco y el nombre en el KEV no coinciden** (RCE frente a «Use of Hard-coded Credentials»).
+
+### Trampas de fecha y de método aprendidas el 30/11/2026
+
+- **El canal RSS por ficha de ISO exige `curl -L`.** Devuelve **302 con `content-length: 0`**: sin
+  seguir la redirección se obtienen **cero bytes en silencio**, idéntico a un barrido limpio sin
+  cambios. Un barrido de 676 fichas sin `-L` da «cero cambios» y parece correcto.
+- **El catálogo por comité de ISO enlaza las normas PUBLICADAS por número de norma, no por ficha**,
+  y un barrido por el patrón `standard/<dígitos>.html` **las pierde todas**: son 26 y son las
+  banderas (27001, 27701, 42001, 42005, 42006, 15408, 18045, 24760…). **La buena noticia:** la
+  forma `/standard/<numero>?browse=tc` **SIN** `.html` **sí resuelve** correctamente, al contrario
+  que la forma con `.html`, que sigue devolviendo normas equivocadas con HTTP 200. Permite resolver
+  número de norma a ficha sin lista manual. Fichas nuevas verificadas: 27000 = **84257**,
+  27017 = 82878, 27018 = 88150, 27031 = 80975, **27090 = 56581**, 27103 = 85057, 27701 = 85819,
+  27706 = 82894, 42106 = 86903, 42112 = 88246, **25870 = 91804** (incidentes de IA), 18045 = 88141.
+- **Fechar un Consejo de Ministros por la fecha del real decreto crea Consejos fantasma.** Esta
+  semana hay normas «de 25» y «de 26 de noviembre» y **48 de ellas dicen literalmente «previa
+  deliberación del Consejo de Ministros en su reunión del día 24»**. El campo bueno es esa fórmula,
+  y además es un contraste del BOE **independiente de que La Moncloa esté accesible**.
+- **GRAVE: el BOCG de disolución contiene TRES relaciones, y la C es de iniciativas que
+  SOBREVIVEN** («Relación de iniciativas que se trasladan a la Cámara que se constituya en la XVI
+  Legislatura»). Localizar un expediente en el D-610 **no acredita caducidad**: hay que probar que
+  está en la relación A o B. Falso positivo perfecto: número correcto, título correcto, boletín
+  correcto, conclusión invertida. Verificado que 121/000088, 121/000096 y 121/000105 están en la A.
+- **GRAVE, y corrige este LEEME: en la vista de DETALLE del Congreso, `legislatura=15` devuelve la
+  Legislatura CONSTITUYENTE.** Para 121/000088 devuelve HTTP 200 con una ficha completa y creíble:
+  «Valoración del suelo y medidas para la ejecución del planeamiento urbanístico», presentado el
+  **03/06/1978**, autor «Gobierno», resultado **«Caducado»**. Número, autor y resultado son los que
+  uno espera. **El valor correcto en la vista de detalle es el romano `XV`.** Y la regla: **validar
+  siempre tres campos antes de dar una ficha por buena**, encabezado de legislatura, fecha de
+  presentación y **título**. (No reproducido esta semana porque `congreso.es` da 403; se dio por
+  bueno el aviso y se usó el BOCG, que es estático.)
+- **`transpo` atrapa `transporte`.** En el RDL 45/2026, «transporte» y derivados aparecen **294**
+  veces y la transposición real, 3, y las tres citando el título de otra norma. Patrón seguro:
+  `\btransposicion\b|\btranspone\b|\btransponer\b|\btransponiendo\b`. **Consecuencia: «ninguno de
+  los cuatro RDL es de transposición» es FALSO**: el 44/2026 transpone la Directiva 2021/2167 y el
+  art. 24 de la 2024/1640, y el 42/2026 completa la 2019/1158. Lo correcto es **«ninguno transpone
+  NIS2, CER ni DORA»**.
+- **Normativa relevante en la sección III del BOE, no en la I.** La Orden TDF/1278/2026, el único
+  documento de la semana con «Ciberseguridad» como epígrafe normativo, está en «III. Otras
+  disposiciones». Un barrido que solo mire la I la pierde entera.
+- **La clave `texto` del JSON del BOE está sobrecargada:** es contenedor estructural y también campo
+  hoja con una URL (`url_pdf` → `texto`). **El nodo terminal es `item`, no `texto`.** Lo robusto es
+  recolectar cualquier diccionario con un `identificador` que empiece por `BOE-`; dos recorridos
+  independientes (por `item` y por `identificador`) dieron 1.589 los dos.
+- **La ruta de novedades del portal del ENS no recoge lo que publica el portal del CCN.** Los dos
+  canales del mismo organismo están **desincronizados**: la actualización de las CCN-STIC 823 y 858
+  del 23/11 está en `ccn.cni.es` y **no** en la página de novedades del ENS. Barrer los dos.
+- **El dominio de CERT-FR redirige** (`www.cert.ssi.gouv.fr` → `cert.cyber.gouv.fr`): sin `-L`, 162
+  bytes y cero contenido. Y **publica un índice JSON completo de avisos en `/avis/json/`** (3,7 MB,
+  18.016 entradas, con `reference`, `title`, `last_revision_date` y un booleano `scada`), muy
+  superior a paginar el HTML porque **detecta revisiones de avisos antiguos** que el listado no
+  muestra en las primeras páginas. **Incorporarlo al método.**
+- **Los dictámenes de comisión del PE se recuperan por RegData, no por doceo**, que devuelve
+  **202 con 0 bytes** incluso para documentos que existen (probado con TA-10-2026-0163, publicado
+  en el DOUE). Patrón: `europarl.europa.eu/RegData/commissions/<com>/avis/<año>/<PE>/<COM>_AD(<año>)<PE>_EN.pdf`.
+  Esto **cierra el cero de 0 bytes de las dos ediciones anteriores**.
+- **`cisa.gov` en HTML está bloqueado de forma intermitente** (403 en `/news-events/ics-advisories/*`,
+  también para avisos que existen). **La ruta fiable para avisos ICS es el CSAF canónico:**
+  `raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/<año>/<id>.json`, que trae más
+  estructura que el HTML. El feed del KEV en `/sites/default/files/feeds/` sí responde con
+  normalidad. **El esquema ICSA es día del año**, validado con ICSA-26-307-01 (3/11) e
+  ICSA-26-328-03 (24/11).
+- **El aviso de ARTEX de CERT-EU estaba en `/blog/`**, no en `publications/security-advisories` ni
+  en `publications/threat-intelligence`, que es la razón de dos ediciones sin encontrarlo.
+  **Anotar la ruta `/blog/`**: también está ahí el documento de la brecha de Trivy.
+- **`drupal.org` da a curl un 200 de ~3.000 bytes que es un reto de Cloudflare**; WebFetch sí pasa.
+  Al contrario, **`sec.cloudapps.cisco.com` se lee bien con curl** y WebFetch da PROVENANCE_REQUIRED.
+- **Al citar la nota de explotación de Drupal hay que conservar el prefijo «Update:»**. Sin él, el
+  boletín afirma que un aviso del 18/11 describía en su publicación original una explotación del
+  19/11. El prefijo es lo que hace la cronología defendible (el `article:modified_time` de la página
+  es 2026-11-21).
+- **La actualización de un documento no implica contenido nuevo.** Dos casos: la entrada del NSM
+  noruego pasó de «Publisert 20.11» a «Oppdatert 23.11» por **corregir una palabra**
+  («kraftsektoren» por «energisektoren»), declarado al pie; y el aviso de Mitel pasó a revisión 2.0
+  el 24/11 con el único cambio «Updated the CVE Numbers». **Leer el resumen de la revisión antes de
+  contar un documento como novedad.**
+- **Portales de fabricante que devuelven 200 y sirven cáscara de JavaScript:** Citrix, N-able y HPE
+  Juniper esta semana. **Un 200 de menos de 10 KB con `<title>Loading...</title>`, o uno grande cuyo
+  texto es «Loading», es una fuente inalcanzable, no una fuente vacía.** Variante española: INCIBE
+  devuelve **200 sirviendo su página de error de 258.664 bytes**, y ese tamaño es su huella.
+- **La ruta de la bitácora del INCIBE-CERT que traía este LEEME YA NO VALE.** Ni
+  `bitacora-de-seguridad` (200 con «Página no encontrada») ni `bitacora-ciberseguridad` (conexión
+  cerrada). **Hay que encontrar la ruta viva: pendiente prioritario.** Tampoco se alcanzó
+  `alerta-temprana/avisos-sci`, de modo que no se puede afirmar nada sobre avisos industriales.
+- **El falso positivo de «dora» cambia según el corpus:** en el BOE es «reguladora/trabajadoras»
+  (168 de 244 documentos frente a 0 con límite de palabra); en la **DGSFP es «aseguradoras»** (7 de
+  8); en el **Banco de España es «subgobernadora»** (todas); en la CNMV es «DISTRIBUIDORA». Y la
+  raíz **«nis» es la peor**: 229 de 244 documentos del BOE, por «ministerio» y «administración».
+- **«CIBER» es también el Consorcio Centro de Investigación Biomédica en Red.** Los cuatro
+  documentos con más apariciones de «ciber» de toda la semana (91, 89, 87 y 46) son suyos. **No
+  rankear por frecuencia de «ciber».**
+- **El menú de navegación del BCE es una fábrica de falsos positivos de nuestro vocabulario:**
+  línea base idéntica en las 9 páginas barridas, `cyber = 2, TIBER = 1, oversight = 1,
+  resilience = 2`. Un barrido ingenuo de «TIBER» da positivo en **todas** las páginas del sitio. El
+  menú de ESMA mete «DORA» en todas las suyas.
+- **Las publicaciones HTML del BCE no declaran fecha en el cuerpo**, solo en metadatos, y traen un
+  `<meta name="explainerDate" content="1 January 1970">` que un extractor puede tomar por la fecha.
+- **Errata de fecha en un documento del Banco de España:** `presbe2026-113.pdf` declara «Madrid, 27
+  de noviembre de **2027**». La cabecera HTTP y el contenido fijan el 27/11/2026. **Caso límite de
+  la regla «lee la fecha del cuerpo»: aquí el cuerpo miente y hay que decirlo.**
+- **Error de semestre dentro del informe de otoño de la EBA:** la frase del 93 % dice «in the second
+  half of **2025**» en medio de un párrafo cuyas otras cifras son del segundo semestre de 2026. **No
+  usar esa cifra sin advertirlo.**
+- **La trampa del CEPD va ocho de ocho.** La sanción helénica aparece en el listado el 25/11 y su
+  ficha declara «Date of final decision: **05/10/2026**». Y trampa de ruta nueva:
+  `edpb.europa.eu/news/national-news_en` **sirve la página genérica de noticias byte a byte** (mismo
+  md5): **no existe listado separado de National News**, van intercalados y se filtran en cliente.
+- **El canal del Garante sirve algunos `<link>` con el TÍTULO en lugar del identificador**, y esos
+  enlaces están muertos (3 de 10 esta semana).
+- **El identificador del canal de Datatilsynet debe ir CODIFICADO** (`%3D%3D` final): decodificado
+  devuelve 404 con cero bytes.
+- **`jtc21.eu` ya resuelve** (dos ediciones sin resolver), pero **devuelve 406 sin cabecera `Accept`
+  de navegador** y su catálogo de normas sirve armazón vacío. La vía buena es su **API REST de
+  WordPress**, que da `date` y `modified` exactos.
+- **La API de textos aprobados del PE sin `limit` devuelve 36 MB que no parsean como JSON**, y al
+  pasarse del total la paginación **falla en lugar de devolver lista vacía**.
+- **Cellar: filtrar títulos solo en inglés pierde actos en silencio.** Dos de los 216 registros de
+  la ventana no tienen expresión titulada en inglés y salían con título **vacío**; se recuperan
+  consultando `cdm:expression_title` **sin filtro de lengua** (salieron en croata y en irlandés).
+- **`cdm:measure_national_implementing_country` (sin `implemented_by_`) agrupa las 305 medidas bajo
+  un país VACÍO**, que es exactamente cómo se fabrica un falso «España no aparece»: el país
+  desaparece para todos. El bueno es `..._implemented_by_country`. Y
+  `..._transposes_resource_legal` tiene **0 tripletas** en todo el repositorio.
+- **El calendario judicial de curia NO da 403**, corrigiendo ediciones anteriores: da **200 con
+  9.833 caracteres de navegación institucional y cero números de asunto**. Es inservible, pero por
+  vacío de contenido, no por bloqueo. La conclusión de alcance se mantiene: **una vista o una
+  sentencia señaladas y no publicadas no se verían desde aquí.**
+- **Al barrer por número de asunto hay que distinguir el prefijo C de T.** `62026TN0616` es el aviso
+  de **T-616/26 del Tribunal General**, expediente distinto, y aparece como si fuera un segundo
+  documento del C-616/26 de CER.
+- **No se puede barrer la SEC buscando solo el Item 1.05.** El 8-K de SBC Medical Group se presentó
+  bajo el **Item 8.01 «Other Events»**, sin determinación de materialidad y sin ninguna cifra. Es
+  laguna estructural de ese barrido.
+- **El índice del centro de anuncios de Binance NO lista el incidente.** El aviso vive en una
+  **página de detalle que el índice no sirve**. El aviso de buscar en el centro de anuncios y no en
+  el blog era correcto, pero hay que buscar la página de detalle, y mirar además Binance Square.
+- **Una sala de prensa corporativa muerta no significa que la empresa calle.** La de ICA Gruppen
+  está congelada desde el 6 de mayo de 2026, y la empresa sí habló sobre la campaña del frío **por
+  su Facebook y a AFP**. Buscar los canales secundarios antes de declarar silencio.
+- **Cuando una ruta dé 403 o cáscara de JavaScript, reintentar con otro captador antes de declararla
+  no alcanzada.** Esto desbloqueó cinco fuentes que llevaban semanas en la lista de fallos, entre
+  ellas el **CCB belga** (tres ediciones con 403 de Akamai) y el archivo de prensa de ICA Gruppen.
+- **`eur-lex.europa.eu` está detrás de AWS WAF y devuelve 202, no 403 ni 429**, con un cuerpo de
+  ~2.035 bytes que es el desafío JavaScript. **Un guion que trate «2xx» como éxito guardará el
+  desafío como si fuera el reglamento.** Usar Cellar. El índice diario del DOUE
+  (`/oj/direct-access.html`) devuelve **202 con 0 bytes**.
+- **La API de búsqueda de presscorner devuelve HTTP 500 con consultas de varias palabras.** No es
+  un cero: hay que acortar la consulta y repetir.
+- **ENISA sirve cada publicación DOS VECES en la misma página, con fechas distintas** (el informe
+  del estado de la ciberseguridad aparece con 9 y con 10 de noviembre). Anclar en la primera
+  aparición desplaza la fecha un día.
+- **El falso cero de la CNMV más peligroso:** el `<li class="padding-r resumen">` contiene **solo el
+  número de registro**. Un barrido que extraiga ese elemento da 94 resultados «con texto», cero en
+  todas las palabras ciber, y **pasa por un cero legítimo**. Lo delata una prueba de control
+  positivo: «2026» aparecía en 0 de 94 y «S.A» en 0 de 94, que es imposible. El contenido real está
+  en `span.tit-small`, `span.negrita` y, sobre todo, **el resumen de texto libre en
+  `a#...subtituloRegistroEnlace`**. **Ningún cero de la CNMV vale sin prueba de control positivo.**
+- **Agregador vetado como fuente de ventana:** `konbriefing.com` aparece en primera posición en
+  búsquedas de incidentes de noviembre de 2026 y su título y encabezado dicen **2025**; su entrada
+  más reciente es del **11 de agosto de 2025**. No miente en el documento, **miente en el
+  posicionamiento**, y no declara fecha de actualización.
+
+### Correcciones a datos de terceros, verificadas
+
+- **Las páginas web «DORA Oversight» de EBA y ESMA citan el artículo 31(8)**, que es la lista de
+  **exclusiones**; el bueno es el **31(9)**. **Los dos PDF citan bien.** El error está solo en las
+  webs. EIOPA no tiene el apartado y por eso no comete el error.
+- **La lista de CTPP sigue en 19 proveedores y 377 días** (`Last-Modified` 18/11/2025 09:24:48 en
+  EBA y 09:38:17 en ESMA, reverificados el 30/11). Los dos ficheros tienen **md5 distinto** pese a
+  idéntico contenido: correr el detector **contra cada autoridad por separado**.
+- **La metodología SREP de riesgo operacional y de TIC del BCE tiene CERO menciones de DORA, TLPT,
+  CTPP y «register of information»**, mientras el propio SREP atribuye las deficiencias a «gaps in
+  implementing DORA». Es la contradicción más útil de la semana.
+- **La nota del SREP se corrigió a las 17:00, no a las 17:15**, y lo que se revisó tarde fue **el
+  documento**, con la nota puesta al día detrás.
+- **La consulta EBA/CP/2026/18 tiene cero menciones de ICT, DORA, cyber e «information and
+  communication»**: es riesgo operacional de CRR III, **no una consulta de resiliencia digital**.
+- **La cifra de incidentes DORA está cerrada a finales de septiembre de 2026**, no a noviembre.
+- **La serie de ciberataques de la EBA que vale es la de otoño:** bancos con once o más ataques
+  **bajan al 5 % en el segundo semestre de 2026 desde el 11 % del segundo semestre de 2025**. La de
+  junio, que subía, queda descartada.
+- **El texto español del art. 35.2 del CRA dice «Los Estados se esforzarán»**, no «Los Estados
+  miembros». Citarlo tal cual.
+
+### Pendientes concretos para la edición 016
+
+- **EL PESO DE LA PÁGINA HA CRUZADO EL UMBRAL Y YA NO SE PUEDE SEGUIR POSPONIENDO.** Va por
+  **1.047 KB con 177 incidentes**, frente a 905 KB con 125. El umbral de decisión de los **150
+  incidentes** que este LEEME fijaba **se ha superado** y la página pasa del megabyte. Hay que
+  **cargar aparte la prosa de las entradas antiguas** en lugar de incrustarla plegada en el HTML.
+  Toca `web.py`, así que no se hace un lunes: **necesita una pasada propia y la decisión de David.**
+- **Paginar entera la OIR de la CNMV del 23 al 29 de noviembre**, con `page` de 0 a 9, y mirar
+  específicamente si **Renta 4 Banco** comunicó el incidente. En el pase de verificación solo cargó
+  1 de 10 páginas y **los días 23, 24, 25, 26 y 29 no están cubiertos**. Es el agujero declarado.
+- **Reintentar el portal oficial de resultados electorales** con un captador que ejecute JavaScript,
+  y publicar el reparto definitivo cuando lo proclamen las Juntas Electorales Provinciales.
+- **Encontrar la ruta viva de la bitácora del INCIBE-CERT** y la de sus avisos industriales.
+- **Vigilar el Consejo de Telecomunicaciones del 1 de diciembre:** el «Cybersecurity package» va
+  como **punto vario**, de modo que no habrá orientación general, pero habrá nota de prensa.
+- **El hito del art. 35.2 del CRA vence el 11 de diciembre.** Comprobar si aparece algún organismo
+  notificado o si la Comisión dice algo. Y **si se citan en el DOUE las EN 40000-1-1 y 40000-1-2**,
+  que es lo que les daría presunción de conformidad.
+- **Suecia: número SFS y, sobre todo, aparición en el registro europeo de medidas nacionales.** El
+  día que notifique, **España se queda sola con Bulgaria** en CER.
+- **Francia: convocatoria de la comisión mixta paritaria** sobre el texto n° 366.
+- **Las dos obligaciones del Reglamento de IA vencen el 2 de diciembre.** Ver si la Comisión publica
+  algo, y si la Oficina de IA concreta sus «first enforcement actions».
+- **Seguir el C-1080/26 y el C-616/26.** Los dos siguen con un único documento, su aviso de recurso.
+- **Comprobar si se publica la lista de CTPP de 2026** por el `Last-Modified` de los dos PDF.
+- **Danfoss:** si aparecen CVE para los otros cinco fallos y si sale la 5.5.x. Y el plazo del KEV de
+  **CVE-2025-41450 vence el 9 de diciembre**.
+- **Arrastres de incidentes:** si la AEPD abre actuación por Renfe, ahora que hay un detenido; si se
+  recupera el sistema de emergencias marítimas (tercera semana sin novedad); si el Hospital del Mar
+  confirma el vector y notifica a la APDCAT; si el CHU de Bordeaux ve publicados sus datos; si ANSSI
+  confirma el proveedor como vía de entrada en Guadalupe; si SAP publica algo propio y fechado; el
+  informe post mortem de Binance (**cuarta edición**) y qué regulador está detrás del cambio del
+  SAFU del 28/11; el análisis de causa raíz de 1Password; la resolución de la DVI letona; y la
+  **nota de prensa de la fiscalía federal de Los Ángeles sobre la planta cárnica**, que sigue sin
+  localizarse.
+- **Mirar `adif`, `adifrenfe` y `renfe`:** cuarta edición con la hipótesis del suceso único
+  reforzada y sin fusionar.
+- **Resolver la identidad de la ficha `comtf`**, tercera edición. Ya no es laguna de búsqueda.
+
+### Decisiones que siguen necesitando a David
+
+1. **La carga aparte de la prosa de las entradas antiguas del banco.** Es la decisión urgente de
+   esta edición: 1.047 KB y 177 incidentes, con el umbral de 150 superado. Toca `web.py`.
+2. **Dos huecos de taxonomía que el validador va a seguir forzando.** La lista de **vectores** no
+   tiene casilla para «fallo en la aplicación propia del proveedor» (el literal de PLAID es «a flaw
+   in the internal processing of part of a public data-retrieval path»), y la de **sectores** no
+   tiene **deporte, medios ni ocio**: LALIGA y dos cadenas españolas de ocio y hotelería han ido a
+   «distribución y comercio» por aproximación.
+3. **El censo NANDO del CRA.** Sigue bloqueado y **no se eludirá por iniciativa propia**. Ahora hay
+   una cita mejor, la propia página de política de la Comisión, así que el bloqueo ya no impide
+   publicar el dato, pero el recuento sigue siendo inferencia.
+4. **Los cuatro `%%` del CSS de `web.py`** siguen sin tocar. Reconfirmados en la salida de esta
+   edición: son esos cuatro y ninguno más, todos en reglas de `.pop` y `.opt`.
+5. **El defecto de `BULOS` ensombrecido** sigue sin arreglar y sigue siendo el más consecuente,
+   porque hace invisible una sección entera. La lista de `contenido.py` se mantiene al día.
+6. **El `#res` vacío del filtro**, reconfirmado hoy en la página publicada. No es regresión.
+7. **Las dos escalas de color del mapa** siguen pendientes de confirmación.
+8. **La lista de destinatarios de los dos correos** sigue incompleta: dijo «y algunos más».
