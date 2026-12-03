@@ -145,6 +145,9 @@ border-radius:10px;padding:12px;font-weight:600}
 # cinco botones: Inicio, Secciones (panel con todas), Hoy (vulnerabilidades), Guardados
 # (favoritos con estrella, en este movil) y Perfil (mis tecnologias, avisos, instalar,
 # tamano de letra). En el ordenador no cambia nada. Todo se guarda solo en el navegador.
+# secciones semanales con su icono y su color (copiados de la navegacion de web.py), para
+# el panel «Secciones» de la pagina diaria, que no tiene esas pestanas
+SEM_SECCIONES = [["portada", "Portada", "#5a6570", "<path d=\"M2 4h9v10H3a1 1 0 0 1-1-1z\"/><path d=\"M11 6h3v7a1 1 0 0 1-1 1h-2\"/><path d=\"M4.4 6.6h4.2M4.4 9h4.2M4.4 11.4h2.6\"/>"], ["plazos", "Plazos", "#C62828", "<circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M8 4.6V8l2.4 1.4\"/>"], ["es", "España", "#C62828", "<path d=\"M8 2.2l5 1.9v3.8c0 3-2.1 5.2-5 6-2.9-.8-5-3-5-6V4.1z\"/><path d=\"M6.2 8.1l1.3 1.3 2.4-2.5\"/>"], ["eu", "Unión Europea", "#1565C0", "<circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M8 2c1.8 2 1.8 10 0 12M8 2c-1.8 2-1.8 10 0 12M2.3 6.2h11.4M2.3 9.8h11.4\"/>"], ["fin", "Financiero", "#00796B", "<path d=\"M2.2 6.4L8 3.2l5.8 3.2\"/><path d=\"M4 7.4v4.4M6.6 7.4v4.4M9.4 7.4v4.4M12 7.4v4.4\"/><path d=\"M2.4 13.4h11.2\"/>"], ["std", "Normas", "#6A1B9A", "<path d=\"M3.2 3.4h5.6a2 2 0 0 1 2 2v7.2H5.2a2 2 0 0 1-2-2z\"/><path d=\"M10.8 5.6h2v7\"/><path d=\"M5.4 6.6h3M5.4 9h3\"/>"], ["ai", "IA y datos", "#E65100", "<rect x=\"5.2\" y=\"5.2\" width=\"5.6\" height=\"5.6\" rx=\"1.2\"/><path d=\"M6.6 2.2v3M9.4 2.2v3M6.6 10.8v3M9.4 10.8v3M2.2 6.6h3M2.2 9.4h3M10.8 6.6h3M10.8 9.4h3\"/>"], ["thr", "Amenaza", "#AD1457", "<path d=\"M8 2.4l5.9 10.4a.8.8 0 0 1-.7 1.2H2.8a.8.8 0 0 1-.7-1.2z\"/><path d=\"M8 6.4v3.1M8 11.4h.01\"/>"], ["incidentes", "Incidentes", "#B71C1C", "<path d=\"M8 1.9l2 4.2 4.4.7-3.2 3.2.8 4.5L8 12.4 4 14.5l.8-4.5L1.6 6.8l4.4-.7z\"/>"], ["mapa", "Mapa UE", "#1565C0", "<path d=\"M6 2.6L2.2 4v9.4L6 12l4 1.4 3.8-1.4V2.6L10 4z\"/><path d=\"M6 2.6V12M10 4v9.4\"/>"], ["glosario", "Glosario", "#00695C", "<path d=\"M3.4 3h5.2a1.8 1.8 0 0 1 1.8 1.8v8.4H5.2a1.8 1.8 0 0 1-1.8-1.8z\"/><path d=\"M10.4 4.8h2.2v8.4\"/><path d=\"M5.6 6.2h2.8M5.6 8.6h2.8\"/>"], ["extra", "Correcciones", "#C62828", "<circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M6 6l4 4M10 6l-4 4\"/>"], ["archivo", "Archivo", "#5a6570", "<path d=\"M2.2 5.6h11.6v8H2.2z\"/><path d=\"M2.2 5.6L3.7 2.8h8.6l1.5 2.8\"/><path d=\"M6.4 8.6h3.2\"/>"]]
 MOVIL = r"""<style>
 #barra,#hoja,.fav,.sec-actual,.solo-movil,#brindis{display:none}
 @media(max-width:700px){
@@ -181,8 +184,11 @@ html body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .rejilla button,.rejilla a{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:12px;
  background:var(--paper,#fffdfa);border:1px solid var(--rule,#d9d3c8);font:600 14px/1.2 'Inter',Arial,sans-serif;color:var(--ink,#14161a)}
-.rejilla svg{width:20px;height:20px;flex:none;color:#0f2b46;opacity:1}
-@media(prefers-color-scheme:dark){.rejilla svg{color:#d4af6a}}
+.rejilla .ico{flex:none;width:38px;height:38px;border-radius:11px;background:var(--c);display:grid;place-items:center;color:#fff;
+ box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.rejilla .ico svg{width:20px;height:20px;opacity:1}
+@media(prefers-color-scheme:dark){.rejilla .ico[style*="#0f2b46"]{background:#d4af6a;color:#0f2b46}}
+.rejilla button,.rejilla a{padding:11px 10px!important}
 .rejilla .ya{border-color:#d4af6a;box-shadow:inset 0 0 0 1px #d4af6a}
 .fila-p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule,#d9d3c8);
  font:500 15px/1.35 'Inter',Arial,sans-serif}
@@ -288,13 +294,15 @@ document.addEventListener("DOMContentLoaded",function(){
   else if(k==="hoy"){cierra();if(enVuln)irTab("hoy");else location.href=R+"/vulnerabilidades";}
   else if(k==="secciones")secciones();else if(k==="guardados")guardados();else perfil();};
  // ── Secciones ──
- var SEM=[["portada","Portada"],["plazos","Plazos"],["es","España"],["eu","Unión Europea"],["fin","Financiero"],["std","Normas"],
-  ["ai","IA y datos"],["thr","Amenaza"],["incidentes","Incidentes"],["mapa","Mapa"],["glosario","Glosario"],["archivo","Archivo"]];
- function tilePropia(b){var s=b.querySelector("svg");return '<button type="button" data-ir="'+b.dataset.t+'"'+(b.dataset.t===activa()?' class="ya"':'')+'>'+(s?s.outerHTML:"")+esc(nombre(b))+'</button>';}
+ var SEM=__SEM__;
+ function ico(paths,col){return '<span class="ico" style="--c:'+col+'"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg></span>';}
+ function tilePropia(b){var s=b.querySelector("svg"),col=(b.getAttribute("style")||"").replace(/.*--tc:\s*([^;]+).*/,"$1")||"#0f2b46";
+  return '<button type="button" data-ir="'+b.dataset.t+'"'+(b.dataset.t===activa()?' class="ya"':'')+'>'+ico(s?s.innerHTML:"",col)+'<span>'+esc(nombre(b))+'</span></button>';}
+ var ICO_HOY=ico('<path d="M8 1.8 3 3.8v3.9c0 3 2.2 5.4 5 6.3 2.8-.9 5-3.3 5-6.3V3.8z"/><path d="M8 5.2v3.4M8 10.8v.01"/>',"#0f2b46");
  function secciones(){var h="";
-  if(!enVuln){h='<div class="rejilla">'+tabs.map(tilePropia).join("")+'</div><p class="hoja-st">Cada día</p><div class="rejilla"><a href="'+R+'/vulnerabilidades">'+I.hoy+'Vulnerabilidades de hoy</a></div>';}
+  if(!enVuln){h='<div class="rejilla">'+tabs.map(tilePropia).join("")+'</div><p class="hoja-st">Cada día</p><div class="rejilla"><a href="'+R+'/vulnerabilidades">'+ICO_HOY+'<span>Vulnerabilidades de hoy</span></a></div>';}
   else{h='<div class="rejilla">'+tabs.map(tilePropia).join("")+'</div><p class="hoja-st">Briefing semanal</p><div class="rejilla">'+
-   SEM.map(function(x){return '<a href="'+R+'/#'+x[0]+'">'+I.inicio+esc(x[1])+'</a>';}).join("")+'</div>';}
+   SEM.map(function(x){return '<a href="'+R+'/#'+x[0]+'">'+ico(x[3],x[2])+'<span>'+esc(x[1])+'</span></a>';}).join("")+'</div>';}
   abre("secciones","Secciones",h);
   [].forEach.call(hoja.querySelectorAll("[data-ir]"),function(b){b.onclick=function(){cierra();irTab(b.dataset.ir);};});}
  // ── Favoritos ──
@@ -379,6 +387,7 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 </script>"""
 
+MOVIL = MOVIL.replace("__SEM__", json.dumps([s[:4] for s in SEM_SECCIONES if s[0] != "extra"], ensure_ascii=False))
 CABEZA = CABEZA_SIN_BOTON + BOTON + MOVIL
 
 MANIFIESTO = {
