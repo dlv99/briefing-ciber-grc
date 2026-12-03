@@ -179,6 +179,16 @@ html body .ficha.compacta .puntos li:nth-child(n+2),html body .ficha.compacta .e
 html body .ficha.compacta .fuente,html body .ficha.compacta .det{display:none}
 html body .ficha .mas{margin:2px 0 0}
 html body .cabf{align-items:flex-start}
+/* asuntos semanales en puntos y plegados */
+.bul{list-style:none;margin:6px 0 0;padding:0}
+.bul li{position:relative;padding:0 0 0 18px;margin:0 0 11px;font-size:17px;line-height:1.5}
+.bul li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--ac,#0f2b46)}
+p.con-bul{margin-bottom:6px}p.con-bul::first-letter{all:unset}
+article.plegado .resto{display:none!important}
+.leer-todo{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;
+ margin:4px 0 8px;padding:11px 12px;border-radius:10px;border:1px solid var(--rule,#d9d3c8);background:var(--paper,#fffdfa);
+ font:700 13.5px/1 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif;color:var(--ac,#0f2b46)}
+@media(prefers-color-scheme:dark){.leer-todo{color:#d4af6a}}
 }
 @media print{#barra,#hoja,.fav,.mas,.btn-filtro,#brindis{display:none!important}
 .recorte{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}}
@@ -326,6 +336,47 @@ document.addEventListener("DOMContentLoaded",function(){
  [].forEach.call(document.querySelectorAll(".ficha"),function(f){var ul=f.querySelector(".puntos");if(!ul)return;f.classList.add("compacta");
   var m=document.createElement("button");m.type="button";m.className="mas solo-movil";m.textContent="Ver a qué aplica y por qué importa";
   m.onclick=function(){var c=f.classList.toggle("compacta");m.textContent=c?"Ver a qué aplica y por qué importa":"Ver menos";};ul.parentNode.insertBefore(m,ul.nextSibling);});
+ // ── asuntos semanales: párrafos en puntos y plegados (solo en el móvil) ──
+ // Corta por frases SOLO fuera de negritas, enlaces y abreviaturas, para no romper el HTML.
+ function frases(html){
+  var out=[],cur="",prof=0,re=/(<\/?[a-z][^>]*>)|([^<]+)/gi,m,ABR=/(?:\b(?:art|arts|núm|n\.º|pág|págs|aprox|apdo|Sr|Sra|Dr|Dña|vid|cf|ss|EE|UU|S\.A|p\.ej))\.$/i;
+  while((m=re.exec(html))){
+   if(m[1]){var tag=m[1];if(/^<\//.test(tag))prof=Math.max(0,prof-1);else if(!/\/>$/.test(tag)&&!/^<(br|wbr|img)\b/i.test(tag))prof++;cur+=tag;continue;}
+   var txt=m[2],ini=0,r=/([.!?](?:»|”|\))?)(\s+)/g,k;
+   while((k=r.exec(txt))){
+    var fin=k.index+k[1].length,trozo=cur+txt.slice(ini,fin);
+    var resto=txt.slice(r.lastIndex)+html.slice(re.lastIndex).replace(/<[^>]*>/g,"");
+    var sig=resto.replace(/^\s+/,"").charAt(0);
+    if(prof===0&&/[A-ZÁÉÍÓÚÑ¿¡«“0-9]/.test(sig)&&!ABR.test(txt.slice(Math.max(0,ini),fin))&&!/\b[A-Z]\.$/.test(txt.slice(0,fin))){
+     out.push(trozo.trim());cur="";ini=r.lastIndex;}
+   }
+   cur+=txt.slice(ini);
+  }
+  if(cur.trim())out.push(cur.trim());
+  return out;}
+ function enPuntos(p){var fs=frases(p.innerHTML);if(fs.length<2||p.textContent.length<200)return null;
+  var ul=document.createElement("ul");ul.className="bul";
+  fs.forEach(function(f){var li=document.createElement("li");li.innerHTML=f;ul.appendChild(li);});
+  p.innerHTML="";p.appendChild(ul);p.classList.add("con-bul");return ul;}
+ if(window.matchMedia("(max-width:700px)").matches){
+  [].forEach.call(document.querySelectorAll('article[id^="a-"]'),function(a){
+   var lad=a.querySelector("h4.ladillo");if(lad)a.style.setProperty("--ac",getComputedStyle(lad).color);
+   var ps=a.querySelectorAll(':scope > p:not(.ante):not(.izq), :scope > aside.why > p, :scope > p.warn');
+   var primera=null;[].forEach.call(ps,function(p){var ul=enPuntos(p);if(ul&&!primera&&p.parentNode===a)primera=ul;});
+   // plegado: titular + primeros tres puntos; el resto tras «Leer todo»
+   var tit=a.querySelector(".tit-w"),primerP=primera?primera.parentNode:a.querySelector(':scope > p:not(.ante)');
+   if(!tit||!primerP)return;
+   var ocultos=0,pasado=false;
+   [].forEach.call(a.children,function(ch){if(ch===primerP){pasado=true;return;}if(pasado){ch.classList.add("resto");ocultos++;}});
+   if(primera)[].forEach.call(primera.children,function(li,i){if(i>=3){li.classList.add("resto");ocultos++;}});
+   if(!ocultos)return;
+   var n=a.querySelectorAll(".resto li, li.resto").length+[].filter.call(a.querySelectorAll(".resto"),function(e){return e.tagName!=="LI";}).length;
+   var bt=document.createElement("button");bt.type="button";bt.className="leer-todo solo-movil";
+   var txtC="Leer todo el asunto",txtA="Plegar";bt.textContent=txtC;
+   bt.onclick=function(){var p=a.classList.toggle("plegado");bt.textContent=p?txtC:txtA;if(p)a.scrollIntoView({block:"start"}),window.scrollBy(0,-80);};
+   a.classList.add("plegado");a.appendChild(bt);
+  });
+ }
  // ── al abrir: enlaces directos ──
  var hs=decodeURIComponent(location.hash.slice(1));
  if(/^(a-|i-|f-)/.test(hs))salta(hs);else if(hs==="filtros")abreFiltros();

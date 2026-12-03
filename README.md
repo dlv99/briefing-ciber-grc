@@ -118,6 +118,13 @@ cambia nada):
 - **Perfil:** mis tecnologías (abre los filtros de la diaria; `#filtros` también), avisos,
   instalar, tamaño del texto (`briefing-letra`, zoom sobre `main`) y vaciar guardados.
 - Portada semanal recortada con «Seguir leyendo»; en la diaria, filtros plegados y fichas cortas.
+- **Asuntos semanales en puntos:** cada párrafo largo (`article > p`, `aside.why p`, `p.warn`) se
+  parte por frases en una lista con viñeta del color de la sección, y el asunto se pliega en el
+  titular y los tres primeros puntos con «Leer todo el asunto». El corte solo se hace fuera de
+  negritas, enlaces y abreviaturas, y la prueba compara el texto de cada asunto con el del
+  ordenador: tiene que ser idéntico.
+- **Panel de secciones con iconos en color**, los mismos de la navegación de escritorio
+  (`SEM_SECCIONES` en `pwa.py` para la diaria, que no tiene esas pestañas).
 
 Ojo: `#barra` es un `<nav>` y las páginas tienen reglas para `nav`; por eso lleva `top:auto` y
 `margin:0`, y la tira de pestañas se oculta con `nav[role="tablist"]`.
