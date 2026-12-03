@@ -183,12 +183,13 @@ html body .cabf{align-items:flex-start}
 .bul{list-style:none;margin:6px 0 0;padding:0}
 .bul li{position:relative;padding:0 0 0 18px;margin:0 0 11px;font-size:17px;line-height:1.5}
 .bul li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--ac,#0f2b46)}
-p.con-bul{margin-bottom:6px}p.con-bul::first-letter{all:unset}
-p.con-bul:not(.abierto) li.oc{display:none}
+@media(prefers-color-scheme:dark){.bul li::before{background:var(--ac,#d4af6a)}}
+.con-bul{margin-bottom:6px}.con-bul::first-letter{all:unset}
+.con-bul:not(.abierto) li.oc{display:none}
 .bul li.td .pt{display:block;font:700 16.5px/1.3 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif;color:var(--ink,#14161a);margin-bottom:3px;letter-spacing:-.005em}
 .bul li.td .pd{display:block;color:var(--ink2,#3f464f)}
 .bul-t{display:block;margin:0 0 8px;font:700 17px/1.35 var(--ser,Georgia,serif)}
-p.con-bul+.mas{margin-top:0}
+.con-bul+.mas{margin-top:0}
 article.plegado .resto{display:none!important}
 .leer-todo{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;
  margin:4px 0 8px;padding:11px 12px;border-radius:10px;border:1px solid var(--rule,#d9d3c8);background:var(--paper,#fffdfa);
@@ -398,15 +399,22 @@ document.addEventListener("DOMContentLoaded",function(){
  }
  // ── el resto de párrafos largos de la página (mapa, plazos, portada, recuadros) ──
  if(window.matchMedia("(max-width:700px)").matches){
-  [].forEach.call(document.querySelectorAll("main p"),function(p){
-   if(p.classList.contains("con-bul")||p.closest('article[id^="a-"],.ficha,.inc,.gl,.arch,.fbar'))return;
-   if(/\b(ante|titular|izq|nota|cif|meta|pie|firma)\b/.test(p.className)||p.textContent.length<240)return;
+  var NO=["ante","titular","izq","nota","cif","meta","pie","firma"];
+  function procesaP(p){
+   if(p.querySelector(".bul")||p.closest('article[id^="a-"],.ficha,.inc,.gl,.arch,.fbar'))return;
+   if(NO.some(function(c){return p.classList.contains(c);})||p.textContent.length<240)return;
+   var sig=p.nextSibling;if(sig&&sig.classList&&sig.classList.contains("mas"))sig.remove();
+   p.classList.remove("abierto");
    var ul=enPuntos(p);if(!ul||ul.children.length<=4)return;
    var n=0;[].forEach.call(ul.children,function(li,i){if(i>=3){li.classList.add("oc");n++;}});
    var m=document.createElement("button");m.type="button";m.className="mas solo-movil";var tx="Ver "+n+" puntos más";m.textContent=tx;
    m.onclick=function(){var a=p.classList.toggle("abierto");m.textContent=a?"Ver menos":tx;};
    p.parentNode.insertBefore(m,p.nextSibling);
-  });
+  }
+  [].forEach.call(document.querySelectorAll("main p"),procesaP);
+  // textos que repinta el mapa al cambiar de norma o de país: se vuelven a poner en puntos
+  if(window.MutationObserver)[].forEach.call(document.querySelectorAll("#notaN,#explN"),function(el){
+   new MutationObserver(function(){if(!el.querySelector(".bul"))procesaP(el);}).observe(el,{childList:true});});
   // en el móvil no hay ratón
   var w=document.createTreeWalker(document.querySelector("main")||document.body,NodeFilter.SHOW_TEXT),nd;
   while((nd=w.nextNode())){if(/Pasa el ratón por/.test(nd.nodeValue))nd.nodeValue=nd.nodeValue.replace(/Pasa el ratón por un país/g,"Toca un país").replace(/Pasa el ratón por cada país/g,"Toca cada país");}
