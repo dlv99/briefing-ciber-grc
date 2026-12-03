@@ -86,6 +86,20 @@ aplicación». El botón sale siempre salvo con la aplicación ya instalada o si
 cierra: instala con un toque si el navegador lo ofrece, si no muestra los pasos según el
 dispositivo, y desde GitHub Pages lleva a Cloudflare, que es donde se puede instalar.
 
+### Instalación con un toque y avisos en el móvil
+
+- `functions/sw.js.js` sirve el service worker en `/sw.js`, y `functions/icono-192.png.js` e
+  `icono-512.png.js` los iconos en PNG. Son Pages Functions: se despliegan desde `functions/`
+  aunque el build solo copie `*.html` y `*.json`. Con el service worker, Chrome en Android
+  ofrece instalar con un toque.
+- Ya instalada, el botón pasa a «Activar avisos»: pide permiso y suscribe el móvil.
+- Los avisos los manda la Edge Function `briefing-push` de Supabase (proyecto `cissp-study`,
+  esquema propio `briefing_push`, no expuesto en la API). Un `pg_cron` la llama cada 10 minutos:
+  lee `vulnerabilidades.json` y `ediciones.json` publicados y, si hay edición nueva diaria o
+  semanal, avisa una sola vez a cada suscripción. Las claves VAPID las genera la propia función
+  y no salen de la base de datos. No hay que tocar las tareas programadas: basta con publicar.
+- La CSP de `_headers` permite `connect-src` a esa función.
+
 ## Configuración en Cloudflare Pages
 
 | Ajuste | Valor |

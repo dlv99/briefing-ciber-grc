@@ -48,10 +48,12 @@ CABEZA = ('<link rel="manifest" href="/manifest.json">'
           f'<link rel="apple-touch-icon" href="{IC["180"]}">')
 CABEZA_SIN_BOTON = CABEZA
 
-# Boton flotante «Descárgate la aplicación». Sale SIEMPRE salvo con la aplicacion
-# ya instalada o si el lector lo ha cerrado. Al pulsarlo: fuera de pages.dev lleva
-# alli (GitHub Pages no puede instalarla); si el navegador ofrece instalar
-# (beforeinstallprompt) instala con un toque; si no, guia segun el dispositivo.
+# Boton flotante. Sin la aplicacion instalada: «Descárgate la aplicación» (fuera de
+# pages.dev lleva alli; instala con un toque si el navegador lo ofrece, esperando hasta
+# 3 s; si no, guia segun el dispositivo). Con ella instalada: «Activar avisos», que
+# pide permiso y suscribe el movil a la Edge Function briefing-push de Supabase
+# (proyecto cissp-study, esquema briefing_push). El service worker lo sirve
+# functions/sw.js.js.
 BOTON = r"""<style>
 #appdl{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);
 z-index:9999;display:none;align-items:center;gap:4px;background:#0f2b46;color:#fffdfa;border:1px solid #d4af6a;border-radius:999px;
@@ -71,37 +73,68 @@ border-radius:10px;padding:12px;font-weight:600}
 @media print{#appdl,#appguia{display:none!important}}
 </style><script>
 (function(){
- var K="briefing-app-oculto",ev=null,BUENA="briefing-ciber-grc.pages.dev";
+ var K="briefing-app-oculto",KA="briefing-avisos-oculto",ev=null,BUENA="briefing-ciber-grc.pages.dev";
+ var F="https://ccqnfoomplhivvxvmhnf.supabase.co/functions/v1/briefing-push";
  function inst(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}
- function oculto(){try{return localStorage.getItem(K)==="1";}catch(e){return false;}}
+ function get(k){try{return localStorage.getItem(k)==="1";}catch(e){return false;}}
+ function put(k){try{localStorage.setItem(k,"1");}catch(e){}}
  var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- var safari=ios&&!/crios|fxios|edgios|opios/i.test(ua),android=/android/i.test(ua);
- function quita(){var b=document.getElementById("appdl");if(b)b.className="";}
+ var safari=ios&&!/crios|fxios|edgios|opios/i.test(ua),android=/android/i.test(ua),aqui=location.hostname===BUENA;
+ var puedeAvisar="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+ if(aqui&&"serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});
  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;});
- window.addEventListener("appinstalled",function(){ev=null;quita();});
+ var ICO={dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>',
+  av:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'};
  function guia(){
-  if(ios&&safari)return '<b>Instala el Briefing en tu iPhone</b><ol><li>Pulsa el botón <b>Compartir</b> de Safari, el cuadrado con la flecha hacia arriba.</li><li>Elige <b>Añadir a pantalla de inicio</b> y confirma con <b>Añadir</b>.</li></ol>';
+  if(ios&&safari)return '<b>Instala el Briefing en tu iPhone</b><ol><li>Pulsa el botón <b>Compartir</b> de Safari, el cuadrado con la flecha hacia arriba.</li><li>Elige <b>Añadir a pantalla de inicio</b> y confirma con <b>Añadir</b>.</li></ol>Después ábrela desde el icono y pulsa <b>Activar avisos</b>.';
   if(ios)return '<b>Instala el Briefing en tu iPhone</b><p>En iPhone solo se puede instalar desde <b>Safari</b>. Abre esta página en Safari, pulsa <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</p>';
-  if(android)return '<b>Instala el Briefing en tu móvil</b><ol><li>Abre el menú del navegador, los tres puntos de arriba a la derecha.</li><li>Pulsa <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
-  return '<b>Instala el Briefing en tu ordenador</b><p>En Chrome o Edge, pulsa el icono de instalar que aparece a la derecha de la barra de direcciones, o abre el menú y elige <b>Instalar Briefing GRC</b>.</p>';
+  if(android)return '<b>Instala el Briefing en tu móvil</b><p>Tu navegador no ha ofrecido la instalación directa. Abre el menú, los tres puntos de arriba a la derecha, y pulsa <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>. Si usas Samsung Internet o Firefox, prueba desde <b>Chrome</b>, que instala con un toque.</p>';
+  return '<b>Instala el Briefing en tu ordenador</b><p>En Chrome o Edge, pulsa el icono de instalar a la derecha de la barra de direcciones, o abre el menú y elige <b>Instalar Briefing GRC</b>.</p>';
  }
  document.addEventListener("DOMContentLoaded",function(){
-  if(inst()||oculto())return;
-  var d=document.createElement("div");d.id="appdl";
-  d.innerHTML='<button type="button" id="appdl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>Descárgate la aplicación</button><button type="button" class="x" id="appdl-no" aria-label="No mostrar más">×</button>';
-  document.body.appendChild(d);
-  var g=document.createElement("div");g.id="appguia";g.setAttribute("role","dialog");g.setAttribute("aria-label","Instalar la aplicación");
-  document.body.appendChild(g);
-  document.getElementById("appdl-si").onclick=function(){
-   if(location.hostname!==BUENA){
-    location.href="https://"+BUENA+location.pathname.replace(/^\/briefing-ciber-grc/,"").replace(/\.html$/,"");return;}
-   if(ev){ev.prompt();ev.userChoice.then(function(r){if(r.outcome==="accepted")quita();ev=null;});return;}
-   g.innerHTML='<div>'+guia()+'<button type="button" id="appguia-ok">Entendido</button></div>';g.className="si";
-   document.getElementById("appguia-ok").onclick=function(){g.className="";};
-  };
-  document.getElementById("appdl-no").onclick=function(){try{localStorage.setItem(K,"1");}catch(e){}quita();};
+  var d=document.createElement("div");d.id="appdl";document.body.appendChild(d);
+  var g=document.createElement("div");g.id="appguia";g.setAttribute("role","dialog");document.body.appendChild(g);
   g.onclick=function(e){if(e.target===g)g.className="";};
-  d.className="si";
+  function aviso(html){g.innerHTML='<div>'+html+'<br><br><button type="button" id="appguia-ok">Entendido</button></div>';g.className="si";
+   document.getElementById("appguia-ok").onclick=function(){g.className="";};}
+  function pinta(tipo,texto,accion,clave){
+   d.innerHTML='<button type="button" id="appdl-si">'+ICO[tipo]+'<span>'+texto+'</span></button><button type="button" class="x" id="appdl-no" aria-label="No mostrar más">×</button>';
+   d.className="si";document.getElementById("appdl-si").onclick=accion;
+   document.getElementById("appdl-no").onclick=function(){put(clave);d.className="";};
+  }
+  function texto(t){var s=d.querySelector("span");if(s)s.textContent=t;}
+  function b64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");var r=atob(s+"===".slice((s.length+3)%4)),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+  function activa(){
+   texto("Activando…");
+   Notification.requestPermission().then(function(p){
+    if(p!=="granted"){texto("Activar avisos");aviso('<b>Avisos bloqueados</b><p>Has denegado el permiso. Para recibirlos, permite las notificaciones de esta aplicación en los ajustes del móvil y vuelve a pulsar el botón.</p>');throw 0;}
+    return Promise.all([navigator.serviceWorker.ready,fetch(F+"/clave").then(function(r){return r.json();})]);
+   }).then(function(x){
+    return x[0].pushManager.getSubscription().then(function(s){return s||x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(x[1].clave)});});
+   }).then(function(sub){
+    return fetch(F+"/suscribir",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(sub.toJSON())}).then(function(r){if(!r.ok)throw new Error("suscribir "+r.status);});
+   }).then(function(){d.className="";aviso('<b>Avisos activados</b><p>Te llegará una notificación en cuanto salga cada edición: la diaria de vulnerabilidades y la semanal del briefing.</p>');})
+   .catch(function(e){if(e===0)return;texto("Activar avisos");aviso('<b>No se han podido activar</b><p>Vuelve a intentarlo en un momento. Si sigue fallando, cierra la aplicación y ábrela otra vez.</p>');});
+  }
+  function botonAvisos(){
+   if(!aqui||!puedeAvisar||get(KA)||Notification.permission==="denied")return;
+   if(ios&&!inst())return; // en iPhone los avisos solo funcionan con la aplicación instalada
+   navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(s){
+    if(!s)pinta("av","Activar avisos",activa,KA);
+   });
+  }
+  function instala(){
+   if(!aqui){location.href="https://"+BUENA+location.pathname.replace(/^\/briefing-ciber-grc/,"").replace(/\.html$/,"");return;}
+   if(ev){ev.prompt();ev.userChoice.then(function(r){ev=null;if(r.outcome==="accepted"){d.className="";setTimeout(botonAvisos,800);}});return;}
+   // el navegador puede tardar unos segundos en ofrecer la instalación: esperamos un poco
+   texto("Preparando…");var t=0,iv=setInterval(function(){
+    if(ev){clearInterval(iv);texto("Descárgate la aplicación");instala();}
+    else if(++t>=12){clearInterval(iv);texto("Descárgate la aplicación");aviso(guia());}
+   },250);
+  }
+  window.addEventListener("appinstalled",function(){ev=null;d.className="";setTimeout(botonAvisos,800);});
+  if(inst()||get(K))botonAvisos();
+  else pinta("dl","Descárgate la aplicación",instala,K);
  });
 })();
 </script>"""
