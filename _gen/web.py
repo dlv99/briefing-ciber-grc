@@ -1113,7 +1113,7 @@ def render(eds, permalink=False):
       'function pinta(n){normaAct=n;const N=GEO.norm[n],D=GEO.dat[n];'
       'document.getElementById("tipoB").textContent=N.tipo;'
       'document.getElementById("tipoB").style.background=N.tipo==="directiva"?"#6A1B9A":"#1565C0";'
-      'document.getElementById("explN").textContent=N.expl;'
+      'document.getElementById("explN").innerHTML=N.expl;'
       'document.getElementById("notaN").innerHTML="<b>Lo que hay detrás.</b> "+N.nota;'
       'const cont={};'
       'for(const c in D){const e=D[c][0];cont[e]=(cont[e]||0)+1;'

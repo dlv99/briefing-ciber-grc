@@ -123,6 +123,10 @@ cambia nada):
   titular y los tres primeros puntos con «Leer todo el asunto». El corte solo se hace fuera de
   negritas, enlaces y abreviaturas, y la prueba compara el texto de cada asunto con el del
   ordenador: tiene que ser idéntico.
+- **Título y detalle:** en el móvil, todo párrafo largo de la página (también mapa, plazos y
+  portada) se parte en puntos; si un punto empieza por una frase en negrita, esa frase sale como
+  título y el resto como detalle. Por eso la tarea semanal escribe cada frase con su título corto
+  en negrita delante. Si hay más de cuatro puntos, se ven tres y «Ver N puntos más».
 - **Panel de secciones con iconos en color**, los mismos de la navegación de escritorio
   (`SEM_SECCIONES` en `pwa.py` para la diaria, que no tiene esas pestañas).
 
