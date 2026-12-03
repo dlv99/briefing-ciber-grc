@@ -100,15 +100,27 @@ dispositivo, y desde GitHub Pages lleva a Cloudflare, que es donde se puede inst
   y no salen de la base de datos. No hay que tocar las tareas programadas: basta con publicar.
 - La CSP de `_headers` permite `connect-src` a esa función.
 
-### Formato móvil
+### Modo aplicación en el móvil
 
-Por debajo de 700 px, `pwa.MOVIL` cambia la presentación al estilo de las apps de periódicos:
-cabecera fina con el sello y el título en una línea, barra inferior fija (Semanal,
-Vulnerabilidades, Plazos), texto alineado a la izquierda, portada semanal recortada con
-«Seguir leyendo» y, en la diaria, filtros plegados tras «Filtrar por tecnología» y fichas cortas
-(cómo resolverlo, puntuación y CVE) con «Ver a qué aplica y por qué importa». En el ordenador
-no cambia nada. Ojo: `#barra` es un `<nav>` y las páginas tienen reglas para `nav`; por eso
-lleva `top:auto` y `margin:0`.
+Por debajo de 700 px, `pwa.MOVIL` convierte la web en una app de periódico (en el ordenador no
+cambia nada):
+
+- **Cabecera fina y fija** con el sello, el título y la sección en la que estás. La tira de
+  pestañas de arriba se oculta: sigue en la página y es la que cambia de sección por debajo.
+- **Barra inferior con cinco botones:** Inicio (portada semanal), Secciones (panel con todas
+  las secciones de la página y enlaces a la otra), Hoy (vulnerabilidades), Guardados y Perfil.
+- **Guardados:** estrella en cada asunto (`article[id^=a-]`), incidente (`.inc[id]`) y ficha
+  diaria (`.ficha`, a la que se le da `id="f-<producto>"`). Se guardan en `localStorage`
+  (`briefing-favoritos`) con el enlace permanente de su edición (`/ed-AAAA-MM-DD#id` o
+  `/vul-AAAA-MM-DD#id`, por eso la diaria lleva `<meta name="edicion-iso">`), así que siguen
+  funcionando cuando sale la edición siguiente. Abrir `#a-…`, `#i-…` o `#f-…` lleva a la
+  sección y resalta el elemento.
+- **Perfil:** mis tecnologías (abre los filtros de la diaria; `#filtros` también), avisos,
+  instalar, tamaño del texto (`briefing-letra`, zoom sobre `main`) y vaciar guardados.
+- Portada semanal recortada con «Seguir leyendo»; en la diaria, filtros plegados y fichas cortas.
+
+Ojo: `#barra` es un `<nav>` y las páginas tienen reglas para `nav`; por eso lleva `top:auto` y
+`margin:0`, y la tira de pestañas se oculta con `nav[role="tablist"]`.
 
 ## Configuración en Cloudflare Pages
 

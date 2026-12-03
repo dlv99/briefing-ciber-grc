@@ -89,36 +89,76 @@ border-radius:10px;padding:12px;font-weight:600}
    },250);
   }
   window.addEventListener("appinstalled",function(){ev=null;d.className="";setTimeout(botonAvisos,800);});
+  window.briefingApp={activa:activa,instala:instala};
   if(inst()||get(K))botonAvisos();
   else pinta("dl","Descárgate la aplicación",instala,K);
  });
 })();
 </script><style>
-#barra,.solo-movil{display:none}
+#barra,#hoja,.fav,.sec-actual,.solo-movil,#brindis{display:none}
 @media(max-width:700px){
-html body .masthead{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:11px;
- text-align:left;padding:10px 16px 9px}
-html body .masthead .marca-logo{width:38px;height:38px;margin:0;grid-row:span 2}
-html body .masthead h1{font-size:21px;line-height:1.05}
-html body .mast-sub{border:0!important;margin:3px 0 0;padding:0;justify-content:flex-start;gap:4px 6px;
- font-size:9.5px;letter-spacing:.09em}
-html body nav a.ext{display:none}
+html body nav[role="tablist"]{display:none!important}
+html body .masthead{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:auto 1fr;align-items:center;
+ column-gap:11px;text-align:left;padding:9px 16px 8px}
+html body .masthead .marca-logo{width:36px;height:36px;margin:0;grid-row:span 2}
+html body .masthead h1{font-size:20px;line-height:1.05}
+html body .mast-sub{display:none!important}
+.sec-actual{display:block;margin-top:3px;font:700 10.5px/1.2 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif;
+ letter-spacing:.12em;text-transform:uppercase;color:#cfe0f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body p,html body li{text-align:left!important}
-html body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+html body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 #barra{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;margin:0;z-index:9998;background:#0f2b46;
- border-top:1px solid rgba(212,175,106,.55);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-#barra a,#barra button{all:unset;flex:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
- padding:4px 0;color:#cfe0f0;font:600 11px/1 'Inter',ui-sans-serif,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
- -webkit-tap-highlight-color:transparent}
-#barra svg{width:22px;height:22px}
+ border-top:1px solid rgba(212,175,106,.55);padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
+#barra button{all:unset;flex:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;
+ color:#b9cde2;font:600 10.5px/1 'Inter',ui-sans-serif,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#barra svg{width:23px;height:23px}
 #barra .on{color:#d4af6a}
-#appdl{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+#barra .cnt{position:absolute;margin:-4px 0 0 18px;background:#d4af6a;color:#0f2b46;border-radius:999px;font-size:9.5px;padding:2px 5px}
+#appdl{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 .solo-movil{display:inline-flex}
+/* panel inferior */
+#hoja{display:block;position:fixed;inset:0;z-index:10001;background:rgba(5,12,22,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+#hoja.si{opacity:1;pointer-events:auto}
+.hoja-c{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--bg,#f7f4ef);color:var(--ink,#14161a);
+ border-radius:18px 18px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s ease}
+#hoja.si .hoja-c{transform:none}
+.hoja-a{width:42px;height:5px;border-radius:9px;background:#c9c2b6;margin:2px auto 10px}
+.hoja-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hoja-t b{font:700 19px/1.2 var(--ser,Georgia,serif)}
+.hoja-x{all:unset;cursor:pointer;padding:6px;color:var(--ink3,#767d87)}.hoja-x svg{width:22px;height:22px}
+.hoja-st{margin:18px 0 8px;font:700 10.5px/1 'Inter',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3,#767d87)}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rejilla button,.rejilla a{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:12px;
+ background:var(--paper,#fffdfa);border:1px solid var(--rule,#d9d3c8);font:600 14px/1.2 'Inter',Arial,sans-serif;color:var(--ink,#14161a)}
+.rejilla svg{width:20px;height:20px;flex:none;color:#0f2b46;opacity:1}
+@media(prefers-color-scheme:dark){.rejilla svg{color:#d4af6a}}
+.rejilla .ya{border-color:#d4af6a;box-shadow:inset 0 0 0 1px #d4af6a}
+.fila-p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule,#d9d3c8);
+ font:500 15px/1.35 'Inter',Arial,sans-serif}
+.fila-p small{display:block;color:var(--ink3,#767d87);font-size:12.5px;margin-top:2px}
+.bt{all:unset;cursor:pointer;flex:none;padding:9px 14px;border-radius:999px;background:#0f2b46;color:#fffdfa;font:600 13px/1 'Inter',Arial,sans-serif}
+.bt.sec{background:transparent;color:#0f2b46;border:1px solid #0f2b46}
+@media(prefers-color-scheme:dark){.bt.sec{color:#d4af6a;border-color:#d4af6a}}
+.letra{display:flex;gap:6px}.letra .bt{padding:9px 13px}
+.fav-l{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule,#d9d3c8)}
+.fav-l a{flex:1;color:var(--ink,#14161a);text-decoration:none;font:500 15px/1.35 var(--ser,Georgia,serif)}
+.fav-l small{display:block;font:600 10.5px/1.3 'Inter',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3,#767d87);margin-bottom:3px}
+.fav-l button{all:unset;cursor:pointer;color:var(--ink3,#767d87);padding:2px 4px}.fav-l svg{width:18px;height:18px}
+.vacio-p{color:var(--ink3,#767d87);font:400 15px/1.5 'Inter',Arial,sans-serif;padding:10px 0}
+/* estrellas */
+.fav{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;
+ color:#9aa4ae;vertical-align:middle;-webkit-tap-highlight-color:transparent}
+.fav svg{width:21px;height:21px}.fav.si{color:#d4af6a}.fav.si svg{fill:#d4af6a}
+.tit-w{display:flex!important;align-items:flex-start;gap:4px}
+.resalta{outline:3px solid #d4af6a;outline-offset:4px;border-radius:6px;transition:outline-color 1.5s}
+#brindis{display:block;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+ z-index:10002;background:#0f2b46;color:#fffdfa;border:1px solid #d4af6a;border-radius:999px;padding:10px 16px;opacity:0;
+ font:600 13.5px/1 'Inter',Arial,sans-serif;transition:all .2s;pointer-events:none;white-space:nowrap}
+#brindis.si{opacity:1;transform:translateX(-50%)}
 /* portada semanal */
 html body h2.tit{font-size:23px!important;line-height:1.22!important;letter-spacing:-.01em}
 html body .clave{padding:20px 18px!important;margin-top:22px!important}
-.recorte{overflow:hidden;max-height:var(--h);-webkit-mask-image:linear-gradient(#000 62%,transparent);
- mask-image:linear-gradient(#000 62%,transparent)}
+.recorte{overflow:hidden;max-height:var(--h);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 .recorte.abierto{max-height:none;-webkit-mask-image:none;mask-image:none}
 .mas{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:8px 0 4px;
  font:700 13.5px/1 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif;color:#1565C0}
@@ -135,52 +175,156 @@ html body .filtros .fbar{gap:8px}
 html body .ficha.compacta .puntos li:nth-child(n+2),html body .ficha.compacta .etqs,
 html body .ficha.compacta .fuente,html body .ficha.compacta .det{display:none}
 html body .ficha .mas{margin:2px 0 0}
+html body .cabf{align-items:flex-start}
 }
-@media print{#barra,.mas,.btn-filtro{display:none!important}.recorte{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}}
+@media print{#barra,#hoja,.fav,.mas,.btn-filtro,#brindis{display:none!important}
+.recorte{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}}
 </style><script>
 document.addEventListener("DOMContentLoaded",function(){
- var BUENA="https://briefing-ciber-grc.pages.dev",aqui=location.hostname==="briefing-ciber-grc.pages.dev";
- var enVuln=/vul(nerabilidades|-\d{4}-\d{2}-\d{2})/.test(location.pathname);
- function ic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
- // barra inferior
- var b=document.createElement("nav");b.id="barra";b.setAttribute("aria-label","Secciones");
- b.innerHTML='<a href="'+(aqui?"":BUENA)+'/"'+(enVuln?'':' class="on"')+'>'+ic('<path d="M4 5h11v14H5a1 1 0 0 1-1-1z"/><path d="M15 8h4v10a1 1 0 0 1-1 1h-3"/><path d="M7 9h5M7 12.5h5M7 16h3"/>')+'Semanal</a>'
-  +'<a href="'+(aqui?"":BUENA)+'/vulnerabilidades"'+(enVuln?' class="on"':'')+'>'+ic('<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="M12 8v5M12 16.5v.01"/>')+'Vulnerabilidades</a>'
-  +'<button type="button" id="barra-plazos">'+ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>')+'Plazos</button>';
- document.body.appendChild(b);
- document.getElementById("barra-plazos").onclick=function(){
-  var t=document.querySelector('nav [data-t="plazos"]');
-  if(t){t.click();window.scrollTo({top:0,behavior:"smooth"});}else location.href=(aqui?"":BUENA)+"/#plazos";
- };
- // «Seguir leyendo»
- function recorta(el,h,txt){
-  if(!el||el.scrollHeight<=h+40)return;
-  el.classList.add("recorte");el.style.setProperty("--h",h+"px");
-  var m=document.createElement("button");m.type="button";m.className="mas solo-movil";m.textContent=txt||"Seguir leyendo";
-  m.onclick=function(){var a=el.classList.toggle("abierto");m.textContent=a?"Leer menos":(txt||"Seguir leyendo");};
-  el.parentNode.insertBefore(m,el.nextSibling);
- }
- if(window.matchMedia("(max-width:700px)").matches){
-  recorta(document.querySelector("p.entradilla"),190);
-  recorta(document.querySelector(".clave"),260);
- }
- // diaria: filtros plegados
+ var B="https://briefing-ciber-grc.pages.dev",aqui=location.hostname==="briefing-ciber-grc.pages.dev",R=aqui?"":B;
+ var enVuln=/\/vul(nerabilidades|-\d{4}-\d{2}-\d{2})/.test(location.pathname);
+ var KF="briefing-favoritos",KZ="briefing-letra",KT="briefing-vuln-stack-v1";
+ function lee(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+ function ic(p,extra){return '<svg viewBox="0 0 24 24" fill="'+(extra||"none")+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+ var I={
+  inicio:ic('<path d="M4 5h11v14H5a1 1 0 0 1-1-1z"/><path d="M15 8h4v10a1 1 0 0 1-1 1h-3"/><path d="M7 9h5M7 12.5h5M7 16h3"/>'),
+  secciones:ic('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
+  hoy:ic('<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="M12 8v5M12 16.5v.01"/>'),
+  guardados:ic('<path d="M6 4h12v16l-6-4-6 4z"/>'),
+  perfil:ic('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/>'),
+  estrella:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  x:ic('<path d="M6 6l12 12M18 6 6 18"/>')};
+ // ── pestañas de la página (siguen funcionando, aunque en el móvil no se ven) ──
+ var tabs=[].slice.call(document.querySelectorAll('nav[role="tablist"] button[data-t]'));
+ function nombre(b){var s=b.querySelector("span");return (s?s.textContent:b.textContent).trim();}
+ function activa(){var b=document.querySelector('nav[role="tablist"] button[aria-selected="true"]');return b?b.dataset.t:"";}
+ function irTab(t){var b=document.querySelector('nav[role="tablist"] button[data-t="'+t+'"]');if(!b)return false;b.click();window.scrollTo(0,0);return true;}
+ var iso=enVuln?((document.querySelector('meta[name="edicion-iso"]')||{}).content||""):(typeof IED!=="undefined"?IED:"");
+ var perma=iso?(enVuln?"/vul-"+iso:"/ed-"+iso):location.pathname;
+ // ── cabecera: en qué sección estás ──
+ var ms=document.querySelector(".mast-sub"),meta="";
+ if(ms){if(!enVuln){var bb=ms.querySelector("b");meta=bb?bb.textContent.trim():"";}
+  else{[].forEach.call(ms.querySelectorAll("span"),function(x){if(!meta&&/\d{4}/.test(x.textContent))meta=x.textContent.replace(/ de \d{4}.*$/,"").trim();});}}
+ var mh=document.querySelector(".masthead"),sa=document.createElement("div");sa.className="sec-actual";if(mh)mh.appendChild(sa);
+ function pintaSec(){var t=activa(),b=t&&document.querySelector('nav[role="tablist"] button[data-t="'+t+'"]');
+  sa.textContent=(enVuln?"Vulnerabilidades · ":"")+(b?nombre(b):"")+(meta?" · "+meta:"");marca();}
+ tabs.forEach(function(b){b.addEventListener("click",function(){setTimeout(pintaSec,0);});});
+ // ── aviso breve ──
+ var br=document.createElement("div");br.id="brindis";br.setAttribute("role","status");document.body.appendChild(br);var tb;
+ function brindis(t){br.textContent=t;br.className="si";clearTimeout(tb);tb=setTimeout(function(){br.className="";},1800);}
+ // ── panel inferior ──
+ var hoja=document.createElement("div");hoja.id="hoja";
+ hoja.innerHTML='<div class="hoja-c" role="dialog" aria-modal="true"><div class="hoja-a"></div><div class="hoja-t"><b></b><button type="button" class="hoja-x" aria-label="Cerrar">'+I.x+'</button></div><div class="hoja-b"></div></div>';
+ document.body.appendChild(hoja);var abierta="";
+ function abre(cual,titulo,html){abierta=cual;hoja.querySelector(".hoja-t b").textContent=titulo;hoja.querySelector(".hoja-b").innerHTML=html;hoja.className="si";marca();}
+ function cierra(){abierta="";hoja.className="";marca();}
+ hoja.onclick=function(e){if(e.target===hoja||e.target.closest(".hoja-x"))cierra();};
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")cierra();});
+ // ── barra inferior ──
+ var bar=document.createElement("nav");bar.id="barra";bar.setAttribute("aria-label","Navegación");
+ var BOT=[["inicio","Inicio"],["secciones","Secciones"],["hoy","Hoy"],["guardados","Guardados"],["perfil","Perfil"]];
+ bar.innerHTML=BOT.map(function(x){return '<button type="button" data-b="'+x[0]+'">'+I[x[0]]+'<span>'+x[1]+'</span></button>';}).join("");
+ document.body.appendChild(bar);
+ function marca(){var on=abierta||(enVuln?(activa()==="hoy"?"hoy":"secciones"):(activa()==="portada"||!activa()?"inicio":"secciones"));
+  [].forEach.call(bar.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.b===on);});
+  var n=lee(KF,[]).length,g=bar.querySelector('[data-b="guardados"]'),c=g.querySelector(".cnt");
+  if(n&&!c){c=document.createElement("span");c.className="cnt";g.appendChild(c);} if(c){if(n)c.textContent=n;else c.remove();}}
+ bar.onclick=function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.b;
+  if(abierta===k){cierra();return;}
+  if(k==="inicio"){cierra();if(!enVuln)irTab("portada");else location.href=R+"/";}
+  else if(k==="hoy"){cierra();if(enVuln)irTab("hoy");else location.href=R+"/vulnerabilidades";}
+  else if(k==="secciones")secciones();else if(k==="guardados")guardados();else perfil();};
+ // ── Secciones ──
+ var SEM=[["portada","Portada"],["plazos","Plazos"],["es","España"],["eu","Unión Europea"],["fin","Financiero"],["std","Normas"],
+  ["ai","IA y datos"],["thr","Amenaza"],["incidentes","Incidentes"],["mapa","Mapa"],["glosario","Glosario"],["archivo","Archivo"]];
+ function tilePropia(b){var s=b.querySelector("svg");return '<button type="button" data-ir="'+b.dataset.t+'"'+(b.dataset.t===activa()?' class="ya"':'')+'>'+(s?s.outerHTML:"")+esc(nombre(b))+'</button>';}
+ function secciones(){var h="";
+  if(!enVuln){h='<div class="rejilla">'+tabs.map(tilePropia).join("")+'</div><p class="hoja-st">Cada día</p><div class="rejilla"><a href="'+R+'/vulnerabilidades">'+I.hoy+'Vulnerabilidades de hoy</a></div>';}
+  else{h='<div class="rejilla">'+tabs.map(tilePropia).join("")+'</div><p class="hoja-st">Briefing semanal</p><div class="rejilla">'+
+   SEM.map(function(x){return '<a href="'+R+'/#'+x[0]+'">'+I.inicio+esc(x[1])+'</a>';}).join("")+'</div>';}
+  abre("secciones","Secciones",h);
+  [].forEach.call(hoja.querySelectorAll("[data-ir]"),function(b){b.onclick=function(){cierra();irTab(b.dataset.ir);};});}
+ // ── Favoritos ──
+ function slug(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);}
+ function esFav(id){return lee(KF,[]).some(function(f){return f.id===id&&f.u.indexOf(perma)===0;});}
+ function estrella(cont,antes,id,titulo,tipo){
+  var b=document.createElement("button");b.type="button";b.className="fav";
+  function pinta(){var s=esFav(id);b.classList.toggle("si",s);b.setAttribute("aria-label",s?"Quitar de guardados":"Guardar");b.innerHTML=ic(I.estrella);}
+  b.onclick=function(e){e.stopPropagation();var fs=lee(KF,[]),u=perma+"#"+id,k=-1;
+   fs.forEach(function(f,i){if(f.u===u)k=i;});
+   if(k>-1){fs.splice(k,1);brindis("Quitado de guardados");}
+   else{fs.unshift({id:id,u:u,t:titulo.slice(0,170),k:tipo,f:meta});brindis("Guardado");}
+   pon(KF,fs);pinta();marca();};
+  pinta();cont.insertBefore(b,antes||null);}
+ function seccionDe(el){var s=el.closest('section[id^="t-"]'),b=s&&document.querySelector('nav[role="tablist"] button[data-t="'+s.id.slice(2)+'"]');return b?nombre(b):"";}
+ [].forEach.call(document.querySelectorAll('article[id^="a-"]'),function(a){var h=a.querySelector("h3.titular");if(!h)return;
+  estrella(h.parentNode,h.nextSibling,a.id,h.textContent.trim(),seccionDe(a)||"Semanal");});
+ [].forEach.call(document.querySelectorAll('.inc[id]'),function(n){var h=n.querySelector("h4");if(!h)return;
+  var w=document.createElement("div");w.className="tit-w";h.parentNode.insertBefore(w,h);w.appendChild(h);
+  estrella(w,null,n.id,h.textContent.trim(),"Incidente");});
+ [].forEach.call(document.querySelectorAll(".ficha"),function(f){var p=f.querySelector(".prod"),c=f.querySelector(".cabf");if(!p||!c)return;
+  if(!f.id)f.id="f-"+slug(p.textContent);var pu=f.querySelector(".punt");
+  estrella(c,null,f.id,p.textContent.trim()+(pu?" · "+pu.textContent.trim():""),"Vulnerabilidad");});
+ function guardados(){var fs=lee(KF,[]);
+  var h=fs.length?fs.map(function(f,i){return '<div class="fav-l"><a href="'+R+esc(f.u)+'" data-u="'+esc(f.u)+'"><small>'+esc(f.k)+(f.f?' · '+esc(f.f):'')+'</small>'+esc(f.t)+'</a><button type="button" data-q="'+i+'" aria-label="Quitar">'+I.x+'</button></div>';}).join("")
+   :'<p class="vacio-p">Aún no has guardado nada. Toca la <b>estrella</b> de cualquier asunto, incidente o vulnerabilidad y lo tendrás aquí, en este móvil.</p>';
+  abre("guardados","Guardados",h);
+  [].forEach.call(hoja.querySelectorAll("[data-q]"),function(b){b.onclick=function(){var x=lee(KF,[]);x.splice(+b.dataset.q,1);pon(KF,x);
+   [].forEach.call(document.querySelectorAll(".fav"),function(s){s.classList.remove("si");});refrescaEstrellas();guardados();};});
+  [].forEach.call(hoja.querySelectorAll("[data-u]"),function(a){a.onclick=function(e){var u=a.dataset.u,p=u.split("#");
+   if(p[0]===perma||(p[0]===location.pathname)){e.preventDefault();cierra();salta(p[1]);}};});}
+ function refrescaEstrellas(){[].forEach.call(document.querySelectorAll(".fav"),function(b){b.onclick&&0;});
+  var fs=lee(KF,[]);[].forEach.call(document.querySelectorAll(".fav"),function(b){var el=b.closest('[id]');var id=el&&(el.closest('article[id^="a-"],.inc[id],.ficha')||el).id;
+   b.classList.toggle("si",fs.some(function(f){return f.id===id&&f.u.indexOf(perma)===0;}));});marca();}
+ // ── saltar a un elemento (enlaces de Guardados y #a-, #i-, #f-) ──
+ function salta(id){var el=document.getElementById(id);if(!el)return false;
+  var s=el.closest('section[id^="t-"]');if(s&&s.hidden)irTab(s.id.slice(2));
+  setTimeout(function(){el.scrollIntoView({block:"start"});window.scrollBy(0,-80);el.classList.add("resalta");
+   setTimeout(function(){el.classList.remove("resalta");},2200);},80);return true;}
+ // ── Perfil ──
+ function perfil(){var tec=lee(KT,[]).length,z=lee(KZ,1),fs=lee(KF,[]).length;
+  var inst=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  var perm=("Notification" in window)?Notification.permission:"no";
+  var h='<div class="fila-p"><div>Mis tecnologías<small>'+(tec?tec+" marcadas: la página diaria te enseña solo lo tuyo":"Aún no has marcado ninguna")+'</small></div><button type="button" class="bt" id="p-tec">Elegir</button></div>'
+   +'<div class="fila-p"><div>Avisos en el móvil<small id="p-av-t">'+(perm==="granted"?"Comprobando…":perm==="denied"?"Bloqueados en los ajustes del móvil":"Desactivados")+'</small></div><button type="button" class="bt" id="p-av">Activar</button></div>'
+   +'<div class="fila-p"><div>Aplicación<small>'+(inst?"Instalada en este móvil":"Aún no instalada")+'</small></div>'+(inst?'':'<button type="button" class="bt" id="p-in">Instalar</button>')+'</div>'
+   +'<div class="fila-p"><div>Tamaño del texto<small>'+Math.round(z*100)+' %</small></div><div class="letra"><button type="button" class="bt sec" data-z="-1" aria-label="Más pequeño">A−</button><button type="button" class="bt sec" data-z="1" aria-label="Más grande">A+</button></div></div>'
+   +'<div class="fila-p"><div>Guardados<small>'+fs+' en este móvil</small></div>'+(fs?'<button type="button" class="bt sec" id="p-vac">Vaciar</button>':'')+'</div>'
+   +'<p class="hoja-st">Sobre el Briefing</p><p class="vacio-p">Briefing Ciber-GRC · España y UE. La edición semanal sale los lunes y las vulnerabilidades críticas, cada día a las 07:23. Lo que guardas y marcas se queda solo en este móvil.</p>';
+  abre("perfil","Perfil",h);
+  document.getElementById("p-tec").onclick=function(){cierra();if(enVuln)abreFiltros();else location.href=R+"/vulnerabilidades#filtros";};
+  var av=document.getElementById("p-av"),avt=document.getElementById("p-av-t");
+  if(perm==="denied"||perm==="no"||!aqui)av.remove();
+  else if(perm==="granted"&&"serviceWorker" in navigator)navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(s){
+   if(s){avt.textContent="Activados: te avisamos de cada edición";av.remove();}else avt.textContent="Desactivados";});
+  av&&(av.onclick=function(){cierra();if(window.briefingApp)window.briefingApp.activa();});
+  var pin=document.getElementById("p-in");if(pin)pin.onclick=function(){cierra();if(window.briefingApp)window.briefingApp.instala();};
+  [].forEach.call(hoja.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var v=Math.min(1.3,Math.max(.85,Math.round((lee(KZ,1)+b.dataset.z*.05)*100)/100));pon(KZ,v);letra();perfil();};});
+  var pv=document.getElementById("p-vac");if(pv)pv.onclick=function(){pon(KF,[]);refrescaEstrellas();perfil();};}
+ function letra(){var m=document.querySelector("main"),z=lee(KZ,1);if(m)m.style.zoom=(z===1?"":z);}
+ letra();
+ // ── «Seguir leyendo» en la portada semanal ──
+ function recorta(el,h){if(!el||el.scrollHeight<=h+40)return;el.classList.add("recorte");el.style.setProperty("--h",h+"px");
+  var m=document.createElement("button");m.type="button";m.className="mas solo-movil";m.textContent="Seguir leyendo";
+  m.onclick=function(){var a=el.classList.toggle("abierto");m.textContent=a?"Leer menos":"Seguir leyendo";};el.parentNode.insertBefore(m,el.nextSibling);}
+ if(window.matchMedia("(max-width:700px)").matches){recorta(document.querySelector("p.entradilla"),190);recorta(document.querySelector(".clave"),260);}
+ // ── diaria: filtros plegados y fichas cortas ──
  var fl=document.querySelector(".filtros"),fb=fl&&fl.querySelector(".fbar");
- if(fb){
-  var bf=document.createElement("button");bf.type="button";bf.className="btn-filtro solo-movil";
+ function abreFiltros(){if(!fl)return;irTab("hoy");fl.classList.add("abiertos");setTimeout(function(){fl.scrollIntoView({block:"start"});window.scrollBy(0,-70);},60);}
+ if(fb){var bf=document.createElement("button");bf.type="button";bf.className="btn-filtro solo-movil";
   function cuenta(){var n=fl.querySelectorAll('.chip[aria-pressed="true"]').length;
    bf.innerHTML=ic('<path d="M4 6h16M7 12h10M10 18h4"/>').replace('<svg','<svg width="16" height="16"')+'Filtrar por tecnología'+(n?' <b>'+n+'</b>':'');}
-  cuenta();bf.onclick=function(){fl.classList.toggle("abiertos");};
-  fb.insertBefore(bf,fb.firstChild);fl.addEventListener("click",function(){setTimeout(cuenta,0);});
- }
- // diaria: fichas cortas
- [].forEach.call(document.querySelectorAll(".ficha"),function(f){
-  var ul=f.querySelector(".puntos");if(!ul)return;
-  f.classList.add("compacta");
+  cuenta();bf.onclick=function(){fl.classList.toggle("abiertos");};fb.insertBefore(bf,fb.firstChild);
+  fl.addEventListener("click",function(){setTimeout(cuenta,0);});}
+ [].forEach.call(document.querySelectorAll(".ficha"),function(f){var ul=f.querySelector(".puntos");if(!ul)return;f.classList.add("compacta");
   var m=document.createElement("button");m.type="button";m.className="mas solo-movil";m.textContent="Ver a qué aplica y por qué importa";
-  m.onclick=function(){var c=f.classList.toggle("compacta");m.textContent=c?"Ver a qué aplica y por qué importa":"Ver menos";};
-  ul.parentNode.insertBefore(m,ul.nextSibling);
- });
+  m.onclick=function(){var c=f.classList.toggle("compacta");m.textContent=c?"Ver a qué aplica y por qué importa":"Ver menos";};ul.parentNode.insertBefore(m,ul.nextSibling);});
+ // ── al abrir: enlaces directos ──
+ var hs=decodeURIComponent(location.hash.slice(1));
+ if(/^(a-|i-|f-)/.test(hs))salta(hs);else if(hs==="filtros")abreFiltros();
+ pintaSec();
 });
 </script><title>Briefing Ciber-GRC · España y UE · Ed. 015</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Inter:wght@500;600;700&display=swap" rel="stylesheet"><style>
 :root{--bg:#f7f4ef;--paper:#fffdfa;--ink:#14161a;--ink2:#3f464f;--ink3:#767d87;

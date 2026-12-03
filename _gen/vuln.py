@@ -248,6 +248,7 @@ def construye(d, manifiesto):
              + pwa.CABEZA +
              f'<title>Vulnerabilidades críticas · {d["fecha"]} · Briefing Ciber-GRC</title>'
              '<meta name="robots" content="noindex,nofollow">'
+             f'<meta name="edicion-iso" content="{d["iso"]}">'
              '<link rel="preconnect" href="https://fonts.googleapis.com">'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
              '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;'
