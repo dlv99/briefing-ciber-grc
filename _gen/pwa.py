@@ -151,10 +151,13 @@ MANIFIESTO = {
     "display": "standalone",
     "background_color": "#0f2b46",
     "theme_color": "#0f2b46",
+    # iconos por URL, NO incrustados: en Android el servidor de Google que construye la
+    # aplicacion (WebAPK) descarga los iconos, y con data: la instalacion falla a medias.
+    # Los sirven las Pages Functions que escribe escribe_iconos().
     "icons": [
-        {"src": IC["192"], "sizes": "192x192", "type": "image/png", "purpose": "any"},
-        {"src": IC["512"], "sizes": "512x512", "type": "image/png", "purpose": "any"},
-        {"src": IC["m512"], "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        {"src": "/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
     ],
     "shortcuts": [
         {"name": "Vulnerabilidades de hoy", "short_name": "Vulnerabilidades", "url": "/vulnerabilidades"},
@@ -163,10 +166,25 @@ MANIFIESTO = {
 }
 
 
+def escribe_iconos():
+    """Una Pages Function por icono en functions/: el build no copia ficheros .png."""
+    d = RAIZ / "functions"; d.mkdir(exist_ok=True)
+    for nombre, k in (("icono-192.png", "192"), ("icono-512.png", "512"), ("icono-maskable-512.png", "m512")):
+        b64 = IC[k].split(",", 1)[1]
+        (d / f"{nombre}.js").write_text(
+            "// Icono PNG de la aplicacion. Lo escribe _gen/pwa.py: no editar a mano.\n"
+            f'const B64 = "{b64}";\n'
+            "export function onRequest() {\n"
+            "  const bin = Uint8Array.from(atob(B64), c => c.charCodeAt(0));\n"
+            '  return new Response(bin, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });\n'
+            "}\n", encoding="utf-8")
+
+
 def escribe_manifiesto():
     (RAIZ / "manifest.json").write_text(json.dumps(MANIFIESTO, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":
     escribe_manifiesto()
-    print("manifest.json escrito")
+    escribe_iconos()
+    print("manifest.json e iconos de functions/ escritos")
