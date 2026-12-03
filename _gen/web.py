@@ -584,7 +584,7 @@ def render(eds, permalink=False):
     for i, (tid, lab, col) in enumerate(TABS):
         A(f'<button role="tab" aria-selected="{"true" if i==0 else "false"}" data-t="{tid}" '
           f'style="--tc:{col}">{icono(tid if tid in IC else "portada")}<span>{lab}</span></button>')
-    A(f'<a class="ext" href="/vulnerabilidades" title="Se actualiza cada dia">'
+    A(f'<a class="ext" href="https://briefing-ciber-grc.pages.dev/vulnerabilidades" title="Se actualiza cada dia">'
       f'{icono("thr")}<span>Vulnerabilidades</span></a>')
     A('</div></nav>'
       '<div class="busca"><input type="search" id="q" placeholder="Buscar en esta edición, por ejemplo DORA, plazo, ransomware" '
