@@ -5,8 +5,8 @@ en España y la Unión Europea. Se publica cada lunes por la mañana.
 
 - **Web**: Cloudflare Pages, desplegada automáticamente desde la rama `main` de este
   repositorio (migrada desde Netlify el 21-09-2026 con una copia exacta de lo publicado).
-- **Última edición**: 004, 14 de septiembre de 2026
-- **Ediciones publicadas**: 4
+- **Última edición**: 015, 30 de noviembre de 2026
+- **Ediciones publicadas**: 15
 
 ## Cómo funciona
 
@@ -22,14 +22,47 @@ archivo, porque cada ejecución arranca sin memoria de las anteriores.
 ## Estructura
 
 ```
-index.html          última edición, con pestañas por tema y archivo
-ed-YYYY-MM-DD.html  permalink de cada edición
-ediciones.json      manifiesto del histórico
-404.html            página de error personalizada
-robots.txt          bloquea la indexación
-_headers            cabeceras de seguridad (CSP, Permissions-Policy, HSTS…)
-_gen/               generador: NO se publica
+index.html             última edición semanal, con pestañas por tema y archivo
+ed-YYYY-MM-DD.html     permalink de cada edición semanal
+ediciones.json         manifiesto del histórico semanal
+vulnerabilidades.html  boletín DIARIO de vulnerabilidades críticas
+vul-YYYY-MM-DD.html    permalink de cada edición diaria
+vulnerabilidades.json  manifiesto del histórico diario
+404.html               página de error personalizada
+robots.txt             bloquea la indexación
+_headers               cabeceras de seguridad (CSP, Permissions-Policy, HSTS…)
+_gen/                  generadores: NO se publican
 ```
+
+## Las dos cadencias
+
+| | Semanal | Diario |
+|---|---|---|
+| Qué | Normativa, plazos, incidentes | Vulnerabilidades críticas y explotadas |
+| Cuándo | Lunes por la mañana | Todos los días a las 07:23 |
+| Entrada | `/` | `/vulnerabilidades` |
+| Generador | `_gen/web.py` | `_gen/vuln.py` |
+| Manifiesto | `ediciones.json` | `vulnerabilidades.json` |
+
+La navegación de la edición semanal lleva un enlace «Vulnerabilidades» a la derecha, y la
+página diaria lleva otro de vuelta al semanal, así que se puede saltar de una a otra.
+
+### Cómo se genera la diaria
+
+La tarea diaria escribe un fichero de datos con lo del día y ejecuta el generador:
+
+```
+python3 _gen/vuln.py _gen/vuln-datos/AAAA-MM-DD.json
+```
+
+Eso escribe `vulnerabilidades.html` (la edición del día, que es la que enlaza el correo),
+`vul-AAAA-MM-DD.html` (su permalink) y añade la entrada al manifiesto. El formato del
+fichero de datos es el de `_gen/vuln-datos/2026-12-03.json`: cabecera, cuatro cifras del
+panel, los grupos de filtro, las fichas con `res` / `apl` / `imp` (cómo resolverlo, a qué
+aplica, importancia), los plazos, las discrepancias y las fuentes no alcanzadas.
+
+La página no carga ninguna imagen ni ningún recurso externo salvo las tipografías de
+Google Fonts, que ya permite la CSP de `_headers`.
 
 El sitio lleva `noindex`: es accesible para quien tenga el enlace, pero no aparece en buscadores.
 

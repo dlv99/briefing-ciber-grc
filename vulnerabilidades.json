@@ -1,0 +1,12 @@
+[
+ {
+  "iso": "2026-12-03",
+  "fecha": "jueves 3 de diciembre de 2026",
+  "titular": "Nueve criticas en modo nucleo en WatchGuard Endpoint Security, una de 10,0 en Synology MailPlus y lote de siete en Django. Ninguna entrada nueva de explotacion activa: el catalogo de CISA lleva tres dias laborables sin publicar.",
+  "explotadas": 0,
+  "criticas": 38,
+  "umbral": 55,
+  "plazos": 3,
+  "incluidas": 22
+ }
+]
