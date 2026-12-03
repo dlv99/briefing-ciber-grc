@@ -138,6 +138,12 @@ nav button:hover{{color:var(--ink)}}
 nav button:hover svg{{opacity:1}}
 nav button[aria-selected=true]{{color:var(--tc);border-bottom-color:var(--tc)}}
 nav button[aria-selected=true] svg{{opacity:1}}
+nav a.ext{{flex:none;display:flex;align-items:center;gap:7px;margin-left:auto;
+border-bottom:3px solid transparent;padding:12px 13px;text-decoration:none;
+font:600 13.5px/1 var(--san);color:var(--ink3);white-space:nowrap}}
+nav a.ext svg{{width:16px;height:16px;flex:none;opacity:.75}}
+nav a.ext:hover{{color:var(--ink)}}
+nav a.ext:hover svg{{opacity:1}}
 
 main{{max-width:1080px;margin:0 auto;padding:0 24px 110px}}
 section[hidden]{{display:none}}
@@ -578,6 +584,8 @@ def render(eds, permalink=False):
     for i, (tid, lab, col) in enumerate(TABS):
         A(f'<button role="tab" aria-selected="{"true" if i==0 else "false"}" data-t="{tid}" '
           f'style="--tc:{col}">{icono(tid if tid in IC else "portada")}<span>{lab}</span></button>')
+    A(f'<a class="ext" href="/vulnerabilidades" title="Se actualiza cada dia">'
+      f'{icono("thr")}<span>Vulnerabilidades</span></a>')
     A('</div></nav>'
       '<div class="busca"><input type="search" id="q" placeholder="Buscar en esta edición, por ejemplo DORA, plazo, ransomware" '
       'aria-label="Buscar"><span class="res" id="res"></span></div><main>')
