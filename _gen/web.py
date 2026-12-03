@@ -2,6 +2,7 @@
 """Sitio en formato diario: medida corta, cuerpo grande, texto justificado
 con particion de palabras, ladillos interrogativos e iconos de navegacion."""
 import re, json, os, html
+import pwa  # aplicacion instalable en el movil
 from contenido import (SEC, SEC_DARK, HOT, HOTBG, ITEMS, PLAZOS, BULOS,
                        SILENCIO, TITULAR, ENTRADA, CLAVE_1, CLAVE_2, counts,
                        NUM, FECHA_ISO, FECHA_TXT, PERIODO, TITS)
@@ -569,6 +570,7 @@ def render(eds, permalink=False):
     A(f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
       f'<meta name="robots" content="noindex,nofollow">'
       f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+      f'{pwa.CABEZA}'
       f'<title>Briefing Ciber-GRC · España y UE · Ed. {NUM:03d}</title>'
       f'<link rel="preconnect" href="https://fonts.googleapis.com">'
       f'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

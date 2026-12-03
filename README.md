@@ -66,6 +66,17 @@ Google Fonts, que ya permite la CSP de `_headers`.
 
 El sitio lleva `noindex`: es accesible para quien tenga el enlace, pero no aparece en buscadores.
 
+## Aplicación instalable en el móvil
+
+El sitio se instala como aplicación (PWA) desde `https://briefing-ciber-grc.pages.dev`:
+en Android, menú de Chrome y «Instalar aplicación»; en iPhone, Safari, «Compartir» y
+«Añadir a pantalla de inicio». Abre en pantalla completa con su icono, arranca en el
+briefing semanal y tiene accesos directos a las vulnerabilidades de hoy.
+
+`manifest.json` (raíz) lo escribe `python3 _gen/pwa.py`, y `web.py` y `vuln.py` meten en la
+cabecera de cada página lo que hace falta. Como el build solo copia `*.html` y `*.json`,
+los iconos van incrustados en base64 (`_gen/pwa-iconos.json`), no como ficheros PNG.
+
 ## Configuración en Cloudflare Pages
 
 | Ajuste | Valor |

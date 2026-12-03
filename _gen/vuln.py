@@ -16,6 +16,8 @@ No toca nada del semanal. El build de Cloudflare Pages copia *.html y *.json de
 la raiz, asi que estos tres ficheros se publican solos y _gen/ se queda fuera.
 """
 import json, sys, html, pathlib, datetime
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import pwa  # aplicacion instalable en el movil
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
@@ -243,6 +245,7 @@ def construye(d, manifiesto):
     A = []
     A.append('<!doctype html><html lang="es"><head><meta charset="utf-8">'
              '<meta name="viewport" content="width=device-width,initial-scale=1">'
+             + pwa.CABEZA +
              f'<title>Vulnerabilidades críticas · {d["fecha"]} · Briefing Ciber-GRC</title>'
              '<meta name="robots" content="noindex,nofollow">'
              '<link rel="preconnect" href="https://fonts.googleapis.com">'
