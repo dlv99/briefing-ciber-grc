@@ -138,7 +138,101 @@ border-radius:10px;padding:12px;font-weight:600}
  });
 })();
 </script>"""
-CABEZA = CABEZA_SIN_BOTON + BOTON
+# ── Formato movil, al estilo de las apps de periodicos (pedido por David el 3/12/2026) ──
+# Solo actua por debajo de 700 px: el ordenador se queda igual. Cabecera fina, barra
+# inferior con las tres secciones, texto alineado a la izquierda, portada recortada con
+# «Seguir leyendo» y, en la diaria, filtros plegados y fichas cortas con «Ver más».
+MOVIL = r"""<style>
+#barra,.solo-movil{display:none}
+@media(max-width:700px){
+html body .masthead{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:11px;
+ text-align:left;padding:10px 16px 9px}
+html body .masthead .marca-logo{width:38px;height:38px;margin:0;grid-row:span 2}
+html body .masthead h1{font-size:21px;line-height:1.05}
+html body .mast-sub{border:0!important;margin:3px 0 0;padding:0;justify-content:flex-start;gap:4px 6px;
+ font-size:9.5px;letter-spacing:.09em}
+html body nav a.ext{display:none}
+html body p,html body li{text-align:left!important}
+html body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#barra{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;margin:0;z-index:9998;background:#0f2b46;
+ border-top:1px solid rgba(212,175,106,.55);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#barra a,#barra button{all:unset;flex:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
+ padding:4px 0;color:#cfe0f0;font:600 11px/1 'Inter',ui-sans-serif,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+ -webkit-tap-highlight-color:transparent}
+#barra svg{width:22px;height:22px}
+#barra .on{color:#d4af6a}
+#appdl{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+.solo-movil{display:inline-flex}
+/* portada semanal */
+html body h2.tit{font-size:23px!important;line-height:1.22!important;letter-spacing:-.01em}
+html body .clave{padding:20px 18px!important;margin-top:22px!important}
+.recorte{overflow:hidden;max-height:var(--h);-webkit-mask-image:linear-gradient(#000 62%,transparent);
+ mask-image:linear-gradient(#000 62%,transparent)}
+.recorte.abierto{max-height:none;-webkit-mask-image:none;mask-image:none}
+.mas{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:8px 0 4px;
+ font:700 13.5px/1 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif;color:#1565C0}
+@media(prefers-color-scheme:dark){.mas{color:#8fb4d9}}
+/* diaria */
+html body p.titular{font-size:19px!important;line-height:1.38!important}
+html body .filtros:not(.abiertos) .desp{display:none}
+html body .filtros{position:static!important;box-shadow:none!important}
+html body .filtros:not(.abiertos) .accs,html body .filtros .fbar>.et{display:none!important}
+html body .filtros .fbar{gap:8px}
+.btn-filtro{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;
+ background:#0f2b46;color:#fffdfa;font:600 13.5px/1 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif}
+.btn-filtro b{background:#d4af6a;color:#0f2b46;border-radius:999px;padding:2px 7px;font-size:11.5px}
+html body .ficha.compacta .puntos li:nth-child(n+2),html body .ficha.compacta .etqs,
+html body .ficha.compacta .fuente,html body .ficha.compacta .det{display:none}
+html body .ficha .mas{margin:2px 0 0}
+}
+@media print{#barra,.mas,.btn-filtro{display:none!important}.recorte{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}}
+</style><script>
+document.addEventListener("DOMContentLoaded",function(){
+ var BUENA="https://briefing-ciber-grc.pages.dev",aqui=location.hostname==="briefing-ciber-grc.pages.dev";
+ var enVuln=/vul(nerabilidades|-\d{4}-\d{2}-\d{2})/.test(location.pathname);
+ function ic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+ // barra inferior
+ var b=document.createElement("nav");b.id="barra";b.setAttribute("aria-label","Secciones");
+ b.innerHTML='<a href="'+(aqui?"":BUENA)+'/"'+(enVuln?'':' class="on"')+'>'+ic('<path d="M4 5h11v14H5a1 1 0 0 1-1-1z"/><path d="M15 8h4v10a1 1 0 0 1-1 1h-3"/><path d="M7 9h5M7 12.5h5M7 16h3"/>')+'Semanal</a>'
+  +'<a href="'+(aqui?"":BUENA)+'/vulnerabilidades"'+(enVuln?' class="on"':'')+'>'+ic('<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="M12 8v5M12 16.5v.01"/>')+'Vulnerabilidades</a>'
+  +'<button type="button" id="barra-plazos">'+ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>')+'Plazos</button>';
+ document.body.appendChild(b);
+ document.getElementById("barra-plazos").onclick=function(){
+  var t=document.querySelector('nav [data-t="plazos"]');
+  if(t){t.click();window.scrollTo({top:0,behavior:"smooth"});}else location.href=(aqui?"":BUENA)+"/#plazos";
+ };
+ // «Seguir leyendo»
+ function recorta(el,h,txt){
+  if(!el||el.scrollHeight<=h+40)return;
+  el.classList.add("recorte");el.style.setProperty("--h",h+"px");
+  var m=document.createElement("button");m.type="button";m.className="mas solo-movil";m.textContent=txt||"Seguir leyendo";
+  m.onclick=function(){var a=el.classList.toggle("abierto");m.textContent=a?"Leer menos":(txt||"Seguir leyendo");};
+  el.parentNode.insertBefore(m,el.nextSibling);
+ }
+ if(window.matchMedia("(max-width:700px)").matches){
+  recorta(document.querySelector("p.entradilla"),190);
+  recorta(document.querySelector(".clave"),260);
+ }
+ // diaria: filtros plegados
+ var fl=document.querySelector(".filtros"),fb=fl&&fl.querySelector(".fbar");
+ if(fb){
+  var bf=document.createElement("button");bf.type="button";bf.className="btn-filtro solo-movil";
+  function cuenta(){var n=fl.querySelectorAll('.chip[aria-pressed="true"]').length;
+   bf.innerHTML=ic('<path d="M4 6h16M7 12h10M10 18h4"/>').replace('<svg','<svg width="16" height="16"')+'Filtrar por tecnología'+(n?' <b>'+n+'</b>':'');}
+  cuenta();bf.onclick=function(){fl.classList.toggle("abiertos");};
+  fb.insertBefore(bf,fb.firstChild);fl.addEventListener("click",function(){setTimeout(cuenta,0);});
+ }
+ // diaria: fichas cortas
+ [].forEach.call(document.querySelectorAll(".ficha"),function(f){
+  var ul=f.querySelector(".puntos");if(!ul)return;
+  f.classList.add("compacta");
+  var m=document.createElement("button");m.type="button";m.className="mas solo-movil";m.textContent="Ver a qué aplica y por qué importa";
+  m.onclick=function(){var c=f.classList.toggle("compacta");m.textContent=c?"Ver a qué aplica y por qué importa":"Ver menos";};
+  ul.parentNode.insertBefore(m,ul.nextSibling);
+ });
+});
+</script>"""
+CABEZA = CABEZA_SIN_BOTON + BOTON + MOVIL
 
 MANIFIESTO = {
     "id": "/",

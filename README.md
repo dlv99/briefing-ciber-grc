@@ -100,6 +100,16 @@ dispositivo, y desde GitHub Pages lleva a Cloudflare, que es donde se puede inst
   y no salen de la base de datos. No hay que tocar las tareas programadas: basta con publicar.
 - La CSP de `_headers` permite `connect-src` a esa función.
 
+### Formato móvil
+
+Por debajo de 700 px, `pwa.MOVIL` cambia la presentación al estilo de las apps de periódicos:
+cabecera fina con el sello y el título en una línea, barra inferior fija (Semanal,
+Vulnerabilidades, Plazos), texto alineado a la izquierda, portada semanal recortada con
+«Seguir leyendo» y, en la diaria, filtros plegados tras «Filtrar por tecnología» y fichas cortas
+(cómo resolverlo, puntuación y CVE) con «Ver a qué aplica y por qué importa». En el ordenador
+no cambia nada. Ojo: `#barra` es un `<nav>` y las páginas tienen reglas para `nav`; por eso
+lleva `top:auto` y `margin:0`.
+
 ## Configuración en Cloudflare Pages
 
 | Ajuste | Valor |
