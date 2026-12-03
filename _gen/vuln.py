@@ -333,10 +333,12 @@ def construye(d, manifiesto):
 
     datos = {"grupos": d["grupos"], "items": sorted(d["items"], key=lambda x: (ORDEN[x["p"]], -float(x["punt"].replace(",", "."))))}
     fichas = "".join(ficha(x) for x in datos["items"])
+    # "</" escapado: un texto con "</script>" no puede cerrar el bloque antes de tiempo
+    js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
     A.append('<script>')
-    A.append('var GRUPOS=' + json.dumps(d["grupos"], ensure_ascii=False) + ';')
-    A.append('var FICHAS=' + json.dumps(fichas, ensure_ascii=False) + ';')
-    A.append('var ETIQ=' + json.dumps(ETIQ, ensure_ascii=False) + ';')
+    A.append('var GRUPOS=' + js(d["grupos"]) + ';')
+    A.append('var FICHAS=' + js(fichas) + ';')
+    A.append('var ETIQ=' + js(ETIQ) + ';')
     A.append(r"""
 var CLAVE="briefing-vuln-stack-v1",sel=new Set(),soloHoy=false;
 try{var g=localStorage.getItem(CLAVE);if(g)sel=new Set(JSON.parse(g));}catch(e){}
