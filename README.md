@@ -75,7 +75,9 @@ briefing semanal y tiene accesos directos a las vulnerabilidades de hoy.
 
 `manifest.json` (raíz) lo escribe `python3 _gen/pwa.py`, y `web.py` y `vuln.py` meten en la
 cabecera de cada página lo que hace falta. Como el build solo copia `*.html` y `*.json`,
-los iconos van incrustados en base64 (`_gen/pwa-iconos.json`), no como ficheros PNG.
+los iconos van incrustados en base64 (`_gen/pwa-iconos.json`), no como ficheros PNG. El logo
+(escudo blanco con tres líneas, la primera en rojo, sobre azul marino y la franja de colores) es
+propio, dibujado con PIL.
 
 ## Configuración en Cloudflare Pages
 
