@@ -12,64 +12,96 @@ import json, pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 IC = json.load(open(pathlib.Path(__file__).with_name("pwa-iconos.json"), encoding="utf-8"))
 
+# ── Marca (elegida por David el 3/12/2026): sello dorado con candado sobre azul marino ──
+AZUL, ORO = "#0f2b46", "#d4af6a"
+SELLO = '<polygon points="81.00,50.00 76.77,53.52 79.94,58.02 74.94,60.33 76.85,65.50 71.42,66.44 71.92,71.92 66.44,71.42 65.50,76.85 60.33,74.94 58.02,79.94 53.52,76.77 50.00,81.00 46.48,76.77 41.98,79.94 39.67,74.94 34.50,76.85 33.56,71.42 28.08,71.92 28.58,66.44 23.15,65.50 25.06,60.33 20.06,58.02 23.23,53.52 19.00,50.00 23.23,46.48 20.06,41.98 25.06,39.67 23.15,34.50 28.58,33.56 28.08,28.08 33.56,28.58 34.50,23.15 39.67,25.06 41.98,20.06 46.48,23.23 50.00,19.00 53.52,23.23 58.02,20.06 60.33,25.06 65.50,23.15 66.44,28.58 71.92,28.08 71.42,33.56 76.85,34.50 74.94,39.67 79.94,41.98 76.77,46.48" fill="#d4af6a"/><circle cx="50" cy="50" r="23" fill="#0f2b46"/><circle cx="50" cy="50" r="20" fill="none" stroke="#d4af6a" stroke-width=".8"/><path d="M43 42.5a7 7 0 0 1 14 0v5.5h-3v-5.5a4 4 0 0 0-8 0v5.5h-3z" fill="#fffdfa"/><rect x="39" y="47" width="22" height="15" rx="2" fill="#fffdfa"/><circle cx="50" cy="53" r="2" fill="#0f2b46"/><rect x="49.1" y="54" width="1.8" height="5" fill="#0f2b46"/>'
+# logo en linea para la cabecera: SVG, nunca <img> (la pagina diaria exige cero img)
+LOGO = ('<svg class="marca-logo" viewBox="19 19 62 62" role="img" aria-label="Briefing Ciber-GRC">'
+        + SELLO + '</svg>')
+_FAV = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+        '<rect width="100" height="100" rx="22" fill="#0f2b46"/>' + SELLO + '</svg>')
+FAVICON = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' + _FAV.replace('"', "'").replace("#", "%23").replace("<", "%3C").replace(">", "%3E") + '">'
+# estilos de marca: «html body» para ganar a los de cada pagina, que van despues
+MARCA_CSS = """<style>
+html body .stripe{height:3px;background:#d4af6a}html body .stripe i{display:none}
+html body .masthead{background:#0f2b46;box-shadow:0 0 0 100vmax #0f2b46;clip-path:inset(0 -100vmax);
+padding-top:22px;padding-bottom:18px;color:#fffdfa}
+html body .masthead .marca-logo{display:block;width:64px;height:64px;margin:0 auto 10px}
+html body .masthead h1{color:#d4af6a}
+html body .mast-sub{color:#cfe0f0;border-top-color:rgba(212,175,106,.55);border-bottom-color:rgba(212,175,106,.55)}
+html body .mast-sub b{color:#fffdfa}
+html body nav{margin-top:0}
+@media(max-width:560px){html body .masthead .marca-logo{width:52px;height:52px}}
+@media print{html body .masthead{background:none;box-shadow:none;color:#000}html body .masthead h1{color:#000}
+html body .mast-sub{color:#333}html body .masthead .marca-logo{width:40px;height:40px}}
+</style>"""
+
 # va justo despues del <meta name="viewport">; el manifiesto se pide con ruta
 # absoluta, que es la de Cloudflare Pages (en GitHub Pages da 404 sin romper nada)
 CABEZA = ('<link rel="manifest" href="/manifest.json">'
-          '<meta name="theme-color" content="#14161a">'
+          '<meta name="theme-color" content="#0f2b46">'
           '<meta name="apple-mobile-web-app-capable" content="yes">'
           '<meta name="mobile-web-app-capable" content="yes">'
           '<meta name="apple-mobile-web-app-title" content="Briefing GRC">'
           '<meta name="apple-mobile-web-app-status-bar-style" content="black">'
+          + FAVICON + MARCA_CSS +
           f'<link rel="apple-touch-icon" href="{IC["180"]}">')
 CABEZA_SIN_BOTON = CABEZA
 
-# Boton flotante «Descárgate la aplicación». En Android y en Chrome o Edge de
-# escritorio instala con un toque (evento beforeinstallprompt); en iPhone y iPad,
-# donde Apple no deja instalar desde la web, abre una guia de dos pasos. No sale
-# si ya se esta usando la aplicacion instalada, ni si el lector lo ha cerrado.
+# Boton flotante «Descárgate la aplicación». Sale SIEMPRE salvo con la aplicacion
+# ya instalada o si el lector lo ha cerrado. Al pulsarlo: fuera de pages.dev lleva
+# alli (GitHub Pages no puede instalarla); si el navegador ofrece instalar
+# (beforeinstallprompt) instala con un toque; si no, guia segun el dispositivo.
 BOTON = r"""<style>
 #appdl{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);
-z-index:9999;display:none;align-items:center;gap:4px;background:#14161a;color:#fffdfa;border-radius:999px;
+z-index:9999;display:none;align-items:center;gap:4px;background:#0f2b46;color:#fffdfa;border:1px solid #d4af6a;border-radius:999px;
 box-shadow:0 6px 22px rgba(0,0,0,.28);font:600 15px/1 'Inter',ui-sans-serif,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 #appdl.si{display:flex}
 #appdl button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 6px 13px 18px;white-space:nowrap}
 #appdl button:focus-visible{outline:2px solid #F0857C;outline-offset:2px;border-radius:999px}
-#appdl svg{width:18px;height:18px;flex:none}
-#appdl .x{padding:13px 16px 13px 8px;color:#9aa4ae;font-size:18px}
+#appdl svg{width:18px;height:18px;flex:none;color:#d4af6a}
+#appdl .x{padding:13px 16px 13px 8px;color:#8fb4d9;font-size:18px}
 #appguia{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
 #appguia.si{display:flex}
 #appguia div{background:#fffdfa;color:#14161a;width:100%;max-width:460px;border-radius:16px 16px 0 0;
 padding:22px 22px calc(22px + env(safe-area-inset-bottom));font:400 16px/1.5 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif}
-#appguia b{font-weight:700}#appguia ol{margin:10px 0 16px;padding-left:22px}#appguia li{margin:6px 0}
-#appguia button{all:unset;cursor:pointer;display:block;text-align:center;background:#14161a;color:#fffdfa;
+#appguia b{font-weight:700}#appguia ol{margin:10px 0 16px;padding-left:22px}#appguia li{margin:6px 0}#appguia p{margin:10px 0 16px}
+#appguia button{all:unset;cursor:pointer;display:block;text-align:center;background:#0f2b46;color:#fffdfa;
 border-radius:10px;padding:12px;font-weight:600}
 @media print{#appdl,#appguia{display:none!important}}
 </style><script>
 (function(){
- var K="briefing-app-oculto",ev=null;
+ var K="briefing-app-oculto",ev=null,BUENA="briefing-ciber-grc.pages.dev";
  function inst(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}
  function oculto(){try{return localStorage.getItem(K)==="1";}catch(e){return false;}}
- var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- function boton(){return document.getElementById("appdl");}
- function muestra(){var b=boton();if(b&&!inst()&&!oculto())b.className="si";}
- function quita(){var b=boton();if(b)b.className="";}
- window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;muestra();});
+ var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var safari=ios&&!/crios|fxios|edgios|opios/i.test(ua),android=/android/i.test(ua);
+ function quita(){var b=document.getElementById("appdl");if(b)b.className="";}
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;});
  window.addEventListener("appinstalled",function(){ev=null;quita();});
+ function guia(){
+  if(ios&&safari)return '<b>Instala el Briefing en tu iPhone</b><ol><li>Pulsa el botón <b>Compartir</b> de Safari, el cuadrado con la flecha hacia arriba.</li><li>Elige <b>Añadir a pantalla de inicio</b> y confirma con <b>Añadir</b>.</li></ol>';
+  if(ios)return '<b>Instala el Briefing en tu iPhone</b><p>En iPhone solo se puede instalar desde <b>Safari</b>. Abre esta página en Safari, pulsa <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</p>';
+  if(android)return '<b>Instala el Briefing en tu móvil</b><ol><li>Abre el menú del navegador, los tres puntos de arriba a la derecha.</li><li>Pulsa <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
+  return '<b>Instala el Briefing en tu ordenador</b><p>En Chrome o Edge, pulsa el icono de instalar que aparece a la derecha de la barra de direcciones, o abre el menú y elige <b>Instalar Briefing GRC</b>.</p>';
+ }
  document.addEventListener("DOMContentLoaded",function(){
+  if(inst()||oculto())return;
   var d=document.createElement("div");d.id="appdl";
   d.innerHTML='<button type="button" id="appdl-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>Descárgate la aplicación</button><button type="button" class="x" id="appdl-no" aria-label="No mostrar más">×</button>';
   document.body.appendChild(d);
   var g=document.createElement("div");g.id="appguia";g.setAttribute("role","dialog");g.setAttribute("aria-label","Instalar la aplicación");
-  g.innerHTML='<div><b>Instala el Briefing en tu iPhone</b><ol><li>Pulsa el botón <b>Compartir</b> de Safari, el cuadrado con la flecha hacia arriba.</li><li>Elige <b>Añadir a pantalla de inicio</b> y confirma con <b>Añadir</b>.</li></ol>Si no lo ves, abre esta página en Safari: desde otros navegadores el iPhone no deja instalarla.<br><br><button type="button" id="appguia-ok">Entendido</button></div>';
   document.body.appendChild(g);
   document.getElementById("appdl-si").onclick=function(){
-   if(ev){ev.prompt();ev.userChoice.then(function(r){if(r.outcome==="accepted")quita();ev=null;});}
-   else if(ios){g.className="si";}
+   if(location.hostname!==BUENA){
+    location.href="https://"+BUENA+location.pathname.replace(/^\/briefing-ciber-grc/,"").replace(/\.html$/,"");return;}
+   if(ev){ev.prompt();ev.userChoice.then(function(r){if(r.outcome==="accepted")quita();ev=null;});return;}
+   g.innerHTML='<div>'+guia()+'<button type="button" id="appguia-ok">Entendido</button></div>';g.className="si";
+   document.getElementById("appguia-ok").onclick=function(){g.className="";};
   };
   document.getElementById("appdl-no").onclick=function(){try{localStorage.setItem(K,"1");}catch(e){}quita();};
-  document.getElementById("appguia-ok").onclick=function(){g.className="";};
   g.onclick=function(e){if(e.target===g)g.className="";};
-  if(ev||ios)muestra();
+  d.className="si";
  });
 })();
 </script>"""
@@ -84,8 +116,8 @@ MANIFIESTO = {
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
-    "background_color": "#f7f4ef",
-    "theme_color": "#14161a",
+    "background_color": "#0f2b46",
+    "theme_color": "#0f2b46",
     "icons": [
         {"src": IC["192"], "sizes": "192x192", "type": "image/png", "purpose": "any"},
         {"src": IC["512"], "sizes": "512x512", "type": "image/png", "purpose": "any"},

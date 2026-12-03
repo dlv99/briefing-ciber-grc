@@ -579,7 +579,7 @@ def render(eds, permalink=False):
       f'&display=swap" rel="stylesheet">'
       f'<style>{CSS}</style></head><body><div class="stripe">')
     for k in SEC: A(f'<i style="background:var(--{k})"></i>')
-    A(f'</div><header class="masthead"><h1>Briefing Ciber-GRC</h1>'
+    A(f'</div><header class="masthead">{pwa.LOGO}<h1>Briefing Ciber-GRC</h1>'
       f'<div class="mast-sub"><span>España y Unión Europea</span><span>·</span>'
       f'<span><b>Edición {NUM:03d}</b></span><span>·</span><span>{FECHA_TXT}</span></div>'
       f'</header><nav role="tablist"><div class="nav-in">')

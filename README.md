@@ -79,6 +79,13 @@ los iconos van incrustados en base64 (`_gen/pwa-iconos.json`), no como ficheros 
 (sello oficial dorado con un candado, sobre azul marino; elegido por David el 3/12/2026) es
 propio, dibujado con PIL.
 
+La marca (azul marino `#0f2b46` y oro `#d4af6a`) vive en `_gen/pwa.py` y la meten los dos
+generadores: cabecera azul con el sello en SVG (nunca `<img>`, la página diaria exige cero
+imágenes), icono de la pestaña, color del tema, pantalla de arranque y botón «Descárgate la
+aplicación». El botón sale siempre salvo con la aplicación ya instalada o si el lector lo
+cierra: instala con un toque si el navegador lo ofrece, si no muestra los pasos según el
+dispositivo, y desde GitHub Pages lleva a Cloudflare, que es donde se puede instalar.
+
 ## Configuración en Cloudflare Pages
 
 | Ajuste | Valor |

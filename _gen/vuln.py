@@ -255,7 +255,7 @@ def construye(d, manifiesto):
              f'<style>{CSS}</style></head><body><div class="stripe">')
     for c in STRIPE:
         A.append(f'<i style="background:{c}"></i>')
-    A.append('</div><header class="masthead"><h1>Briefing Ciber-GRC</h1>'
+    A.append('</div><header class="masthead">' + pwa.LOGO + '<h1>Briefing Ciber-GRC</h1>'
              '<div class="mast-sub"><span><b>Vulnerabilidades críticas</b></span><span>·</span>'
              f'<span>Diario</span><span>·</span><span>{d["fecha"]}</span>'
              f'<span>·</span><span>cierre {d["cierre"]}</span></div></header>')
