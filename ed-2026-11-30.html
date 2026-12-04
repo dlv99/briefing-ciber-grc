@@ -175,7 +175,7 @@ html body .filtros .fbar{gap:8px}
 .btn-filtro{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;
  background:#0f2b46;color:#fffdfa;font:600 13.5px/1 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif}
 .btn-filtro b{background:#d4af6a;color:#0f2b46;border-radius:999px;padding:2px 7px;font-size:11.5px}
-html body .ficha.compacta .puntos li:nth-child(n+2),html body .ficha.compacta .etqs,
+html body .ficha.compacta .puntos > li:nth-child(n+2),html body .ficha.compacta .etqs,
 html body .ficha.compacta .fuente,html body .ficha.compacta .det{display:none}
 html body .ficha .mas{margin:2px 0 0}
 html body .cabf{align-items:flex-start}
@@ -190,6 +190,14 @@ html body .cabf{align-items:flex-start}
 .bul li.td .pd{display:block;color:var(--ink2,#3f464f)}
 .bul-t{display:block;margin:0 0 8px;font:700 17px/1.35 var(--ser,Georgia,serif)}
 .con-bul+.mas{margin-top:0}
+p.titular .bul li{font-size:19px;line-height:1.4;margin-bottom:9px}
+.ficha .puntos .bul li{font-size:16px;margin-bottom:7px}
+#hoja #grupos{display:flex;flex-direction:column;gap:8px;padding:0}
+#hoja #grupos details{width:100%}
+#hoja #grupos summary{width:100%;box-sizing:border-box;justify-content:space-between}
+#hoja #grupos .panelgr{position:static!important;box-shadow:none!important;min-width:0!important;margin-top:6px}
+#hoja .accs{display:flex!important;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+#hoja .ver-res{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:12px;padding:13px}
 article.plegado .resto{display:none!important}
 .leer-todo{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;
  margin:4px 0 8px;padding:11px 12px;border-radius:10px;border:1px solid var(--rule,#d9d3c8);background:var(--paper,#fffdfa);
@@ -237,8 +245,9 @@ document.addEventListener("DOMContentLoaded",function(){
  var hoja=document.createElement("div");hoja.id="hoja";
  hoja.innerHTML='<div class="hoja-c" role="dialog" aria-modal="true"><div class="hoja-a"></div><div class="hoja-t"><b></b><button type="button" class="hoja-x" aria-label="Cerrar">'+I.x+'</button></div><div class="hoja-b"></div></div>';
  document.body.appendChild(hoja);var abierta="";
- function abre(cual,titulo,html){abierta=cual;hoja.querySelector(".hoja-t b").textContent=titulo;hoja.querySelector(".hoja-b").innerHTML=html;hoja.className="si";marca();}
- function cierra(){abierta="";hoja.className="";marca();}
+ function abre(cual,titulo,html){if(alCerrar){var f=alCerrar;alCerrar=null;f();}abierta=cual;hoja.querySelector(".hoja-t b").textContent=titulo;hoja.querySelector(".hoja-b").innerHTML=html;hoja.className="si";marca();}
+ var alCerrar=null;
+ function cierra(){abierta="";hoja.className="";marca();if(alCerrar){var f=alCerrar;alCerrar=null;f();}}
  hoja.onclick=function(e){if(e.target===hoja||e.target.closest(".hoja-x"))cierra();};
  document.addEventListener("keydown",function(e){if(e.key==="Escape")cierra();});
  // ── barra inferior ──
@@ -333,11 +342,22 @@ document.addEventListener("DOMContentLoaded",function(){
 
  // ── diaria: filtros plegados y fichas cortas ──
  var fl=document.querySelector(".filtros"),fb=fl&&fl.querySelector(".fbar");
- function abreFiltros(){if(!fl)return;irTab("hoy");fl.classList.add("abiertos");setTimeout(function(){fl.scrollIntoView({block:"start"});window.scrollBy(0,-70);},60);}
+ function abreFiltros(){if(!fl)return;irTab("hoy");
+  if(!window.matchMedia("(max-width:700px)").matches){fl.classList.add("abiertos");return;}
+  // en el móvil, los filtros se abren en un panel inferior con cada grupo desplegable
+  var gr=document.getElementById("grupos"),ac=fl.querySelector(".accs"),sitioG=gr.parentNode,sigG=gr.nextSibling,sitioA=ac.parentNode,sigA=ac.nextSibling;
+  abre("filtros","Filtrar por tecnología",'<p class="vacio-p" style="padding-top:0">Marca lo que usas y la lista se queda solo con lo tuyo. Se guarda en este móvil.</p>');
+  var cuerpo=hoja.querySelector(".hoja-b");cuerpo.appendChild(gr);cuerpo.appendChild(ac);
+  var ver=document.createElement("button");ver.type="button";ver.className="bt ver-res";cuerpo.appendChild(ver);
+  function txt(){var c=document.getElementById("cuenta");ver.textContent="Ver "+(c?c.textContent.replace(/\s+/g," ").trim().replace(/^Mostrando /,""):"resultados");}
+  txt();cuerpo.addEventListener("click",function(){setTimeout(txt,0);});
+  ver.onclick=function(){cierra();setTimeout(function(){var l=document.getElementById("lista");if(l){l.scrollIntoView({block:"start"});window.scrollBy(0,-80);}},60);};
+  alCerrar=function(){sitioG.insertBefore(gr,sigG);sitioA.insertBefore(ac,sigA);cuenta();};}
+ function cuenta(){}
  if(fb){var bf=document.createElement("button");bf.type="button";bf.className="btn-filtro solo-movil";
-  function cuenta(){var n=fl.querySelectorAll('.chip[aria-pressed="true"]').length;
-   bf.innerHTML=ic('<path d="M4 6h16M7 12h10M10 18h4"/>').replace('<svg','<svg width="16" height="16"')+'Filtrar por tecnología'+(n?' <b>'+n+'</b>':'');}
-  cuenta();bf.onclick=function(){fl.classList.toggle("abiertos");};fb.insertBefore(bf,fb.firstChild);
+  cuenta=function(){var n=document.querySelectorAll('.chip[aria-pressed="true"]').length;
+   bf.innerHTML=ic('<path d="M4 6h16M7 12h10M10 18h4"/>').replace('<svg','<svg width="16" height="16"')+'Filtrar por tecnología'+(n?' <b>'+n+'</b>':'');};
+  cuenta();bf.onclick=function(){if(window.matchMedia("(max-width:700px)").matches)abreFiltros();else fl.classList.toggle("abiertos");};fb.insertBefore(bf,fb.firstChild);
   fl.addEventListener("click",function(){setTimeout(cuenta,0);});}
  [].forEach.call(document.querySelectorAll(".ficha"),function(f){var ul=f.querySelector(".puntos");if(!ul)return;f.classList.add("compacta");
   var m=document.createElement("button");m.type="button";m.className="mas solo-movil";m.textContent="Ver a qué aplica y por qué importa";
@@ -399,9 +419,9 @@ document.addEventListener("DOMContentLoaded",function(){
  }
  // ── el resto de párrafos largos de la página (mapa, plazos, portada, recuadros) ──
  if(window.matchMedia("(max-width:700px)").matches){
-  var NO=["ante","titular","izq","nota","cif","meta","pie","firma"];
+  var NO=["ante","izq","cif","meta","pie","firma"];
   function procesaP(p){
-   if(p.querySelector(".bul")||p.closest('article[id^="a-"],.ficha,.inc,.gl,.arch,.fbar'))return;
+   if(p.querySelector(".bul")||p.closest('article[id^="a-"],.ficha,.inc,.gl,.arch,.fbar')||p.classList.contains("titular"))return;
    if(NO.some(function(c){return p.classList.contains(c);})||p.textContent.length<240)return;
    var sig=p.nextSibling;if(sig&&sig.classList&&sig.classList.contains("mas"))sig.remove();
    p.classList.remove("abierto");
@@ -412,6 +432,10 @@ document.addEventListener("DOMContentLoaded",function(){
    p.parentNode.insertBefore(m,p.nextSibling);
   }
   [].forEach.call(document.querySelectorAll("main p"),procesaP);
+  // titular de la diaria: cada noticia, un punto
+  var tl=document.querySelector("p.titular");if(tl&&!tl.querySelector(".bul")&&tl.textContent.length>140)enPuntos(tl);
+  // fichas de la diaria: «cómo resolverlo», «a qué aplica» e «importancia» en puntos
+  [].forEach.call(document.querySelectorAll(".ficha .puntos li > p"),function(p){if(p.textContent.length>170)enPuntos(p);});
   // textos que repinta el mapa al cambiar de norma o de país: se vuelven a poner en puntos
   if(window.MutationObserver)[].forEach.call(document.querySelectorAll("#notaN,#explN"),function(el){
    new MutationObserver(function(){if(!el.querySelector(".bul"))procesaP(el);}).observe(el,{childList:true});});

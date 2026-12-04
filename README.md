@@ -127,6 +127,11 @@ cambia nada):
   portada) se parte en puntos; si un punto empieza por una frase en negrita, esa frase sale como
   título y el resto como detalle. Por eso la tarea semanal escribe cada frase con su título corto
   en negrita delante. Si hay más de cuatro puntos, se ven tres y «Ver N puntos más».
+- **Diaria en el móvil:** el titular se parte en una noticia por punto; los textos de cada ficha
+  («cómo resolverlo», «a qué aplica», «importancia») y la línea de cifras van en puntos; y
+  «Filtrar por tecnología» abre un panel inferior con cada grupo desplegable, «Ver todo otra vez»,
+  «Solo lo urgente» y «Ver N de M». Los nodos de los filtros se mueven al panel y vuelven a su
+  sitio al cerrar, así que la lógica de la página no cambia.
 - **Panel de secciones con iconos en color**, los mismos de la navegación de escritorio
   (`SEM_SECCIONES` en `pwa.py` para la diaria, que no tiene esas pestañas).
 
