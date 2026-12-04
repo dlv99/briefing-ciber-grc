@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-04",
+  "fecha": "viernes 4 de diciembre de 2026",
+  "titular": "Microsoft declara explotación en Azure API Management Classic y lo que pide no es parchear, es rotar secretos. Veeam publica 33 fallos de copia de seguridad cuyo parche salió hace cinco semanas. Zimbra, cinco XSS sin parche y con prueba de concepto pública.",
+  "explotadas": 2,
+  "criticas": 33,
+  "umbral": 51,
+  "plazos": 2,
+  "incluidas": 14
+ },
+ {
   "iso": "2026-12-03",
   "fecha": "jueves 3 de diciembre de 2026",
   "titular": "Nueve criticas en modo nucleo en WatchGuard Endpoint Security, una de 10,0 en Synology MailPlus y lote de siete en Django. Ninguna entrada nueva de explotacion activa: el catalogo de CISA lleva tres dias laborables sin publicar.",
