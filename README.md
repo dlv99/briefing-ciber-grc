@@ -98,6 +98,9 @@ dispositivo, y desde GitHub Pages lleva a Cloudflare, que es donde se puede inst
   lee `vulnerabilidades.json` y `ediciones.json` publicados y, si hay edición nueva diaria o
   semanal, avisa una sola vez a cada suscripción. Las claves VAPID las genera la propia función
   y no salen de la base de datos. No hay que tocar las tareas programadas: basta con publicar.
+- **Darse de baja:** en Perfil, con los avisos activos, «Desactivar»; y en cada notificación, el
+  botón «No recibir más». Los dos llaman a `/baja` de la función, que borra la suscripción, y
+  desuscriben el móvil.
 - La CSP de `_headers` permite `connect-src` a esa función.
 
 ### Modo aplicación en el móvil

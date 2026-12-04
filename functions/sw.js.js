@@ -1,7 +1,7 @@
 // Service worker del Briefing, servido como Pages Function porque el build solo
 // copia *.html y *.json a dist/. Las Functions de /functions se despliegan aparte.
 const SW = `/* Briefing Ciber-GRC: instalable, sin conexion basica y avisos */
-const CACHE = "briefing-v1";
+const CACHE = "briefing-v2";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
@@ -18,11 +18,25 @@ self.addEventListener("push", e => {
   e.waitUntil(self.registration.showNotification(d.title || "Briefing Ciber-GRC", {
     body: d.body || "Hay una edición nueva",
     icon: "/icono-192.png", badge: "/icono-192.png",
-    tag: d.tag || "briefing", data: { url: d.url || "/" }
+    tag: d.tag || "briefing", data: { url: d.url || "/" },
+    actions: [{ action: "abrir", title: "Leer" }, { action: "baja", title: "No recibir más" }]
   }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
+  if (e.action === "baja") {
+    // darse de baja desde la propia notificacion, sin abrir la aplicacion
+    e.waitUntil(self.registration.pushManager.getSubscription().then(s => {
+      if (!s) return;
+      return fetch("https://ccqnfoomplhivvxvmhnf.supabase.co/functions/v1/briefing-push/baja", {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: s.endpoint })
+      }).catch(() => {}).then(() => s.unsubscribe()).then(() => self.registration.showNotification("Avisos desactivados", {
+        body: "Ya no recibirás avisos del Briefing en este móvil. Puedes volver a activarlos en Perfil.",
+        icon: "/icono-192.png", tag: "baja", data: { url: "/" }
+      }));
+    }));
+    return;
+  }
   const u = (e.notification.data && e.notification.data.url) || "/";
   e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(ws => {
     for (const w of ws) { if ("navigate" in w) { w.navigate(u); return w.focus(); } }

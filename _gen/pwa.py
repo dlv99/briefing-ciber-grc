@@ -265,6 +265,7 @@ document.addEventListener("DOMContentLoaded",function(){
  var B="https://briefing-ciber-grc.pages.dev",aqui=location.hostname==="briefing-ciber-grc.pages.dev",R=aqui?"":B;
  var enVuln=/\/vul(nerabilidades|-\d{4}-\d{2}-\d{2})/.test(location.pathname);
  var KF="briefing-favoritos",KZ="briefing-letra",KT="briefing-vuln-stack-v1";
+ var FP="https://ccqnfoomplhivvxvmhnf.supabase.co/functions/v1/briefing-push";
  function lee(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
  function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -382,8 +383,13 @@ document.addEventListener("DOMContentLoaded",function(){
   var av=document.getElementById("p-av"),avt=document.getElementById("p-av-t");
   if(perm==="denied"||perm==="no"||!aqui)av.remove();
   else if(perm==="granted"&&"serviceWorker" in navigator)navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(s){
-   if(s){avt.textContent="Activados: te avisamos de cada edición";av.remove();}else avt.textContent="Desactivados";});
-  av&&(av.onclick=function(){cierra();if(window.briefingApp)window.briefingApp.activa();});
+   if(s){avt.textContent="Activados: te avisamos de cada edición";av.textContent="Desactivar";av.className="bt sec";
+    av.onclick=function(){av.textContent="Desactivando…";
+     fetch(FP+"/baja",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:s.endpoint})}).catch(function(){})
+     .then(function(){return s.unsubscribe();}).then(function(){try{localStorage.setItem("briefing-avisos-oculto","1");}catch(e){}brindis("Avisos desactivados");perfil();})
+     .catch(function(){av.textContent="Desactivar";brindis("No se ha podido: inténtalo otra vez");});};}
+   else avt.textContent="Desactivados";});
+  av&&!av.onclick&&(av.onclick=function(){if(av.textContent!=="Activar")return;cierra();if(window.briefingApp)window.briefingApp.activa();});
   var pin=document.getElementById("p-in");if(pin)pin.onclick=function(){cierra();if(window.briefingApp)window.briefingApp.instala();};
   [].forEach.call(hoja.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var v=Math.min(1.3,Math.max(.85,Math.round((lee(KZ,1)+b.dataset.z*.05)*100)/100));pon(KZ,v);letra();perfil();};});
   var pv=document.getElementById("p-vac");if(pv)pv.onclick=function(){pon(KF,[]);refrescaEstrellas();perfil();};}
