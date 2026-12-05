@@ -1,0 +1,461 @@
+{
+ "iso": "2026-12-05",
+ "fecha": "sábado 5 de diciembre de 2026",
+ "cierre": "07:55 CET",
+ "titular": "Azure API Management: CISA la mete en el catálogo de explotadas y el plazo vence el lunes 7. PingIDM: dos fallos del gestor de identidades de Ping entran como explotados, con el mismo plazo. dotCMS: ocho críticas de golpe cuyos parches llevan entre tres y diez semanas publicados. FacturaScripts: tres críticas en el programa de facturación español, una de ellas sin necesidad de contraseña.",
+ "kpi": {
+  "explotadas": "3",
+  "criticas": "17",
+  "umbral": "34",
+  "plazos": "5",
+  "caidas": "4"
+ },
+ "nota": "793 fichas revisadas del 4 y del 5 de diciembre, 22 rechazadas por el registro. 45 pasan el umbral de 9,0. Once ya salieron en el correo de ayer, las publicadas de madrugada. Quedan 34 nuevas: 17 incluidas y 17 descartadas. Del 5 de diciembre hay 91 fichas y ninguna llega a 9,0 todavía. Las tres explotadas no salen del barrido por puntuación: salen del catálogo.",
+ "grupos": [
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "ping",
+     "Ping Identity"
+    ]
+   ]
+  },
+  {
+   "t": "Nube y contenedores",
+   "ic": "contenedor",
+   "e": [
+    [
+     "azure",
+     "Azure"
+    ],
+    [
+     "k8s",
+     "Kubernetes y Calico"
+    ]
+   ]
+  },
+  {
+   "t": "Web y gestores de contenidos",
+   "ic": "web",
+   "e": [
+    [
+     "dotcms",
+     "dotCMS"
+    ]
+   ]
+  },
+  {
+   "t": "Aplicaciones de negocio",
+   "ic": "puesto",
+   "e": [
+    [
+     "factura",
+     "Facturación y ERP"
+    ],
+    [
+     "soporte",
+     "Mesa de ayuda"
+    ]
+   ]
+  },
+  {
+   "t": "Supervisión y red",
+   "ic": "sistemas",
+   "e": [
+    [
+     "monitor",
+     "Supervisión de aplicaciones"
+    ],
+    [
+     "arista",
+     "Conmutación y red"
+    ]
+   ]
+  },
+  {
+   "t": "Presencia y accesos",
+   "ic": "industrial",
+   "e": [
+    [
+     "presencia",
+     "Control de presencia"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Azure API Management (nivel Classic)",
+   "ini": "AZ",
+   "area": "Pasarela de API en Azure",
+   "ic": "contenedor",
+   "punt": "9,8",
+   "cves": "CVE-2026-139934",
+   "tags": [
+    "azure"
+   ],
+   "res": "<b>Sigue sin haber parche:</b> Microsoft corrigió el servicio por su lado y lo que queda es trabajo del cliente. <b>Lo que hay que hacer:</b> abrir el aviso de Azure Service Health con identificador MZK9-GH0 y comprobar si la instancia cumple los criterios de exposición. <b>Si los cumple:</b> rotar las credenciales y secretos guardados en APIM y los de Azure Key Vault referenciados desde APIM. <b>Plazo del catálogo:</b> lunes 7 de diciembre.",
+   "apl": "<b>Solo los niveles Classic:</b> Developer, Basic, Standard y Premium. <b>No afectados:</b> los niveles v2 y Consumption. <b>Base instalada aquí:</b> empresa mediana y grande que publica sus API con APIM delante, es decir banca, seguros, utilities y administración.",
+   "imp": "<b>Confirmación cruzada:</b> ayer la explotación la declaraba solo Microsoft; hoy la recoge también el catálogo de CISA, y con un plazo de tres días. <b>Hay que mirar fuera de APIM:</b> la explotación da operaciones administrativas incluida la gestión de secretos, así que si la instancia estaba expuesta hay que asumir que esos secretos se han visto y revisar la actividad de todo lo que abren. <b>Novedad del catálogo:</b> la entrada llega marcada con triaje forense obligatorio.",
+   "fu": [
+    [
+     "Ficha de Microsoft para CVE-2026-139934",
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    ],
+    [
+     "Rotación de credenciales en Azure API Management",
+     "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478"
+    ]
+   ],
+   "det": "<p>La entrada del catálogo (añadida el 4 de diciembre, versión 2026.12.04) exige aplicar las mitigaciones del fabricante conforme a la directiva <b>BOD 26-04</b> y cumplir los requisitos de triaje forense de CISA, y da de plazo el <b>7 de diciembre</b>. Sus notas dicen expresamente que hay que seguir la guía adicional del fabricante, <b>rotar las credenciales y secretos afectados</b> e investigar actividad inesperada en los sistemas y servicios a los que dan acceso.</p><p>La ficha de Microsoft sigue en <b>exploited: Yes</b>, estado «Exploitation Detected» y acción del cliente requerida, con última revisión del 3 de diciembre. Vector CVSS 3.1 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. El ataque es enviar peticiones construidas contra la instancia, sin autenticación previa.</p><p><b>Secuencia de rotación:</b> las credenciales ya rotadas tras el primer o el segundo aviso de Service Health, con el mismo identificador MZK9-GH0, no hay que volver a rotarlas. Quien actuó en noviembre no repite el trabajo.</p><p>Microsoft acumula 392 entradas en el catálogo, 117 de ellas con uso declarado en campañas de ransomware. Esta todavía figura como «Unknown».</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Ping Identity PingIDM",
+   "ini": "PI",
+   "area": "Gestor de identidades",
+   "ic": "identidad",
+   "punt": "9,3",
+   "cves": "CVE-2026-80325 y CVE-2026-80326",
+   "tags": [
+    "ping"
+   ],
+   "res": "<b>Versión a la que subir:</b> 8.1.1, 8.0.2, 7.5.3, 7.4.3 o 7.3.3 según la rama que se tenga; para CVE-2026-80326 también valen 7.2.2, 7.1.6 y 7.0.4. <b>Mitigación sin tocar versión:</b> no hay publicada. <b>Plazo del catálogo:</b> lunes 7 de diciembre, igual que Azure.",
+   "apl": "<b>Ramas afectadas:</b> 8.1.0 a 8.1.1, 8.0.0 a 8.0.2, 7.5.0 a 7.5.3, 7.4.0 a 7.4.3 y 7.3.0 a 7.3.3; CVE-2026-80326 llega además hasta 7.2.0, 7.1.0 y 7.0.0. <b>Condicionante:</b> las dos exigen cuenta válida en el producto, no son de atacante anónimo. <b>Base instalada aquí:</b> PingIDM es el motor de provisión y sincronización de identidades en banca, seguros y grandes utilities españolas, normalmente junto a PingAM y PingDS.",
+   "imp": "<b>Se encadenan, y eso es lo grave:</b> CVE-2026-80326 deja que un usuario de poco privilegio se salte los controles de acceso por campo copiando objetos gestionados y suba de privilegio, y desde ahí CVE-2026-80325 deja ejecutar scripts arbitrarios en el propio servidor IDM a través de la validación de objetos de política. <b>Dónde duele:</b> un usuario cualquiera del directorio acaba ejecutando código en la pieza que gobierna las identidades de toda la organización. <b>Historial:</b> Ping Identity no tenía ninguna entrada en el catálogo hasta ayer; estas dos son las primeras, y ninguna figura con ransomware.",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-80325",
+     "https://www.cve.org/CVERecord?id=CVE-2026-80325"
+    ],
+    [
+     "Ficha del CNA para CVE-2026-80326",
+     "https://www.cve.org/CVERecord?id=CVE-2026-80326"
+    ]
+   ],
+   "det": "<p>Las dos las publicó Ping Identity como CNA el <b>2 de diciembre</b> y las dos entraron en el catálogo de explotadas el <b>4 de diciembre</b>, con plazo 7 de diciembre y triaje forense obligatorio. Las dos puntúan <b>9,3 en CVSS 4.0</b> con vector AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N. No traen puntuación CVSS 3.1.</p><p>Títulos del fabricante: «Incorrect Permission Assignment for Policy Objects» (80325) y «Improper Preservation of Permissions for Managed Object Fields» (80326). El catálogo describe la primera como ejecución de scripts arbitrarios en el servidor IDM mediante la validación de objetos de política, y la segunda como salto de los controles de acceso a nivel de campo mediante la copia de objetos gestionados.</p><p><b>Lo que no hemos podido comprobar:</b> el aviso PingIDM-SECADV202607 está detrás del portal de clientes de Ping y redirige a la pantalla de inicio de sesión, así que <b>no sabemos si el fabricante declara explotación o la niega</b>. Las versiones corregidas salen de la ficha del CNA, no del aviso. Esto no es «el fabricante dice que no»: es «no hemos podido mirar».</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "FacturaScripts",
+   "ini": "FS",
+   "area": "Facturación y contabilidad",
+   "ic": "puesto",
+   "punt": "9,9",
+   "cves": "CVE-2026-45262, CVE-2026-77526 y CVE-2026-47677",
+   "tags": [
+    "factura"
+   ],
+   "res": "<b>Versión a la que subir:</b> 2026.3, que cierra las tres de una vez. <b>Si solo se puede saltar un escalón:</b> 2026.2 cierra la inyección de SQL de la API, pero deja abiertas la escritura de ficheros y el salto del segundo factor. <b>Mitigación aplicable hoy:</b> dejar la API REST sin publicar hacia internet y cerrar el acceso a <code>/login?action=two-factor-validation</code> desde fuera.",
+   "apl": "<b>Rangos exactos:</b> CVE-2026-45262 afecta a todo lo anterior a 2026.2; CVE-2026-77526 a las versiones de la 2025 a la 2026.3; CVE-2026-47677 a todo lo anterior a 2026.3. <b>Base instalada aquí:</b> es el programa de facturación y contabilidad libre más extendido en la pequeña y mediana empresa española, muy habitual autoalojado en un servidor del propio cliente o de su asesoría. <b>Condicionante:</b> dos de las tres piden cuenta en la aplicación; la del segundo factor no pide nada.",
+   "imp": "<b>La que de verdad corre es la del segundo factor:</b> CVE-2026-47677 acepta códigos TOTP por fuerza bruta en <code>/login?action=two-factor-validation</code> sin contraseña y sin protección contra CSRF, así que cualquiera desde internet puede tomar la cuenta de un usuario con doble factor activado, incluido el administrador. <b>Las otras dos llevan a lo mismo por otro camino:</b> inyección de SQL en el filtro de la API REST y escritura de ficheros fuera de <code>MyFiles/</code> con el nombre que mande el cliente, que acaba en ejecución de código. <b>Qué hay dentro:</b> facturación, contabilidad y datos personales de clientes y proveedores, con lo que eso implica de brecha notificable.",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-47677",
+     "https://www.cve.org/CVERecord?id=CVE-2026-47677"
+    ],
+    [
+     "Ficha del CNA para CVE-2026-77526",
+     "https://www.cve.org/CVERecord?id=CVE-2026-77526"
+    ]
+   ],
+   "det": "<p>Puntuaciones del CNA (GitHub): 9,9 en CVSS 3.1 para CVE-2026-45262 y CVE-2026-77526 (vector AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H, con alcance cambiado), y 9,3 en CVSS 4.0 para CVE-2026-47677 (AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L). Las tres fichas se publicaron el 4 de diciembre.</p><p>Detalle de la inyección: <code>Core/Where.php::sqlColumn()</code> deja sin escapar cualquier nombre de campo que contenga paréntesis, y los dos constructores de filtros de la API meten la clave cruda de <code>$_GET['filter']</code> directamente en la consulta. Detalle de la escritura: <code>UploadedFile::move()</code> concatena destino y nombre sin normalizar la ruta, y todos los llamantes pasan el nombre original del cliente, de modo que un <code>../</code> escribe en cualquier directorio donde pueda escribir el usuario del servidor web.</p><p><b>Fecha del parche sin confirmar:</b> no hemos podido abrir ni las páginas de versión de GitHub ni los avisos GHSA, que devuelven 403, así que sabemos qué versión corrige pero no desde cuándo está disponible. FacturaScripts no tiene ninguna entrada previa en el catálogo de explotadas.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "ManageEngine Applications Manager",
+   "ini": "ME",
+   "area": "Supervisión de aplicaciones",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-121827",
+   "tags": [
+    "monitor"
+   ],
+   "res": "<b>Versión a la que subir:</b> build 182900 o superior, por paquete de servicio. <b>Mitigación aplicable hoy:</b> el fallo está en un socket de gestión abierto en todas las interfaces, así que cortar por cortafuegos el acceso a ese puerto desde cualquier red que no sea la de administración quita el camino mientras se planifica la ventana. <b>Lo que corrige el parche:</b> deja de abrir el puerto TCP vulnerable y bloquea los tipos de petición no usados del puerto de apagado.",
+   "apl": "<b>Rango exacto:</b> build 182800 y anteriores. El fabricante da por corregidas la 182900 y posteriores. <b>Base instalada aquí:</b> Applications Manager es la herramienta de supervisión de aplicaciones y bases de datos de muchos departamentos de sistemas españoles medianos, precisamente por precio frente a las suites grandes. <b>Dónde suele estar:</b> en el centro de datos, con credenciales de todo lo que vigila.",
+   "imp": "<b>Sin autenticación y con el usuario del servicio:</b> algunas operaciones de ese socket ejecutan como orden del sistema operativo una cadena que viene en la petición, y otras devuelven la base de datos interna de autorización o escriben ficheros en rutas arbitrarias. <b>Por qué importa el objetivo y no solo el fallo:</b> una consola de supervisión guarda credenciales de los servidores y las bases de datos que monitoriza, así que el premio no es la consola, es el inventario entero. <b>Historial del fabricante:</b> ManageEngine acumula 8 entradas en el catálogo de explotadas, 2 de ellas con uso declarado en campañas de ransomware (CVE-2021-40539 y CVE-2022-47966). Es un producto que los atacantes ya han usado como puerta.",
+   "fu": [
+    [
+     "Aviso de ManageEngine para CVE-2026-121827",
+     "https://www.manageengine.com/products/applications_manager/security-updates/security-updates-cve-2026-121827.html"
+    ]
+   ],
+   "det": "<p>Puntuación 9,8 en CVSS 3.1 con vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, asignada por Zohocorp como CNA. La ficha se publicó el 4 de diciembre a las 11:37 UTC y el aviso del fabricante abre sin problemas.</p><p>Texto del fabricante: «Applications Manager opened a management socket on all network interfaces that processed requests without authentication». La redacción del propio aviso agrupa tres efectos en el mismo socket: ejecución de órdenes, lectura de la base de datos de autorización y escritura de ficheros.</p><p>El aviso lista además un tramo de versiones corregidas distinto para instalaciones antiguas, entre la 182006 y la 182009, así que conviene leerlo antes de elegir el paquete de servicio y no dar por buena solo la 182900.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Calico y Calico Enterprise (Tigera)",
+   "ini": "CA",
+   "area": "Red de Kubernetes",
+   "ic": "contenedor",
+   "punt": "9,4",
+   "cves": "CVE-2026-129109",
+   "tags": [
+    "k8s"
+   ],
+   "res": "<b>Versión a la que subir:</b> Calico 3.32.4 o 3.33.2 y posteriores; Calico Enterprise 3.22.9 o 3.23.5; Calico Cloud 24.1.2. <b>Mitigación aplicable hoy sin tocar versión:</b> el controlador FlexVolume solo hace falta para volúmenes que lo usen, así que se puede retirar el controlador <code>nodeagent~uds</code> de los nodos si ninguna carga depende de él, y entre tanto restringir quién puede crear pods con opciones de volumen arbitrarias. <b>Ojo con el operador:</b> hay que actualizar también el Tigera Operator, que es quien instala el controlador.",
+   "apl": "<b>Rangos exactos:</b> Calico anterior a 3.32.4 y de la 3.33.0 a la 3.33.1; Calico Enterprise anterior a 3.22.9 y de la 3.23.0 a la 3.23.4; Calico Cloud anterior a 24.1.2. <b>Condicionante:</b> solo instalaciones gestionadas por el Tigera Operator, que instala el controlador en todos los nodos Linux por omisión. <b>Base instalada aquí:</b> Calico es el plugin de red por omisión o recomendado en buena parte de las distribuciones de Kubernetes que se usan aquí, con lo que suele estar sin que nadie lo haya elegido expresamente.",
+   "imp": "<b>Es el componente del día, y por eso va arriba aunque no sea el 9,8:</b> Calico no se compra, viaja dentro de las plataformas de contenedores, así que el inventario no lo tiene nadie y la pregunta correcta no es «usamos Calico» sino «qué distribución de Kubernetes tenemos y con qué CNI vino». <b>Qué consigue el atacante:</b> quien pueda crear un pod se escapa del contenedor y acaba con escritura como root en el sistema de ficheros del nodo, es decir control del nodo entero y de todo lo que corra en él. <b>Por qué funciona:</b> el kubelet ejecuta el controlador como root y el controlador usaba el UID del pod como parte de rutas del anfitrión sin validarlo; las claves de opción las reserva Kubernetes para el kubelet, pero el controlador las comparaba ignorando mayúsculas y el creador del pod podía colarlas.",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-129109",
+     "https://www.cve.org/CVERecord?id=CVE-2026-129109"
+    ],
+    [
+     "Cambios en el Tigera Operator",
+     "https://github.com/tigera/operator/pull/5383"
+    ]
+   ],
+   "det": "<p>Puntuación 9,4 en CVSS 4.0, vector AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H, asignada por Tigera como CNA. Ficha publicada el 4 de diciembre a las 16:56 UTC. No trae puntuación CVSS 3.1.</p><p>Título del CNA: «Calico FlexVolume driver pod UID path traversal allows container escape to the host». El controlador leía el UID, el nombre, el espacio de nombres y la cuenta de servicio del pod de las opciones de volumen que acompañan a la petición de montaje.</p><p>Ni Tigera ni Calico tienen entradas previas en el catálogo de explotadas, y no hay explotación observada declarada por ninguna fuente oficial. Tampoco hay prueba de concepto pública conocida, aunque los cambios están en pull requests abiertos del repositorio, lo que facilita la ingeniería inversa del arreglo.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "ZKTeco BioTime Pro",
+   "ini": "ZK",
+   "area": "Control de presencia",
+   "ic": "industrial",
+   "punt": "9,3",
+   "cves": "CVE-2026-118323 y CVE-2026-118325",
+   "tags": [
+    "presencia"
+   ],
+   "res": "<b>Versión a la que subir:</b> BioTime Pro 2.0.2 o posterior. <b>El parche no es nuevo:</b> ZKTeco lo publicó el <b>18 de noviembre</b>; lo que es de ayer es el aviso. <b>Mitigación aplicable hoy:</b> sacar la consola de BioTime de cualquier red que no sea la de administración, porque los dos fallos se explotan desde la red y uno de ellos sin credenciales.",
+   "apl": "<b>Rango exacto:</b> la ficha del CNA da por afectado todo lo anterior a 2.0.2; el informe de Mandiant evaluó la versión 1.0.6.5. <b>Base instalada aquí:</b> ZKTeco es uno de los fabricantes más vendidos en España para control de presencia y accesos, y el registro de jornada obligatorio ha metido estos equipos en empresas que no tienen departamento de sistemas. <b>Dónde está:</b> normalmente un servidor Windows en la red interna, instalado por el integrador y sin nadie que lo parchee.",
+   "imp": "<b>Sin autenticar y como SYSTEM:</b> en el despliegue evaluado el servicio corría como LocalSystem, así que una sola petición POST construida da ejecución de órdenes con el máximo privilegio del servidor Windows, sin interacción de nadie. <b>Lo que facilita el ataque:</b> la aplicación entrega el token CSRF necesario a visitantes no autenticados, así que el único paso previo es pedirlo. <b>El segundo fallo es el plan B:</b> clave e IV criptográficos fijos en la validación del token de restablecimiento de contraseña, que dan acceso administrativo a quien lea esas constantes del ejecutable. <b>Lo que hay dentro:</b> datos biométricos y de jornada de toda la plantilla, que son categoría especial a efectos del reglamento de protección de datos.",
+   "fu": [
+    [
+     "Aviso MNDT-2026-0053 de Mandiant",
+     "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0053.md"
+    ],
+    [
+     "Aviso MNDT-2026-0055 de Mandiant",
+     "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0055.md"
+    ]
+   ],
+   "det": "<p>Las dos puntúan 9,3 en CVSS 4.0. CVE-2026-118323 con vector AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H (ejecución de órdenes sin autenticar) y CVE-2026-118325 con el mismo vector salvo VA:N (acceso administrativo). CNA: Mandiant.</p><p>Puntos finales afectados en la 1.0.6.5, según Mandiant: <code>GET /authenticate</code>, que entrega el token CSRF a visitantes anónimos, y <code>POST /base/save_translate_language/</code>, que procesa actualizaciones de traducción sin autenticación y compila los ficheros de idioma pasando el valor recibido al intérprete de órdenes de Windows.</p><p><b>Cronología, que es lo que explica el mensaje:</b> divulgación responsable el 24 de septiembre, confirmación del fabricante el 20 de octubre, <b>versión corregida el 18 de noviembre</b> y aviso público el 4 de diciembre. El parche lleva más de dos semanas disponible, así que esto no es «parchea ya», es «revisa por qué el control de presencia no entra en el ciclo de parcheo». ZKTeco tiene una entrada previa en el catálogo de explotadas (CVE-2023-38950), sin ransomware declarado.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "dotCMS: suplantación sin contraseña",
+   "ini": "DC",
+   "area": "Gestor de contenidos",
+   "ic": "web",
+   "punt": "9,2",
+   "cves": "CVE-2026-115977 y CVE-2026-126106",
+   "tags": [
+    "dotcms"
+   ],
+   "res": "<b>Versión a la que subir:</b> 26.11.09-01 o posterior, o 25.07.10 LTS v28 o posterior, que cierran las dos y además las otras seis del día. <b>Mitigación aplicable hoy para la de SAML:</b> cambiar el «Validation Type» de la aplicación SAML, que venía por omisión en «None», para que se verifique la firma de la respuesta y de la aserción. <b>Para la de contraseña:</b> forzar un restablecimiento de contraseña en las cuentas provisionadas por SAML, LDAP o CAS, que son las que guardaban el valor en formato antiguo.",
+   "apl": "<b>Rangos exactos:</b> CVE-2026-115977 afecta a todo lo anterior a 26.10.22-01 y a 25.07.10 LTS antes de v24; CVE-2026-126106 a todo lo anterior a 26.11.09-01. <b>Condicionante:</b> la de SAML solo en sitios con autenticación SAML configurada; la de contraseña solo en cuentas cuyo valor guardado no esté en el formato de hash actual, es decir las de SSO y directorio. <b>Base instalada aquí:</b> dotCMS es gestor de contenidos empresarial en Java, habitual en portales de administración pública, universidades y grandes cuentas con Java por detrás.",
+   "imp": "<b>Las dos acaban en administrador sin credencial válida:</b> la de SAML porque el proveedor de servicio no verificaba la firma ni exigía audiencia, ventana de validez, destino, confirmación de sujeto ni uso único; la de contraseña porque el inicio de sesión se daba por bueno cuando la contraseña enviada era igual al valor guardado. <b>Por qué van primero del bloque:</b> de las ocho de dotCMS, estas dos y la fuga de cuenta son las que no piden ninguna cuenta previa. <b>Historial del producto:</b> dotCMS tiene una entrada previa en el catálogo de explotadas, CVE-2022-26352, y figura <b>con uso declarado en campañas de ransomware</b>. Es el único fabricante del día con ese antecedente.",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-115977",
+     "https://www.cve.org/CVERecord?id=CVE-2026-115977"
+    ],
+    [
+     "Ficha del CNA para CVE-2026-126106",
+     "https://www.cve.org/CVERecord?id=CVE-2026-126106"
+    ]
+   ],
+   "det": "<p>Las dos puntúan 9,2 en CVSS 4.0 con vector AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H, asignado por dotCMS como CNA. Fichas publicadas el 4 de diciembre, a las 19:10 y a las 20:16 UTC.</p><p>Identificadores internos del fabricante: SI-88 para la de SAML y SI-166 para la de contraseña. El texto del CNA precisa que la de SAML permite entrar «as any user, including an administrator», y que la de contraseña afecta a cuentas creadas por SSO SAML y a cuentas LDAP o CAS en algunas configuraciones.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "dotCMS: ejecución de código con cuenta de poco privilegio",
+   "ini": "DC",
+   "area": "Gestor de contenidos",
+   "ic": "web",
+   "punt": "9,4",
+   "cves": "CVE-2026-115523 y CVE-2026-64883",
+   "tags": [
+    "dotcms"
+   ],
+   "res": "<b>Versión a la que subir:</b> 26.10.19-01 o posterior, o 25.07.10 LTS v22 o posterior; si se va a la 26.11.09-01 se cierran las ocho del día de una sola vez. <b>Parche disponible desde:</b> la numeración de dotCMS es la fecha, así que <b>26.10.19-01 es del 19 de octubre</b>, hace siete semanas. <b>Mitigación aplicable hoy:</b> deshabilitar la interfaz WebDAV si no se usa, y revisar quién tiene acceso a la cola de publicación y a las herramientas de mantenimiento.",
+   "apl": "<b>Rangos exactos:</b> CVE-2026-115523 afecta desde al menos la 4.1.0 hasta la 26.10.13-01 y a 25.07.10 LTS antes de v22; CVE-2026-64883 a todo lo anterior a 26.10.19-01 y a LTS antes de v21. <b>Condicionante:</b> hace falta cuenta en el gestor, pero basta con una de muy poco privilegio; en la de WebDAV sirve incluso una cuenta de solo portal público. <b>Base instalada aquí:</b> portales de administración y grandes cuentas, donde el número de usuarios de backoffice con permisos mínimos es alto.",
+   "imp": "<b>El salto de privilegio es el fallo:</b> un usuario con solo acceso a la cola de publicación o a las herramientas de mantenimiento puede registrar un punto de publicación con la clave que quiera y escribir ficheros fuera del directorio de paquetes en el servidor receptor, lo que acaba en ejecución de código como la cuenta de servicio de dotCMS. <b>El de WebDAV es peor de lo que suena:</b> deja leer y escribir fuera del directorio temporal, lo que expone claves de firma y, como los complementos que se escriben en la carpeta OSGi se instalan solos, da ejecución de código. <b>Y aquí está el mensaje del día para dotCMS:</b> los parches llevan entre tres y diez semanas publicados. No es «parchea ya», es «por qué esto no entró en el ciclo».",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-115523",
+     "https://www.cve.org/CVERecord?id=CVE-2026-115523"
+    ],
+    [
+     "Ficha del CNA para CVE-2026-64883",
+     "https://www.cve.org/CVERecord?id=CVE-2026-64883"
+    ]
+   ],
+   "det": "<p>Las dos puntúan 9,4 en CVSS 4.0 con vector AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H. Identificadores del fabricante SI-82 y SI-78.</p><p>El CNA precisa en la de publicación que el usuario necesita «only publishing-queue or maintenance tool access, without administrator rights», y en la de WebDAV que sirve «any authenticated user, including a front-end-only account».</p><p><b>Fuente parcialmente inalcanzable:</b> las páginas de incidencias de seguridad de dev.dotcms.com responden 200 pero el contenido se monta con JavaScript, así que de ellas no hemos podido extraer texto con <code>curl</code>. Todo lo anterior sale de las fichas del registro de CVE del propio fabricante como CNA.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "dotCMS: fuga de la cuenta que tiene bloqueado el contenido",
+   "ini": "DC",
+   "area": "Gestor de contenidos",
+   "ic": "web",
+   "punt": "9,2",
+   "cves": "CVE-2026-115991",
+   "tags": [
+    "dotcms"
+   ],
+   "res": "<b>Versión a la que subir:</b> 26.10.23-02 o posterior, o 25.07.10 LTS v23 o posterior. <b>Mitigación aplicable hoy:</b> cerrar el acceso anónimo a <code>PUT /api/content/canLock</code> y <code>GET /api/v1/content/_canlock</code> en el proxy inverso, que es lo que se puede hacer antes de la ventana. <b>Después de parchear:</b> dar por comprometidos los hashes de contraseña que hayan podido salir y forzar restablecimiento.",
+   "apl": "<b>Rango exacto:</b> todo lo anterior a 26.10.23-02 y 25.07.10 LTS antes de v23. <b>Condicionante:</b> con la configuración por omisión lo alcanza cualquiera, incluso un visitante anónimo, siempre que haya contenido público bloqueado por un usuario. <b>Base instalada aquí:</b> la misma de dotCMS, y el escenario es de lo más normal: un editor o un administrador que se ha dejado un contenido público bloqueado.",
+   "imp": "<b>Lo que devuelve es demasiado:</b> el registro completo de la cuenta que tiene el bloqueo, con dirección de correo, hash de contraseña y los datos pendientes de restablecimiento de contraseña. <b>El encadenamiento es inmediato:</b> con los datos de restablecimiento de un administrador, un atacante no autenticado se queda con la cuenta, y desde ahí sirven las de ejecución de código que piden cuenta válida. <b>Por eso va en «actúa hoy»:</b> no es una fuga de información más, es el primer eslabón que convierte el resto del bloque en explotable.",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-115991",
+     "https://www.cve.org/CVERecord?id=CVE-2026-115991"
+    ]
+   ],
+   "det": "<p>Puntuación 9,2 en CVSS 4.0, vector AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H. Identificador del fabricante SI-100. Ficha publicada el 4 de diciembre a las 19:40 UTC.</p><p>Texto del CNA: la respuesta incluye «the full account record of the user who holds the lock on that content, including the email address, password hash and pending password reset data».</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "dotCMS: fugas del entorno aislado de Velocity",
+   "ini": "DC",
+   "area": "Gestor de contenidos",
+   "ic": "web",
+   "punt": "9,4",
+   "cves": "CVE-2026-126099, CVE-2026-64884 y CVE-2026-126111",
+   "tags": [
+    "dotcms"
+   ],
+   "res": "<b>Versión a la que subir:</b> 26.11.09-01 o posterior, o 25.07.10 LTS v28 o posterior, que recoge las tres. <b>Mitigación aplicable hoy:</b> revisar quién puede editar plantillas, contenedores y widgets, y desactivar <code>ENABLE_SCRIPTING</code> donde no haga falta. <b>Dato de la cadena de arreglos:</b> el fabricante dice que la cadena original queda bloqueada desde 26.10.19-01 y que las vías restantes se cierran en 26.11.06-03.",
+   "apl": "<b>Rangos exactos:</b> CVE-2026-126099 hasta 26.11.06-03 y LTS antes de v28; CVE-2026-64884 hasta 26.09.23-01 y LTS antes de v21; CVE-2026-126111 hasta 26.11.02-01 y LTS antes de v28. <b>Condicionante:</b> las tres piden un usuario de backoffice que pueda escribir plantillas o código Velocity, sin ser administrador. La de XSLT además depende del Java que haya debajo: es explotable por omisión en Java 21 o anterior, que incluye toda la línea 25.07.10 LTS. <b>Base instalada aquí:</b> la misma de dotCMS, con el matiz de que el perfil «maquetador» suele tener ese permiso sin que nadie lo considere privilegiado.",
+   "imp": "<b>Van en «esta semana» y no en «hoy» por una razón concreta:</b> las tres exigen una cuenta que ya puede escribir código en el servidor, así que el salto que dan es menor que el de las cuatro de arriba. <b>Lo que consiguen:</b> salir del entorno aislado de plantillas y ejecutar código Java y órdenes del sistema operativo como la cuenta de servicio de dotCMS, llegando a objetos del contenedor de servlets o a métodos de ficheros, flujos y red. <b>Dato que conviene no perder:</b> la de CVE-2026-64884 es distinta de la incidencia SI-74 anterior, según el propio fabricante, lo que significa que este entorno aislado ya se había escapado antes y vuelve a escaparse.",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-126099",
+     "https://www.cve.org/CVERecord?id=CVE-2026-126099"
+    ],
+    [
+     "Ficha del CNA para CVE-2026-126111",
+     "https://www.cve.org/CVERecord?id=CVE-2026-126111"
+    ]
+   ],
+   "det": "<p>CVE-2026-126099 y CVE-2026-64884 puntúan 9,4 en CVSS 4.0 (AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H) y CVE-2026-126111 puntúa 9,0 (AV:N/AC:L/AT:P/PR:L/UI:N, mismos impactos). Identificadores del fabricante SI-159, SI-79 y SI-171.</p><p>La pieza común es <code>SecureIntrospectorImpl</code>, el comprobador del entorno aislado de Velocity: en un caso no impedía llegar a las tripas del contenedor de servlets a través de los objetos de petición y sesión, en otro la lista de clases restringidas estaba incompleta, y en el tercero el transformador XSLT del tool <code>$xslttool</code> no activaba el procesamiento seguro y permitía llamar a métodos Java desde una hoja de estilos.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Arista EOS y TerminAttr",
+   "ini": "AR",
+   "area": "Conmutación de centro de datos",
+   "ic": "sistemas",
+   "punt": "9,0",
+   "cves": "CVE-2026-11705",
+   "tags": [
+    "arista"
+   ],
+   "res": "<b>Lo bueno primero:</b> hay parche en caliente que actualiza solo TerminAttr y <b>no exige reiniciar el conmutador</b>, lo que quita la excusa de la ventana de mantenimiento. <b>Mitigación aplicable hoy sin tocar versión:</b> el fallo solo existe si el agente de telemetría está configurado como <code>TerminAttrRW</code>, es decir en modo de lectura y escritura; pasarlo a solo lectura cierra el problema. <b>Versiones corregidas:</b> según la rama de EOS, TerminAttr 1.31.16 o posterior en la línea 1.31 para EOS anterior a 4.27, y 1.34.13 o posterior para EOS 4.27, con otras correspondencias por rama en el aviso.",
+   "apl": "<b>Rangos exactos:</b> EOS 4.36.0F, 4.35.0F a 4.35.5M, 4.34.0F a 4.34.7M, 4.33.0F a 4.33.8M, 4.32.0F a 4.32.11M, 4.31.0F a 4.31.10M y anteriores; TerminAttr 1.44.0 y las ramas 1.37 a 1.43. <b>Condicionante que lo cambia todo:</b> solo afecta si TerminAttr corre como TerminAttrRW. Si la telemetría va en solo lectura, no aplica. <b>Base instalada aquí:</b> Arista es conmutación de centro de datos en operadores, banca y grandes proveedores de servicio españoles, casi siempre con CloudVision y telemetría por streaming activada.",
+   "imp": "<b>Lo que consigue:</b> modificar datos del sistema con un conjunto de paquetes construido, con cuenta de poco privilegio. No es ejecución de código: es escritura en la configuración y el estado del conmutador. <b>Por qué está en «esta semana» y no en «hoy»:</b> hace falta credencial previa, el condicionante de TerminAttrRW excluye a muchos, y no hay explotación observada ni prueba de concepto pública. <b>Discrepancia de puntuación, sin arbitrar:</b> el mismo CNA publica <b>9,0 en CVSS 4.0 y 8,8 en CVSS 3.1</b>. Con el baremo antiguo no entraría en este correo.",
+   "fu": [
+    [
+     "Ficha del CNA para CVE-2026-11705",
+     "https://www.cve.org/CVERecord?id=CVE-2026-11705"
+    ]
+   ],
+   "det": "<p>Vectores publicados por Arista: CVSS 4.0 AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H para 9,0, y CVSS 3.1 AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H para 8,8. Aviso de seguridad 0143, ficha publicada el 4 de diciembre a las 19:13 UTC y actualizada a las 20:59.</p><p><b>Fuente no alcanzada:</b> la página del aviso en arista.com devuelve HTTP 406 a <code>curl</code>, así que las versiones y el texto de la solución salen de la ficha del CNA, que sí trae el apartado de solución completo con la tabla de parches en caliente por rama de EOS. Hay que abrir el aviso a mano para la correspondencia exacta de la rama que se tenga.</p><p>Arista acumula cuatro entradas en el catálogo de explotadas, las cuatro de 2026 y ninguna con ransomware declarado.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "osTicket",
+   "ini": "OS",
+   "area": "Mesa de ayuda",
+   "ic": "correo",
+   "punt": "9,3",
+   "cves": "CVE-2026-144337",
+   "tags": [
+    "soporte"
+   ],
+   "res": "<b>Versión a la que subir:</b> 1.17.9 en la rama 1.17 o 1.18.5 en la rama 1.18. <b>Mitigación aplicable hoy:</b> no hay una limpia, porque la entrada es el correo que llega al buzón de soporte; lo que se puede hacer es avisar a los agentes de que no previsualicen tickets de remitentes desconocidos hasta parchear. <b>Después de parchear:</b> revisar si hay cuentas de administrador creadas que nadie reconozca, que es el objetivo final del ataque.",
+   "apl": "<b>Rangos exactos:</b> de la 1.9.3 a la 1.17.9 y de la 1.18.0 a la 1.18.5. <b>Condicionante:</b> el ataque se dispara cuando un agente previsualiza el ticket, así que hace falta esa acción, pero es exactamente lo que un agente hace todo el día. <b>Base instalada aquí:</b> osTicket es la mesa de ayuda libre más extendida en pymes, asesorías y departamentos de informática pequeños, casi siempre autoalojada y alimentada por un buzón de correo público.",
+   "imp": "<b>El atacante no necesita cuenta:</b> basta con mandar un correo al buzón de soporte con una carga de doble codificación en el nombre visible del remitente en «Para» o «Cc». <b>Lo que consigue:</b> ejecutar JavaScript en la sesión del administrador que previsualiza el ticket, leer el token contra CSRF y crear una cuenta de administrador persistente y controlada por él. <b>Discrepancia de puntuación, sin arbitrar:</b> el mismo CNA publica <b>9,3 en CVSS 3.1 y 8,6 en CVSS 4.0</b>. Entra en este correo solo por el baremo antiguo, y por eso va en «esta semana» y no en «actúa hoy».",
+   "fu": [
+    [
+     "Aviso de VulnCheck para CVE-2026-144337",
+     "https://www.vulncheck.com/advisories/osticket-before-1.17.9-and-1.18.0-before-1.18.5-unauthenticated-stored-xss-via-email-collaborator-names"
+    ]
+   ],
+   "det": "<p>Vectores de VulnCheck como CNA: CVSS 3.1 AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N para 9,3, y CVSS 4.0 AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:L/SI:L/SA:N para 8,6. Ficha publicada el 4 de diciembre a las 17:27 UTC.</p><p>Mecánica: <code>User::fromVars()</code> aplica <code>Format::htmldecode()</code> después de <code>Format::sanitize()</code>, de modo que una carga HTML con doble codificación sobrevive al saneado y se guarda como marcado activo; la plantilla de previsualización del ticket la pinta con <code>getName()</code> sin escapar.</p><p>osTicket no tiene ninguna entrada previa en el catálogo de explotadas. No hay explotación observada declarada. El arreglo está en un commit público del repositorio, lo que facilita la ingeniería inversa, pero <b>una prueba de concepto o un parche público no es explotación observada</b>.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "7/12",
+   "urgente": true,
+   "prod": "Azure API Management (Classic)",
+   "cve": "CVE-2026-139934",
+   "nota": "Entró el 4/12 con solo tres días de plazo. No se parchea: se rotan secretos. Triaje forense obligatorio en el catálogo"
+  },
+  {
+   "vence": "7/12",
+   "urgente": true,
+   "prod": "Ping Identity PingIDM",
+   "cve": "CVE-2026-80325",
+   "nota": "Entró el 4/12. Subir a 8.1.1, 8.0.2, 7.5.3, 7.4.3 o 7.3.3. Triaje forense obligatorio"
+  },
+  {
+   "vence": "7/12",
+   "urgente": true,
+   "prod": "Ping Identity PingIDM",
+   "cve": "CVE-2026-80326",
+   "nota": "Entró el 4/12. Mismas versiones, y además 7.2.2, 7.1.6 y 7.0.4. Se encadena con la anterior"
+  },
+  {
+   "vence": "9/12",
+   "urgente": true,
+   "prod": "Danfoss AK-SM 800A Series",
+   "cve": "CVE-2025-41450",
+   "nota": "Entró el 25/11. Seguimos sin poder abrir el fundamento publicado por CISA. Controlador de refrigeración: supermercado, logística de frío e industria alimentaria"
+  },
+  {
+   "vence": "9/12",
+   "urgente": true,
+   "prod": "Mitel MiCollab",
+   "cve": "CVE-2026-133311",
+   "nota": "Entró el 25/11. Colaboración y telefonía corporativa. Quedan dos días laborables"
+  }
+ ],
+ "plazos_pie": "Los cinco figuran con uso en campañas de ransomware como «Unknown». Las tres entradas del 4 de diciembre traen plazo a tres días, que es más corto de lo habitual: es el efecto de la directiva BOD 26-04, que gradúa el plazo por riesgo en vez de dar las dos semanas de antes. Las tres llegan además marcadas con triaje forense obligatorio, un campo que no habíamos visto activo hasta ahora en estas entradas. Para Danfoss y Mitel, el lunes quedan dos días laborables.",
+ "discrepancias": {
+  "entrada": "Hoy hay cuatro, y la primera es una discrepancia de ayer que se cierra sola. Como siempre, se recogen sin resolver: se dan las dos cifras o las dos posturas y no se arbitra.",
+  "filas": [
+   [
+    "CVE-2026-139934",
+    "explotada",
+    "explotada",
+    "<b>Cerrada.</b> Ayer el catálogo de CISA no la tenía y solo Microsoft declaraba explotación. Hoy el catálogo la recoge, con plazo 7/12. La discrepancia la ha resuelto la propia fuente en veinticuatro horas, no nosotros"
+   ],
+   [
+    "CVE-2026-80325 y CVE-2026-80326",
+    "explotada",
+    "sin comprobar",
+    "El catálogo de CISA las da por explotadas. El aviso PingIDM-SECADV202607 está detrás del portal de clientes y redirige a la pantalla de inicio de sesión, así que <b>no sabemos qué declara el fabricante</b>. Esto no es «el fabricante lo niega», es «no hemos podido mirar»"
+   ],
+   [
+    "CVE-2026-11705",
+    "9,0",
+    "8,8",
+    "Arista. Dos baremos del mismo CNA: 9,0 en CVSS 4.0 y 8,8 en CVSS 3.1. Con el baremo antiguo no entraría en este correo"
+   ],
+   [
+    "CVE-2026-144337",
+    "9,3",
+    "8,6",
+    "osTicket. Dos baremos del mismo CNA: 9,3 en CVSS 3.1 y 8,6 en CVSS 4.0. Aquí es el baremo nuevo el que la baja, al contrario que en Arista"
+   ],
+   [
+    "CVE-2026-118323",
+    "hasta 2.0.2",
+    "1.0.6.5",
+    "ZKTeco BioTime Pro. La ficha del CNA da por afectado todo lo anterior a 2.0.2; el informe de Mandiant dice haber evaluado la 1.0.6.5. No es contradicción necesariamente, pero el rango que hay que creerse para inventariar es el del CNA"
+   ]
+  ]
+ },
+ "caidas": "<b>Buena noticia primero: el INCIBE vuelve a estar en el correo.</b> La ruta que funciona no es la página de vulnerabilidades sino su canal RSS, <code>/incibe-cert/alerta-temprana/vulnerabilidades/feed</code>, que responde 200 y trae diez fichas del 5 de diciembre con CVE, categoría, descripción, vector y gravedad. Ninguna de las diez llega a 9,0 (la más alta es un 6,8 de un servicio de audio en equipos HP) y ninguna aporta nada que no esté arriba, pero a partir de hoy «el INCIBE no dice nada» vuelve a significar eso y no «no hemos podido mirar». <b>No alcanzadas hoy, cuatro:</b> el aviso de Arista (HTTP 406, resuelto con la ficha del CNA); el aviso de Ping Identity, que exige iniciar sesión en el portal de clientes y deja sin saber si el fabricante declara explotación; las páginas de incidencias de seguridad de dev.dotcms.com, que responden 200 pero montan el contenido con JavaScript y no sueltan texto a <code>curl</code>; y GitHub, que devuelve 403 tanto en las páginas de versión como en los avisos GHSA y en su API, lo que deja sin confirmar desde cuándo está disponible la versión 2026.3 de FacturaScripts.",
+ "fuentes_pie": "Catálogo de vulnerabilidades explotadas conocidas de CISA (JSON, versión 2026.12.04, publicado el 4/12 a las 18:49 GMT, 1.814 entradas), registro nacional de vulnerabilidades del NIST (barrido completo del 4 y del 5 de diciembre, sin filtro de severidad), cveawg.mitre.org para las fichas de los CNA, la interfaz de la guía de actualizaciones de Microsoft, los avisos de ManageEngine y de Mandiant, el aviso de VulnCheck para osTicket y el canal RSS del INCIBE."
+}
