@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-06",
+  "fecha": "domingo 6 de diciembre de 2026",
+  "titular": "Catálogo de explotadas: ninguna entrada nueva, porque no publica en fin de semana, y el plazo de tres entradas vence mañana lunes 7. LiteLLM: lectura de ficheros sin autenticar que entrega la clave maestra de la pasarela, con parche del 27 de octubre. pnpm: ficha de 10,0 cuyo parche salió el 6 de octubre y que solo aplica si tienes activado el almacén virtual global. WPML para WooCommerce: ejecución de código sin autenticar y aviso de campaña masiva.",
+  "explotadas": "0",
+  "criticas": "6",
+  "umbral": "28",
+  "plazos": "5",
+  "incluidas": 5
+ },
+ {
   "iso": "2026-12-05",
   "fecha": "sábado 5 de diciembre de 2026",
   "titular": "Azure API Management: CISA la mete en el catálogo de explotadas y el plazo vence el lunes 7. PingIDM: dos fallos del gestor de identidades de Ping entran como explotados, con el mismo plazo. dotCMS: ocho críticas de golpe cuyos parches llevan entre tres y diez semanas publicados. FacturaScripts: tres críticas en el programa de facturación español, una de ellas sin necesidad de contraseña.",

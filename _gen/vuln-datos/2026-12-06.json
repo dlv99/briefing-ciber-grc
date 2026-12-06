@@ -1,0 +1,261 @@
+{
+ "iso": "2026-12-06",
+ "fecha": "domingo 6 de diciembre de 2026",
+ "cierre": "07:40 CET",
+ "titular": "Catálogo de explotadas: ninguna entrada nueva, porque no publica en fin de semana, y el plazo de tres entradas vence mañana lunes 7. LiteLLM: lectura de ficheros sin autenticar que entrega la clave maestra de la pasarela, con parche del 27 de octubre. pnpm: ficha de 10,0 cuyo parche salió el 6 de octubre y que solo aplica si tienes activado el almacén virtual global. WPML para WooCommerce: ejecución de código sin autenticar y aviso de campaña masiva.",
+ "kpi": {
+  "explotadas": "0",
+  "criticas": "6",
+  "umbral": "28",
+  "plazos": "5",
+  "caidas": "2"
+ },
+ "nota": "655 fichas revisadas del 5 y del 6 de diciembre, 3 rechazadas por el registro. 28 pasan el umbral de 9,0. Cero solape con el correo de ayer, y es una cifra comprobada: de las 91 fichas del 5 que ya estaban publicadas a las 06:23, ninguna llegaba a 9,0. 6 incluidas y 22 descartadas. El catálogo de explotadas sigue en la versión del viernes 4 a las 18:49 GMT, 1.814 entradas.",
+ "grupos": [
+  {
+   "t": "Desarrollo y cadena de suministro",
+   "ic": "dev",
+   "e": [
+    [
+     "pnpm",
+     "Gestores de paquetes"
+    ]
+   ]
+  },
+  {
+   "t": "IA y pasarelas de modelos",
+   "ic": "contenedor",
+   "e": [
+    [
+     "litellm",
+     "Pasarelas de modelos"
+    ]
+   ]
+  },
+  {
+   "t": "Web y comercio electrónico",
+   "ic": "web",
+   "e": [
+    [
+     "wpml",
+     "WooCommerce y WPML"
+    ],
+    [
+     "hotel",
+     "Reservas y PMS"
+    ]
+   ]
+  },
+  {
+   "t": "Inventario y activos",
+   "ic": "sistemas",
+   "e": [
+    [
+     "inventario",
+     "Inventario de activos"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "LiteLLM (pasarela de modelos de BerriAI)",
+   "ini": "LL",
+   "area": "Pasarela de modelos de lenguaje",
+   "ic": "contenedor",
+   "punt": "10,0",
+   "cves": "CVE-2026-145672",
+   "tags": [
+    "litellm"
+   ],
+   "res": "<b>Versiones que lo cierran:</b> 1.103.10, 1.104.8, 1.105.6 o 1.106.5, y cualquiera posterior; la rama actual es la 1.112.2. <b>Mientras actualizas:</b> quitar la pasarela de internet y dejarla accesible solo desde la red interna, porque el fallo no pide credencial. <b>Después de actualizar, y esto no es opcional:</b> rotar LITELLM_MASTER_KEY y todas las claves de proveedor que la pasarela tenga configuradas.",
+   "apl": "<b>Solo las pasarelas con licencia Enterprise:</b> el camino vulnerable está en el código de la versión comercial. <b>Versiones afectadas:</b> todo lo anterior a 1.103.10, la rama 1.104 por debajo de 1.104.8, la 1.105 por debajo de 1.105.6 y la 1.106 por debajo de 1.106.5. <b>Base instalada aquí:</b> cualquier empresa que haya montado un punto único de acceso a modelos para sus aplicaciones, que en 2026 es prácticamente toda la que tiene algo de IA en producción. Suele estar publicada para que lleguen las aplicaciones y los equipos.",
+   "imp": "<b>Lo grave no es leer un fichero, es lo que hay dentro:</b> el atacante apunta el parámetro de un callback a /proc/self/environ y se lleva las variables de entorno del proceso, es decir la clave maestra y las claves de los proveedores. Con eso tiene administración completa de la pasarela y factura modelos a tu cuenta. <b>Argumento de prioridad más fuerte del día:</b> BerriAI LiteLLM ya figura con cuatro entradas en el catálogo de explotadas de CISA (CVE-2026-40217, 59822, 42271 y 42208). Ninguna con ransomware asociado, pero cuatro entradas significan que este producto ya ha sido objetivo real cuatro veces. <b>Trampa de fecha:</b> la ficha es de hoy, pero el aviso y las cuatro versiones corregidas son del 27 de octubre. Llevas seis semanas con el parche disponible.",
+   "fu": [
+    [
+     "Aviso de VulnCheck para CVE-2026-145672",
+     "https://www.vulncheck.com/advisories/berriai-litellm-before-1.103.10-unauthenticated-file-read-on-enterprise-proxy"
+    ],
+    [
+     "Ficha del CNA en cveawg.mitre.org",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-145672"
+    ]
+   ],
+   "det": "<p>El fallo es un <b>control externo del nombre de fichero</b> (CWE-73). En las peticiones a las rutas de modelos, parámetros de callback como <code>gcs_path_service_account</code> controlan una ruta local que la pasarela lee y envía después a una URL que elige el atacante. No hay autenticación por delante, así que el ataque es una sola petición.</p><p>El vector publicado es CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H, 10,0, y el 3.1 da también 10,0. Conviene leer esa cifra con el condicionante delante: solo afecta a las instalaciones con licencia Enterprise, y eso no aparece en el vector.</p><p><b>Por qué la rotación de claves es obligatoria y no una recomendación:</b> si la pasarela ha estado expuesta en estas seis semanas, hay que dar por vistas la clave maestra y las de proveedor, porque el fallo no deja un rastro distinguible de una petición normal en los registros de acceso. Primero se actualiza y después se rota, en ese orden: rotar antes de parchear deja las claves nuevas igual de expuestas.</p><p>Las cuatro versiones corregidas se publicaron en PyPI el 27 de octubre de 2026, las cuatro el mismo día, entre las 19:39 y las 19:44.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "WooCommerce Multilingual y Multicurrency (WPML)",
+   "ini": "WP",
+   "area": "Comercio electrónico multiidioma",
+   "ic": "web",
+   "punt": "9,4",
+   "cves": "CVE-2026-141060",
+   "tags": [
+    "wpml"
+   ],
+   "res": "<b>Versión a la que subir:</b> 5.9.2 o posterior del complemento WooCommerce Multilingual y Multicurrency. <b>Si no puedes actualizar hoy:</b> Patchstack dice tener publicada una regla de mitigación que bloquea el ataque, así que quien tenga su cortafuegos de aplicación sirve de puente, pero es un puente y no una solución. <b>Después de actualizar:</b> revisar usuarios administradores, tareas programadas y ficheros PHP modificados en la raíz y en wp-content, porque la ejecución de código deja puerta trasera con facilidad.",
+   "apl": "<b>Producto:</b> el complemento de WooCommerce de OnTheGoSystems, la casa de WPML, en todas las versiones por debajo de 5.9.2. <b>Sin condicionantes:</b> no pide credencial ni interacción de nadie. <b>Base instalada aquí, y es la más alta del correo:</b> WPML es el estándar de hecho para la tienda multiidioma en España, y este es su complemento para WooCommerce. Cualquier comercio electrónico español que venda en dos idiomas o en dos divisas es candidato, lo que incluye casi toda la exportación de pyme.",
+   "imp": "<b>Es la única del correo que hay que parchear hoy sin pensarlo:</b> ejecución de código arbitrario, sin autenticar, en un complemento con base instalada masiva. <b>Lo dice la fuente, no nosotros:</b> Patchstack la clasifica de prioridad alta y escribe que vulnerabilidades como esta se usan en campañas de explotación masiva, que atacan miles de sitios a la vez independientemente de su tráfico o popularidad. <b>Que no se confunda con explotación observada:</b> nadie ha declarado explotación de esta. Es una expectativa de la fuente, bien fundada, y hay que decirlo con esas palabras.",
+   "fu": [
+    [
+     "Ficha de Patchstack para CVE-2026-141060",
+     "https://patchstack.com/database/wordpress/plugin/woocommerce-multilingual/vulnerability/wordpress-woocommerce-multilingual-multicurrency-plugin-5-9-2-arbitrary-code-execution-vulnerability"
+    ],
+    [
+     "Ficha del CNA en cveawg.mitre.org",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-141060"
+    ]
+   ],
+   "det": "<p>El CNA (Patchstack) la publica como inyección de código con vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H, 9,4. La parte de confidencialidad es baja y las de integridad y disponibilidad altas, que es el perfil típico de una ejecución de código que no lee datos por sí misma pero permite plantar lo que haga falta para leerlos después.</p><p>El aviso del fabricante se hizo público el 3 de diciembre y la ficha del registro llegó el 5. <b>Dos días de desfase, que es lo normal y no una trampa de fecha:</b> aquí sí vale el mensaje de parchea ya.</p><p>Patchstack añade en su ficha una advertencia de método que merece recogerse: que la puntuación CVSS es una forma estandarizada y repetible de ordenar vulnerabilidades pero que no es ideal para WordPress. Es la misma idea que sostiene este correo por el otro lado: la cifra no decide la prisa.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "pnpm (gestor de paquetes de JavaScript)",
+   "ini": "PN",
+   "area": "Cadena de suministro de desarrollo",
+   "ic": "dev",
+   "punt": "10,0",
+   "cves": "CVE-2026-145650",
+   "tags": [
+    "pnpm"
+   ],
+   "res": "<b>Versión que lo corrige:</b> pnpm 12.10.0, publicada el 6 de octubre de 2026; la rama actual va por la 12.26.0, así que casi nadie al día está afectado. <b>Mitigación aplicable hoy sin tocar versión:</b> poner <code>enable-global-virtual-store=false</code> o quitar ese ajuste, porque sin él el fallo no es alcanzable. <b>Dónde mirar de verdad:</b> en las imágenes de los agentes de integración continua y en los Dockerfile que fijan una versión concreta de pnpm, que es donde se quedan clavadas las versiones viejas.",
+   "apl": "<b>Versiones afectadas:</b> de la 12.0.0 (26 de agosto de 2026) a la 12.9.1 incluida. La 12.10.0 y posteriores no lo están. <b>Condicionante que lo cambia todo:</b> solo si está activado <code>enable-global-virtual-store</code>, que no viene activado por omisión, y solo en instalaciones nuevas o que resuelvan dependencias. <b>Base instalada aquí:</b> pnpm es el gestor de paquetes de buena parte del desarrollo JavaScript español, sobre todo en monorepos. El inventario a pasar no es qué empresa usa pnpm, sino qué versión de pnpm hay fijada en cada canalización de construcción.",
+   "imp": "<b>Por qué es el componente del día:</b> no es un producto, es la pieza por la que pasa la instalación de dependencias de todos los proyectos de una casa. Una dependencia maliciosa con una cadena de versión construida a medida escribe ficheros fuera del almacén, por ejemplo un gancho de git, y con eso ejecuta código en la máquina que construye. <b>Y por qué es menos urgente de lo que dice el 10,0:</b> hay que tener activado un ajuste que no es el de serie, hay que estar en una versión de hace dos meses, y el parche lleva dos meses disponible. <b>El mensaje correcto no es parchea ya:</b> es revisar por qué una pnpm de octubre sigue fijada en una canalización en diciembre, porque lo que falla ahí no es el parche, es el ciclo.",
+   "fu": [
+    [
+     "Aviso de VulnCheck para CVE-2026-145650",
+     "https://www.vulncheck.com/advisories/pnpm-from-12.0.0-before-12.10.0-path-traversal-via-global-virtual-store-version"
+    ],
+    [
+     "Historial de versiones de pnpm en el registro de npm",
+     "https://registry.npmjs.org/pnpm"
+    ]
+   ],
+   "det": "<p>Es una travesía de rutas (CWE-22). Con <code>enable-global-virtual-store</code> activado, las instalaciones nuevas o que resuelven dependencias construyen las rutas de los huecos del almacén a partir de la cadena de versión <b>sin validarla</b>, de modo que un paquete puede salirse del almacén y sobrescribir ficheros, entre ellos los ganchos de git, que es el camino directo a ejecución de código.</p><p><b>Discrepancia que se recoge sin resolver:</b> el vector publicado es CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H, un 10,0 limpio sin requisitos de ataque (AT:N) y sin privilegios previos (PR:N). Pero el texto del propio aviso exige un ajuste no predeterminado activado y la instalación de una dependencia maliciosa. Las dos cosas están publicadas por la misma fuente y no las arbitramos: la cifra es 10,0 y el alcance real es el que describe el texto.</p><p><b>Cronología completa, que es lo que hay que mirar hoy:</b> versión corregida el 6 de octubre de 2026, aviso público el 20 de noviembre, ficha del registro el 6 de diciembre a las 00:16. Dos meses entre el parche y la ficha.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "VikBooking Hotel Booking Engine y PMS",
+   "ini": "VB",
+   "area": "Motor de reservas y PMS de hotel",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-138520",
+   "tags": [
+    "hotel"
+   ],
+   "res": "<b>Versión a la que subir:</b> 1.8.23 o posterior del complemento VikBooking. <b>Si el hotel no puede tocar la web esta semana:</b> Patchstack dice tener regla de mitigación publicada, y conviene además restringir por IP el acceso a la administración de WordPress. <b>Después de actualizar:</b> revisar los registros del servidor web buscando peticiones con rutas relativas en los parámetros, que es la huella de la inclusión de ficheros.",
+   "apl": "<b>Producto:</b> VikBooking Hotel Booking Engine y PMS de e4jvikwp, todas las versiones por debajo de 1.8.23. <b>Sin condicionantes:</b> no pide credencial. <b>Base instalada aquí, y es un gancho sectorial:</b> es uno de los pocos motores de reservas y PMS que se instalan en el propio WordPress del hotel, así que su base está en hotel pequeño y mediano independiente, apartamentos turísticos y casas rurales. En España ese segmento es enorme y rara vez tiene a nadie mirando los parches.",
+   "imp": "<b>Lo que se lleva el atacante:</b> la inclusión de ficheros locales le hace al servidor cargar ficheros que no debería, y en una instalación de WordPress el primero de la lista es wp-config.php, con las credenciales de la base de datos y las claves de sesión. De ahí a la toma de control hay un paso. <b>Dato sectorial que lo hace peor:</b> un PMS guarda datos de reserva, es decir nombre, documento de identidad, matrícula y tarjeta, así que esto es también un incidente de datos personales en potencia y no solo de disponibilidad. <b>Fecha correcta:</b> aviso público el 3 de diciembre, ficha del registro el 5. Es reciente de verdad.",
+   "fu": [
+    [
+     "Ficha de Patchstack para CVE-2026-138520",
+     "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-23-local-file-inclusion-vulnerability"
+    ],
+    [
+     "Ficha del CNA en cveawg.mitre.org",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-138520"
+    ]
+   ],
+   "det": "<p>El CNA la publica como control indebido del nombre de fichero en una sentencia include o require de PHP, con vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, 9,8. Patchstack la clasifica de prioridad alta y escribe la misma advertencia que en el caso de WPML: que estas vulnerabilidades se usan en campañas masivas contra miles de sitios a la vez.</p><p><b>Va en esta semana y no en hoy por una razón de alcance, no de gravedad:</b> la base instalada es sectorial y no general, de modo que para la mayoría de los clientes la pregunta es si tienen algún hotel o alojamiento en cartera. Para quien lo tenga, es de hoy.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Snipe-IT",
+   "ini": "SI",
+   "area": "Inventario de activos de TI",
+   "ic": "sistemas",
+   "punt": "9,3",
+   "cves": "CVE-2026-145620 y CVE-2026-145627",
+   "tags": [
+    "inventario"
+   ],
+   "res": "<b>Una sola versión cierra las dos:</b> Snipe-IT 8.8.0. <b>Mitigación aplicable hoy sin tocar versión:</b> para la primera, revisar quién tiene el permiso de ficheros sobre activos, que es lo que hace falta para plantar la nota; para la segunda, vaciar el CSS personalizado si no se usa. <b>Prisa real:</b> poca, y por eso va en este bloque. Las dos piden credencial dentro.",
+   "apl": "<b>Versiones afectadas:</b> CVE-2026-145620 afecta a todo lo anterior a 8.8.0; CVE-2026-145627 solo a la rama 8.7.0 por debajo de 8.8.0. <b>Condicionante de cada una:</b> la primera pide un usuario autenticado con permiso de ficheros sobre el recurso y que un administrador abra ese fichero en la galería; la segunda pide ser superusuario, que es casi todo lo que se puede pedir. <b>Base instalada aquí:</b> Snipe-IT es el inventario de activos libre más común en departamentos de TI de pyme y en el sector público pequeño. Suele estar en la red interna, que es otra razón para no correr.",
+   "imp": "<b>Por qué aun así entra en el correo:</b> la primera es una escalada a administrador bien montada. Un usuario de pocos privilegios deja una nota en un fichero subido y el código se ejecuta en la sesión del administrador cuando este abre la galería. En un inventario de activos, administrador significa ver todo el parque, con números de serie, licencias y a veces contraseñas de equipos. <b>Discrepancia de baremo, y es la que la mete aquí:</b> 9,3 en CVSS 4.0 y 8,7 en CVSS 3.1, el mismo CNA en las dos. Con el baremo antiguo no habría entrado en este correo. Es el cuarto caso en tres días y confirma por cuarta vez que hay que cribar por la métrica más alta que exista. <b>La segunda es mucho menos grave de lo que dice su 9,3:</b> exige superusuario, y quien ya es superusuario tiene formas más cómodas de hacer daño.",
+   "fu": [
+    [
+     "Aviso de VulnCheck para CVE-2026-145620",
+     "https://www.vulncheck.com/advisories/snipe-it-before-8.8.0-stored-xss-via-uploaded-file-note-in-gallery-lightbox"
+    ],
+    [
+     "Aviso de VulnCheck para CVE-2026-145627",
+     "https://www.vulncheck.com/advisories/snipe-it-8.7.0-before-8.8.0-custom-css-sanitizer-bypass-via-escaped-import"
+    ]
+   ],
+   "det": "<p><b>CVE-2026-145620</b> es secuencias de comandos almacenadas (CWE-79): las notas de los ficheros subidos se codifican en HTML una vez pero se interpretan dos, por el atributo <code>data-footer</code> del enlace de la galería y por el pie del modal de ekko-lightbox. Vector 4.0: AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N, 9,3. En 3.1: AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N, 8,7.</p><p><b>CVE-2026-145627</b> es un salto del saneador de CSS personalizado usando una regla <code>@import</code> con escapes de CSS. Vector 4.0 con PR:H, 9,3, y 8,7 en 3.1. Los tres commits del arreglo están públicos en el repositorio.</p><p><b>Trampa de fecha en las dos:</b> aviso público el 20 de noviembre, versión 8.8.0 disponible desde entonces, ficha del registro hoy. Dos semanas y media.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "7/12",
+   "urgente": true,
+   "prod": "Azure API Management (nivel Classic)",
+   "cve": "CVE-2026-139934",
+   "nota": "Vence mañana. No se parchea: hay que abrir el aviso MZK9-GH0 de Azure Service Health, comprobar exposición y rotar los secretos de APIM y los de Key Vault referenciados. La ficha de Microsoft sigue hoy en exploited: Yes, severidad Critical y acción del cliente requerida, con última revisión del 3 de diciembre. Triaje forense obligatorio"
+  },
+  {
+   "vence": "7/12",
+   "urgente": true,
+   "prod": "Ping Identity PingIDM",
+   "cve": "CVE-2026-80325",
+   "nota": "Vence mañana. Versiones que corrigen: 8.1.1, 8.0.2, 7.5.3, 7.4.3 y 7.3.3. Triaje forense obligatorio"
+  },
+  {
+   "vence": "7/12",
+   "urgente": true,
+   "prod": "Ping Identity PingIDM",
+   "cve": "CVE-2026-80326",
+   "nota": "Vence mañana. Las mismas versiones y además 7.2.2, 7.1.6 y 7.0.4. Se encadena con la anterior: esta da la subida de privilegio y la otra la ejecución de scripts en el servidor"
+  },
+  {
+   "vence": "9/12",
+   "urgente": false,
+   "prod": "Danfoss AK-SM 800A Series",
+   "cve": "CVE-2025-41450",
+   "nota": "Entró el 25/11. Control de refrigeración comercial: supermercado, logística de frío y hostelería. Quedan dos días laborables desde el lunes"
+  },
+  {
+   "vence": "9/12",
+   "urgente": false,
+   "prod": "Mitel MiCollab",
+   "cve": "CVE-2026-133311",
+   "nota": "Entró el 25/11. Colaboración y telefonía unificada. Quedan dos días laborables desde el lunes"
+  }
+ ],
+ "plazos_pie": "Los cinco figuran con uso en campañas de ransomware como «Unknown». Las tres que vencen mañana entraron el 4 de diciembre con solo tres días de plazo, graduado por la directiva BOD 26-04, y las tres llevan además la marca de triaje forense obligatorio. Encuadre jurídico, por si este correo lo reenvías a un cliente: estos plazos obligan jurídicamente solo a las agencias federales estadounidenses. Para una empresa española son referencia de priorización y no obligación legal. Lo que sí obliga aquí es el artículo 21 de NIS2 y, para entidad financiera, DORA: las dos exigen gestión de vulnerabilidades basada en riesgo. Cumplir estos plazos sirve como prueba de diligencia ante un supervisor o ante la aseguradora de ciber.",
+ "discrepancias": {
+  "entrada": "Hoy hay cuatro y las cuatro son del mismo tipo de fondo: una cifra que no recoge un condicionante. Como siempre, se recogen sin resolver: se dan las dos lecturas y no arbitramos.",
+  "filas": [
+   [
+    "CVE-2026-145650",
+    "10,0 (4.0 y 3.1), vector sin requisitos de ataque ni privilegios previos",
+    "El texto del propio aviso exige el ajuste enable-global-virtual-store activado, que no es el de serie, y la instalación de una dependencia maliciosa",
+    "<b>Puntuación contra alcance, misma fuente.</b> VulnCheck publica el 10,0 y el condicionante en el mismo documento. No lo resolvemos: la cifra oficial es 10,0 y el alcance real es el que describe el texto. Para inventariar, manda el texto"
+   ],
+   [
+    "CVE-2026-145672",
+    "10,0 (4.0 y 3.1), vector sin privilegios previos",
+    "Solo afecta a las pasarelas con licencia Enterprise, condicionante que no aparece en el vector",
+    "<b>Mismo patrón que la anterior.</b> Aquí el condicionante reduce mucho menos: quien tiene LiteLLM en producción de empresa suele tener Enterprise"
+   ],
+   [
+    "CVE-2026-145620",
+    "9,3 en CVSS 4.0",
+    "8,7 en CVSS 3.1, el mismo CNA",
+    "<b>Dos baremos sobre el mismo fallo.</b> Con el baremo antiguo no entraría en este correo. Cuarto caso en tres días, y la cuarta confirmación de que hay que cribar por la métrica más alta que exista"
+   ],
+   [
+    "CVE-2026-145627",
+    "9,3 en CVSS 4.0",
+    "8,7 en CVSS 3.1, el mismo CNA",
+    "<b>Igual que la anterior</b>, y con el agravante de que el vector 4.0 da PR:H, es decir que exige superusuario. Un 9,3 que en la práctica pide ya tener el control"
+   ]
+  ]
+ },
+ "caidas": "<b>Dos fuentes no alcanzadas, las dos conocidas y las dos resueltas por otra vía.</b> <b>Avisos de seguridad de GitHub (GHSA):</b> 403 con la receta de siempre, como todos los días. Afectaba a los avisos de pnpm (GHSA-jg5c-8mvg-5wph), LiteLLM (GHSA-w4c7-34wj-hqm8) y los dos de Snipe-IT. Resuelto con las fichas equivalentes de VulnCheck, que abren con 200 y traen la descripción completa, el CWE y el vector. <b>api.github.com:</b> 403 también, al pedir la fecha de la versión 12.10.0 de pnpm. Resuelto por una ruta nueva que conviene anotar: <b>el registro de npm (registry.npmjs.org/pnpm) da la fecha exacta de publicación de cada versión</b>, y pypi.org/pypi/litellm/json hace lo mismo para LiteLLM. Son las dos mejores fuentes para fechar un parche cuando el fabricante publica como paquete. <b>Lo que no es una fuente caída y hay que distinguir:</b> el catálogo de explotadas de CISA no ha publicado nada nuevo porque no publica sábados ni domingos. Comprobado en la cabecera last-modified de la respuesta, que sigue en el viernes 4 de diciembre a las 18:49:17 GMT, con la versión 2026.12.04 y 1.814 entradas. No es una copia en caché y no es que no hayamos mirado: es que no hay publicación. <b>El INCIBE sigue abierto por RSS</b>, segundo día consecutivo, con 218 KB hoy. Nada en su cosecha llega al umbral de este correo.",
+ "fuentes_pie": "Catálogo de vulnerabilidades explotadas conocidas de CISA (JSON, versión 2026.12.04, publicado el 4/12 a las 18:49:17 GMT, 1.814 entradas, sin publicación el 5 ni el 6). Registro nacional de vulnerabilidades del NIST, barrido completo del 5 y del 6 de diciembre sin filtro de severidad: 655 fichas, 3 rechazadas. Fichas de CNA en cveawg.mitre.org para las quince CVE verificadas. Avisos de VulnCheck para pnpm, LiteLLM y Snipe-IT. Fichas de Patchstack para WPML y VikBooking. Registro de npm y PyPI para fechar los parches de pnpm y LiteLLM. API de Microsoft MSRC para CVE-2026-139934. Canal RSS de vulnerabilidades del INCIBE."
+}
