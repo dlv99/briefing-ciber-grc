@@ -2120,10 +2120,25 @@ de Ángela); la del briefing no lo lleva.
 **Lo que NO hay que hacer nunca:** borrar la tarea y crearla de nuevo con `requires_local_device`.
 Se perdería todo el historial de ejecuciones, y aun así haría falta que David la aprobara.
 
-### Lo que se hizo en su lugar
+### Lo que David quiere, dicho por él el 7/12/2026: OneDrive
 
-El PASO 7 de la tarea «Briefing Ciber-GRC semanal» pasa a subir la edición a **Google Drive**, que
-sí se alcanza desde la nube.
+Se le ofreció Drive o OneDrive y **eligió OneDrive**. El PASO 7 de la tarea queda escrito con ese
+orden: **intenta OneDrive primero** y, solo si no alcanza su ordenador, usa Drive.
+
+**Y no hay tercera vía, para que nadie la vuelva a buscar.** El conector de **Microsoft 365** del
+directorio cubre OneDrive, pero sus herramientas son **solo de lectura**: `sharepoint_search`,
+`sharepoint_folder_search`, `outlook_email_search`, `outlook_calendar_search`,
+`find_meeting_availability`, `chat_message_search` y `read_resource`. **No hay ninguna herramienta
+de subida**, así que conectarlo no sirve para dejar la edición en OneDrive. Además figura como
+`connect_incomplete`, es decir a medio conectar.
+
+**Conclusión operativa:** escribir en OneDrive desde una sesión en la nube **no es posible hoy por
+ningún camino**. La única vía es el puente con su ordenador, y eso depende del interruptor
+«Requerir este ordenador», que solo él puede activar.
+
+### El sustituto mientras tanto
+
+El PASO 7 sube la edición a **Google Drive**, que sí se alcanza desde la nube.
 
 - Carpeta: **«Briefing Ciber-GRC»**, identificador **`1H9YZiEQL5RKF4gSoLZuUAK8IO4Iz4iCd`**.
 - Ficheros: `ed-AAAA-MM-DD.html`, `registro-NNN.json` y `ediciones.json`.
@@ -2135,9 +2150,13 @@ sí se alcanza desde la nube.
 
 ### Dos avisos que conviene tener presentes
 
-1. **Sus carpetas de proyecto están en OneDrive, no en Drive.** Esto deja la edición en Drive, que
-   llega a su ordenador solo si tiene Drive de escritorio sincronizando. Si algún día activa
-   «Requerir este ordenador», el PASO 7 ya dice que copie además a su carpeta de OneDrive.
+1. **Sus carpetas de proyecto están en OneDrive, no en Drive.** Drive llega a su ordenador solo si
+   tiene Drive de escritorio sincronizando. El día que active «Requerir este ordenador», el PASO 7
+   ya está escrito para pasar solo a OneDrive, **sin tener que volver a tocar la tarea**.
+   **Pendiente menor:** la ruta exacta de la carpeta del briefing dentro de
+   `C:\Users\david\OneDrive\` no está fijada. El PASO 7 dice que la busque bajo `3. Proyectos` y
+   que **no se la invente**: si no la encuentra, usa Drive y lo dice. Cuando David dé la ruta, se
+   pone literal en el PASO 7 y se quita esta nota.
 2. **La copia de Drive no es autosuficiente para leer el histórico.** Desde el registro aparte, el
    HTML pide `registro-NNN.json` por red, y eso **no funciona abriendo el fichero desde el disco**,
    porque `fetch` está bloqueado sobre `file://`. La copia sirve para leer la edición de la semana;
