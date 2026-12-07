@@ -1746,3 +1746,185 @@ Cisco y el nombre en el KEV no coinciden** (RCE frente a «Use of Hard-coded Cre
 6. **El `#res` vacío del filtro**, reconfirmado hoy en la página publicada. No es regresión.
 7. **Las dos escalas de color del mapa** siguen pendientes de confirmación.
 8. **La lista de destinatarios de los dos correos** sigue incompleta: dijo «y algunos más».
+
+## Lo aprendido y lo pendiente de la edición 016 (07/12/2026)
+
+### `contador.py` NO se ha tocado, y es lo correcto
+
+Sin sentencia, sin conclusiones, sin auto y sin transposición española. No ha cambiado ningún
+hecho verificado, así que el módulo se ha usado y no se ha editado. `git status --short` antes
+del commit mostró exactamente `banco.json`, `contenido.py`, `incidentes.py`, `mapa.py`,
+`ediciones.json`, `index.html` y `ed-2026-12-07.html`. Es el estado normal. **No aparecieron
+`web.py`, `silabas.py`, `geo.json` ni `contador.py`.**
+
+### Las herramientas `add_repo` y `push_check` del PASO 0 NO EXISTEN en esta sesión
+
+`ToolSearch` sobre ellas solo devuelve `fire_trigger`. **No es un fallo que haya que reintentar.**
+La comprobación de acceso de escritura que sí funciona, y que hay que usar en su lugar:
+
+```
+gh api repos/dlv99/briefing-ciber-grc --jq '{full_name,permissions,default_branch}'
+```
+
+Devolvió `permissions: {admin:true, maintain:true, pull:true, push:true}` y
+`default_branch: main`. Y el repositorio **ya estaba clonado** en `/home/claude/briefing-ciber-grc`,
+de modo que no hubo clonado y por tanto tampoco riesgo de matar un `git index-pack`.
+
+### El `HEAD` llega DESPRENDIDO y hay que hacer `checkout main` antes de nada
+
+La sesión arrancó con `HEAD detached from refs/heads/main`, apuntando además a un commit
+**más nuevo** que el `main` local: el de la tarea diaria de vulnerabilidades de hoy. Secuencia que
+funcionó, y conviene repetirla en este orden:
+
+1. `git checkout main` (los cambios del árbol de trabajo se conservan).
+2. `git add` solo de los ficheros de contenido y `git commit`.
+3. `git pull --rebase origin main`, porque `origin/main` iba **un commit por delante** con la
+   tarea de vulnerabilidades. El rebase pasó limpio porque esa tarea solo toca
+   `vulnerabilidades*`, `vul-*` y `_gen/vuln-datos/`, que no se solapan con los nuestros.
+4. `git push origin HEAD:main`.
+
+**Si se hace el rebase antes del commit, falla por árbol sucio.** Commit primero, rebase después.
+
+### `contenido.py` necesita CLAVE_1, CLAVE_2 y counts, y es fácil olvidarlos al reescribirlo
+
+Al reescribir `contenido.py` entero se quedaron fuera tres símbolos y el generador abortó con
+`ImportError: cannot import name 'CLAVE_1'`. Los tres que `web.py` importa y que no son obvios:
+
+- **`CLAVE_1` y `CLAVE_2`**: las dos claves de la edición, que se renderizan en la portada, la
+  primera con clase `capitular`. Por tradición del boletín, **CLAVE_2 es la corrección a lo que
+  se publicó hace siete días**, y se cuenta entera.
+- **`counts`**: no se escribe a mano, se calcula al final del fichero:
+
+```python
+counts = {k: 0 for k in SEC}
+for it in ITEMS: counts[it[0]] = counts.get(it[0], 0) + 1
+```
+
+**Comprobación barata que evita el viaje:** antes de ejecutar `web.py`, importar `contenido` y
+listar qué falta de la lista de importaciones de la cabecera de `web.py`.
+
+### El filtro de incidentes NO son cinco desplegables de `<select>`: son cinco botones `.ddb`
+
+Un `Playwright` que busque `select` encuentra **cero** y da un falso negativo. Lo que hay:
+
+- Cinco botones con identificadores **`b-sec`, `b-tip`, `b-vec`, `b-niv`, `b-fec`**, cada uno con
+  `aria-expanded` y `aria-controls` apuntando a su panel `p-*`.
+- Dentro de los cuatro primeros, botones `.opt[data-f][data-v]` con el recuento en un `<b>`.
+- En el de fecha, botones `.per[data-p]` con valores `ed`, `30`, `90` y `all`.
+- El contador vive en `#cuenta`.
+
+**Y lo más importante para la prueba: la sección `t-incidentes` llega con `hidden`.** Hay que
+activarla antes o los botones «no son visibles» y `Playwright` agota el tiempo. Lo que funcionó:
+
+```js
+await p.evaluate(() => { const n = [...document.querySelectorAll('a,button')]
+  .find(a => ((a.getAttribute('href')||'')+' '+(a.dataset.t||'')).includes('incidentes'));
+  if (n) n.click(); });
+```
+
+**Segundo tropiezo: `p.click()` sobre `#b-fec` lo intercepta la barra de navegación fija.** La
+solución es pulsar por JavaScript con `p.evaluate(() => document.getElementById('b-fec').click())`
+en lugar de por coordenadas. No es un fallo de la página.
+
+### Resultado de la prueba del filtro en la edición 016, para tener la referencia
+
+Contra el sitio publicado, a 380 px: los cinco desplegables responden; sin «esta edición» el
+contador dice **«71 de 227»** y se ven 21 fichas más 50 filas, que suman 71; con «todo el
+histórico» dice **«227 incidentes»** y se ven 43 fichas más 184 filas, que suman 227; con
+vector de credenciales dice **«6 de 227»** y se ven 1 ficha más 5 filas, y la opción declaraba 6.
+**Fichas y filas se ocultan a la vez y el contador cuadra en los tres casos.** Cero errores de
+consola y `scrollWidth` igual a `clientWidth`, sin desbordamiento.
+
+### Cuidado al reescribir prosa con un heredoc: los acentos se pierden en silencio
+
+Las dos primeras fichas nuevas se escribieron sin tildes («dia», «numero», «via») y **ni el
+validador ni el generador se quejan**, porque es prosa válida. Se detectó con un barrido de
+expresión regular por palabras sin tilde sobre los campos de texto de las entradas de la edición,
+y hubo que reescribirlas. **Deja ese barrido en el método**, con la salvedad de que «solo» y
+«mañana» son correctos y de que las direcciones web sí llevan las palabras sin tilde.
+
+### Pendiente para la edición 017
+
+- **El peso de la página sigue creciendo y ya va por 1.405 KB**, con el registro en 227 entradas.
+  Es la tercera edición pidiendo la decisión de David: o se carga la prosa antigua aparte, o el
+  archivo se parte. **Esto no se arregla un lunes.**
+- **`web.py` sigue sin trocear las frases en puntos en el móvil**, que es lo que la decisión de
+  formato del 3/12/2026 da por hecho. El contenido ya se escribe con título en negrita por frase,
+  pero la conversión en puntos no existe: no hay ninguna función que parta por `<b>...</b>:`.
+- **`BULOS` se importa dos veces en `web.py`**, en la línea 5 desde `contenido.py` y en la 10
+  desde `incidentes.py`, y la segunda tapa a la primera. **La lista que de verdad se renderiza es
+  la de `incidentes.py`**, y ahí van las correcciones que tienen que llegar al lector. La de
+  `contenido.py` se escribe y no se ve. Hay que decidir si se unen o si se borra una.
+- **`#res` sale vacío** en la interfaz de búsqueda, y las cuatro apariciones de `%%` que quedan en
+  el CSS de `web.py` siguen sin revisarse.
+- **Taxonomía, tercera petición y ahora con tres huecos de vector.** Sectores: no hay casilla para
+  partidos políticos, medios de comunicación, deporte, ocio ni criptoactivos. Vectores: faltan
+  «dispositivo no autorizado en entorno controlado», «fallo en la aplicación propia del proveedor»
+  y, nuevo esta semana, **«falta de autenticación de varios factores»**, que no es credencial
+  débil, ni servicio de gestión expuesto, ni error de configuración.
+- **Las dos escalas de color del mapa** y **la lista de destinatarios del correo**, incompletas.
+- **Autorización del censo NANDO**, pendiente.
+
+### Seguimientos que quedan abiertos, con lo que hay que mirar en cada uno
+
+- **Clínica australiana de reproducción asistida:** abrir su comunicación en el servidor de
+  anuncios de su mercado y fijar en el documento del emisor el literal de los **dos vectores** y
+  la fecha del 4 de diciembre. Hoy los sostiene prensa, y es el mejor dato de vector del trimestre.
+- **Cadena australiana de distribución:** si publica afectados reales frente a los 14 millones de
+  la base, y si verifica la muestra de la web oscura.
+- **Aseguradora estadounidense parada cuatro días:** si presenta comunicación de hecho relevante
+  y si dice por fin el tipo de ataque.
+- **La otra aseguradora estadounidense:** si nombra al proveedor de fotografías y si se confirma
+  que es el mismo nexo que el centro médico universitario reclamado por el mismo grupo.
+- **Proveedor alemán de nube:** si confirma o niega la toma de las claves de red privada y si
+  nombra al organismo federal entre las autoridades notificadas.
+- **Hospital de Barcelona:** si notifica a la autoridad catalana de protección de datos. Ojo a la
+  **trampa de índice**: las apariciones de «Ciberatacs» en su listado de actualidad son etiquetas
+  del índice alfabético de temas, no entradas.
+- **Hospital universitario de Guadalupe:** si levanta el plan blanco y recupera la historia
+  clínica. **Y la corrección que hay que mantener: la agencia nacional francesa NO ha confirmado
+  el proveedor comprometido.** Su papel es de coordinación, y en todo su sitio de crisis las
+  palabras proveedor, suministrador y subcontratista tienen **cero apariciones**.
+- **Fabricante de controladores de refrigeración:** si sale la versión 5.5.x y si retira la opción
+  de desactivar el modo estricto, prometidas y **diecisiete días en futuro**. Y si el catálogo de
+  explotadas recoge por fin el identificador del que el propio fabricante declara explotación
+  activa, que es una discrepancia publicable.
+- **Gestor de contraseñas:** el análisis de causa raíz. Ya completó la notificación a afectados el
+  1 de diciembre, y ya describe cómo pasó de la cuenta a los datos, pero **sigue sin decir cómo se
+  comprometió la cuenta**, que es lo único que falta.
+- **Autoridad letona:** su decisión. Hoy solo ha requerido información.
+- **Asuntos C-1071/26, C-1084/26 y C-1090/26**, indexados el 7 de diciembre sin metadatos. Uno de
+  ellos puede ser el asunto francés de NIS2 que este boletín numeraba mal como C-1089/26.
+- **Comisión mixta paritaria francesa del 10 de diciembre a las 9:30**, y si el texto conserva las
+  preferencias de soberanía, la ventanilla única y el régimen de las entidades locales.
+- **Notificación sueca de CER a la Comisión**, que es lo único que falta para que España se quede
+  sola con Bulgaria. **Hasta que ocurra, no se puede decir que ya esté sola.**
+- **Hito del artículo 35.2 del Reglamento de Ciberresiliencia, el 11 de diciembre**, con cero
+  organismos notificados en los veintisiete.
+- **Caso ferroviario español: NO FUSIONAR, quinta edición.** La prensa no coincide ni en qué cuerpo
+  policial detuvo al presunto autor.
+- **Comunicado de ENEIDA en Valladolid y Zamora:** sigue sin poder datarse, y por eso no entra. La
+  vía que falta es pedir la fecha a la gerencia o encontrar el mismo comunicado en una tercera
+  gerencia cuyo listado sí lo recoja con fecha. **Y la trampa evitada: el parámetro `nc` de ese
+  portal es un rompecachés global, idéntico en todas sus páginas, no una fecha de publicación.**
+
+### Rutas y huellas que hay que actualizar en el fichero de fuentes
+
+- **INCIBE-CERT:** la huella de su página de error sube de 258.664 a **258.681 bytes**, y la
+  sirve con código de respuesta correcto. Cuatro intentos, no alcanzada.
+- **CCN-CERT:** quinta edición consecutiva denegando el acceso en su canal de noticias. **Ya no es
+  incidencia, es patrón, y conviene documentarlo como tal.**
+- **Sala de prensa del operador ferroviario:** el subdominio de prensa **no resuelve** y la ruta
+  del sitio principal da error. La buena es la del portal de grupo. Y su **página corporativa de
+  ciberseguridad** no tiene el comunicado pero sí sus certificados con fecha, que son material
+  publicable por sí mismos.
+- **Gestor de infraestructura ferroviaria:** la ruta fichada de notas de prensa da error; la buena
+  responde pero es un calendario renderizado por programa.
+- **Canal de prensa del organismo federal alemán:** ruta fichada caducada, igual que pasó con la
+  bitácora española.
+- **Canales de crisis en dominio propio, que es el hallazgo de método de la semana:** el hospital
+  de Guadalupe y el centro universitario alemán tienen **sitio de crisis fuera de su web**, los
+  dos fechados y ninguno localizable desde la sala de prensa. **Añadir «¿tiene microsite de
+  crisis?» a la rutina de cada seguimiento.**
+- **Centro de anuncios que no indexa:** la interfaz del gestor de contenidos sí devuelve el
+  catálogo completo. Con tamaño de página 50 funciona; **con 100 devuelve un cuerpo vacío**.
