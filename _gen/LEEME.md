@@ -2079,3 +2079,25 @@ Lo que hay que comprobar, y los valores buenos de la edición 016:
 - Los avisos son dos párrafos con identificadores **`hidra-av`** (cargando) y **`hidra-err`**
   (no se ha podido cargar), y el de error **se queda visible** aunque se vuelva a la edición en
   curso, porque sigue siendo verdad que el histórico no está disponible.
+
+## Hallazgo lateral del 07/12/2026: el service worker nunca se registra
+
+Salió al comprobar si la caché de la capa de aplicación afectaba al registro aparte. **No le
+afecta, y el motivo es que esa caché no existe.**
+
+- `pwa.py` registra el service worker con **`navigator.serviceWorker.register("/sw.js")`**, con
+  barra inicial, es decir en la **raíz del dominio**: `dlv99.github.io/sw.js`. El sitio vive en
+  `dlv99.github.io/briefing-ciber-grc/`, así que la ruta ya está mal por sí sola.
+- Y el fichero tampoco existe donde debería: **`/sw.js` devuelve 404** tanto en la raíz del
+  dominio como dentro del proyecto. Lo que hay es **`functions/sw.js.js`**, que es una función de
+  **Netlify**, y Netlify ya no se usa.
+- El registro falla en silencio porque lleva `.catch(function(){})`.
+
+**Consecuencias, por si alguien las da por hechas:** no hay caché sin conexión, no hay avisos
+push, y el botón de instalar la aplicación hace lo que pueda sin service worker. **Para el
+registro aparte es incluso conveniente**, porque la petición del fichero de datos siempre va a la
+red y nunca sirve una versión vieja de caché.
+
+**No se ha tocado nada de esto**, porque es una decisión aparte: o se genera `sw.js` como fichero
+estático dentro del sitio y se registra con ruta relativa, o se quita la parte de la capa de
+aplicación que depende de él para no prometer lo que no hay. **Necesita decisión de David.**
