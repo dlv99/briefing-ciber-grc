@@ -2125,16 +2125,36 @@ Se perdería todo el historial de ejecuciones, y aun así haría falta que David
 Se le ofreció Drive o OneDrive y **eligió OneDrive**. El PASO 7 de la tarea queda escrito con ese
 orden: **intenta OneDrive primero** y, solo si no alcanza su ordenador, usa Drive.
 
-**Y no hay tercera vía, para que nadie la vuelva a buscar.** El conector de **Microsoft 365** del
-directorio cubre OneDrive, pero sus herramientas son **solo de lectura**: `sharepoint_search`,
-`sharepoint_folder_search`, `outlook_email_search`, `outlook_calendar_search`,
-`find_meeting_availability`, `chat_message_search` y `read_resource`. **No hay ninguna herramienta
-de subida**, así que conectarlo no sirve para dejar la edición en OneDrive. Además figura como
-`connect_incomplete`, es decir a medio conectar.
+### El conector de Microsoft 365: lo que se dijo mal y lo que es
 
-**Conclusión operativa:** escribir en OneDrive desde una sesión en la nube **no es posible hoy por
-ningún camino**. La única vía es el puente con su ordenador, y eso depende del interruptor
-«Requerir este ordenador», que solo él puede activar.
+**CORRECCIÓN, y el error fue nuestro.** Primero se publicó aquí que ese conector era **solo de
+lectura**, a partir de la lista de siete herramientas que enseñaba el directorio
+(`sharepoint_search`, `sharepoint_folder_search`, los buscadores de correo y calendario y
+`read_resource`). **Es falso.** Al cargarlo aparecieron también
+**`sharepoint_upload_file`**, **`sharepoint_update_file`**, `sharepoint_create_folder`,
+`sharepoint_copy_item`, `sharepoint_move_item`, `sharepoint_rename_item` y `sharepoint_delete_item`,
+además de todo Outlook.
+
+**AVISO DE MÉTODO, y vale para el boletín entero:** la lista de herramientas que enseña un
+directorio **puede venir recortada**, igual que un fragmento de buscador. Antes de afirmar que una
+herramienta no puede hacer algo, **cárgala y míralo**. Es exactamente la regla que el boletín
+aplica a las fuentes, aplicada a uno mismo.
+
+### Por qué, aun escribiendo, no sirve para la edición
+
+Comprobado el 7/12/2026, y por dos motivos de tamaño:
+
+1. **No admite referencias de fichero.** Probado con `sha256:<hash>:<ruta>` y responde literalmente
+   «File references can't be used here». Hay que pasar el contenido **en línea** en la llamada, de
+   modo que subir el megabyte de la edición obligaría a meter el fichero entero por el modelo.
+2. **Tope duro de 1.048.576 bytes.** La edición 016 ocupa **1.006.810**, es decir el 96 % del
+   límite. Aunque lo primero se resolviera, no habría margen.
+
+**Para ficheros pequeños sí vale:** `ediciones.json` son 26 KB y entraría sin problema.
+
+**Conclusión operativa, que no cambia:** la vía buena a OneDrive sigue siendo **el puente con su
+ordenador**, que mueve los ficheros sin pasarlos por el modelo y sin tope de un megabyte. Depende
+del interruptor «Requerir este ordenador», que solo él puede activar.
 
 ### El sustituto mientras tanto
 
@@ -2153,10 +2173,9 @@ El PASO 7 sube la edición a **Google Drive**, que sí se alcanza desde la nube.
 1. **Sus carpetas de proyecto están en OneDrive, no en Drive.** Drive llega a su ordenador solo si
    tiene Drive de escritorio sincronizando. El día que active «Requerir este ordenador», el PASO 7
    ya está escrito para pasar solo a OneDrive, **sin tener que volver a tocar la tarea**.
-   **Pendiente menor:** la ruta exacta de la carpeta del briefing dentro de
-   `C:\Users\david\OneDrive\` no está fijada. El PASO 7 dice que la busque bajo `3. Proyectos` y
-   que **no se la invente**: si no la encuentra, usa Drive y lo dice. Cuando David dé la ruta, se
-   pone literal en el PASO 7 y se quita esta nota.
+   **La carpeta está fijada y VERIFICADA** el 7/12/2026, localizada con `sharepoint_folder_search`:
+   `C:\Users\david\OneDrive\3. Proyectos\Briefing GRC`, con driveId `CADFE4A72B819708` e
+   identificador de carpeta `CADFE4A72B819708!s33758c67128247db9fe8214cc1a26328`.
 2. **La copia de Drive no es autosuficiente para leer el histórico.** Desde el registro aparte, el
    HTML pide `registro-NNN.json` por red, y eso **no funciona abriendo el fichero desde el disco**,
    porque `fetch` está bloqueado sobre `file://`. La copia sirve para leer la edición de la semana;
