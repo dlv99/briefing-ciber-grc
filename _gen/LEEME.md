@@ -2101,3 +2101,44 @@ red y nunca sirve una versión vieja de caché.
 **No se ha tocado nada de esto**, porque es una decisión aparte: o se genera `sw.js` como fichero
 estático dentro del sitio y se registra con ruta relativa, o se quita la parte de la capa de
 aplicación que depende de él para no prometer lo que no hay. **Necesita decisión de David.**
+
+## PASO 7: ahora va a Google Drive (07/12/2026, decidido por David)
+
+**El PASO 7 no se hacía nunca.** Estaba escrito como «copia a la carpeta de David; si su ordenador
+no responde, sáltalo», y esta tarea **corre siempre en la nube**, así que el ordenador nunca
+responde y el paso se saltaba todas las semanas sin que se notara.
+
+### Por qué no se arregla desde aquí
+
+El interruptor que haría que las ejecuciones alcanzaran su ordenador es **«Requerir este
+ordenador»**, y solo existe **en la aplicación de escritorio, en el propio ordenador**. No es un
+permiso que David pueda conceder por chat: **no hay forma de activarlo desde una sesión en la
+nube**, y `update_trigger` no puede hacerlo. Comprobado el 7/12/2026 listando sus tareas: las que
+sí llegan a su ordenador llevan `bound_device` (la revisión diaria de leyes y la subida de la app
+de Ángela); la del briefing no lo lleva.
+
+**Lo que NO hay que hacer nunca:** borrar la tarea y crearla de nuevo con `requires_local_device`.
+Se perdería todo el historial de ejecuciones, y aun así haría falta que David la aprobara.
+
+### Lo que se hizo en su lugar
+
+El PASO 7 de la tarea «Briefing Ciber-GRC semanal» pasa a subir la edición a **Google Drive**, que
+sí se alcanza desde la nube.
+
+- Carpeta: **«Briefing Ciber-GRC»**, identificador **`1H9YZiEQL5RKF4gSoLZuUAK8IO4Iz4iCd`**.
+- Ficheros: `ed-AAAA-MM-DD.html`, `registro-NNN.json` y `ediciones.json`.
+- Herramienta: `mcp__Google_Drive__create_file`, con `disableConversionToGoogleType` en **true** o
+  Drive convierte el HTML en un documento de Google, y con `base64Content` en forma de
+  **referencia de fichero**, `sha256:<hash>:<ruta absoluta>`. **No se escribe base64 a mano.**
+- Los dos primeros llevan fecha o número en el nombre y no chocan. **`ediciones.json` sí se
+  repite**: hay que buscarlo en la carpeta y actualizarlo, o se acumulan duplicados.
+
+### Dos avisos que conviene tener presentes
+
+1. **Sus carpetas de proyecto están en OneDrive, no en Drive.** Esto deja la edición en Drive, que
+   llega a su ordenador solo si tiene Drive de escritorio sincronizando. Si algún día activa
+   «Requerir este ordenador», el PASO 7 ya dice que copie además a su carpeta de OneDrive.
+2. **La copia de Drive no es autosuficiente para leer el histórico.** Desde el registro aparte, el
+   HTML pide `registro-NNN.json` por red, y eso **no funciona abriendo el fichero desde el disco**,
+   porque `fetch` está bloqueado sobre `file://`. La copia sirve para leer la edición de la semana;
+   para el histórico completo, la web.
