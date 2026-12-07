@@ -1,5 +1,15 @@
 [
  {
+  "n": 16,
+  "iso": "2026-12-07",
+  "fecha": "7 de diciembre de 2026",
+  "titular": "España ya tiene multas de hasta cinco millones de euros por la soberanía digital de los centros de datos que alojan sistemas ENS de categoría alta, y el cuadro sancionador llegó escondido dentro de un real decreto-ley de comercio de derechos de emisión, con un corchete de redacción sin cerrar en el Boletín Oficial justo en el apartado que designa al órgano que sanciona; Suecia promulgó su ley de entidades críticas y decidió que ser designado crítico mete automáticamente en NIS2 y en la categoría de entidad esencial, aunque todavía no ha notificado; y el hito de organismos notificados del Reglamento de Ciberresiliencia vence el viernes sin un solo organismo acreditado",
+  "entrada": "<b>El hallazgo de la semana es español y era un pendiente de tres ediciones:</b> el cuadro sancionador de la soberanía digital de los centros de datos existe, está en vigor y llega hasta <b>5.000.000 de euros</b>. <b>No es del 20 de marzo:</b> el artículo 10 del Real Decreto 1032/2026 remite al Real Decreto-ley 7/2026, pero ese régimen no estaba en su texto original. <b>Se añadió el 21 de noviembre:</b> lo introdujo la disposición final quinta del Real Decreto-ley 41/2026, que es una norma de comercio de derechos de emisión, y está en vigor desde el <b>22 de noviembre</b>. <b>Un barrido por título no lo encuentra:</b> es la lección de método de la edición y explica por qué nadie lo había leído. <b>Y hay un corchete sin cerrar:</b> el apartado que atribuye la competencia sancionadora se publicó con un marcador de redacción entre corchetes que sigue sin corregir dieciséis días después. <b>La segunda pieza es sueca y es el mejor contraste disponible:</b> Suecia promulgó el 3 de diciembre su ley de entidades críticas y, en la misma tanda, decidió que ser designado entidad crítica mete automáticamente en NIS2 y en la categoría <b>esencial</b>. <b>Pero aprobar y promulgar no es notificar:</b> en el registro europeo España sigue acompañada de Bulgaria <b>y de Suecia</b>, no sola con Bulgaria, y conviene decirlo así. <b>La tercera vence el viernes:</b> al hito de organismos notificados del artículo 35.2 del Reglamento de Ciberresiliencia le quedan <b>cuatro días</b> y no hay ninguno acreditado. <b>El contador de las dos demandas no se detiene:</b> va por <b>53.309.810 euros</b> y sube <b>68.258,40 euros cada día</b>. <b>Y en amenaza hay tres fabricantes declarando explotación activa sin parche:</b> Microsoft en Exchange el domingo, Mitel sin siquiera asignar identificador, y Danfoss en los controladores de refrigeración heredados.",
+  "periodo": "del 30 de noviembre al 6 de diciembre de 2026",
+  "asuntos": 33,
+  "plazos": 20
+ },
+ {
   "n": 15,
   "iso": "2026-11-30",
   "fecha": "30 de noviembre de 2026",
