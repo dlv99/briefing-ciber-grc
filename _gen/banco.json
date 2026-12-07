@@ -2256,7 +2256,7 @@
    "id": "tulotero",
    "ent": "TuLotero",
    "pais": "España",
-   "sec": "com",
+   "sec": "oci",
    "tips": [
     "rgpd"
    ],
@@ -2287,6 +2287,11 @@
      "ed": 3,
      "fecha": "2026-08-24",
      "nota": "Seguido en la edición 003."
+    },
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>com</b> a <b>oci</b>. <b>Motivo:</b> Aplicación de juego y loterías. Entró en distribución y comercio por aproximación en la edición 002. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
     }
    ]
   },
@@ -4030,7 +4035,7 @@
    "id": "wyndham",
    "ent": "Wyndham Hotels and Resorts",
    "pais": "Estados Unidos",
-   "sec": "com",
+   "sec": "oci",
    "tips": [
     "acc"
    ],
@@ -4050,7 +4055,13 @@
    "cifra_pag": "",
    "conf_aprox": false,
    "retro": false,
-   "act": [],
+   "act": [
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>com</b> a <b>oci</b>. <b>Motivo:</b> Cadena hotelera. Entró en distribución y comercio por aproximación en la edición 013. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
+    }
+   ],
    "estado": "",
    "fecha": "",
    "sabe": "",
@@ -4298,7 +4309,7 @@
    "id": "smartbox",
    "ent": "Smartbox Group",
    "pais": "España",
-   "sec": "com",
+   "sec": "oci",
    "tips": [
     "rgpd",
     "acc"
@@ -4314,7 +4325,13 @@
    "afec_org": "entidad",
    "conf": "2026-11-09",
    "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/acceso-no-autorizado-una-plataforma-de-smartbox-con-posible-afectacion",
-   "act": [],
+   "act": [
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>com</b> a <b>oci</b>. <b>Motivo:</b> Cajas de experiencias de ocio. Entró en distribución y comercio por aproximación en la edición 014. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
+    }
+   ],
    "ed": 14,
    "detalle": "tabla"
   },
@@ -4749,14 +4766,20 @@
   {
    "detalle": "ficha",
    "ed": 15,
-   "act": [],
+   "act": [
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>com</b> a <b>dep</b>. <b>Motivo:</b> Competición deportiva profesional. Entró en distribución y comercio por aproximación en la edición 015. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
+    }
+   ],
    "cifra_pag": "",
    "conf_aprox": false,
    "retro": false,
    "id": "laliga",
    "ent": "Liga Nacional de Futbol Profesional (LALIGA)",
    "pais": "España",
-   "sec": "com",
+   "sec": "dep",
    "tips": [
     "rgpd",
     "acc"
@@ -4866,6 +4889,11 @@
      "ed": 16,
      "fecha": "2026-11-29",
      "nota": "<b>Escala real del racimo, con las cifras que cada víctima publica en su propio canal y que el proveedor no agrega.</b> <b>Y una alta de seguimiento:</b> una marca deportiva japonesa publica comunicado propio el 29 de noviembre, <b>fuera de ventana por un día pero dentro del racimo</b>, con <b>3,74 millones de registros, de los que 120.000 direcciones de correo con resumen criptográfico</b>, declarada por la entidad. <b>Las demás cifras del racimo, cada una de su entidad y NO SUMABLES ENTRE SÍ:</b> una plataforma de moda con 15,18 millones de usuarios de su tienda y 13,93 de su aplicación de estilo, una compañía de cosmética con 19,11 millones, <b>un banco con 14 millones</b>, una aerolínea con 9,44 millones, un grupo textil con 9,32 millones, una tarjeta de crédito con 8,5 millones, una cadena de distribución con 7 millones por comunicado del 27 de noviembre, y una marca de ropa técnica con 3,66 millones. <b>Por qué no son sumables:</b> el proveedor declara solapamientos y mezcla de registros, cuentas e identificadores, y una misma persona está en varias. <b>SE REPITE EL AVISO DE LA EDICIÓN 015:</b> los 181 millones que circulan son <b>agregación de tercero</b> y no se publican. <b>La cifra limpia del proveedor sigue siendo 570 empresas clientes afectadas y 754 con claves de integración expuestas.</b>"
+    },
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE VECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó tres vectores nuevos, y esta entrada pasa de <b>sin determinar</b> a <b>prov</b>. <b>Por qué es legítimo y no una inferencia:</b> El literal del proveedor es <b>un fallo en el procesamiento interno de parte de una ruta pública de recuperación de datos</b>, es decir un fallo en su propio código, declarado por él en documento propio. <b>Iba como sin determinar porque no existía la etiqueta, no porque el dato faltara.</b> <b>No se ha tocado ningún hecho, ninguna cifra ni ninguna fuente.</b>"
     }
    ],
    "cifra_pag": "",
@@ -4881,7 +4909,7 @@
     "acc"
    ],
    "vec": [
-    "desc"
+    "prov"
    ],
    "hecho": "oficial",
    "causa": "oficial",
@@ -6449,14 +6477,20 @@
    "lec": "",
    "detalle": "tabla",
    "ed": 15,
-   "act": [],
+   "act": [
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>tec</b> a <b>med</b>. <b>Motivo:</b> Radio pública y diarios. Estaba en tecnología y defensa, que era directamente incorrecto, no una aproximación. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
+    }
+   ],
    "cifra_pag": "",
    "conf_aprox": false,
    "retro": false,
    "id": "rnz",
    "ent": "Radio New Zealand y diarios neozelandeses",
    "pais": "Nueva Zelanda",
-   "sec": "tec",
+   "sec": "med",
    "tips": [
     "acc"
    ],
@@ -6610,6 +6644,11 @@
      "ed": 16,
      "fecha": "2026-12-06",
      "nota": "<b>Alta en el registro, con la entidad sin nombrar en el campo oficial.</b> El Ministerio del Interior no identifica el puerto y la autoridad portuaria no ha comentado, de modo que la atribución a un puerto concreto la sostienen medios citando fuentes de la investigación. <b>Hueco de taxonomía que esto destapa y que necesita decisión:</b> la lista de vectores <b>no tiene casilla para «dispositivo no autorizado en un entorno controlado»</b>, que es literalmente este caso. No es el equipo de un empleado, no es una persona de dentro de la entidad afectada y no es un error de configuración."
+    },
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE VECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó tres vectores nuevos, y esta entrada pasa de <b>sin determinar</b> a <b>disp</b>. <b>Por qué es legítimo y no una inferencia:</b> La Policía sostiene que el acceso se hizo <b>desde un teléfono móvil en una celda</b>, que es un dispositivo no autorizado en un entorno controlado. <b>Iba como sin determinar porque no existía la etiqueta.</b> <b>Y lo que sigue sin saberse, que no se mezcla con esto:</b> cómo se obtuvo el acceso a la intranet, es decir la vía de credencial, que no consta. <b>No se ha tocado ningún hecho, ninguna cifra ni ninguna fuente.</b>"
     }
    ],
    "id": "puerto-bcn",
@@ -6621,7 +6660,7 @@
     "ot"
    ],
    "vec": [
-    "desc"
+    "disp"
    ],
    "hecho": "oficial",
    "causa": "oficial",
@@ -6847,13 +6886,18 @@
      "ed": 16,
      "fecha": "2026-12-04",
      "nota": "<b>Alta en el registro.</b> Entra con vector de tercero declarado por la entidad afectada. <b>Pendiente:</b> si nombra al proveedor, si publica campos y recuento, y si aclara si lo que hizo ante la Agencia fue denuncia o notificación del artículo 33."
+    },
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>adm</b> a <b>pol</b>. <b>Motivo:</b> Partido político. Entró en administración pública por aproximación hace cuatro días, con la reserva escrita en su propia ficha. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
     }
    ],
    "detalle": "tabla",
    "id": "vox",
    "ent": "Vox",
    "pais": "España",
-   "sec": "adm",
+   "sec": "pol",
    "tips": [
     "rgpd",
     "sum"
@@ -8122,6 +8166,11 @@
      "ed": 16,
      "fecha": "2026-12-06",
      "nota": "<b>Alta en el registro.</b> Hecho, causa y cifra de ficheros oficiales; cancelación de la salida a bolsa aprobada por el consejo el 7 de diciembre. <b>Pendiente:</b> si publica alcance de datos, si identifica vector y si reactiva la operación."
+    },
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>El vector sigue en SIN DETERMINAR, y es deliberado aunque hoy ya exista la etiqueta que le correspondería.</b> La taxonomía incorporó el 7 de diciembre de 2026 el vector <b>falta de autenticación de varios factores</b>, que es justo lo que una pieza secundaria atribuye a este caso. <b>No se etiqueta:</b> esa atribución <b>no aparece en las fuentes principales y no se ha podido reconfirmar en el comunicado de la entidad</b>. <b>La regla que esto ilustra:</b> tener la casilla no autoriza a rellenarla; <b>la casilla resuelve un problema de taxonomía, no un problema de prueba</b>."
     }
    ],
    "detalle": "tabla",
@@ -8355,13 +8404,18 @@
      "ed": 16,
      "fecha": "2026-12-03",
      "nota": "<b>Alta en el registro con reserva expresa de taxonomía sectorial.</b> Hecho oficial, causa de proveedor, cifra calculada por tercero. <b>Pendiente:</b> si publica informe de causa raíz y si el atacante acepta la oferta."
+    },
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>fin</b> a <b>cri</b>. <b>Motivo:</b> Plataforma de criptoactivos. Entró en banca y seguros con reserva expresa de encaje forzado hace cuatro días. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
     }
    ],
    "detalle": "tabla",
    "id": "apechain",
    "ent": "ApeChain, de Yuga Labs",
    "pais": "jurisdicción no determinada",
-   "sec": "fin",
+   "sec": "cri",
    "tips": [
     "frau",
     "cont"
@@ -8394,13 +8448,18 @@
      "ed": 16,
      "fecha": "2026-12-03",
      "nota": "<b>Alta en el registro con hecho y causa de prensa y reserva expresa de taxonomía sectorial.</b> Vector desconocido con motivo declarado: no consta si la clave fue robada o si se abusó de un acceso legítimo. <b>Pendiente:</b> pronunciamiento de la entidad."
+    },
+    {
+     "ed": 16,
+     "fecha": "2026-12-07",
+     "nota": "<b>RECLASIFICACIÓN DE SECTOR, no cambio de hechos.</b> El 7 de diciembre de 2026 la taxonomía incorporó cinco sectores nuevos, y esta entrada pasa de <b>fin</b> a <b>cri</b>. <b>Motivo:</b> Plataforma de criptoactivos. Entró en banca y seguros con reserva expresa de encaje forzado hace cuatro días. <b>No se ha tocado ningún hecho, ninguna cifra, ninguna fuente ni ninguna etiqueta de confirmación:</b> solo la casilla de sector."
     }
    ],
    "detalle": "tabla",
    "id": "pots-money",
    "ent": "POTS Money",
    "pais": "jurisdicción no determinada",
-   "sec": "fin",
+   "sec": "cri",
    "tips": [
     "frau"
    ],

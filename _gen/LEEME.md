@@ -1857,11 +1857,8 @@ y hubo que reescribirlas. **Deja ese barrido en el método**, con la salvedad de
   `contenido.py` se escribe y no se ve. Hay que decidir si se unen o si se borra una.
 - **`#res` sale vacío** en la interfaz de búsqueda, y las cuatro apariciones de `%%` que quedan en
   el CSS de `web.py` siguen sin revisarse.
-- **Taxonomía, tercera petición y ahora con tres huecos de vector.** Sectores: no hay casilla para
-  partidos políticos, medios de comunicación, deporte, ocio ni criptoactivos. Vectores: faltan
-  «dispositivo no autorizado en entorno controlado», «fallo en la aplicación propia del proveedor»
-  y, nuevo esta semana, **«falta de autenticación de varios factores»**, que no es credencial
-  débil, ni servicio de gestión expuesto, ni error de configuración.
+- **Taxonomía: RESUELTA el 07/12/2026, decidida por David. Ya no es un pendiente.** Ver el
+  apartado siguiente.
 - **Las dos escalas de color del mapa** y **la lista de destinatarios del correo**, incompletas.
 - **Autorización del censo NANDO**, pendiente.
 
@@ -1928,3 +1925,65 @@ y hubo que reescribirlas. **Deja ese barrido en el método**, con la salvedad de
   crisis?» a la rutina de cada seguimiento.**
 - **Centro de anuncios que no indexa:** la interfaz del gestor de contenidos sí devuelve el
   catálogo completo. Con tamaño de página 50 funciona; **con 100 devuelve un cuerpo vacío**.
+
+## Ampliación de la taxonomía (07/12/2026, decidida por David)
+
+Llevaba tres ediciones pedida y se hizo el mismo lunes, después de publicar la edición 016.
+
+**Cinco sectores nuevos** en `SECTORES` de `incidentes.py`: `pol` partidos y organizaciones
+políticas, `med` medios de comunicación, `dep` deporte, `oci` ocio y hostelería, `cri`
+criptoactivos. **Tres vectores nuevos** en `VECTORES`: `disp` dispositivo no autorizado en entorno
+controlado, `prov` fallo en la aplicación propia del proveedor, `mfa` falta de autenticación de
+varios factores.
+
+### Al añadir un sector hay que tocar `web.py`, y esto no estaba fichado
+
+**El generador aborta con `KeyError: 's-pol'`** si el sector nuevo no tiene icono. Hay un icono
+por sector en el diccionario `IC` de `web.py`, con la clave **`s-<clave del sector>`**, que es un
+fragmento de SVG de trazo sobre lienzo de 16 por 16, sin relleno. Los vectores y los tipos **no**
+necesitan icono: el filtro de vector reutiliza el icono de tipo.
+
+**Consecuencia para el PASO 6b:** esa vez `web.py` **sí** fue en el commit, y es la excepción
+anotada. La comprobación de que `web.py` no aparece sigue valiendo para una edición normal; un
+sector nuevo la rompe por diseño. Si `web.py` aparece en `git status --short` y no se ha añadido
+un sector, es un error.
+
+### Lo que el filtro hace solo, y lo que no
+
+Las opciones del filtro se generan recorriendo los diccionarios y **se omiten las de recuento
+cero** por el `if n:`, así que una clave nueva sin entradas no ensucia la interfaz. Comprobado: el
+vector `mfa` quedó sin opción visible porque no tiene ninguna entrada asignada, y es lo correcto.
+
+### Ocho reclasificaciones, y la regla que las gobierna
+
+Se movieron las entradas que habían entrado por aproximación, **cada una con su nota de
+reclasificación en `act`**, para que nada quede reescrito en silencio: el partido español sale de
+administración pública; la competición deportiva, las cajas de experiencias, la aplicación de
+loterías y la cadena hotelera salen de distribución y comercio; las dos plataformas de
+criptoactivos salen de banca y seguros, donde estaban con reserva escrita de encaje forzado; y la
+radio pública con diarios sale de tecnología y defensa, que era un error y no una aproximación. En
+vectores se movieron dos: el fallo que el proveedor japonés describe en su propio código, y el
+teléfono móvil en la celda.
+
+**Ninguna reclasificación tocó un hecho, una cifra, una fuente ni una etiqueta de confirmación.
+Solo la casilla.** Esa es la frase que va en la nota de cada una.
+
+### La regla que hay que no olvidar, porque es la que protege el método
+
+**El vector `mfa` se quedó deliberadamente sin ninguna entrada.** La compañía japonesa a la que
+una pieza secundaria atribuye la falta de autenticación de varios factores **sigue con vector sin
+determinar**, porque esa atribución no está en las fuentes principales ni reconfirmada en el
+comunicado de la entidad. **Tener la casilla no autoriza a rellenarla: la casilla resuelve un
+problema de taxonomía, no un problema de prueba.**
+
+### Hueco declarado que queda
+
+Los dos grupos de medios daneses de la ventana del 30 de noviembre al 6 de diciembre **ya tendrían
+sector**, pero no entraron, porque su confirmación es de listado de observatorio y no se verificó.
+Entran cuando se verifiquen.
+
+### Comprobación de que la ampliación no rompió nada
+
+Con «todo el histórico» puesto, los recuentos de las dieciséis casillas de sector **suman
+exactamente 227**, que es el total del registro, y el contador cuadra al filtrar por cada sector
+nuevo y por cada vector nuevo con entradas. Cero errores de consola y sin desbordamiento a 380 px.
