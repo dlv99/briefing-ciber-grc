@@ -1845,9 +1845,7 @@ y hubo que reescribirlas. **Deja ese barrido en el método**, con la salvedad de
 
 ### Pendiente para la edición 017
 
-- **El peso de la página sigue creciendo y ya va por 1.405 KB**, con el registro en 227 entradas.
-  Es la tercera edición pidiendo la decisión de David: o se carga la prosa antigua aparte, o el
-  archivo se parte. **Esto no se arregla un lunes.**
+- **El peso: RESUELTO el 07/12/2026, decidido por David. Ver el apartado del registro aparte.**
 - **`web.py` sigue sin trocear las frases en puntos en el móvil**, que es lo que la decisión de
   formato del 3/12/2026 da por hecho. El contenido ya se escribe con título en negrita por frase,
   pero la conversión en puntos no existe: no hay ninguna función que parta por `<b>...</b>:`.
@@ -1987,3 +1985,97 @@ Entran cuando se verifiquen.
 Con «todo el histórico» puesto, los recuentos de las dieciséis casillas de sector **suman
 exactamente 227**, que es el total del registro, y el contador cuadra al filtrar por cada sector
 nuevo y por cada vector nuevo con entradas. Cero errores de consola y sin desbordamiento a 380 px.
+
+## EL REGISTRO VA APARTE (07/12/2026, decidido por David). LEE ESTO ANTES DEL PASO 6
+
+Es el cambio estructural más grande desde que el registro es acumulado, y **añade un fichero de
+contenido nuevo que hay que commitear cada semana**.
+
+### Qué hace
+
+El HTML lleva inline **solo los incidentes vivos de la edición**, es decir los que llevan el
+número de la edición en su `data-ed`: los nuevos más los que han recibido una actualización esta
+semana. **El resto del registro se escribe en `registro-NNN.json`**, que el navegador pide
+**solo** cuando el lector quita el filtro de edición, toca un campo de fecha o busca.
+
+Resultado medido en la edición 016, con 227 entradas en el registro:
+
+| | Antes | Después |
+|---|---|---|
+| Página | 1.416 KB | **954 KB** |
+| Sección de incidentes dentro del HTML | 890 KB | **431 KB** (76 entradas) |
+| Fichero aparte | no existía | **495 KB** (151 entradas), y solo si se pide |
+
+**Y lo que de verdad importa no es la cifra, es la pendiente:** la parte de incidentes del HTML
+**ya no crece con el registro**, crece con el tamaño de la edición, que es más o menos constante
+semana a semana. Lo que crece es el fichero aparte, que casi nadie descarga.
+
+**Lo que NO baja, y hay que decirlo:** los otros 523 KB son los 33 asuntos, los plazos, el mapa,
+el glosario, los bulos, el CSS y el JavaScript. **Eso sigue ahí y crece con la edición.** Si algún
+día hay que bajar más, el siguiente candidato es la prosa de los asuntos, no el registro.
+
+### REGLA NUEVA DEL PASO 6, Y SI SE OLVIDA LA PÁGINA SALE ROTA
+
+**`registro-NNN.json` ES UN FICHERO DE CONTENIDO Y VA EN EL COMMIT.** Está en la raíz de salida,
+al lado de `index.html`. Si se publica el HTML sin su fichero de registro, el lector que quite el
+filtro de edición verá el aviso de que no se ha podido cargar, y el histórico no aparecerá.
+
+La lista de ficheros a añadir en el PASO 6a y 6b pasa a ser: `index.html`, `ed-AAAA-MM-DD.html`,
+**`registro-NNN.json`**, `ediciones.json`, y los ficheros del generador que se hayan tocado,
+`banco.json` incluido.
+
+**Un fichero por edición, y es deliberado.** Si hubiera un solo `registro.json` compartido, una
+edición antigua se hidrataría con incidentes **posteriores a ella**, y dejaría de ser la foto de
+su semana. Por eso cada edición referencia el suyo. Coste: unos 500 KB por edición en el
+repositorio, que es dato y no se descarga. Las ediciones anteriores a la 016 **no tienen fichero y
+no lo necesitan**, porque llevan su registro inline y `web.py` no las regenera.
+
+### El generador ya comprueba el reparto, y aborta si no cuadra
+
+Al final de `web.py`:
+
+```python
+assert _dentro + len(_ap) == len(INCIDENTES)
+```
+
+donde `_dentro` cuenta el patrón exacto `data-inc data-id="`. **Ojo: contar solo `data-inc` da
+cinco de más**, porque esa cadena también aparece en los selectores del JavaScript. Si el aserto
+salta, no se ha perdido ni se ha duplicado nada en silencio: el generador se para.
+
+Y se comprueba también que **no hay guiones largos ni medios en el fichero aparte**, con el mismo
+aserto que ya se aplicaba a la página, y se le pasa el mismo tratamiento de enlaces.
+
+### Cómo se prueba, porque `file://` no sirve
+
+**`fetch` de una ruta relativa está bloqueado sobre `file://`**, así que abrir el HTML a pelo con
+Playwright da siempre el aviso de error y parece que está roto cuando no lo está. **Y no hace
+falta levantar un servidor:** se intercepta con `page.route('**/*')` y se sirve desde disco,
+navegando a un origen https inventado. Está en el guion `hidra.js` del cuaderno de la sesión.
+
+Lo que hay que comprobar, y los valores buenos de la edición 016:
+
+- **Al abrir:** 76 en el DOM, contador «76 de 227» y **cero peticiones** del fichero aparte.
+- **Con «todo el histórico»:** 227 en el DOM, contador «227 incidentes», y los atributos
+  `data-ord` **en orden estrictamente ascendente** en fichas y en filas, que es la prueba de que
+  la hidratación respeta el orden del registro.
+- **Ir y volver entre periodos:** **una sola petición en total**, no una por cambio.
+- **Simulando que el fichero falla** (devolver 500 en la interceptación): el aviso de error se
+  muestra, **la edición en curso sigue funcionando**, y el siguiente intento vuelve a pedirlo.
+
+### Detalles de implementación que conviene no redescubrir
+
+- Cada ficha y cada fila llevan **`data-ord`**, su índice dentro de `FICHAS` o de `TABLA`. La
+  hidratación inserta cada pieza **antes de la primera que tenga un `data-ord` mayor**, así que no
+  hay que ordenar nada después. Las filas de detalle viajan pegadas a su fila en el mismo
+  fragmento, de modo que el par no se separa.
+- **El denominador del contador ya no se cuenta en el DOM**, que antes era `tot` y ahora mentiría:
+  es la constante `TOT_INC` que escribe el generador. Por eso al abrir dice «76 de 227» aunque en
+  el DOM solo haya 76.
+- **La búsqueda hidrata también**, y al terminar vuelve a lanzar el evento de entrada para que el
+  texto que ya estaba escrito encuentre también lo que acaba de llegar. Sin eso, buscar un
+  incidente antiguo daba cero.
+- El array `piezas` de la búsqueda **ya no es constante**: hay una función `refrescaPiezas()` que
+  lo reconstruye después de hidratar.
+- Los avisos son dos párrafos con identificadores **`hidra-av`** (cargando) y **`hidra-err`**
+  (no se ha podido cargar), y el de error **se queda visible** aunque se vuelva a la edición en
+  curso, porque sigue siendo verdad que el histórico no está disponible.

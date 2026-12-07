@@ -790,19 +790,32 @@ def render(eds, permalink=False):
       f'<label for="d2">Hasta <input type="date" id="d2" min="{CMIN}" max="{CMAX}"></label>'
       f'</div></div></div>'
       f'</div></div><div class="col" id="lista-inc">')
-    for r in FICHAS:
+    # ── Registro aparte (07/12/2026, decision de David) ──────────────────
+    # El HTML lleva inline solo los incidentes VIVOS de esta edicion. El resto
+    # del registro se escribe en un fichero de datos aparte, que el navegador
+    # pide solo cuando el lector quita el filtro de edicion o busca. El render
+    # es EL MISMO para los dos sitios: se construye una vez y se reparte.
+    def eds_de(r):
+        return sorted({r["ed"]} | {u["ed"] for u in r["act"]})
+
+    def vivo(r):
+        return NUM in eds_de(r)
+
+    def ficha_html(r, orden):
+        B = []
+        a = B.append
         sn, sc = SECTORES[r["sec"]]
         v = set()
         ctx = " ".join([r["sabe"], r["quien"], r["obl"], r["lec"]])
-        A(f'<div class="inc" id="i-{r["id"]}" {datos(r)}>'
+        a(f'<div class="inc" id="i-{r["id"]}" data-ord="{orden}" {datos(r)}>'
           f'<div class="inc-h"><span class="tag sec" style="--tg:{sc}">{sn}</span>')
         for t in r["tips"]:
             tn, tc = TIPOS[t]
-            A(f'<span class="tag tip" style="--tg:{tc}">{tn}</span>')
+            a(f'<span class="tag tip" style="--tg:{tc}">{tn}</span>')
         for vv in r["vec"]:
             vn, vc = VECTORES[vv]
-            A(f'<span class="tag tip" style="--tg:{vc}">{vn}</span>')
-        A(f'</div><h4>{r["ent"]}</h4>'
+            a(f'<span class="tag tip" style="--tg:{vc}">{vn}</span>')
+        a(f'</div><h4>{r["ent"]}</h4>'
           f'<p class="meta"><b>{r["pais"]}</b> &nbsp;·&nbsp; se conoció el '
           f'<time datetime="{r["conf"]}">{fecha_es(r["conf"])}</time> &nbsp;·&nbsp; {r["estado"]}</p>'
           f'<p class="meta crono">{r["fecha"]}</p>'
@@ -814,13 +827,27 @@ def render(eds, permalink=False):
           f'<div class="lec"><dt>Qué te llevas</dt><dd><p>{marcar(r["lec"], v, contexto=ctx)}</p></dd></div>'
           f'</dl>')
         if r["act"]:
-            A('<div class="act-l">')
+            a('<div class="act-l">')
             for u in r["act"]:
-                A(f'<p><time datetime="{u["fecha"]}">{fecha_es(u["fecha"])}</time>, '
+                a(f'<p><time datetime="{u["fecha"]}">{fecha_es(u["fecha"])}</time>, '
                   f'edición {u["ed"]}: {u["nota"]}</p>')
-            A('</div>')
-        A('</div>')
-    A('<p class="vacio" id="vacio" hidden>Ningún incidente encaja con ese filtro.</p></div>')
+            a('</div>')
+        a('</div>')
+        return "".join(B)
+
+    ARCHIVO_AP.clear()   # lo que va al fichero de datos, en el orden del registro
+
+    for i, r in enumerate(FICHAS):
+        h = ficha_html(r, i)
+        if vivo(r):
+            A(h)
+        else:
+            ARCHIVO_AP.append({"id": r["id"], "donde": "ficha", "ord": i, "html": h})
+    A('<p class="vacio" id="hidra-av" hidden>Cargando el resto del registro.</p>'
+      '<p class="vacio" id="hidra-err" hidden>No se ha podido cargar el resto del '
+      'registro. Lo que ves es solo esta edición, y el filtro de fechas no puede ir '
+      'más atrás hasta que cargue. Recarga la página para volver a intentarlo.</p>'
+      '<p class="vacio" id="vacio" hidden>Ningún incidente encaja con ese filtro.</p></div>')
     # Tabla larga: el resto del registro. Seis columnas, no diez: con diez no
     # cabe y el lector no lee lo que tiene que arrastrar. El historial va en su
     # propia fila, sincronizada con la de arriba por data-det.
@@ -832,7 +859,9 @@ def render(eds, permalink=False):
           f'<col class="c4"><col class="c5"><col class="c6"></colgroup>'
           f'<thead><tr><th>Entidad</th><th>Sector y tipo</th><th>Vector</th>'
           f'<th>Cifras</th><th>Confirmación</th><th>Se conoció</th></tr></thead><tbody>')
-        for r in TABLA:
+        def fila_html(r, orden):
+            B = []
+            a = B.append
             sn, sc = SECTORES[r["sec"]]
             hn, hc, _d = NIVELES_HECHO[r["hecho"]]
             cn, cc, _d = NIVELES_CAUSA[r["causa"]]
@@ -847,7 +876,7 @@ def render(eds, permalink=False):
             af = (f'<b>{r["afec"]}</b><i>{ORIGENES[r["afec_org"]]}</i>'
                   if r["afec"].strip() else '<span class="nada">sin recuento</span>')
             arch = ('<span class="arch">Archivo</span>' if r["ed"] == 0 else "")
-            A(f'<tr {datos(r)}>'
+            a(f'<tr data-ord="{orden}" {datos(r)}>'
               f'<td class="ent">{r["ent"]}<em>{r["pais"]}{arch}</em></td>'
               f'<td><span class="mini" style="--tg:{sc}">{sn}</span>{tn}</td>'
               f'<td>{vn}</td>'
@@ -883,9 +912,17 @@ def render(eds, permalink=False):
                 rot = "Ver el detalle" if not n else (
                     "Ver el detalle y 1 actualización" if n == 1
                     else f"Ver el detalle y {n} actualizaciones")
-                A(f'<tr class="det" data-det="{r["id"]}"><td colspan="6">'
+                a(f'<tr class="det" data-det="{r["id"]}"><td colspan="6">'
                   f'<details class="hst"><summary>{rot}</summary>{cuerpo}</details>'
                   f'</td></tr>')
+            return "".join(B)
+
+        for i, r in enumerate(TABLA):
+            h = fila_html(r, i)
+            if vivo(r):
+                A(h)
+            else:
+                ARCHIVO_AP.append({"id": r["id"], "donde": "fila", "ord": i, "html": h})
         A('</tbody></table></div>'
           '<p class="vacio" id="vacio-t" hidden>Ninguna fila encaja con ese filtro.</p></div>')
     A(f'<div class="col panel no-busca" style="background:var(--hair);margin-top:30px">'
@@ -1036,6 +1073,34 @@ def render(eds, permalink=False):
       'const selS=new Set(),selT=new Set(),selV=new Set(),selN=new Set();'
       'let fD1="",fD2="",fEd=false;'
       f'const NUM="{NUM}";'
+      # Registro aparte: el HTML trae solo los vivos de esta edicion y el resto
+      # llega de un fichero de datos, pedido solo cuando hace falta.
+      f'const ARCH="registro-{NUM:03d}.json";const TOT_INC={len(INCIDENTES)};'
+      'let hidratado=false,hidratando=null;'
+      'function _ins(html,ficha,ord){'
+      'const t=document.createElement("template");'
+      't.innerHTML=ficha?html:"<table><tbody>"+html+"</tbody></table>";'
+      'const nodos=ficha?[...t.content.children]'
+      ':[...t.content.querySelector("tbody").children];'
+      'if(ficha){const c=document.getElementById("lista-inc");'
+      'const ref=[...c.querySelectorAll(":scope > .inc")]'
+      '.find(x=>+x.dataset.ord>ord)||document.getElementById("hidra-av");'
+      'nodos.forEach(n=>c.insertBefore(n,ref));return;}'
+      'const tb=document.querySelector("#tabla-inc tbody");if(!tb)return;'
+      'const ref=[...tb.querySelectorAll("tr[data-inc]")]'
+      '.find(x=>+x.dataset.ord>ord)||null;'
+      'nodos.forEach(n=>tb.insertBefore(n,ref));}'
+      'function hidrata(){'
+      'if(hidratado)return Promise.resolve(true);'
+      'if(hidratando)return hidratando;'
+      'const av=document.getElementById("hidra-av"),er=document.getElementById("hidra-err");'
+      'if(er)er.hidden=true;if(av)av.hidden=false;'
+      'hidratando=fetch(ARCH).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{'
+      'j.forEach(x=>_ins(x.html,x.donde==="ficha",x.ord));'
+      'hidratado=true;if(av)av.hidden=true;refrescaPiezas();filtra();return true;})'
+      '.catch(()=>{hidratando=null;if(av)av.hidden=true;if(er)er.hidden=false;'
+      'return false;});'
+      'return hidratando;}'
       'const SETS={sector:selS,tipo:selT,vec:selV,hecho:selN};'
       'const inD1=document.getElementById("d1"),inD2=document.getElementById("d2");'
       'function casa(c){const cf=c.dataset.conf||"";'
@@ -1056,7 +1121,8 @@ def render(eds, permalink=False):
       'const tb=document.getElementById("tabla-inc");'
       'if(tb){const t=tb.querySelector("table");if(t)t.hidden=nt===0;}'
       'const cu=document.getElementById("cuenta");'
-      'if(cu)cu.innerHTML=n===tot?"<b>"+tot+"</b> incidentes":"<b>"+n+"</b> de "+tot;'
+      'if(cu)cu.innerHTML=n===TOT_INC?"<b>"+TOT_INC+"</b> incidentes"'
+      ':"<b>"+n+"</b> de "+TOT_INC;'
       'const lp=document.getElementById("limpiar");'
       'if(lp)lp.hidden=!(selS.size||selT.size||selV.size||selN.size||fD1||fD2||fEd);'
       'if(typeof pintaDD==="function")pintaDD();}'
@@ -1084,10 +1150,13 @@ def render(eds, permalink=False):
       'function ponPer(p){fEd=(p==="ed");'
       'if(p==="all"||p==="ed"){fD1="";fD2="";}'
       'else{fD1=_dsum(IED,-parseInt(p));fD2=IED;}'
-      'if(inD1)inD1.value=fD1;if(inD2)inD2.value=fD2;marcaPer(p);filtra();}'
+      'if(inD1)inD1.value=fD1;if(inD2)inD2.value=fD2;marcaPer(p);filtra();'
+      'if(p!=="ed")hidrata().then(()=>filtra());}'
       'document.querySelectorAll("#fp .per").forEach(b=>b.onclick=()=>ponPer(b.dataset.p));'
-      'if(inD1)inD1.onchange=()=>{fEd=false;fD1=inD1.value;marcaPer(fD1||fD2?"":"all");filtra();};'
-      'if(inD2)inD2.onchange=()=>{fEd=false;fD2=inD2.value;marcaPer(fD1||fD2?"":"all");filtra();};'
+      'if(inD1)inD1.onchange=()=>{fEd=false;fD1=inD1.value;marcaPer(fD1||fD2?"":"all");'
+      'filtra();hidrata().then(()=>filtra());};'
+      'if(inD2)inD2.onchange=()=>{fEd=false;fD2=inD2.value;marcaPer(fD1||fD2?"":"all");'
+      'filtra();hidrata().then(()=>filtra());};'
       'const lpB=document.getElementById("limpiar");'
       'if(lpB)lpB.onclick=()=>{selS.clear();selT.clear();selV.clear();selN.clear();'
       'document.querySelectorAll(".opt").forEach(c=>c.setAttribute("aria-pressed","false"));'
@@ -1096,12 +1165,17 @@ def render(eds, permalink=False):
       # Quitar el filtro da el historico completo.
       'ponPer("ed");'
       'const q=document.getElementById("q"),res=document.getElementById("res");'
-      'const piezas=[...document.querySelectorAll("article[data-sec], .inc, .gl, tr[data-inc]")];'
+      'let piezas=[];'
+      'function refrescaPiezas(){piezas=[...document.querySelectorAll('
+      '"article[data-sec], .inc, .gl, tr[data-inc]")];}'
+      'refrescaPiezas();'
       'q.addEventListener("input",()=>{const t=q.value.trim().toLowerCase();'
       'if(!t){document.body.classList.remove("buscando");res.textContent="";'
       'piezas.forEach(p=>p.removeAttribute("data-oculto"));'
       'document.querySelectorAll(".sec-h").forEach(h=>h.removeAttribute("data-oculto"));'
       'filtra();go(location.hash.slice(1)||"portada");return;}'
+      'if(!hidratado)hidrata().then(ok=>{if(ok&&q.value.trim())'
+      'q.dispatchEvent(new Event("input"));});'
       'document.body.classList.add("buscando");'
       'document.querySelectorAll("main>section").forEach(s=>s.hidden=(s.id==="t-portada"||s.id==="t-archivo"));'
       'let n=0;piezas.forEach(p=>{const ok=p.textContent.toLowerCase().includes(t);'
@@ -1158,6 +1232,8 @@ def render(eds, permalink=False):
       '</script></body></html>')
     return "".join(o)
 
+ARCHIVO_AP = []
+
 RAIZ = os.environ.get("SALIDA", "/mnt/user-data/outputs/site")
 os.makedirs(RAIZ, exist_ok=True)
 MAN = f"{RAIZ}/ediciones.json"
@@ -1169,11 +1245,33 @@ eds.insert(0, {"n": NUM, "iso": FECHA_ISO, "fecha": FECHA_TXT, "titular": TITULA
 eds.sort(key=lambda x: x["iso"], reverse=True)
 json.dump(eds, open(MAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+def enlaces(h):
+    return re.sub(r'<a href="(https?://[^"]+)"',
+                  r'<a href="\1" target="_blank" rel="noopener noreferrer"', h)
+
 pag = render(eds)
-pag = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener noreferrer"', pag)
+pag = enlaces(pag)
 assert not re.search(r"[–—]", pag), "guion largo"
+
+# El resto del registro va aparte, con el mismo tratamiento de enlaces y la
+# misma prohibicion de guiones. Un fichero por edicion, para que una edicion
+# antigua no se hidrate nunca con incidentes posteriores a ella.
+ARCH = f"{RAIZ}/registro-{NUM:03d}.json"
+_ap = [{"id": x["id"], "donde": x["donde"], "ord": x["ord"],
+        "html": enlaces(x["html"])} for x in ARCHIVO_AP]
+for x in _ap:
+    assert not re.search(r"[–—]", x["html"]), "guion largo en " + x["id"]
+json.dump(_ap, open(ARCH, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+_dentro = pag.count('data-inc data-id="')   # el patron exacto de datos(), no la cadena del JS
+assert _dentro + len(_ap) == len(INCIDENTES), (
+    "el reparto no cuadra: %d inline + %d aparte != %d en el registro"
+    % (_dentro, len(_ap), len(INCIDENTES)))
+
 open(f"{RAIZ}/index.html", "w", encoding="utf-8").write(pag)
 open(f"{RAIZ}/ed-{FECHA_ISO}.html", "w", encoding="utf-8").write(pag)
 open(f"{RAIZ}/robots.txt", "w", encoding="utf-8").write("User-agent: *\nDisallow: /\n")
 print(f"web: {len(pag)/1024:.1f} KB | {TOTAL} asuntos | siglas desplegadas: {pag.count('<abbr')}")
+print(f"registro: {_dentro} incidentes inline + {len(_ap)} aparte = {len(INCIDENTES)} "
+      f"| {os.path.basename(ARCH)}: {os.path.getsize(ARCH)/1024:.1f} KB")
 print(f"iconos: {pag.count('<svg')} | justificado: {'text-align:justify' in pag}")
