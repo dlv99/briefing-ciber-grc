@@ -1,0 +1,128 @@
+{
+  "iso": "2026-12-07",
+  "fecha": "lunes 7 de diciembre de 2026",
+  "cierre": "07:35 CET",
+  "titular": "Plazos: tres entradas del catálogo vencen hoy mismo, no mañana. OpenSAML: la biblioteca que va dentro del Shibboleth Service Provider acepta aserciones SAML falsificadas por un extremo que viene activado de serie, y deja crear sesión sin autenticar. Catálogo de explotadas: ninguna entrada nueva, porque no publicó el fin de semana. Resto del barrido: 26 fichas por encima de 9,0 y ninguna otra con base instalada real aquí.",
+  "kpi": {
+    "explotadas": 0,
+    "criticas": 1,
+    "umbral": 26,
+    "plazos": 6,
+    "caidas": 2
+  },
+  "nota": "650 fichas revisadas del 6 y del 7 de diciembre, ninguna rechazada por el registro. 26 pasan el umbral de 9,0. Ocho son solape con el correo de ayer, y es una cifra comprobada, no un descuido. De las 18 nuevas, 1 incluida y 17 descartadas por no tener base instalada aquí. Once de esas 17 son el mismo encaminador doméstico.",
+  "grupos": [
+    {
+      "t": "Identidad y acceso federado",
+      "ic": "identidad",
+      "e": [
+        [
+          "saml",
+          "SSO federado y SAML"
+        ]
+      ]
+    }
+  ],
+  "items": [
+    {
+      "p": "hoy",
+      "prod": "OpenSAML C++, dentro del Shibboleth Service Provider",
+      "ini": "OS",
+      "area": "SSO federado y SAML",
+      "ic": "identidad",
+      "punt": "9,1",
+      "cves": "CVE-2026-145755",
+      "tags": [
+        "saml"
+      ],
+      "res": "<b>Versión que lo cierra:</b> OpenSAML C++ 3.3.2 o posterior; en Windows, el Service Provider 3.6.1, que ya la trae incluida. <b>Cómo confirmar que ha entrado:</b> el shibd.log dice en el arranque qué versión de OpenSAML carga, y tiene que decir 3.3.2. <b>Mitigación aplicable hoy sin tocar versión:</b> desactivar o bloquear el soporte de entrada del perfil ECP, que es la vía de ataque; el fabricante publica mitigaciones para todas sus versiones históricas.",
+      "apl": "<b>Versiones afectadas:</b> toda OpenSAML C++ anterior a la 3.3.2, y el Shibboleth Service Provider anterior a la 3.6.1 en Windows. <b>El condicionante juega en contra, no a favor:</b> el extremo ECP viene activado de serie, así que no hay que haber configurado nada raro para estar expuesto. <b>Dónde mirar aquí:</b> el lado afectado es el proveedor de servicio, y Shibboleth es el que sostiene el acceso federado de la federación académica española SIR de RedIRIS, que intercambia identidad por SAML 2 y Shibboleth. Universidad, centro de investigación, biblioteca y cualquier servicio con entrada federada. En Linux basta con que el paquete shibboleth sea lo bastante nuevo, aunque conviene retirar los paquetes libsaml antiguos.",
+      "imp": "<b>Es un componente, y ahí está el daño:</b> OpenSAML no se instala por su cuenta, viaja dentro del Service Provider, así que la pregunta de inventario no es si usamos OpenSAML, es qué protege nuestro SSO federado. <b>Lo que consigue el atacante:</b> falsifica una aserción que parece venir de cualquier proveedor de identidad de confianza y con los datos que quiera, crea sesión y se salta todos los controles de acceso del recurso protegido, sin autenticar y desde la red. <b>Trampa de fecha, y aquí avisa en lugar de excusar:</b> el aviso del fabricante es del 30 de noviembre y la ficha del registro es del 6 de diciembre, de modo que el parche lleva una semana disponible y quien espera al registro va una semana por detrás.",
+      "fu": [
+        [
+          "Aviso de seguridad del Shibboleth Service Provider, 30 de noviembre de 2026, firmado con PGP",
+          "https://shibboleth.net/community/advisories/secadv_20261130.txt"
+        ],
+        [
+          "Ficha del CNA en cveawg.mitre.org",
+          "https://cveawg.mitre.org/api/cve/CVE-2026-145755"
+        ],
+        [
+          "Commit con el arreglo, en Codeberg",
+          "https://codeberg.org/Shibboleth/cpp-opensaml/commit/ba8fb40945176567b50a01c77787f432ddb662cf"
+        ]
+      ],
+      "det": "<p>El fabricante lo describe como una <b>combinación de funciones de procesamiento de mensajes y de funciones de seguridad de OpenSAML</b> que el Service Provider juntaba de una manera que le hace aceptar aserciones SAML falsificadas y darlas por buenas para establecer sesión. Sus palabras en el aviso son que es <b>crítica</b> y que <b>hay que parchear o mitigar</b>, porque si no cualquier recurso protegido por el software queda accesible sin autorización.</p><p>Hay <b>dos extremos implicados y no valen lo mismo</b>. El de <b>ECP</b> (Enhanced Client/Proxy del SAML 2, el perfil para clientes que no son navegador) es el que importa: viene activado de serie y es el que permite crear sesión. El de <b>SOAP</b> tiene un fallo parecido, pero esos extremos no se usan para crear sesión, así que la explotación vale mucho menos: lo típico sería una <b>petición de cierre de sesión falsificada</b>.</p><p>La puntuación es <b>9,1 y solo en CVSS 4.0</b>, asignada por MITRE: <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:H/U:Red</code>. Dos cosas que conviene leer en ese vector. La primera, que el impacto gordo está en el <b>sistema posterior</b> (<code>SC:H/SI:H/SA:H</code>), que es justo lo que pasa cuando el que cae no es el componente sino el recurso que protege, y que el baremo 3.1 no sabe expresar. La segunda, que lleva <b>U:Red</b>, la urgencia más alta que puede declarar el proveedor. <b>No existe puntuación CVSS 3.1 de ninguna fuente</b>, así que esta ficha no aparece si se consulta el registro filtrando por severidad crítica del baremo antiguo.</p><p>Ni Shibboleth ni OpenSAML tienen <b>ninguna entrada previa</b> en el catálogo de vulnerabilidades explotadas conocidas, ni con ransomware ni sin él. El hallazgo se acredita a Timothy Dudley y Matz Hilven, de Sentra.</p>"
+    }
+  ],
+  "plazos": [
+    {
+      "vence": "7/12",
+      "urgente": true,
+      "prod": "Azure API Management (nivel Classic)",
+      "cve": "CVE-2026-139934",
+      "nota": "Vence hoy. No se parchea: hay que abrir el aviso MZK9-GH0 de Azure Service Health, comprobar la exposición y rotar los secretos de APIM y los de Key Vault referenciados. Comprobado esta mañana: la ficha de Microsoft sigue en exploited: Yes, severidad Critical y acción del cliente requerida, con última revisión del 3 de diciembre. Triaje forense obligatorio"
+    },
+    {
+      "vence": "7/12",
+      "urgente": true,
+      "prod": "Ping Identity PingIDM",
+      "cve": "CVE-2026-80325",
+      "nota": "Vence hoy. Versiones que corrigen: 8.1.1, 8.0.2, 7.5.3, 7.4.3 y 7.3.3. Ejecución de scripts arbitrarios en el servidor IDM. Triaje forense obligatorio"
+    },
+    {
+      "vence": "7/12",
+      "urgente": true,
+      "prod": "Ping Identity PingIDM",
+      "cve": "CVE-2026-80326",
+      "nota": "Vence hoy. Las mismas versiones y además 7.2.2, 7.1.6 y 7.0.4. Es la que habilita a la anterior: salto de controles por campo copiando objetos gestionados. Triaje forense obligatorio"
+    },
+    {
+      "vence": "9/12",
+      "urgente": false,
+      "prod": "Danfoss AK-SM 800A Series",
+      "cve": "CVE-2025-41450",
+      "nota": "Pasado mañana. Gestor de refrigeración comercial: supermercado, logística de frío y cocina industrial. Entró el 25 de noviembre. Sin triaje forense obligatorio"
+    },
+    {
+      "vence": "9/12",
+      "urgente": false,
+      "prod": "Mitel MiCollab",
+      "cve": "CVE-2026-133311",
+      "nota": "Pasado mañana. Tercera de MiCollab en dos semanas: las otras dos (CVE-2026-133303 y CVE-2026-133323) vencieron el 28 de noviembre. Si no se trataron entonces, esta es la ocasión de cerrar las tres. Sin triaje forense obligatorio"
+    },
+    {
+      "vence": "14/12",
+      "urgente": false,
+      "prod": "TYPO3 CMS",
+      "cve": "CVE-2026-125160",
+      "nota": "La semana que viene, pero entra en el aviso porque TYPO3 tiene base instalada europea de verdad, sobre todo en administración pública y en el ámbito germánico. Entró el 30 de noviembre con catorce días de plazo. Sin triaje forense obligatorio"
+    }
+  ],
+  "plazos_pie": "Los seis figuran con uso en campañas de ransomware como «Unknown». Las tres que vencen hoy entraron el 4 de diciembre con solo tres días de plazo y con triaje forense obligatorio, graduado por la directiva BOD 26-04; las otras tres llevan plazo de catorce días y no lo exigen. Dato de encuadre: el catálogo no ha publicado desde el viernes 4 de diciembre a las 18:49:17 GMT, así que ninguno de estos plazos ha cambiado durante el fin de semana.",
+  "discrepancias": {
+    "entrada": "Hoy hay tres, y las tres son útiles por motivos distintos. Como siempre, se recogen sin resolver: se dan las dos cifras o las dos versiones de los hechos y no arbitramos.",
+    "filas": [
+      [
+        "CVE-2026-145755",
+        "9,1 y solo en CVSS 4.0, asignada por MITRE",
+        "El fabricante no publica cifra: dice «crítica» y «hay que parchear o mitigar», y el vector lleva U:Red, la urgencia máxima del proveedor",
+        "<b>Dos baremos, y uno de ellos no existe.</b> No hay puntuación CVSS 3.1 de ninguna fuente. No es una contradicción, es un hueco, y tiene consecuencia práctica: quien consulte el registro filtrando por severidad crítica del baremo antiguo no ve esta ficha. Es la prueba concreta de por qué este correo barre el día entero sin filtro de severidad"
+      ],
+      [
+        "CVE-2026-80325 y CVE-2026-80326",
+        "El catálogo de CISA las da por explotadas desde el 4 de diciembre, con plazo hoy",
+        "No se sabe: el aviso PingIDM-SECADV202607 sigue tras un muro de inicio de sesión, tercer día consecutivo",
+        "<b>Esto es «no hemos podido mirar», no «el fabricante lo niega».</b> La distinción importa y la mantenemos: no sabemos si Ping confirma o desmiente la explotación. Lo que sí hay son versiones corregidas disponibles, que vienen de la ficha del CNA y no del portal"
+      ],
+      [
+        "CVE-2026-145603",
+        "8,2 en CVSS 4.0",
+        "5,9 en CVSS 3.1, el mismo CNA y el mismo vector de fondo",
+        "<b>La mayor separación entre baremos vista en este correo: 2,3 puntos.</b> Con el baremo nuevo roza la criticidad y con el antiguo es media. No entra en la lista de hoy porque ninguna de las dos cifras llega a 9,0, pero se recoge porque el producto es Guzzle, el cliente HTTP de PHP que viaja dentro de medio ecosistema, y porque enseña hasta dónde puede llegar el desacuerdo"
+      ]
+    ]
+  },
+  "caidas": "<b>Dos fuentes no alcanzadas, las dos conocidas y ninguna de las dos impide dar lo de hoy.</b> <b>Portal de soporte de Ping Identity:</b> support.pingidentity.com devuelve 200 con 1,4 KB de JavaScript que redirige al inicio de sesión, igual que el viernes y el sábado. Tercer día: el aviso PingIDM-SECADV202607 sigue sin poder leerse, y por eso figura en las discrepancias. <b>Wiki de mitigaciones de Shibboleth:</b> la página de Confluence que el aviso enlaza para las mitigaciones de versiones antiguas devuelve HTTP 202 y cero bytes, porque monta el contenido con JavaScript. Añadida a la lista de fuentes que responden pero no sirven con curl. No hace falta: el propio aviso ya dice cuál es la mitigación, que es bloquear la entrada del perfil ECP.",
+  "fuentes_pie": "Catálogo de vulnerabilidades explotadas conocidas de CISA (JSON, versión 2026.12.04, publicado el 4 de diciembre a las 18:49:17 GMT, 1.814 entradas; cabecera last-modified comprobada con curl -D, sin publicación el fin de semana). Registro nacional de vulnerabilidades del NIST, barrido completo sin filtro de severidad de los días 6 y 7 de diciembre, 650 fichas. Ficha del CNA en cveawg.mitre.org. Aviso de seguridad del Shibboleth Service Provider del 30 de noviembre de 2026. Commit del arreglo en Codeberg. Página del servicio SIR de RedIRIS. API de seguridad de Microsoft para CVE-2026-139934."
+}

@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-07",
+  "fecha": "lunes 7 de diciembre de 2026",
+  "titular": "Plazos: tres entradas del catálogo vencen hoy mismo, no mañana. OpenSAML: la biblioteca que va dentro del Shibboleth Service Provider acepta aserciones SAML falsificadas por un extremo que viene activado de serie, y deja crear sesión sin autenticar. Catálogo de explotadas: ninguna entrada nueva, porque no publicó el fin de semana. Resto del barrido: 26 fichas por encima de 9,0 y ninguna otra con base instalada real aquí.",
+  "explotadas": 0,
+  "criticas": 1,
+  "umbral": 26,
+  "plazos": 6,
+  "incluidas": 1
+ },
+ {
   "iso": "2026-12-06",
   "fecha": "domingo 6 de diciembre de 2026",
   "titular": "Catálogo de explotadas: ninguna entrada nueva, porque no publica en fin de semana, y el plazo de tres entradas vence mañana lunes 7. LiteLLM: lectura de ficheros sin autenticar que entrega la clave maestra de la pasarela, con parche del 27 de octubre. pnpm: ficha de 10,0 cuyo parche salió el 6 de octubre y que solo aplica si tienes activado el almacén virtual global. WPML para WooCommerce: ejecución de código sin autenticar y aviso de campaña masiva.",
