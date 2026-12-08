@@ -1,0 +1,358 @@
+{
+ "iso": "2026-12-08",
+ "fecha": "martes 8 de diciembre de 2026",
+ "cierre": "07:40 CET",
+ "titular": "Exchange Server: Microsoft confirma explotación detectada en Outlook Web Access, no hay parche todavía y el plazo del catálogo vence el jueves. TeamViewer: cadena de fallos con 10,0 que permite ejecutar código sin autenticar, ya parcheada, y el fabricante dice expresamente que no hay indicios de explotación. WhatsUp Gold y ONLYOFFICE: dos casos de ficha nueva con parche de hace semanas, y aquí el mensaje no es parchea ya, es revisa por qué no entró en el ciclo. SAP: día de parches con un 10,0 en Commerce Cloud.",
+ "kpi": {
+  "explotadas": 1,
+  "criticas": 11,
+  "umbral": 81,
+  "plazos": 4,
+  "caidas": 4
+ },
+ "nota": "960 fichas revisadas del 7 y del 8 de diciembre, 9 rechazadas por el registro. 81 pasan el umbral de 9,0. Nueve son solape con el correo de ayer, cifra comprobada por identificador. De las 72 nuevas, 12 incluidas y 60 descartadas por no tener base instalada real aquí. Treinta y tres de esas 60 son suite de operaciones japonesa y cámaras y encaminadores domésticos.",
+ "grupos": [
+  {
+   "t": "Correo y colaboración",
+   "ic": "correo",
+   "e": [
+    [
+     "exchange",
+     "Exchange y OWA"
+    ],
+    [
+     "ofimatica",
+     "Suites de ofimática autoalojadas"
+    ]
+   ]
+  },
+  {
+   "t": "Puesto y perímetro",
+   "ic": "puesto",
+   "e": [
+    [
+     "remoto",
+     "Acceso y soporte remoto"
+    ],
+    [
+     "monitor",
+     "Monitorización de red"
+    ]
+   ]
+  },
+  {
+   "t": "Negocio",
+   "ic": "web",
+   "e": [
+    [
+     "erp",
+     "ERP, comercio y HANA"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "python",
+     "Python y cadena de suministro"
+    ],
+    [
+     "ruby",
+     "Ruby"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas",
+   "ic": "sistemas",
+   "e": [
+    [
+     "linux",
+     "Núcleo de Linux y túneles"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Microsoft Exchange Server Subscription Edition",
+   "ini": "MS",
+   "area": "Exchange y OWA",
+   "ic": "correo",
+   "punt": "9,3",
+   "cves": "CVE-2026-145693",
+   "tags": [
+    "exchange"
+   ],
+   "res": "<b>No hay parche que instalar:</b> Microsoft dice que publicará la actualización de seguridad para Exchange SE más adelante, y hoy es su día de parches, así que puede llegar esta tarde. <b>Lo que protege hoy es la mitigación:</b> es exactamente la misma que la de CVE-2026-42897 de mayo, de modo que quien la dejó puesta ya está cubierto. <b>Dos vías:</b> el servicio de mitigación de emergencia de Exchange la aplica solo si el servidor es de junio de 2026 o posterior, y para el resto se ejecuta <code>.\\EOMT.ps1 -CVE \"CVE-2026-145693\"</code> desde el shell de Exchange con privilegios.",
+   "apl": "<b>Versiones afectadas:</b> Exchange Server Subscription Edition en cualquier nivel de actualización. <b>Exchange Online no está afectado,</b> y Exchange 2016 y 2019, fuera de soporte, hay que darlos por vulnerables de forma permanente según el propio fabricante. <b>El condicionante importa y juega en contra:</b> la mitigación es una cabecera de política de seguridad de contenido y no funciona si el usuario abre OWA con Internet Explorer o con Edge en modo Internet Explorer, porque no soportan esa política. <b>Dónde mirar aquí:</b> todo lo que siga con correo propio está en SE o en una versión ya sin soporte, y eso incluye mucha administración pública y mucha mediana empresa española.",
+   "imp": "<b>Explotación detectada, y lo dice Microsoft:</b> su ficha mantiene explotada igual a sí y acción del cliente requerida, y el blog de Exchange lo escribe con esas palabras. No está divulgada públicamente. <b>Lo que consigue el atacante:</b> manda un correo preparado, el usuario lo abre en OWA y con ciertas condiciones de interacción se ejecuta JavaScript en el contexto de su sesión, con lo que puede leer y enviar correo como esa persona. <b>El historial del producto es el argumento:</b> Exchange acumula veinte entradas en el catálogo de explotadas y diez con campaña de ransomware asociada, incluidas las de ProxyLogon y ProxyShell. <b>Plazo:</b> jueves 10 de diciembre, con triaje forense obligatorio.",
+   "fu": [
+    [
+     "Blog de Exchange de Microsoft sobre CVE-2026-145693, con las dos vías de mitigación",
+     "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    ],
+    [
+     "Guía de actualizaciones de Microsoft",
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    ],
+    [
+     "Comprobador de estado de Exchange, que incluye la sección de mitigaciones aplicadas",
+     "https://aka.ms/ExchangeHealthChecker"
+    ]
+   ],
+   "det": "<p><b>La vía de ataque.</b> Microsoft lo clasifica como suplantación por neutralización indebida de la entrada al generar la página, es decir secuencias de comandos en sitios cruzados en Outlook Web Access. El vector es <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N</code>, con 9,3 de base y 8,6 temporal: lo que empuja la cifra es el <code>S:C</code>, el cambio de ámbito, porque el que ejecuta el código no es el servidor sino el navegador de la víctima dentro de su sesión autenticada. El <code>UI:R</code> dice que hace falta que la persona abra el correo, y el blog añade que además deben darse ciertas condiciones de interacción.</p><p><b>Qué comprobar en el servidor, y por qué no basta con suponerlo.</b> El propio blog lleva dos notas de actualización: que el fichero de definición del servicio de mitigación de emergencia ya se está propagando, y que la herramienta EOMT <i>ya está completamente actualizada</i>. Las dos notas existen porque antes no era así, de modo que quien aplicó la mitigación en las primeras horas tiene que volver a verificarla y no darla por hecha. La comprobación buena es el comprobador de estado de Exchange, en su apartado de mitigaciones del servicio de emergencia, o directamente mirar que exista la regla de salida del rescritor de URL en el sitio de OWA en IIS.</p><p><b>Lo que la mitigación rompe, dicho por Microsoft,</b> porque conviene avisar antes de que llegue el aviso de la mesa de servicio: deja de funcionar la impresión de calendario en OWA, las imágenes en línea pueden no mostrarse bien en el panel de lectura del destinatario, y el conjunto de estado OWACalendar.Proxy puede empezar a dar no saludable y disparar alertas en la plataforma de monitorización. Microsoft recomienda ignorar esas alertas hasta que salga el arreglo y se retire la mitigación.</p><p><b>Para el expediente de cumplimiento.</b> La entrada exige triaje forense según la directiva BOD 26-04, que es lo que obliga a conservar y revisar evidencia en lugar de limitarse a mitigar. Para una empresa española no obliga jurídicamente, pero marca el estándar de diligencia: si hubo explotación, la pregunta del supervisor o de la aseguradora no será si se mitigó, será qué se revisó en los buzones.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "TeamViewer Remote, Tensor y ONE",
+   "ini": "TV",
+   "area": "Acceso y soporte remoto",
+   "ic": "puesto",
+   "punt": "10,0",
+   "cves": "CVE-2026-125690",
+   "tags": [
+    "remoto"
+   ],
+   "res": "<b>Versión que lo cierra:</b> 15.84.7 en los clientes de escritorio de Windows, Linux, macOS y ARM, que cubre Full Client, Host, QuickSupport y Portable. <b>En móvil y gafas, cada una su número:</b> QuickSupport 15.84.325 en Android y 15.84.419 en iOS, Host de Android 15.84.326, Assist AR 15.84.322 en Android y 15.84.425 en iOS, gafas 15.84.317 y el SDK de Android 15.84.316. <b>Si no se puede actualizar ya:</b> el fabricante dice que se paren las aplicaciones y los servicios de TeamViewer en los equipos afectados hasta que entre la actualización.",
+   "apl": "<b>Versiones afectadas:</b> todas las anteriores a las de arriba, en todas las plataformas, incluidos los clientes antiguos. <b>Hay una red de seguridad del lado del fabricante, pero no sustituye al parche:</b> TeamViewer ha activado una protección en servidor por la que un equipo con versión afectada solo acepta conexiones de interlocutores que ya se habían conectado antes, y las conexiones nuevas no serán posibles hasta que se actualice. <b>Dónde mirar aquí:</b> el parque no está en el inventario de servidores sino en los puestos, y entra por tres puertas distintas: el soporte remoto del proveedor de informática, los equipos de obra y planta con Host permanente, y las instalaciones portátiles que nadie gestiona.",
+   "imp": "<b>Sin explotación observada, y hay que decirlo así:</b> el boletín afirma que en el momento de publicarlo no hay indicio de que la cadena se haya explotado y que, por lo que saben, no era conocida ni divulgada antes. Salió de su programa de recompensas. <b>Por qué sube igualmente a hoy:</b> es ejecución de código sin autenticar y sin interacción del usuario, con 10,0 y cambio de ámbito, en software que por definición está instalado para dar control del equipo. <b>El reloj corre a favor del atacante:</b> el fabricante retiene los detalles técnicos a propósito y dice que los publicará cuando la gente haya tenido ocasión de actualizar, así que la ventana cómoda se cierra cuando aparezca ese texto. <b>Historial del producto:</b> una sola entrada en el catálogo de explotadas, de 2019, y ninguna con ransomware.",
+   "fu": [
+    [
+     "Boletín de seguridad TV-2026-1017 de TeamViewer, 7 de diciembre de 2026, con la tabla de versiones corregidas",
+     "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+    ],
+    [
+     "Ficha del CNA en cveawg.mitre.org, con el detalle de versiones por plataforma",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-125690"
+    ]
+   ],
+   "det": "<p><b>Qué se sabe y qué no.</b> El fabricante la describe como una <i>cadena</i> de vulnerabilidades, no un fallo único, que combinada permite a un atacante no autenticado ejecutar código en el equipo a través de la red. El vector publicado es <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code>: red, complejidad baja, sin privilegios, sin interacción del usuario y con cambio de ámbito, lo que da el 10,0 redondo. Los detalles técnicos están retenidos de forma deliberada y el boletín promete publicarlos en una actualización posterior.</p><p><b>La medida del lado del servidor merece leerse con cuidado,</b> porque es informativa sobre la vía de entrada: si el fabricante puede contener el riesgo limitando las conexiones entrantes a interlocutores ya conocidos, la explotación pasa por una conexión al equipo afectado. Eso significa dos cosas prácticas. Una, que un equipo con versión vieja va a empezar a rechazar conexiones nuevas legítimas, y eso se va a notar en la mesa de servicio antes que en el inventario. Y dos, que la medida no cubre al atacante que ya figure como interlocutor conocido.</p><p><b>El consejo operativo del propio boletín</b> es el que conviene llevarse a la política: configurar en los equipos gestionados una directiva de actualización diaria. TeamViewer lo justifica diciendo que el tiempo entre la publicación de una actualización de seguridad y los primeros ataques a quien no la ha instalado se acorta sin parar, y en un producto de acceso remoto con despliegue disperso la actualización automática es la única que llega a todo el parque.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Progress WhatsUp Gold",
+   "ini": "PG",
+   "area": "Monitorización de red",
+   "ic": "puesto",
+   "punt": "9,8",
+   "cves": "CVE-2026-124048",
+   "tags": [
+    "monitor"
+   ],
+   "res": "<b>Versión que lo cierra:</b> WhatsUp Gold 26.1.0, es decir la 2026.1, cuyas notas de versión están fechadas el 23 de noviembre de 2026. <b>Esto no es parchea ya, es revisa por qué no entró en el ciclo:</b> la versión que corrige llevaba disponible dos semanas antes de que apareciera la ficha. <b>Sin mitigación publicada que hayamos podido abrir,</b> así que el apaño es de red: un servidor de monitorización no debe tener el servicio alcanzable desde fuera del segmento de administración.",
+   "apl": "<b>Versiones afectadas:</b> todas las anteriores a la 26.1.0. <b>Qué es el componente vulnerable:</b> el título del CNA lo sitúa en un servicio de copia de respaldo, y la descripción del registro habla de un servicio de red; en los dos casos, sin autenticar. <b>Dónde mirar aquí:</b> es monitorización de red de gama media, muy habitual en mediana empresa y en proveedores de servicios gestionados, y casi nunca aparece en el inventario de aplicaciones críticas aunque lo sea.",
+   "imp": "<b>Por qué un servidor de monitorización es peor objetivo que un servidor cualquiera:</b> guarda credenciales SNMP y de acceso a toda la red, y por diseño alcanza todos los equipos. Quien ejecuta código ahí no tiene que moverse lateralmente, ya está en el centro. <b>El historial del producto es el argumento de prioridad, y es demoledor:</b> WhatsUp Gold ya tiene dos entradas en el catálogo de explotadas, y una de ellas, CVE-2024-6670, con campaña de ransomware asociada. Progress suma nueve entradas en total y cuatro con ransomware, entre ellas la de MOVEit Transfer. <b>Sin explotación observada todavía,</b> y conviene decirlo con esas palabras.",
+   "fu": [
+    [
+     "Ficha del CNA de Progress en cveawg.mitre.org",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-124048"
+    ],
+    [
+     "Notas de la versión WhatsUp Gold 2026.1, fechadas el 23 de noviembre de 2026",
+     "https://docs.progress.com/bundle/whatsupgold-release-notes-26-1/page/WhatsUp-Gold-2026.1-Release-Notes.html"
+    ]
+   ],
+   "det": "<p><b>El fallo.</b> Deserialización insegura en un servicio que escucha en red, explotable por un atacante remoto sin autenticar para ejecutar código arbitrario. El vector es <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>. La deserialización insegura es la familia que lleva años dando ejecución de código en productos de gestión escritos sobre .NET, y es también la familia de la que suele salir prueba de concepto rápido en cuanto alguien compara binarios entre la 26.0 y la 26.1.</p><p><b>La trampa de fecha, explicada.</b> La ficha del registro se publicó el 7 de diciembre y se actualizó el 8, pero las notas de la versión que la corrige están fechadas el 23 de noviembre. Quien tenga un proceso de parcheado que solo se dispara con la publicación de la ficha ha estado dos semanas con el fallo y con el arreglo ya disponible en el sitio del fabricante. La pregunta útil para el comité no es cuándo se parchea esto, es qué otras versiones mayores de producto llevan semanas sin aplicar porque nadie las leyó como seguridad.</p><p><b>Lo que no hemos podido verificar.</b> El boletín de seguridad de diciembre de Progress está en su comunidad sobre Salesforce y no se puede leer sin JavaScript: devuelve 200 con un error de hoja de estilos y nada de contenido. Por eso no afirmamos nada sobre mitigaciones alternativas ni sobre si el fabricante declara explotación: lo que decimos sale del CNA y de las notas de versión.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "ONLYOFFICE Workspace",
+   "ini": "OO",
+   "area": "Suites de ofimática autoalojadas",
+   "ic": "correo",
+   "punt": "9,8",
+   "cves": "CVE-2026-142118 y CVE-2026-142119 (2 CVE)",
+   "tags": [
+    "ofimatica"
+   ],
+   "res": "<b>Versión que lo cierra:</b> ONLYOFFICE Workspace 12.9.0 o posterior, que corrige las dos. <b>Otra vez el parche es de noviembre y la ficha de ayer,</b> así que el mensaje es el mismo: revisar por qué no entró en el ciclo. <b>Efecto secundario que hay que anunciar antes de actualizar:</b> el fabricante avisa de que después de la actualización todos los usuarios tendrán que volver a iniciar sesión, porque las credenciales de sesión anteriores dejan de valer con la clave nueva.",
+   "apl": "<b>Versiones afectadas:</b> Workspace 12.8.0 y anteriores; la 12.9.0 no lo está. <b>Una de las dos tiene condicionante y la otra no:</b> CVE-2026-142118, la de la clave compartida, afecta a cualquier instalación, mientras que CVE-2026-142119, la de ejecución de código, solo a los portales que corren sobre Mono, que es la plataforma con la que Workspace funciona en servidores Linux. <b>Dónde mirar aquí:</b> es la suite de ofimática y colaboración que se instala en servidor propio cuando los documentos no pueden salir de casa, de modo que aparece justo donde hay exigencia de residencia del dato.",
+   "imp": "<b>Se encadenan, y eso es lo que las convierte en un compromiso total:</b> la primera entrega acceso de administrador del portal falsificando credenciales de sesión, y la segunda entrega ejecución de órdenes en el servidor con los privilegios de la cuenta de servicio. Dos puertas sin autenticar en el mismo producto y en la misma versión. <b>El aviso del fabricante no se lee como un aviso de seguridad:</b> su entrada de blog de la versión 12.9.0 no nombra ningún CVE ni ninguna puntuación, y describe los dos arreglos como protección de inicio de sesión más fuerte y validación de integridad de ViewState. Quien lee notas de versión buscando seguridad no vio aquí nada urgente. <b>Historial:</b> una sola entrada previa en el catálogo de explotadas, de octubre de 2026, y ninguna con ransomware.",
+   "fu": [
+    [
+     "Ficha de CVE-2026-142118 en cveawg.mitre.org, asignada por el CERT de Airbus",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-142118"
+    ],
+    [
+     "Ficha de CVE-2026-142119 en cveawg.mitre.org",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-142119"
+    ],
+    [
+     "Entrada de blog de ONLYOFFICE sobre la versión 12.9.0, de noviembre de 2026",
+     "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+    ]
+   ],
+   "det": "<p><b>CVE-2026-142118, la clave por defecto compartida.</b> Las versiones 12.8.0 y anteriores firman las credenciales de autenticación con una clave por defecto que es la misma en todas las instalaciones. Quien conozca esa clave, y está en el producto, falsifica credenciales válidas y obtiene acceso de nivel administrador en el portal, sin autenticar y desde la red. El arreglo de la 12.9.0 es que cada instalación genere su propia clave secreta, y de ahí viene la obligación de volver a iniciar sesión.</p><p><b>CVE-2026-142119, el ViewState sin validar.</b> Los portales que corren sobre Mono no validaban la integridad de los datos de ViewState en una página de autenticación, lo que permite a un atacante no autenticado ejecutar órdenes arbitrarias con los privilegios de la cuenta de servicio de ONLYOFFICE. La 12.9.0 activa la validación con código de autenticación de mensaje del ViewState y genera la clave automáticamente en el primer arranque del portal, así que no hay nada que configurar.</p><p><b>Las dos están asignadas por el CERT de Airbus como CNA,</b> con 9,8 y el mismo vector <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>. Que un CERT industrial europeo sea el que publica, y no el fabricante, es la razón de que la cifra y el lenguaje de la ficha no se parezcan en nada al tono de la nota de versión.</p><p><b>Y hay un tercer arreglo en la misma versión que no tiene CVE</b> y que conviene mirar si se usa el módulo de CRM: antes aceptaba mensajes entrantes de Twilio sin comprobar que fueran auténticos, y ahora exige firma válida. No es ficha porque no tiene identificador, pero es la misma clase de fallo.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "SAP, día de parches de diciembre",
+   "ini": "SA",
+   "area": "ERP, comercio y HANA",
+   "ic": "web",
+   "punt": "10,0",
+   "cves": "CVE-2026-120171, CVE-2026-120166, CVE-2026-120172 y CVE-2026-120161 (4 CVE)",
+   "tags": [
+    "erp"
+   ],
+   "res": "<b>Qué aplicar:</b> las notas de seguridad 3847861 para Commerce Cloud, 3804938 para HANA y 3808549 para Web Dispatcher, y en el generador de OpenAPI del SDK de JavaScript subir a la 4.9.2 o posterior. <b>Mitigación aplicable hoy sin tocar versión, y es la más rentable:</b> comprobar que el puerto SQL de HANA no sea alcanzable desde fuera del segmento de base de datos, porque la de 9,1 exige precisamente acceso a ese puerto. <b>Las notas están tras el portal de clientes de SAP</b> y no las hemos podido leer, así que el alcance exacto de cada corrección hay que confirmarlo con el equipo de bases.",
+   "apl": "<b>Commerce Cloud,</b> COM_CLOUD 2211-JDK21, en el componente yForms. <b>HANA,</b> HDB 2.00, en el manejador de protocolo de red. <b>Web Dispatcher,</b> las ramas 7.22_EXT, 7.53, 7.54, 7.77 y 7.93, y también HDB 2.00, en la biblioteca de procesamiento del protocolo Extended Passport. <b>SDK de la nube para JavaScript,</b> generador de OpenAPI desde la 1.41.0 y por debajo de la 4.9.2. <b>Dónde mirar aquí:</b> es el día de parches de SAP, que cae el segundo martes de cada mes como hoy, y en España el parque de SAP en industria, distribución y utilities es grande y lento de parchear.",
+   "imp": "<b>La de 10,0 es la de Commerce Cloud y hay que leerla con precisión:</b> SAP la describe como un problema de configuración en los despliegues afectados que dejaba acceso externo no previsto a un componente, aprovechable sin autenticar para hacer operaciones no autorizadas, incluida la modificación de contenidos. Que el origen sea configuración importa, porque parte del arreglo puede estar del lado de SAP en despliegues gestionados. <b>La de HANA no es ejecución de código, es otra cosa:</b> caída del indexserver y filtración de hasta 256 bytes del búfer de recepción de red, sin autenticar. La integridad no se toca. Caída de la base de datos central es incidente de disponibilidad, que es lo que miran NIS2 y DORA. <b>La de Web Dispatcher pide una configuración no documentada y condiciones específicas,</b> y lleva complejidad de ataque alta: por eso va en esta semana y no en hoy. <b>Historial:</b> SAP acumula quince entradas en el catálogo de explotadas y tres con ransomware, y Commerce Cloud ya figura con una de 2024.",
+   "fu": [
+    [
+     "Ficha de CVE-2026-120171, SAP Commerce Cloud, en cveawg.mitre.org",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-120171"
+    ],
+    [
+     "Ficha de CVE-2026-120172, SAP HANA, en cveawg.mitre.org",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-120172"
+    ],
+    [
+     "Ficha de CVE-2026-120166, generador de OpenAPI del SDK de JavaScript",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-120166"
+    ],
+    [
+     "Página del día de parches de seguridad de SAP",
+     "https://url.sap/sapsecuritypatchday"
+    ]
+   ],
+   "det": "<p><b>La del SDK merece una lectura aparte porque es de cadena de suministro.</b> El generador de OpenAPI del SDK de la nube para JavaScript interpola el valor <code>operation.pathPattern</code> directamente dentro de una cadena de JavaScript generada, sin escaparlo, de modo que una especificación de OpenAPI preparada inyecta JavaScript arbitrario. Y lo que consigue no es poca cosa: ejecución de órdenes del sistema operativo, acceso a variables de entorno y credenciales, y modificación de los ficheros accesibles. El vector lleva <code>UI:R</code> porque alguien tiene que generar el cliente a partir de la especificación, lo que en la práctica significa que el daño ocurre en el portátil del desarrollador o en la tubería de integración continua, no en producción. Si se generan clientes a partir de especificaciones que vienen de terceros, esto es la ficha del día para el equipo de desarrollo.</p><p><b>Sobre las dos de corrupción de memoria.</b> La de HANA (<code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H</code>) aprovecha errores lógicos en la gestión de memoria con una petición de red preparada. La de Web Dispatcher (<code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</code>) está en la misma biblioteca del protocolo Extended Passport y lleva cambio de ámbito, pero complejidad alta y la exigencia de una configuración no documentada. Las dos acaban en terminación anormal del programa, no en ejecución de código, según el texto del propio fabricante.</p><p><b>Lo que no está verificado.</b> Las notas 3847861, 3804938 y 3808549 están en <code>me.sap.com</code>, que responde 200 con una redirección por JavaScript al inicio de sesión. Todo lo de arriba sale de las fichas del CNA de SAP, no de las notas. Las versiones exactas de parche por rama de Web Dispatcher solo están en la nota.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "uv, el gestor de paquetes de Python",
+   "ini": "UV",
+   "area": "Python y cadena de suministro",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-119327",
+   "tags": [
+    "python"
+   ],
+   "res": "<b>Versión que lo cierra:</b> uv 0.13.4, que retira del almacén de certificados incluido la raíz emSign ECC Root CA - G3. <b>Mitigación aplicable hoy sin tocar versión:</b> configurar uv para que use el almacén de certificados del sistema en lugar del que trae incluido, siempre que el sistema ya haya retirado esa raíz y los intermedios comprometidos. <b>No hemos podido abrir el aviso de GitHub,</b> que devuelve 403 como de costumbre, así que no damos fecha de publicación de la 0.13.4.",
+   "apl": "<b>Versiones afectadas:</b> todas las anteriores a la 0.13.4. <b>El condicionante acota el alcance y hay que decirlo:</b> el problema está en el almacén de certificados que uv trae de serie; los almacenes del sistema o personalizados solo están afectados si por su cuenta confían en los intermedios comprometidos o en su raíz. <b>Dónde mirar aquí:</b> uv no está en el inventario de software, está dentro de la tubería. Vive en el portátil del desarrollador, en la imagen base de los contenedores y en el agente de integración continua, y suele instalarse con un script y sin pasar por gestión de activos.",
+   "imp": "<b>Es un componente, y de los que pillan desprevenido:</b> lo que viaja aquí no es una biblioteca dentro de un producto, es la confianza del canal por el que se descargan todas las dependencias de Python del proyecto. <b>Lo que consigue el atacante:</b> con las claves privadas comprometidas emite certificados válidos para esa cadena de confianza y suplanta sitios en conexiones HTTPS, lo que abre ataque de intermediario contra la autenticidad y la integridad de la conexión. Sobre un gestor de paquetes eso es compromiso de la cadena de suministro, no una molestia de aviso de certificado. <b>Por qué esta semana y no hoy:</b> el vector lleva complejidad de ataque alta y requisito de condiciones previas, porque hay que tener las claves y además estar en posición de interceptar. Pero el arreglo es subir una versión de una herramienta, que es de las cosas más baratas que se pueden hacer con un 9,1.",
+   "fu": [
+    [
+     "Ficha del CNA de GitHub en cveawg.mitre.org, con versiones y vector",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-119327"
+    ]
+   ],
+   "det": "<p><b>El origen del problema no está en uv.</b> La raíz emSign ECC Root CA - G3 emitió certificados de autoridad intermedia cuyas claves privadas están comprometidas. uv se limitaba a confiar en esa raíz dentro del almacén que distribuye con el programa, y el arreglo de la 0.13.4 es retirarla. Esto quiere decir que el mismo problema de fondo afecta a cualquier otro programa que distribuya su propio almacén de certificados con esa raíz dentro, y que la pregunta de inventario correcta no es solo si tenemos uv, es qué otras herramientas de nuestra tubería llevan almacén propio.</p><p><b>El vector completo es <code>CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</code>,</b> en baremo 4.0 y sin puntuación 3.1 de ninguna fuente. Como en el caso de OpenSAML de ayer, eso significa que esta ficha no aparece si se consulta el registro filtrando por severidad crítica del baremo antiguo. Es el segundo día consecutivo en que una de las fichas incluidas solo existe en 4.0.</p><p><b>Qué pedir al equipo de desarrollo esta semana,</b> en una línea: que diga qué versión de uv corre en los agentes de integración continua y en las imágenes base, no en los portátiles. Los portátiles se actualizan solos; las imágenes base llevan la versión que tenían el día que se construyeron.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Mustache para Ruby",
+   "ini": "MU",
+   "area": "Ruby",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-130001",
+   "tags": [
+    "ruby"
+   ],
+   "res": "<b>Versión que lo cierra:</b> Mustache 1.1.3 o posterior, según el aviso. <b>Mitigación aplicable hoy sin tocar versión:</b> dejar de aceptar plantillas de origen no confiable, que es el único requisito del ataque; si las plantillas son ficheros del repositorio y nadie de fuera las edita, no hay exposición. <b>Dónde confirmarlo:</b> en el fichero de dependencias de la aplicación, y mirando si hay alguna pantalla que permita escribir o pegar una plantilla.",
+   "apl": "<b>Versiones afectadas:</b> todas las anteriores a la 1.1.3. <b>El condicionante es el que manda aquí:</b> hace falta que el atacante controle la cadena de la plantilla. <b>Dónde eso pasa de verdad:</b> plantillas de correo o de informe editables por el usuario, generadores de documentos configurables por cliente, y paneles multiempresa donde cada inquilino define su propio formato. <b>Y empeora con lo que tenga alrededor:</b> el aviso advierte de que los métodos que aporte la propia aplicación o las gemas instaladas amplían la superficie de ataque, así que el mismo fallo da más en una aplicación grande que en una pequeña.",
+   "imp": "<b>Es un componente, y por eso está aquí:</b> una biblioteca de plantillas no se instala sola, viaja dentro de la aplicación, y la pregunta de inventario no es si usamos Mustache, es qué aplicaciones en Ruby tenemos y quién puede escribir sus plantillas. <b>Lo que consigue el atacante:</b> encadena métodos de reflexión y metaprogramación propios del lenguaje, entre ellos class, superclass y subclasses, para alcanzar objetos y funciones que la plantilla no recibió, y el aviso demuestra ejecución de código arbitrario en el contexto de la aplicación en Ruby 3.3 y posteriores, sin dependencias ni configuración adicionales, además de acceso a ficheros y agotamiento de recursos. <b>Por qué es menos urgente de lo que sugiere el 9,8:</b> la cifra se publica con complejidad baja y sin privilegios, pero el requisito de controlar la plantilla no se refleja en el vector. No arbitramos la cifra, damos la condición.",
+   "fu": [
+    [
+     "Ficha del CNA de GitHub en cveawg.mitre.org, con versiones y descripción completa",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-130001"
+    ]
+   ],
+   "det": "<p><b>Por qué una biblioteca que presume de no tener lógica acaba ejecutando código.</b> Mustache se vende como un lenguaje de plantillas sin lógica, y eso crea una falsa sensación de seguridad al dejar que el usuario escriba plantillas: si no hay lógica, no hay nada que ejecutar. El fallo demuestra lo contrario. Las etiquetas de la plantilla resuelven nombres sobre los objetos del contexto, y si se permite llamar a los métodos de reflexión que todo objeto de Ruby trae de serie, desde cualquier objeto se llega a su clase, de ahí a la superclase, de ahí a la lista de subclases y de ahí a cualquier cosa cargada en el proceso. El arreglo está en cuatro commits, no en uno, que es lo normal cuando hay que cerrar una familia de accesos y no un agujero concreto.</p><p><b>El detalle de Ruby 3.3 importa para medir.</b> El aviso sitúa la demostración de ejecución de código en Ruby 3.3 y posteriores sin necesidad de nada más instalado. En versiones anteriores el aviso no afirma lo mismo, de modo que una aplicación en una rama vieja de Ruby puede estar menos expuesta; pero una aplicación en una rama vieja de Ruby tiene otros problemas peores, así que no es un argumento para no actualizar la biblioteca.</p><p><b>El vector es <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>.</b> Lo recogemos tal cual, y señalamos que la condición de controlar la plantilla no aparece en él: quien priorice solo por la cifra tratará igual a una aplicación con plantillas de fichero y a una con plantillas editables por el cliente, y no son el mismo riesgo.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Núcleo de Linux, pila de red",
+   "ini": "LX",
+   "area": "Núcleo de Linux y túneles",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-143522",
+   "tags": [
+    "linux"
+   ],
+   "res": "<b>Versiones que lo cierran:</b> 6.1.194, 6.6.164, 6.12.121, 6.18.67 y 7.3.8, cada una en su rama estable. <b>Lo que de verdad hay que hacer:</b> no compilar nada, sino comprobar que la actualización de núcleo de la distribución esté en el ciclo normal; el arreglo entra por ahí. <b>Si hay un equipo que no se puede reiniciar,</b> el dato útil para decidir es si termina túneles anidados, porque ese es el único escenario que lo activa.",
+   "apl": "<b>Versiones afectadas:</b> desde la 3.11 en adelante, es decir prácticamente cualquier núcleo en producción hoy. <b>El condicionante acota mucho:</b> hace falta desencapsulado repetido, y el propio arreglo nombra los casos: túneles IPIP y GRE anidados, y las vías de reenvío de FOU y GUE sobre IPv4 e IPv6. <b>Dónde mirar aquí:</b> concentradores de VPN, pasarelas que terminan túneles, nodos de red superpuesta en plataformas de contenedores y cualquier equipo que encadene encapsulados. Un servidor de aplicaciones normal no hace esto.",
+   "imp": "<b>Es un componente, el más extendido que existe,</b> y por eso se incluye aunque la acción sea comprobar y no correr. <b>Lo que pasa de verdad, según el texto del arreglo:</b> el desencapsulado repetido deja los datos del paquete lejos del inicio del búfer y, como las posiciones de cabecera son desplazamientos de 16 bits, una actualización posterior puede truncar, hacer que el acceso a cabecera use bytes que no corresponden y acabar provocando una caída. <b>Por qué es menos urgente de lo que sugiere el 9,8:</b> el CNA publica 9,8 con confidencialidad, integridad y disponibilidad altas, mientras que su propia nota del arreglo describe truncamiento y caída. Damos las dos lecturas y no arbitramos. <b>Y el contraste del día:</b> otras dos del núcleo con 9,x se descartaron porque son controladores concretos, un adaptador de red de un sistema en chip de Broadcom y el objetivo SRP de InfiniBand, mientras que esta está en la vía de recepción general.",
+   "fu": [
+    [
+     "Ficha del CNA del núcleo de Linux en cveawg.mitre.org, con las versiones corregidas por rama",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-143522"
+    ],
+    [
+     "Commit del arreglo en el árbol estable del núcleo",
+     "https://git.kernel.org/stable/c/de0c4883934faafed8f6e3bcf70dcc3b25d0b736"
+    ]
+   ],
+   "det": "<p><b>El detalle técnico, porque explica por qué el arreglo es un límite y no una comprobación de contenido.</b> La estructura que el núcleo usa para un paquete guarda las posiciones de las cabeceras como desplazamientos de 16 bits respecto al inicio del búfer. Cada desencapsulado avanza el puntero de datos y deja atrás el espacio de la cabecera ya consumida, de modo que encadenando encapsulados ese hueco crece. Cuando supera lo que cabe en 16 bits, el desplazamiento se trunca y el siguiente acceso a cabecera lee bytes que pertenecen a otra parte del búfer. El arreglo limita el espacio de cabecera en recepción a 32 KiB, muy por encima de lo que necesita un paquete normal pero suficientemente por debajo del desbordamiento, y registra los rechazos con el motivo de descarte SKB_RX_HEADROOM, que es además la forma de ver si está pasando.</p><p><b>Por qué hacen falta varias comprobaciones y no una.</b> El desencapsulado de túnel vuelve a entrar en la función central de recepción, y por eso una sola comprobación ahí protege los casos de IPIP y GRE anidados. Pero FOU y GUE, los encapsulados sobre UDP, se saltan ese camino, así que el arreglo añade comprobaciones también en sus vías de reenvío de IPv4 y de IPv6. Ese reparto es el mapa de lo que hay que mirar: si una máquina no hace ninguna de esas cuatro cosas, no tiene el problema.</p><p><b>Sobre el 9,8.</b> El vector publicado es <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>. Las fichas del núcleo de Linux se puntúan de forma mecánica y por eso conviene leer siempre la nota del arreglo antes de priorizar por la cifra: aquí la nota habla de truncamiento y caída, no de lectura o escritura controlada por el atacante.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "9/12",
+   "urgente": true,
+   "prod": "Danfoss AK-SM 800A Series",
+   "cve": "CVE-2025-41450",
+   "nota": "Vence mañana. Gestor de refrigeración comercial: supermercado, logística de frío y cocina industrial. Entró en el catálogo el 25 de noviembre, y Danfoss suma tres entradas, todas de ese día. Sin triaje forense obligatorio"
+  },
+  {
+   "vence": "9/12",
+   "urgente": true,
+   "prod": "Mitel MiCollab",
+   "cve": "CVE-2026-133311",
+   "nota": "Vence mañana. Una de las cinco de MiCollab que entraron el 25 de noviembre. Mitel acumula doce entradas en el catálogo y cinco con campaña de ransomware asociada, así que el historial del producto pesa. Sin triaje forense obligatorio"
+  },
+  {
+   "vence": "10/12",
+   "urgente": true,
+   "prod": "Microsoft Exchange Server SE",
+   "cve": "CVE-2026-145693",
+   "nota": "Vence el jueves y es la ficha de hoy. Entró ayer en el catálogo con triaje forense obligatorio. No hay actualización de seguridad: lo que cuenta como cumplido es la mitigación, verificada, más la revisión de evidencia"
+  },
+  {
+   "vence": "14/12",
+   "urgente": false,
+   "prod": "TYPO3 CMS",
+   "cve": "CVE-2026-125160",
+   "nota": "El lunes que viene. Gestor de contenidos con base instalada europea real, sobre todo en Alemania y en administración pública. Entró el 30 de noviembre. Primera y única entrada de TYPO3 en el catálogo. Sin triaje forense obligatorio"
+  }
+ ],
+ "plazos_pie": "Los cuatro figuran en el catálogo con uso en campañas de ransomware como «Unknown», lo que significa que no consta, no que esté descartado. Solo la de Exchange exige triaje forense.",
+ "discrepancias": {
+  "entrada": "Cuatro, y las cuatro se recogen tal cual sin resolverlas. Dos son del tipo clásico de dos baremos sobre lo mismo; las otras dos son del tipo más incómodo, el de <b>una misma fuente que se contradice consigo misma</b>.",
+  "filas": [
+   [
+    "CVE-2026-145693 (Exchange)",
+    "Microsoft",
+    "El vector temporal publicado por Microsoft lleva <code>RL:O</code>, es decir nivel de remediación «arreglo oficial», y <code>E:F</code>, exploit funcional",
+    "Su propio blog de Exchange dice que la actualización de seguridad se publicará más adelante y que hoy solo hay mitigación, y la nota del catálogo pide aplicar la actualización permanente «en cuanto esté disponible». No arbitramos: el vector dice una cosa y el texto otra"
+   ],
+   [
+    "CVE-2026-145693 (Exchange)",
+    "Microsoft, aplicabilidad de la mitigación",
+    "El blog afirma que con el servicio de mitigación de emergencia activado la mitigación se aplica automáticamente",
+    "El mismo blog lleva dos notas de actualización diciendo que el fichero de definición ya se está propagando y que la herramienta EOMT «ya está completamente actualizada», lo que implica que antes no se aplicaba. Conclusión operativa: verificar, no suponer"
+   ],
+   [
+    "CVE-2026-143522 (núcleo de Linux)",
+    "CNA del núcleo frente a su propio texto",
+    "9,8 con confidencialidad, integridad y disponibilidad altas",
+    "La nota del arreglo del mismo CNA describe truncamiento de desplazamientos de 16 bits y una caída, no lectura ni escritura controladas. Damos las dos lecturas"
+   ],
+   [
+    "CVE-2026-142118 y 142119 (ONLYOFFICE)",
+    "CERT de Airbus frente al fabricante",
+    "9,8 las dos, sin autenticar, con acceso de administrador y ejecución de código",
+    "La entrada de blog de la versión 12.9.0 del fabricante no nombra ningún CVE ni ninguna puntuación y describe los arreglos como «protección de inicio de sesión más fuerte» y «validación de integridad de ViewState». No es contradicción de hecho, es una diferencia de lenguaje con consecuencia práctica: quien lee notas de versión no vio nada urgente"
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que «no hay nada», estas cuatro no se pudieron leer. <b>Las notas de seguridad de SAP</b> (<code>me.sap.com/notes/3847861</code>, <code>3804938</code> y <code>3808549</code>): devuelven 200 con una redirección por JavaScript al inicio de sesión del portal de clientes, así que las versiones exactas de parche por rama no están verificadas. <b>El boletín de seguridad de diciembre de WhatsUp Gold</b> (<code>community.progress.com</code>): 200 con un error de hoja de estilos y ningún contenido, por ser una comunidad sobre Salesforce que se monta con JavaScript; nuevo en esta lista. <b>Los avisos de seguridad de GitHub y su API</b>, con el 403 de siempre, que es por lo que no se da fecha de publicación de uv 0.13.4 ni se cita el aviso GHSA-hq85-5cpj-mr62. <b>El canal de vulnerabilidades del INCIBE</b>, que devuelve la página de error 404 en la ruta que veníamos usando: hay que buscar la nueva.",
+ "fuentes_pie": "Catálogo de vulnerabilidades explotadas conocidas de CISA (JSON, versión 2026.12.07, cabecera last-modified del 7 de diciembre a las 17:52:49 GMT), registro nacional de vulnerabilidades del NIST, cveawg.mitre.org, la API de la guía de actualizaciones de Microsoft, y los avisos de Microsoft, TeamViewer, Progress y ONLYOFFICE."
+}

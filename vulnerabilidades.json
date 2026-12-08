@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-08",
+  "fecha": "martes 8 de diciembre de 2026",
+  "titular": "Exchange Server: Microsoft confirma explotación detectada en Outlook Web Access, no hay parche todavía y el plazo del catálogo vence el jueves. TeamViewer: cadena de fallos con 10,0 que permite ejecutar código sin autenticar, ya parcheada, y el fabricante dice expresamente que no hay indicios de explotación. WhatsUp Gold y ONLYOFFICE: dos casos de ficha nueva con parche de hace semanas, y aquí el mensaje no es parchea ya, es revisa por qué no entró en el ciclo. SAP: día de parches con un 10,0 en Commerce Cloud.",
+  "explotadas": 1,
+  "criticas": 11,
+  "umbral": 81,
+  "plazos": 4,
+  "incluidas": 8
+ },
+ {
   "iso": "2026-12-07",
   "fecha": "lunes 7 de diciembre de 2026",
   "titular": "Plazos: tres entradas del catálogo vencen hoy mismo, no mañana. OpenSAML: la biblioteca que va dentro del Shibboleth Service Provider acepta aserciones SAML falsificadas por un extremo que viene activado de serie, y deja crear sesión sin autenticar. Catálogo de explotadas: ninguna entrada nueva, porque no publicó el fin de semana. Resto del barrido: 26 fichas por encima de 9,0 y ninguna otra con base instalada real aquí.",
