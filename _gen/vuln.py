@@ -169,6 +169,8 @@ font:600 14px/1 var(--san);letter-spacing:-.02em;color:var(--mfg);background:var
 @media(max-width:600px){.puntos li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .puntos .et{padding-top:4px}
 .puntos p{margin:0;font-size:16.5px}
+.puntos code,.detalle code{font:500 14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;
+ overflow-wrap:anywhere;word-break:break-word;background:var(--bg2);border-radius:3px;padding:0 3px}
 .etqs{display:flex;flex-wrap:wrap;gap:4px;margin-top:11px}
 .etq{font:500 10.5px/1.5 var(--san);color:var(--ink3);border:1px solid var(--hair);border-radius:2px;padding:1px 6px}
 .punt{display:inline-block;font:700 14px/1 var(--san);font-variant-numeric:tabular-nums;color:#fff;

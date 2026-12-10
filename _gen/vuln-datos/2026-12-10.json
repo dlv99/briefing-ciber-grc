@@ -1,0 +1,601 @@
+{
+ "iso": "2026-12-10",
+ "fecha": "jueves 10 de diciembre de 2026",
+ "cierre": "08:05 CET",
+ "titular": "Cisco Secure Email Gateway: el fabricante la puntua 6,5 y la clasifica critica, y el catalogo la da por explotada con ejecucion como root leyendo cabeceras de correo. F5 BIG-IP APM: ejecucion sin autenticar en el nucleo de trafico, plazo el viernes. .NET Framework: el catalogo la da por explotada mientras Microsoft dice que no, y viaja dentro de cualquier aplicacion ASP.NET con compilacion en tiempo de ejecucion. Exchange: el plazo vence hoy y sigue sin parche. El dia en una frase: las tres que se explotan puntuan 6,5, 7,8 y 3,5, y las 101 de 9,6 de Chrome no se explotan ninguna.",
+ "kpi": {
+  "explotadas": 6,
+  "criticas": 117,
+  "umbral": 172,
+  "plazos": 7,
+  "caidas": 5
+ },
+ "nota": "1.565 fichas revisadas del 9 y el 10 de diciembre. 172 pasan el umbral de 9,0: 117 incluidas y 55 descartadas por no tener base instalada real aqui. Solape con el correo de ayer: cero, porque la primera ficha del 9/12 se publico a las 07:19 y el barrido de ayer cerro a las 06:30. El catalogo de explotadas si publico (version 2026.12.09, ayer a las 20:16 GMT) y anadio seis entradas: 1.821 frente a 1.815. De esas seis, solo una pasaria el umbral de 9,0 por puntuacion.",
+ "grupos": [
+  {
+   "t": "Correo y perimetro",
+   "ic": "correo",
+   "e": [
+    [
+     "correo-gw",
+     "Pasarelas de correo"
+    ],
+    [
+     "exchange",
+     "Exchange"
+    ],
+    [
+     "vpn",
+     "VPN y acceso remoto"
+    ],
+    [
+     "waf",
+     "Cortafuegos y WAF"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "dotnet",
+     ".NET / ASP.NET"
+    ],
+    [
+     "erlang",
+     "Erlang / BEAM"
+    ],
+    [
+     "npm",
+     "Componentes npm"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas e infraestructura",
+   "ic": "sistemas",
+   "e": [
+    [
+     "linux",
+     "Linux"
+    ],
+    [
+     "dns",
+     "DNS"
+    ],
+    [
+     "gestion",
+     "Consolas de gestion"
+    ]
+   ]
+  },
+  {
+   "t": "Puesto de trabajo",
+   "ic": "puesto",
+   "e": [
+    [
+     "navegador",
+     "Navegadores"
+    ],
+    [
+     "movil",
+     "Movilidad"
+    ],
+    [
+     "impresion",
+     "Impresion"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "mfa",
+     "Doble factor"
+    ]
+   ]
+  },
+  {
+   "t": "Contenedores e IA",
+   "ic": "contenedor",
+   "e": [
+    [
+     "ia",
+     "Plataformas de IA"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Microsoft Exchange Server",
+   "ini": "MS",
+   "area": "Correo, Exchange",
+   "ic": "correo",
+   "punt": "9,3",
+   "cves": "CVE-2026-145693",
+   "tags": [
+    "exchange",
+    "correo-gw"
+   ],
+   "res": "<b>Sigue sin parche y el plazo vence hoy:</b> no hay actualizacion que instalar, asi que lo unico que protege es la mitigacion. <b>Lo que hay que hacer:</b> comprobar servidor por servidor que la mitigacion de emergencia esta aplicada, con el servicio EM en Subscription Edition actualizado a junio de 2026 o posterior, y verificarla con el Health Checker. <b>Si hay que aplicarla a mano:</b> con EOMT pasando CVE-2026-42897, y Microsoft confirma por escrito que quien ya tenia puesta esa mitigacion esta cubierto.",
+   "apl": "<b>Exchange Server local:</b> Subscription Edition y las versiones soportadas con Outlook en la web publicado. <b>No aplica a Exchange Online.</b> <b>Base instalada espanola:</b> el correo local sigue siendo la norma en despachos, industria y sector publico, y Outlook en la web suele estar expuesto a internet, que es precisamente el camino del ataque.",
+   "imp": "<b>Lo nuevo de hoy no es la vulnerabilidad, es el vencimiento:</b> entro en el catalogo el 7 de diciembre y hoy expira su plazo con triaje forense obligatorio, sin parche permanente. <b>La actualizacion del 8 de diciembre no la arregla:</b> la SU13 cierra trece CVE de Exchange y este no esta entre ellos, comprobado en la KB y en el boletin. <b>El error que hay que evitar:</b> instalar la SU13, dar el asunto por cerrado y retirar la mitigacion.",
+   "fu": [
+    [
+     "Microsoft MSRC",
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    ],
+    [
+     "Blog de Exchange",
+     "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    ]
+   ],
+   "det": "<p><b>Comprobado hoy en el boletin de diciembre:</b> la ficha de CVE-2026-145693 sigue <b>sin ningun bloque de remediacion</b>, mientras que las demas de Exchange llevan la KB 5133455 y la compilacion 15.2.2562.58. Un CVE presente en el boletin y sin remediacion es, literalmente, afectado y sin arreglo.</p><p><b>Lo que si ha cambiado desde ayer:</b> Microsoft ha resuelto su propia contradiccion sobre que identificador pasar a EOMT. El boletin dice ahora, en el apartado de preguntas frecuentes, que es CVE-2026-42897 y que es la misma mitigacion ya publicada para aquella, de modo que los servidores que la conserven estan mitigados. Ayer el blog y el boletin se contradecian; hoy el boletin lo deja por escrito.</p><p><b>Estado de la explotacion:</b> el boletin mantiene explotacion detectada y divulgacion publica no, y el vector incorpora madurez de exploit funcional. El catalogo sigue marcando uso en campanas de ransomware como desconocido. <b>No hay prueba de concepto publica.</b></p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Cisco Secure Email Gateway",
+   "ini": "CS",
+   "area": "Correo, pasarelas de correo",
+   "ic": "correo",
+   "punt": "6,5",
+   "cves": "CVE-2026-131530",
+   "tags": [
+    "correo-gw"
+   ],
+   "res": "<b>No es una actualizacion de software:</b> se arregla subiendo el motor antispam a 3.13.3-118 o posterior, sin reinicio y sin ventana de parada. <b>Si tienes las actualizaciones automaticas activadas:</b> ya esta puesto, solo hay que verificarlo con <code>antispamstatus ironport</code> o <code>antispamstatus multiscan</code>. <b>Si las tienes desactivadas:</b> <code>antispamupdate ironport force</code>. No hay solucion temporal alternativa: Cisco dice expresamente que no existe.",
+   "apl": "<b>Todos los Secure Email Gateway, fisicos y virtuales:</b> afecta con independencia de la configuracion del equipo si el motor antispam es anterior a 3.13.3-118. <b>No afecta</b> a Secure Email and Web Manager, y en Secure Email Cloud Gateway no hay que hacer nada porque Cisco ya lo ha desplegado. <b>Base instalada espanola:</b> la antigua IronPort es la pasarela de correo clasica de banca, seguros, universidades y administracion.",
+   "imp": "<b>Es el caso que justifica mirar la explotacion antes que la cifra:</b> Cisco la puntua 6,5 y aun asi le asigna gravedad critica, porque el 6,5 mide eslabones sueltos y el encadenamiento de todos da ejecucion como root. <b>Cisco ha visto compromiso real:</b> ha contactado directamente con los clientes de la nube en cuyos equipos detecto actividad maliciosa. <b>Mira los indicadores antes de parchear:</b> <code>grep \"System Security\" system_logs</code>, porque con root el atacante puede borrar su rastro.",
+   "fu": [
+    [
+     "Aviso de Cisco PSIRT",
+     "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    ]
+   ],
+   "det": "<p><b>El camino del ataque:</b> basta con que un correo atraviese el equipo. El atacante esconde codigo en determinadas cabeceras SMTP, el motor antispam las interpreta al analizarlas y acaba ejecutando ordenes como root en el sistema operativo subyacente. <b>Sin autenticacion, sin interaccion del usuario y sin que nadie abra nada.</b></p><p><b>La discrepancia, sin arbitrar:</b> Cisco publica 6,5 con vector AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N y, en el mismo aviso, explica que eleva la gravedad a critica porque la cadena completa da root. El catalogo estadounidense la da por explotada. <b>Damos las dos cosas: la cifra es 6,5 y la realidad es root con explotacion observada.</b> Por eso entra en el correo aunque no llegue al umbral de 9,0: entra por la lista de explotadas, no por puntuacion.</p><p><b>Tres respuestas posibles del registro de indicadores:</b> indicio de compromiso encontrado (contactar con el TAC y seguir el apartado de recomendaciones), analisis no completado (contactar con el TAC) o sin indicio (actualizar el motor). Cisco recomienda cruzarlo con los registros de red y de cortafuegos externos al equipo, buscando subidas inesperadas a direcciones externas.</p><p><b>Historial del producto:</b> tercera entrada de Secure Email Gateway en el catalogo en 2026, tras las de septiembre y octubre. Cisco acumula 105 entradas, 7 de ellas con campana de ransomware asociada.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "F5 BIG-IP APM",
+   "ini": "F5",
+   "area": "Perimetro, VPN y acceso remoto",
+   "ic": "correo",
+   "punt": "9,8",
+   "cves": "CVE-2026-145717",
+   "tags": [
+    "vpn",
+    "waf"
+   ],
+   "res": "<b>Subir a la version corregida de tu rama:</b> el articulo K000163963 de F5 lleva la tabla, pero su portal no abre a peticion automatizada, asi que hay que consultarlo desde un navegador. <b>Mitigacion aplicable hoy sin tocar version:</b> F5 ofrece una regla iRule a traves de su soporte, hay que pedirla. <b>Apano inmediato si no puedes ninguna de las dos:</b> retirar el perfil de escritorio virtual de los servidores virtuales de APM, porque sin ese perfil no hay exposicion.",
+   "apl": "<b>BIG-IP con APM aprovisionado y un perfil de infraestructura de escritorio virtual configurado:</b> las dos condiciones a la vez. Ramas afectadas segun el registro del CNA: 21.1.0 hasta 21.1.0.4.0.48.3-EHF, 17.5.0 y 17.1.0. <b>Si APM no esta aprovisionado o no hay perfil VDI, no aplica.</b> <b>Base instalada espanola:</b> APM es el portal de acceso remoto y el proveedor de identidad delante de aplicaciones internas en banca, seguros y grandes empresas.",
+   "imp": "<b>Esta en el nucleo de trafico, no en la consola:</b> el atacante sin autenticar consigue que el TMM ejecute su codigo, y el TMM es el proceso que ve todo el trafico, incluido el que termina TLS. <b>El plazo del catalogo vence el viernes 12.</b> <b>Historial que decide la prisa:</b> BIG-IP acumula 10 entradas en el catalogo y 4 con campana de ransomware asociada, entre ellas CVE-2022-1388 y CVE-2020-5902, dos de los accesos iniciales mas usados de la ultima decada. Este es el tipo de equipo por el que se entra.",
+   "fu": [
+    [
+     "Articulo K000163963 de F5",
+     "https://my.f5.com/manage/s/article/K000163963"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-145717"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremo, del mismo emisor:</b> el equipo de seguridad de F5 publica <b>9,8 en CVSS 3.1</b> y <b>9,3 en CVSS 4.0</b> para la misma vulnerabilidad. No la resolvemos: las dos cifras son suyas y las dos estan en la tabla de discrepancias.</p><p><b>Por que importa el detalle del perfil VDI:</b> reduce muchisimo el universo de equipos afectados, y eso permite responder rapido. La pregunta operativa no es que version tengo, es tengo APM aprovisionado y algun servidor virtual con perfil de escritorio virtual. Si la respuesta es no, el asunto se cierra en diez minutos con constancia escrita.</p><p><b>Segunda entrada de F5 del mismo dia:</b> ver la ficha de AI Guardrails mas abajo. Es la primera vez en el historial de este correo que F5 mete dos productos distintos en el catalogo el mismo dia.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Microsoft .NET Framework",
+   "ini": "NF",
+   "area": "Componente, .NET y ASP.NET",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-142748",
+   "tags": [
+    "dotnet"
+   ],
+   "res": "<b>El parche ya existe desde el 8 de diciembre:</b> entro en el dia de parches, asi que si instalaste diciembre completo en los servidores Windows ya estas cubierto. <b>Si no:</b> instalar la actualizacion de .NET Framework que corresponda a cada sistema, de la lista de 24 paquetes del boletin (entre otros KB5137282, KB5137284, KB5137285, KB5137287, KB5137288, KB5137289, KB5137290, KB5137295, KB5137297, KB5137299, KB5138063, KB5134786). <b>Compilaciones objetivo:</b> 4.8.9366.0, 4.8.4813.0, 4.8.10011.0 y 4.7.4152.0 segun rama, mas 2.0.50727.9192 en la pila antigua.",
+   "apl": "<b>Cualquier aplicacion ASP.NET sobre .NET Framework que permita compilacion en tiempo de ejecucion</b>, en todas las versiones de Windows soportadas. <b>El condicionante que casi nadie puede responder de memoria:</b> Microsoft dice expresamente que el fallo esta en la tuberia de compilacion de ASP.NET y que <b>no se limita a aplicaciones de Microsoft</b>, porque la usan aplicaciones y marcos de desarrollo de terceros. <b>Base instalada espanola:</b> .NET Framework va dentro de Windows; no es una descarga aparte.",
+   "imp": "<b>Es el componente del dia y es el caso tipo Log4j:</b> no sabes que lo tienes porque viaja dentro de otros productos, y el inventario de aplicaciones no te lo va a decir. <b>Sin autenticar, sin interaccion:</b> una peticion HTTP con una ruta preparada basta para ejecutar codigo con los permisos de la aplicacion web. <b>Discrepancia dura:</b> el catalogo la da por explotada desde ayer y Microsoft mantiene en su boletin explotacion no, con madurez de exploit no probada. Las dos posturas estan abajo.",
+   "fu": [
+    [
+     "Microsoft MSRC",
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    ],
+    [
+     "Catalogo de explotadas",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748"
+    ]
+   ],
+   "det": "<p><b>La frase del fabricante que convierte esto en un problema de inventario</b>, traducida del apartado de preguntas frecuentes del boletin: a la pregunta de si el impacto se limita a aplicaciones ASP.NET de Microsoft, la respuesta es <b>no</b>, la vulnerabilidad esta en la tuberia de compilacion en tiempo de ejecucion de ASP.NET, esa tuberia la pueden usar aplicaciones de terceros y marcos de desarrollo web de terceros, y cualquier aplicacion que la use podria estar afectada. Y anade que hay que instalar las actualizaciones en <b>todos</b> los sistemas Windows afectados.</p><p><b>Donde buscar en un cliente:</b> aplicaciones internas de linea de negocio heredadas sobre IIS, portales con Web Forms, extensiones a medida de productos empaquetados, y cualquier cosa que compile vistas o paginas al vuelo en vez de precompilarlas. <b>El plazo del catalogo vence el viernes 12.</b></p><p><b>La discrepancia, sin arbitrar:</b> el catalogo estadounidense la incorporo ayer como explotada activamente. El boletin de Microsoft, consultado hoy, mantiene divulgacion publica no y explotacion no, con la etiqueta de explotacion mas probable, y el vector publicado lleva madurez de exploit no probada. <b>Damos las dos y no elegimos.</b> Para la decision practica da igual: el parche existe, es del dia de parches y no cuesta nada mas que lo que ya ibas a hacer.</p><p><b>Historial:</b> .NET Framework ya tiene entradas previas en el catalogo (CVE-2024-29059, CVE-2017-8759, CVE-2020-0646), y la familia ASP.NET AJAX de Telerik, CVE-2019-18935, figura con campana de ransomware asociada. Microsoft acumula 394 entradas y 117 con ransomware.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Fortinet FortiWeb, FortiAnalyzer, FortiManager y FortiAuthenticator",
+   "ini": "FT",
+   "area": "Perimetro, consolas de gestion y doble factor",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-142383, CVE-2026-149137, CVE-2026-147577, CVE-2026-149136, CVE-2026-149138 (5 CVE)",
+   "tags": [
+    "waf",
+    "gestion",
+    "mfa"
+   ],
+   "res": "<b>Cuidado con la version destino, porque las ramas se solapan:</b> en FortiAnalyzer y FortiManager hay que llegar a <b>8.0.3</b> o <b>7.6.9</b>, no a la primera version que arregla cada CVE por separado. <b>Por que:</b> 149136 se arregla en 8.0.1, pero 8.0.1 es vulnerable a 149137, que se arregla en 8.0.2, y 8.0.2 es vulnerable a 147577, que se arregla en 8.0.3. <b>FortiWeb:</b> 8.0.6, 7.6.10, 7.4.14 o 7.2.13. <b>FortiAuthenticator:</b> 8.0.5 o 6.6.12.",
+   "apl": "<b>FortiWeb</b> 8.0.2 a 8.0.5, 7.6.5 a 7.6.9, 7.4.10 a 7.4.12 y 7.2.12. <b>FortiAnalyzer y FortiManager</b>, incluidas sus variantes en la nube, ramas 8.0, 7.6, 7.4 y 7.2 segun CVE. <b>FortiAuthenticator</b> 8.0.0 a 8.0.4 y 6.6.0 a 6.6.11. <b>Base instalada espanola:</b> Fortinet es el perimetro por defecto de la mediana empresa y de buena parte del sector publico aqui, y FortiManager suele gobernar todos los cortafuegos de un cliente desde un solo sitio.",
+   "imp": "<b>La mas grave es la de FortiWeb:</b> CVE-2026-142383 permite a un atacante remoto sin autenticar saltarse la autenticacion y ejecutar cualquier peticion <b>como administrador</b> del WAF, es decir tomar el control de lo que protege las aplicaciones web. <b>Las de FortiManager son peores de lo que parecen por el alcance:</b> quien controla la consola controla la configuracion de todos los cortafuegos gestionados. <b>Historial:</b> Fortinet acumula 32 entradas en el catalogo y <b>14 con campana de ransomware asociada</b>, la proporcion mas alta de los fabricantes de perimetro.",
+   "fu": [
+    [
+     "Avisos de Fortinet PSIRT",
+     "https://fortiguard.fortinet.com/psirt"
+    ],
+    [
+     "Ficha del CNA de FortiWeb",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-142383"
+    ]
+   ],
+   "det": "<p><b>El detalle de la escalera de versiones, porque es un error de parcheo facil de cometer:</b> en la rama 8.0 de FortiAnalyzer y FortiManager, CVE-2026-149136 afecta a 8.0.0 y se corrige en 8.0.1; CVE-2026-149137 afecta a 8.0.0 y 8.0.1 y se corrige en 8.0.2; CVE-2026-147577 afecta a 8.0.1 y 8.0.2 y se corrige en 8.0.3. Quien se quede en un peldano intermedio sale de una y entra en otra. En la rama 7.6 pasa lo mismo: 7.6.8 corrige dos y es la version afectada por la tercera, asi que el destino es 7.6.9.</p><p><b>CVE-2026-149136</b> merece una nota aparte: la autenticacion se salta contra el <b>puerto oftp</b>, el que usan los dispositivos gestionados para hablar con la consola, no la interfaz web. Quien filtre solo el acceso web a FortiManager y de el asunto por mitigado no esta cubierto.</p><p><b>CVE-2026-149138 (FortiAuthenticator)</b> es un mecanismo debil de recuperacion de contrasena olvidada que da acceso a cuentas de usuario sin autenticar. En un producto cuyo trabajo es ser el segundo factor, eso es un problema de confianza en todo el esquema de identidad, aunque la cifra sea 9,1 y no 9,8.</p><p><b>Ninguna fuente oficial declara explotacion</b> de ninguna de las cinco, y no hay prueba de concepto publica conocida. La navegacion del portal de avisos de Fortinet se construye con JavaScript, asi que las versiones corregidas se tomaron de las fichas oficiales de los CNA.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Erlang/OTP",
+   "ini": "EO",
+   "area": "Componente, Erlang y maquina virtual BEAM",
+   "ic": "dev",
+   "punt": "9,2",
+   "cves": "CVE-2026-128875, CVE-2026-129343",
+   "tags": [
+    "erlang"
+   ],
+   "res": "<b>Subir OTP a 27.3.4.21, 28.5.0.10 o 29.2</b> segun la rama, lo que corresponde a erts 15.2.7.16, 16.4.0.9 y 17.1.3. <b>Mitigacion aplicable hoy sin tocar version para la grave:</b> dejar <code>read_ahead</code> en su valor por defecto, que es verdadero, porque con el valor por defecto el error se devuelve correctamente y no hay desbordamiento. <b>Y revisar la opcion <code>buffer</code></b> de los sockets, que no debe ser menor que la cabecera del paquete.",
+   "apl": "<b>CVE-2026-128875 afecta</b> desde OTP 26.2.5.3 antes de 27.0, desde 27.1 antes de 27.3.4.21, desde 28.0 antes de 28.5.0.10 y desde 29.0 antes de 29.2. <b>El condicionante:</b> hace falta un socket TCP abierto con <code>{read_ahead, false}</code>, que no es el valor por defecto, y tipo de paquete asn1, line o una variante http; el segundo camino funciona con cualquier tipo de paquete si la opcion buffer es menor que la cabecera. <b>Donde esta esto en una empresa espanola:</b> dentro de RabbitMQ, CouchDB, ejabberd y MongooseIM, que es casi siempre como entra Erlang en una casa sin que nadie lo haya elegido.",
+   "imp": "<b>Es el segundo componente del dia y el mas silencioso:</b> nadie instala Erlang, lo instala RabbitMQ por detras, asi que no aparece en el inventario de software. <b>El impacto base es tirar la maquina virtual BEAM, y eso para todas las aplicaciones del nodo</b>, no solo la afectada. <b>Honestidad sobre el 9,2:</b> la ejecucion de codigo arbitrario necesita condiciones extra (que la aplicacion devuelva al atacante los datos recibidos, o un emulador sin codigo independiente de posicion y con ASLR desactivado). Sin eso, lo demostrado es la escritura fuera de limites y la caida.",
+   "fu": [
+    [
+     "Ficha del CNA de Erlang (EEF)",
+     "https://cna.erlef.org/cves/CVE-2026-128875.html"
+    ],
+    [
+     "Ficha de CVE-2026-129343",
+     "https://cna.erlef.org/cves/CVE-2026-129343.html"
+    ]
+   ],
+   "det": "<p><b>El mecanismo de CVE-2026-128875:</b> en <code>erts/emulator/drivers/common/inet_drv.c</code>, con la lectura anticipada desactivada, <code>tcp_remain</code> pide a <code>packet_header_length</code> el siguiente tamano de lectura cuando todavia no se conoce la longitud del paquete, y no comprueba el espacio que queda en el bufer de recepcion. Un interlocutor que nunca termine la cabecera hace que <code>tcp_recv</code> escriba bytes elegidos por el atacante mas alla del final del bufer. Cuando la longitud se conoce despues, el controlador reasigna el bufer y entrega un paquete <b>con un hueco de datos viejos del monticulo</b>: si la aplicacion le devuelve eso al interlocutor, el interlocutor aprende direcciones de monticulo y de codigo.</p><p><b>CVE-2026-129343 (9,1) es distinta y conviene no mezclarlas:</b> esta en <code>public_key</code> y es un fallo en la interseccion de subarboles permitidos de las restricciones de nombre. En la practica, <b>una CA subordinada puede emitir certificados para nombres fuera de sus restricciones y la validacion de ruta los acepta.</b> Importa donde se usa Erlang para validar cadenas de certificados de clientes, es decir autenticacion mutua TLS.</p><p><b>Para el inventario:</b> la via practica de saber la version es preguntar por erts, no por OTP, porque es lo que reportan los productos que lo empaquetan. Erlang tiene una sola entrada previa en el catalogo de explotadas, sin ransomware asociado.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "JSONPath Plus",
+   "ini": "JP",
+   "area": "Componente, paquete npm",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-135499",
+   "tags": [
+    "npm"
+   ],
+   "res": "<b>Subir a 11.0.1 o posterior.</b> <b>Mitigacion aplicable hoy sin tocar version:</b> no evaluar expresiones JSONPath que vengan de entrada no confiable, que es el unico camino de ataque; si las rutas son fijas y estan en el codigo, no hay exposicion. <b>Comprobacion rapida:</b> <code>npm ls jsonpath-plus</code> en cada proyecto, porque casi siempre entra como dependencia de otra cosa y no como dependencia directa.",
+   "apl": "<b>Todas las versiones anteriores a la 11.0.1.</b> Afecta al evaluador seguro que el paquete usa por defecto, no a una configuracion opcional, asi que quien crea estar protegido por usar el modo seguro <b>no lo esta</b>. <b>Base instalada espanola:</b> es un paquete de uso general para consultar documentos JSON, muy habitual en integraciones, pasarelas de API y herramientas de automatizacion construidas sobre Node.",
+   "imp": "<b>Tercer componente del dia, y el que mas probablemente este sin inventariar:</b> una fuga de la caja de arena en el evaluador por defecto da ejecucion de codigo, y el paquete viaja dentro de dependencias de dependencias. <b>Lo que lo hace mas grave que la cifra:</b> el modo seguro era precisamente la razon por la que mucha gente acepto evaluar expresiones de usuario. <b>No hay constancia de explotacion</b> ni declaracion oficial de que se este explotando.",
+   "fu": [
+    [
+     "Aviso de VulnCheck",
+     "https://www.vulncheck.com/advisories/jsonpath-plus-before-11.0.1-safe-eval-sandbox-escape-rce-via-nested-filter-expression"
+    ],
+    [
+     "Version 11.0.1",
+     "https://github.com/JSONPath-Plus/JSONPath/releases/tag/v11.0.1"
+    ]
+   ],
+   "det": "<p><b>El mecanismo:</b> la fuga se consigue con expresiones de filtro anidadas, que escapan del evaluador seguro por defecto y permiten ejecutar codigo. El arreglo esta en el commit 7886251 y en la peticion de integracion 278 del propio proyecto, asi que la correccion es verificable linea a linea.</p><p><b>Discrepancia de baremo:</b> el mismo CNA publica <b>9,8 en CVSS 3.1</b> y <b>9,3 en CVSS 4.0</b>. Recogido abajo sin resolver.</p><p><b>El trabajo real aqui no es parchear, es encontrarlo.</b> Merece la pena un barrido de <code>package-lock.json</code> en todos los repositorios de un cliente antes que una ventana de cambio: en la mayoria de los casos la actualizacion la arrastra el paquete padre y no hay nada que hacer a mano, pero hasta que no se mira no se sabe.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Google Chrome",
+   "ini": "GC",
+   "area": "Puesto de trabajo, navegadores",
+   "ic": "puesto",
+   "punt": "9,6",
+   "cves": "101 CVE en dos ramas: 46 corregidas en 159.0.8154.58 y 55 en 158.0.8127.107",
+   "tags": [
+    "navegador"
+   ],
+   "res": "<b>Una sola accion cierra las 101:</b> subir a 159.0.8154.58 o posterior, que es acumulativa e incluye lo de la rama anterior. <b>En canal estable ampliado:</b> 158.0.8127.108. <b>Comprobacion:</b> la actualizacion es automatica pero necesita que el navegador se reinicie, asi que en la practica lo que hay que perseguir no es el despliegue, es el reinicio de los equipos que llevan semanas sin cerrar Chrome. En parque gestionado, forzar <code>RelaunchNotificationPeriod</code> por politica.",
+   "apl": "<b>Chrome en escritorio</b>, con algunas especificas de Windows, Android, iOS o Mac segun CVE. <b>Alcance real:</b> cualquier puesto con Chrome, y por el mismo motor tambien Edge y los navegadores basados en Chromium cuando publiquen su version. <b>Base instalada espanola:</b> es el navegador mayoritario en el puesto de trabajo, y el navegador es hoy la aplicacion de negocio.",
+   "imp": "<b>Importa menos de lo que sugieren 101 CVE a 9,6, y conviene decirlo:</b> no es un dia catastrofico de Chrome, son <b>dos actualizaciones que ya estaban publicadas</b> y que el registro nacional ha volcado de golpe ayer. <b>Las fechas:</b> 158.0.8127.107 salio el martes 1 de diciembre y 159.0.8154.58 el martes 8 de diciembre. Es decir, las 55 de la primera rama <b>ya estaban corregidas hace nueve dias</b> y las 46 de la segunda hace dos. <b>Ninguna consta como explotada</b> y Google no reporta explotacion en ninguna de las dos.",
+   "fu": [
+    [
+     "Canal estable del 8 de diciembre",
+     "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+    ],
+    [
+     "Canal estable del 1 de diciembre",
+     "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html"
+    ]
+   ],
+   "det": "<p><b>Por que esto es una trampa de fecha y no una noticia:</b> si alguien mira hoy el registro nacional y cuenta criticas, le salen 101 de Chrome y parece el peor dia del ano para el navegador. No lo es: el registro ha publicado ayer las fichas de dos versiones que Google ya habia liberado, una de ellas con nueve dias de antiguedad. <b>La pregunta correcta no es parchea ya, es por que un parque gestionado tarda nueve dias en reiniciar el navegador.</b></p><p><b>Donde si hay sustancia:</b> la mayoria son uso despues de liberar y escrituras fuera de limites en ANGLE, Dawn, Tint y Skia, es decir la pila grafica, que es la superficie clasica de escape de la caja de arena. Hay tambien dos de autorizacion incorrecta en FileSystem y varias en FedCM, que es el mecanismo de identidad federada del navegador y por tanto toca el inicio de sesion unico.</p><p><b>Lo tratamos como una sola ficha a proposito.</b> Enumerar 101 identificadores en un correo no ayuda a nadie: la accion es una, la version destino es una, y lo unico que cambia por CVE es el componente interno.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "PaperCut NG/MF",
+   "ini": "PC",
+   "area": "Impresion gestionada",
+   "ic": "puesto",
+   "punt": "9,3",
+   "cves": "CVE-2026-94182, CVE-2026-85099, CVE-2026-6894 (y cinco mas por debajo del umbral)",
+   "tags": [
+    "impresion"
+   ],
+   "res": "<b>El parche lleva meses disponible, asi que esto no es parchea ya:</b> 26.0.7 salio el 23 de noviembre y resuelve todo el boletin; en la rama 25.x, 25.0.14 salio el 8 de diciembre y resuelve todo menos los fallos del Print Provider en Linux y macOS. <b>Ademas de subir version hay que cambiar configuracion:</b> para CVE-2026-94182 hay que aplicar los cambios de Release Station que indica el fabricante, no basta con actualizar. <b>Para el cliente de Print Deploy:</b> validacion estricta de certificado, que ya protege del todo.",
+   "apl": "<b>CVE-2026-94182 (9,3):</b> PaperCut NG/MF anterior a 26.0.7 o 25.0.14, con el servidor de aplicacion accesible por red y <code>auth.release-station.allowed-addresses</code> en su valor por defecto, que es asterisco. <b>No hace falta usar Release Stations para estar afectado</b>, y eso es lo que pilla a la gente. <b>CVE-2026-85099 (9,2):</b> solo si hay Site Servers. <b>CVE-2026-6894 (9,0):</b> solo en red local, no explotable por internet. <b>Base instalada espanola:</b> universidades, ayuntamientos, hospitales y despachos; es el gestor de impresion y repercusion de costes por defecto del sector publico.",
+   "imp": "<b>Esta es la ficha del dia para la pregunta incomoda:</b> las fichas son nuevas en el registro de hoy, pero los parches son del 1 de julio, del 10 de septiembre y del 23 de noviembre. <b>La conversacion no es parchear, es revisar por que esto no entro en el ciclo.</b> <b>Y el historial es el argumento:</b> PaperCut acumula 5 entradas en el catalogo de explotadas y <b>2 con campana de ransomware asociada</b>, entre ellas CVE-2023-27350, que fue acceso inicial de campanas de ransomware contra educacion y administracion. <b>El fabricante dice que no tiene constancia de explotacion de ninguna de las de hoy.</b>",
+   "fu": [
+    [
+     "Boletin de seguridad de PaperCut (10/12/2026)",
+     "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/"
+    ]
+   ],
+   "det": "<p><b>Por que las fechas no cuadran, y es deliberado:</b> PaperCut trabaja con un enfoque de arreglar primero. Publica las correcciones en las notas de version y <b>retiene el detalle tecnico y el boletin</b> hasta que los clientes han tenido tiempo de actualizar. El boletin es de hoy; las versiones corregidas llevan de uno a cinco meses publicadas. Es una practica razonable del fabricante, pero significa que <b>el reloj de riesgo de un cliente que no actualiza empezo hace meses, no hoy.</b></p><p><b>Las tres por encima del umbral:</b> CVE-2026-94182, autorizacion indebida en el punto final XML-RPC, corregida en 26.0.7 y 25.0.14. CVE-2026-85099, salto de autenticacion en los Site Servers y revelacion de informacion por sincronizacion de base de datos, corregida en 26.0.5, 25.0.13 y 24.1.10, esta ultima del 10 de septiembre. CVE-2026-6894, validacion de integridad indebida en el mecanismo de actualizacion de Print Deploy: el cliente comprobaba la suma de verificacion de los paquetes pero no que vinieran de un origen de confianza, asi que un atacante en la misma red local que intercepte el trafico puede colar una actualizacion modificada y ejecutar codigo con privilegios elevados en el puesto Windows. Corregida en el cliente 3104, de Print Deploy 1.10.4437, publicado el <b>1 de julio</b>.</p><p><b>Las cinco por debajo del umbral, que no entran en el recuento pero si en la conversacion:</b> CVE-2026-12368 y CVE-2026-12369 son inyeccion de ordenes en el Print Provider en Linux y macOS a traves de nombres de fichero y atributos del trabajo de impresion; CVE-2026-11955 es el salto de saneamiento cuando hay una plantilla de orden de impresion personalizada; CVE-2026-101119 es ejecucion de codigo autenticada por cargador de clases externo, y necesita a la vez administrador de PaperCut y escritura en el sistema de ficheros del servidor; CVE-2026-11953 es inyeccion local en el servidor de Print Deploy, solo Linux. <b>Dato relevante para quien este en 25.x:</b> los de Print Provider <b>no estan corregidos en la rama 25</b>, solo desde Print Provider 111.3.5, incluido en 26.0.6 y posteriores, que ademas pasa a usar unicamente la plantilla de orden por defecto.</p><p><b>PaperCut Pocket y PaperCut Hive no estan afectados.</b></p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Linux Kernel",
+   "ini": "LK",
+   "area": "Sistemas, Linux",
+   "ic": "sistemas",
+   "punt": "7,8",
+   "cves": "CVE-2026-52910",
+   "tags": [
+    "linux"
+   ],
+   "res": "<b>El parche lleva meses disponible, asi que la pregunta es por que no esta puesto:</b> el arreglo esta en el arbol estable desde el verano, commit 08264d5, y las distribuciones lo recogen en sus propios paquetes. <b>Lo que hay que hacer:</b> instalar el nucleo actualizado de tu distribucion y <b>reiniciar</b>, que es el paso que de verdad falta, o parcheo en vivo si el cliente lo tiene contratado. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay una limpia, porque el camino de ataque es local y no depende de un servicio que se pueda apagar; lo que si reduce el riesgo es revisar quien tiene acceso local o shell a los servidores.",
+   "apl": "<b>Nucleo Linux con el mecanismo de reutilizacion de puerto de BPF</b>, que es parte estandar del nucleo. <b>Condicion de ataque:</b> el atacante necesita <b>acceso local</b>, no sirve desde internet. <b>Base instalada espanola:</b> todo el parque Linux de servidor y, lo que importa mas, los nodos de contenedores, donde un escalado a root del nodo desde un contenedor cambia por completo el radio de impacto.",
+   "imp": "<b>Es la demostracion exacta del criterio de este correo:</b> una de 7,8 que se esta explotando importa mas que las 101 de 9,6 de Chrome que nadie explota. <b>Entra en el catalogo de explotadas, no es una vulnerabilidad nueva:</b> su ficha se publico el 19 de junio de 2026 y el arreglo lleva meses en el arbol estable; lo unico nuevo es que ayer entro en el catalogo, con plazo el viernes 12. <b>Es escalado local, no acceso inicial:</b> por si sola no deja entrar a nadie, pero es la segunda mitad de un compromiso, y encadena con cualquiera de las de ejecucion remota de esta lista: aquellas dan el primer pie dentro con los permisos de un servicio y esta los convierte en root.",
+   "fu": [
+    [
+     "Commit del arbol estable",
+     "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"
+    ],
+    [
+     "Catalogo de explotadas",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52910"
+    ]
+   ],
+   "det": "<p><b>El mecanismo:</b> es una condicion de carrera por sincronizacion indebida cuando un programa cBPF clasico se desvincula mientras otros lectores todavia pueden estar accediendo a el. El resultado es un uso despues de liberar y corrupcion de memoria, y un atacante con acceso local puede aprovecharlo para escalar privilegios y llegar a ejecucion como root.</p><p><b>La cifra, y es el dato mas instructivo del dia:</b> el registro nacional le da <b>7,8</b> (vector local: AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H). <b>No pasa el umbral de 9,0 y aun asi entra en la primera lista</b>, porque explotacion activa pesa mas que cualquier puntuacion. Es justo el caso que un correo ordenado por severidad se habria comido.</p><p><b>Y hay una segunda cifra:</b> un CNA distinto publica <b>6,4</b> sobre la misma vulnerabilidad, con vector mas restrictivo (AC:H/PR:H frente a AC:L/PR:L). Las dos estan en CVSS 3.1. Recogida abajo sin arbitrar.</p><p><b>Trampa de fecha:</b> ficha del 19 de junio de 2026, parche de hace meses, entrada en el catalogo de ayer. No es parchea ya, es revisa por que este nucleo no se ha reiniciado en medio ano.</p><p><b>Historial:</b> el nucleo Linux acumula 33 entradas en el catalogo, 2 con campana de ransomware asociada.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "NLnet Labs Unbound",
+   "ini": "UB",
+   "area": "Sistemas, DNS",
+   "ic": "sistemas",
+   "punt": "9,3",
+   "cves": "CVE-2026-133569, CVE-2026-133557",
+   "tags": [
+    "dns"
+   ],
+   "res": "<b>Subir a Unbound 1.26.3</b>, que trae las dos correcciones. <b>Mitigacion aplicable hoy sin tocar version, y es la buena noticia:</b> quitar <code>quic-port</code> de las interfaces de escucha elimina la exposicion de las dos, porque sin DNS sobre QUIC configurado no hay camino de ataque. <b>Si compilas tu propio Unbound:</b> hay parches sueltos publicados para aplicar sobre 1.26.2.",
+   "apl": "<b>Unbound de la 1.22.0 a la 1.26.2 incluida</b>, pero <b>solo si se cumplen las dos condiciones a la vez</b>: compilado con soporte de DNS sobre QUIC (<code>--with-libngtcp2</code>) y con <code>quic-port</code> configurado en las interfaces de escucha. <b>La mayoria de los paquetes de distribucion no llevan QUIC activado</b>, asi que lo mas probable es que no te aplique. <b>Base instalada espanola:</b> Unbound es el resolutor recursivo habitual en operadores, universidades y empresas que no quieren usar BIND.",
+   "imp": "<b>Va en comprueba si lo tienes y no en actua hoy precisamente por el condicionante:</b> la cifra es 9,3 y el impacto declarado es ejecucion de codigo arbitrario, pero la superficie real es estrecha. <b>Lo que decide es una sola orden:</b> si el fichero de configuracion no tiene <code>quic-port</code>, se cierra el asunto por escrito y se pasa a otra cosa. <b>Si si lo tiene, sube a actua hoy sin discusion</b>, porque es ejecucion de codigo sin autenticar en el servicio que resuelve todos los nombres de la red. <b>Ninguna fuente declara explotacion.</b>",
+   "fu": [
+    [
+     "Aviso de CVE-2026-133569",
+     "https://www.nlnetlabs.nl/downloads/unbound/CVE-2026-133569.txt"
+    ],
+    [
+     "Aviso de CVE-2026-133557",
+     "https://www.nlnetlabs.nl/downloads/unbound/CVE-2026-133557.txt"
+    ]
+   ],
+   "det": "<p><b>Las dos son de gestion de memoria en la pila de QUIC y son distintas:</b></p><p><b>CVE-2026-133569:</b> al reordenar consultas en la malla, la limpieza de una peticion de una conexion puede buscar el flujo en <b>otra</b> conexion que se esta ejecutando. Si las dos usan el mismo identificador de flujo, Unbound selecciona y libera el flujo activo equivocado, y el procesamiento posterior escribe a traves de ese puntero ya liberado.</p><p><b>CVE-2026-133557:</b> el bufer de respuesta del cliente de QUIC se libera cuando Unbound confirma la longitud del contenido, pero quedan <b>dos bytes</b> del prefijo de longitud que no se contabilizan, asi que la memoria se libera demasiado pronto y la biblioteca de QUIC sigue referenciando esos dos ultimos bytes para retransmision. Las retransmisiones de memoria liberada o reutilizada pueden revelar contenido del monticulo y direcciones de proceso y de biblioteca, lo que habilita la ejecucion de codigo.</p><p><b>Las dos las publica el propio NLnet Labs como CNA</b>, con descripcion tecnica completa, parche suelto y version corregida. Es el tipo de aviso que da gusto leer y que permite decidir en un minuto.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Forcepoint NGFW Security Engine",
+   "ini": "FP",
+   "area": "Perimetro, cortafuegos",
+   "ic": "sistemas",
+   "punt": "9,1",
+   "cves": "CVE-2026-86402",
+   "tags": [
+    "waf"
+   ],
+   "res": "<b>Subir a la version corregida de tu rama.</b> Las ramas afectadas, segun la ficha oficial del CNA de Forcepoint, son 6.10.0 a 6.10.22, 7.1.0 a 7.1.15, 7.3.0 a 7.3.5, 7.4.0 a 7.4.2 y 7.5.0 a 7.5.1, de modo que la version destino es la inmediatamente posterior de cada rama. <b>El aviso del fabricante no abre a peticion automatizada</b>, asi que la tabla exacta hay que confirmarla desde un navegador en su portal de soporte.",
+   "apl": "<b>Forcepoint NGFW Security Engine</b> en las cinco ramas de arriba. <b>Base instalada espanola:</b> es cortafuegos de perimetro con presencia en administracion publica y en empresa mediana europea, heredera de la gama Stonesoft, y suele estar en la frontera de la red, no dentro.",
+   "imp": "<b>Escritura fuera de limites explotable por un atacante remoto sin autenticar</b> en el motor de seguridad, es decir en el equipo que separa la red de internet. <b>Lo que hace que no suba a actua hoy:</b> ninguna fuente oficial declara explotacion, no hay prueba de concepto publica y <b>Forcepoint no tiene ninguna entrada previa en el catalogo de explotadas</b>, que es el unico fabricante de perimetro de la lista de hoy del que se puede decir eso. <b>Lo que la mantiene arriba:</b> el tipo de equipo y la ausencia de autenticacion.",
+   "fu": [
+    [
+     "Ficha del CNA de Forcepoint",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-86402"
+    ],
+    [
+     "Aviso de Forcepoint",
+     "https://support.forcepoint.com/s/article/Security-Advisory-Out-of-bounds-write-vulnerability-in-Forcepoint-NGFW-Security-Engine"
+    ]
+   ],
+   "det": "<p><b>Nota de verificacion, porque afecta a la confianza en el dato:</b> las dos direcciones del aviso de Forcepoint responden con codigo 200 pero devuelven una cascara de JavaScript de Salesforce sin contenido (542 bytes en una de ellas). <b>Los rangos de version de arriba salen de la ficha oficial del CNA de Forcepoint</b>, no del aviso, y por eso damos la rama afectada y no la version corregida exacta: no la hemos podido leer en una fuente abierta. Figura en fuentes no alcanzadas.</p><p><b>La ficha solo trae puntuacion en CVSS 4.0 (9,1)</b>, sin equivalente en 3.1. Es exactamente el tipo de entrada que el filtro por severidad del registro nacional se come, y el motivo por el que este correo barre el dia entero sin filtro.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Meta WhatsApp",
+   "ini": "WA",
+   "area": "Puesto de trabajo, movilidad",
+   "ic": "puesto",
+   "punt": "3,5",
+   "cves": "CVE-2026-23871",
+   "tags": [
+    "movil"
+   ],
+   "res": "<b>No hay nada que parchear en servidor:</b> es la aplicacion del movil y se actualiza por la tienda, asi que la accion es asegurarse de que los telefonos corporativos no se quedan atras. <b>Si hay gestion de movilidad:</b> forzar version minima de WhatsApp en los perfiles. <b>Si no la hay:</b> es un aviso a las personas, no una tarea de sistemas.",
+   "apl": "<b>WhatsApp</b> en las versiones anteriores a la corregida por Meta. <b>El condicionante:</b> hace falta que el atacante envie contenido desde una direccion que el controla y que la victima <b>renderice en el hilo de conversacion</b> un mensaje de respuesta a un anuncio de los de pulsar para abrir WhatsApp. <b>Base instalada espanola:</b> WhatsApp es canal de negocio de facto en comercio, inmobiliaria, despachos y atencion al cliente, y en muchos casos en el telefono personal del empleado.",
+   "imp": "<b>Es la menos grave de las seis explotadas y lo decimos para que nadie le dedique la manana:</b> el registro nacional le da <b>3,5</b>, y lo que consigue el atacante es que el dispositivo <b>revele su direccion IP</b>, no ejecutar codigo ni leer mensajes. <b>Por que entra igualmente:</b> porque hay explotacion observada declarada por una fuente oficial, y ese es el criterio; un 3,5 explotado entra y un 9,6 sin explotar no abre el correo. <b>Donde si importa de verdad:</b> revelar la IP de un movil permite geolocalizar aproximadamente y preparar un ataque dirigido, lo que es un problema para perfiles concretos (direccion, negociadores, personal expuesto) y no para la plantilla general.",
+   "fu": [
+    [
+     "Avisos de seguridad de WhatsApp 2026",
+     "https://www.whatsapp.com/security/advisories/2026"
+    ],
+    [
+     "Catalogo de explotadas",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-23871"
+    ]
+   ],
+   "det": "<p><b>Ficha del 20 de noviembre de 2026</b>, asi que tampoco es nueva: lo nuevo es la entrada en el catalogo. <b>El plazo del catalogo es el 23 de diciembre</b>, el mas largo de los seis de ayer, lo que es coherente con que el impacto sea revelacion de informacion y no ejecucion de codigo.</p><p><b>Nota de redaccion del catalogo:</b> la descripcion esta en pasado y en condicional (podria haber causado), lo que normalmente indica que el fabricante ya corrigio del lado del servicio y que el riesgo residual esta en clientes antiguos. <b>Meta acumula 7 entradas en el catalogo, 2 con campana de ransomware asociada.</b></p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "F5 AI Guardrails y AI Red Team",
+   "ini": "FA",
+   "area": "Plataformas de IA",
+   "ic": "contenedor",
+   "punt": "8,5",
+   "cves": "CVE-2026-144435",
+   "tags": [
+    "ia"
+   ],
+   "res": "<b>Mitigacion aplicable hoy sin tocar version, y resuelve el asunto:</b> dejar <code>CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL</code> en su valor por defecto, que es desactivado. Si alguien lo activo, desactivarlo. <b>Y la version corregida</b> en el articulo K000163962 de F5, que hay que consultar desde un navegador porque su portal no abre a peticion automatizada.",
+   "apl": "<b>F5 AI Guardrails y F5 AI Red Team</b>, y <b>solo con el ajuste no predeterminado activado</b>. <b>Ademas el atacante tiene que estar autenticado y con permisos administrativos altos.</b> <b>Base instalada espanola:</b> escasa todavia; son productos nuevos de gobierno de modelos de IA, y si aparecen sera en banca grande o en telco.",
+   "imp": "<b>Entra solo porque esta en la lista de explotadas, y hay que ser claro: es la que menos urgencia tiene de las seis.</b> Falsificacion de peticion en el lado del servidor, con ajuste no predeterminado, autenticado y con privilegios de administrador. <b>Si alguien ya es administrador de tu plataforma de IA, la falsificacion de peticiones no es tu primer problema.</b> <b>Por que merece cinco minutos:</b> porque la comprobacion es una variable de entorno y porque el plazo del catalogo es el 23 de diciembre.",
+   "fu": [
+    [
+     "Articulo K000163962 de F5",
+     "https://my.f5.com/manage/s/article/K000163962"
+    ],
+    [
+     "Catalogo de explotadas",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremo, del mismo emisor y en sentido contrario al habitual:</b> el equipo de seguridad de F5 publica <b>8,5 en CVSS 4.0</b> y <b>6,5 en CVSS 3.1</b>. Aqui el baremo nuevo puntua mas alto que el viejo, al contrario que en BIG-IP APM, donde 3.1 daba 9,8 y 4.0 daba 9,3. <b>Las dos cifras son del mismo CNA y no las resolvemos.</b></p><p><b>Dato de criterio:</b> con 8,5 y 6,5 <b>no habria entrado por puntuacion</b> en ninguno de los dos baremos. Entra exclusivamente por explotacion observada, y es el contrapunto honesto del dia: la misma regla que nos hace poner un 6,5 de Cisco en primer lugar nos obliga a incluir esta, y a decir que no corre prisa.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Webmin y Usermin",
+   "ini": "WM",
+   "area": "Consolas de gestion",
+   "ic": "sistemas",
+   "punt": "9,2",
+   "cves": "CVE-2026-149213",
+   "tags": [
+    "gestion"
+   ],
+   "res": "<b>Subir Webmin a 2.680 o posterior y Usermin a 2.580 o posterior.</b> <b>Mitigacion aplicable hoy sin tocar version:</b> si usas autenticacion externa, deshabilitarla temporalmente, porque el fallo esta en <code>validate_external_</code> y sin ese camino no hay inyeccion. <b>Y la de siempre con estos paneles:</b> que el puerto de administracion no este publicado en internet, que es lo que convierte esto en un incidente.",
+   "apl": "<b>Webmin anterior a 2.680 y Usermin anterior a 2.580.</b> <b>Base instalada espanola:</b> paneles de administracion de servidores Linux en alojamiento compartido, proveedores pequenos, y servidores heredados de pyme que nadie ha tocado en anos. Es precisamente el tipo de maquina que no esta en ningun inventario y que sigue publicada.",
+   "imp": "<b>Hay codigo de explotacion publico en un repositorio de GitHub, y hay que decirlo con precision: exploit publico disponible no es explotacion observada.</b> Ninguna fuente oficial declara que se este explotando. <b>Lo que si pesa:</b> Webmin tiene una entrada previa en el catalogo de explotadas y <b>esa entrada figura con campana de ransomware asociada</b>, asi que es un producto con historial de ser puerta de entrada. <b>La combinacion de exploit publico, panel de administracion y maquinas olvidadas es la que acaba en incidente.</b>",
+   "fu": [
+    [
+     "Version 2.580 de Usermin",
+     "https://github.com/webmin/usermin/releases/tag/2.580"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-149213"
+    ]
+   ],
+   "det": "<p><b>El mecanismo:</b> inyeccion de retorno de carro y salto de linea en <code>validate_external_</code> de <code>miniserv-lib.pl</code>, el servidor web minimo que da servicio a Webmin. Las lineas concretas estan referenciadas en la ficha, lo que permite verificar si una instalacion concreta tiene el codigo vulnerable sin esperar al paquete de la distribucion.</p><p><b>Discrepancia de baremo:</b> el mismo CNA publica <b>9,2 en CVSS 4.0</b> y <b>8,1 en CVSS 3.1</b>. En 3.1 no habria pasado el umbral y no estaria en este correo. Recogido abajo.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "HOY 10/12",
+   "urgente": true,
+   "prod": "Microsoft Exchange Server",
+   "cve": "CVE-2026-145693",
+   "nota": "Vence sin parche permanente: el boletin de diciembre sigue sin bloque de remediacion para esta. Lleva triaje forense obligatorio. Lo unico que protege es la mitigacion de emergencia"
+  },
+  {
+   "vence": "Viernes 12/12",
+   "urgente": true,
+   "prod": "Cisco Secure Email Gateway",
+   "cve": "CVE-2026-131530",
+   "nota": "Dos dias laborables. El arreglo es una actualizacion del motor antispam sin reinicio, asi que es alcanzable"
+  },
+  {
+   "vence": "Viernes 12/12",
+   "urgente": true,
+   "prod": "F5 BIG-IP APM",
+   "cve": "CVE-2026-145717",
+   "nota": "Dos dias laborables. Si no hay perfil de escritorio virtual configurado, no aplica y se cierra por escrito"
+  },
+  {
+   "vence": "Viernes 12/12",
+   "urgente": true,
+   "prod": "Microsoft .NET Framework",
+   "cve": "CVE-2026-142748",
+   "nota": "Dos dias laborables, pero el parche entro en el dia de parches del 8/12: quien instalo diciembre completo ya cumple"
+  },
+  {
+   "vence": "Viernes 12/12",
+   "urgente": true,
+   "prod": "Linux Kernel",
+   "cve": "CVE-2026-52910",
+   "nota": "Dos dias laborables. Requiere reinicio del nucleo, que es lo que hace que no se cumpla"
+  },
+  {
+   "vence": "Lunes 14/12",
+   "urgente": false,
+   "prod": "TYPO3 CMS",
+   "cve": "CVE-2026-125160",
+   "nota": "Dos dias laborables desde hoy. Venia arrastrandose desde el 30/11 y es el ultimo aviso practico"
+  },
+  {
+   "vence": "Jueves 17/12",
+   "urgente": false,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-87887",
+   "nota": "Copias de seguridad: si el atacante llega aqui, el plan de recuperacion deja de ser plan"
+  }
+ ],
+ "plazos_pie": "Encuadre juridico, porque es la primera vez que aparecen estos plazos en el correo de esta semana: los plazos del catalogo estadounidense obligan juridicamente <b>solo a las agencias federales de Estados Unidos</b>. Para una empresa espanola son <b>referencia de priorizacion, no obligacion legal</b>. Dicho eso, el articulo 21 de NIS2 y DORA si exigen gestion de vulnerabilidades basada en riesgo, y cumplir estos plazos sirve como <b>prueba de diligencia</b> ante un supervisor o ante la aseguradora de ciber. Las siete figuran en el catalogo con uso en campanas de ransomware como desconocido. Los dos plazos que vencieron ayer (Danfoss AK-SM 800A y Mitel MiCollab) siguen en el catalogo: vencer no retira la entrada.",
+ "discrepancias": {
+  "entrada": "Hoy hay <b>siete discrepancias y de los tres tipos a la vez</b>, que es inusual. Las dos primeras son del tipo mas serio, fabricante contra catalogo, y en los dos casos el fabricante dice que no hay explotacion o puntua bajo mientras el catalogo la da por explotada. <b>Las recogemos tal cual y no arbitramos ninguna.</b>",
+  "filas": [
+   [
+    "CVE-2026-142748",
+    "Explotada (catalogo)",
+    "No explotada (Microsoft)",
+    ".NET Framework. El catalogo la incorporo ayer como explotada activamente. El boletin de Microsoft, consultado hoy, mantiene explotacion no y madurez de exploit no probada."
+   ],
+   [
+    "CVE-2026-131530",
+    "Explotada, root (catalogo)",
+    "6,5 de gravedad media (Cisco)",
+    "Secure Email Gateway. Cisco publica 6,5 y en el mismo aviso eleva la gravedad a critica porque el encadenamiento da root, y dice haber contactado con clientes con actividad maliciosa detectada."
+   ],
+   [
+    "CVE-2026-52910",
+    "7,8 (un CNA)",
+    "6,4 (otro CNA)",
+    "Linux Kernel. Las dos en CVSS 3.1, sobre la misma vulnerabilidad, con vectores distintos: AC:L/PR:L frente a AC:H/PR:H."
+   ],
+   [
+    "CVE-2026-145717",
+    "9,8 (CVSS 3.1)",
+    "9,3 (CVSS 4.0)",
+    "F5 BIG-IP APM. Las dos cifras son del mismo CNA, en baremos distintos."
+   ],
+   [
+    "CVE-2026-144435",
+    "8,5 (CVSS 4.0)",
+    "6,5 (CVSS 3.1)",
+    "F5 AI Guardrails. Mismo CNA, baremos distintos, y aqui el baremo nuevo puntua mas alto que el viejo, al contrario que en BIG-IP."
+   ],
+   [
+    "CVE-2026-135499",
+    "9,8 (CVSS 3.1)",
+    "9,3 (CVSS 4.0)",
+    "JSONPath Plus. Mismo CNA, baremos distintos."
+   ],
+   [
+    "CVE-2026-149213",
+    "9,2 (CVSS 4.0)",
+    "8,1 (CVSS 3.1)",
+    "Webmin. Mismo CNA, baremos distintos. En 3.1 no habria pasado el umbral de 9,0 y no estaria en este correo."
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada: <b>el portal de soporte de F5</b> (los articulos K000163963 y K000163962) y <b>el portal de soporte de Forcepoint</b> (las dos direcciones del aviso de CVE-2026-86402) responden con codigo 200 pero devuelven una cascara de JavaScript de Salesforce sin contenido, asi que las versiones corregidas exactas de esos dos fabricantes no se han podido leer en una fuente abierta y se han tomado los rangos afectados de las fichas oficiales de sus CNA. <b>La navegacion del portal de avisos de Fortinet</b> se construye con JavaScript, asi que las versiones corregidas salen tambien de las fichas de los CNA. <b>Los avisos de seguridad de GitHub</b> (GHSA) siguen inaccesibles desde esta sesion, que esta limitada a un repositorio concreto; para Erlang se uso la ficha del propio CNA de la fundacion Erlang, que es mejor fuente. <b>cisa.gov en HTML</b> rechaza el acceso automatizado, como todos los dias: solo responde el JSON del catalogo. No se reintento el INCIBE, cerrado el 9/12 por no tener ruta utilizable con peticiones automatizadas. Los enlaces de Fuente de cada ficha apuntan al aviso original aunque a nosotros nos lo bloqueara: desde un navegador normal abren bien.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, version 2026.12.09, cabecera de ultima modificacion del 9/12 a las 20:16 GMT), registro nacional de vulnerabilidades del NIST (barrido completo del 9 y el 10 de diciembre, sin filtro de severidad), boletin de Microsoft de diciembre en formato CVRF, cveawg.mitre.org, y los avisos de Cisco PSIRT, NLnet Labs, la fundacion Erlang, PaperCut, VulnCheck, el canal de versiones de Chrome y los proyectos Webmin y Usermin. Cada dato sale de una fuente abierta en esta ejecucion."
+}

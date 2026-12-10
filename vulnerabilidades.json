@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-10",
+  "fecha": "jueves 10 de diciembre de 2026",
+  "titular": "Cisco Secure Email Gateway: el fabricante la puntua 6,5 y la clasifica critica, y el catalogo la da por explotada con ejecucion como root leyendo cabeceras de correo. F5 BIG-IP APM: ejecucion sin autenticar en el nucleo de trafico, plazo el viernes. .NET Framework: el catalogo la da por explotada mientras Microsoft dice que no, y viaja dentro de cualquier aplicacion ASP.NET con compilacion en tiempo de ejecucion. Exchange: el plazo vence hoy y sigue sin parche. El dia en una frase: las tres que se explotan puntuan 6,5, 7,8 y 3,5, y las 101 de 9,6 de Chrome no se explotan ninguna.",
+  "explotadas": 6,
+  "criticas": 117,
+  "umbral": 172,
+  "plazos": 7,
+  "incluidas": 15
+ },
+ {
   "iso": "2026-12-08",
   "fecha": "martes 8 de diciembre de 2026",
   "titular": "Exchange Server: Microsoft confirma explotación detectada en Outlook Web Access, no hay parche todavía y el plazo del catálogo vence el jueves. TeamViewer: cadena de fallos con 10,0 que permite ejecutar código sin autenticar, ya parcheada, y el fabricante dice expresamente que no hay indicios de explotación. WhatsUp Gold y ONLYOFFICE: dos casos de ficha nueva con parche de hace semanas, y aquí el mensaje no es parchea ya, es revisa por qué no entró en el ciclo. SAP: día de parches con un 10,0 en Commerce Cloud.",
