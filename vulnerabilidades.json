@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-11",
+  "fecha": "viernes 11 de diciembre de 2026",
+  "titular": "Microsoft publica parche fuera de ciclo para IIS, reconoce explotacion activa y avisa de que parchear no basta si te robaron las claves de maquina. Apache HTTP Server corrige catorce fallos y dos llegan a 9,8 en el registro. Citrix NetScaler saca seis criticas de corrupcion de memoria y una de las condiciones es tener un par en alta disponibilidad. Hoy es el ultimo dia laborable antes de que venzan siete plazos del catalogo.",
+  "explotadas": 4,
+  "criticas": 26,
+  "umbral": 81,
+  "plazos": 9,
+  "incluidas": 22
+ },
+ {
   "iso": "2026-12-10",
   "fecha": "jueves 10 de diciembre de 2026",
   "titular": "Cisco Secure Email Gateway: el fabricante la puntua 6,5 y la clasifica critica, y el catalogo la da por explotada con ejecucion como root leyendo cabeceras de correo. F5 BIG-IP APM: ejecucion sin autenticar en el nucleo de trafico, plazo el viernes. .NET Framework: el catalogo la da por explotada mientras Microsoft dice que no, y viaja dentro de cualquier aplicacion ASP.NET con compilacion en tiempo de ejecucion. Exchange: el plazo vence hoy y sigue sin parche. El dia en una frase: las tres que se explotan puntuan 6,5, 7,8 y 3,5, y las 101 de 9,6 de Chrome no se explotan ninguna.",
