@@ -4,7 +4,7 @@
 "cierre": "08:10 CET",
 "titular": "Microsoft publica parche fuera de ciclo para IIS, reconoce explotacion activa y avisa de que parchear no basta si te robaron las claves de maquina. Apache HTTP Server corrige catorce fallos y dos llegan a 9,8 en el registro. Citrix NetScaler saca seis criticas de corrupcion de memoria y una de las condiciones es tener un par en alta disponibilidad. Hoy es el ultimo dia laborable antes de que venzan siete plazos del catalogo.",
 "kpi": {"explotadas": 4, "criticas": 26, "umbral": 81, "plazos": 9, "caidas": 4},
-"nota": "940 fichas revisadas del 10 y el 11 de diciembre. 9 rechazadas y 931 activas. 81 pasan el umbral de 9,0. De esas 81, once se publicaron antes del cierre del correo de ayer y once ya se contaron ahi, tres de ellas incluidas (las de PaperCut). Quedan 70 genuinamente nuevas: 26 incluidas y 44 descartadas por no tener base instalada real aqui.",
+"nota": "940 fichas revisadas del 10 y el 11 de diciembre. 9 rechazadas y 931 activas. 81 pasan el umbral de 9,0. De esas 81, once se publicaron antes del cierre del barrido de ayer y por tanto ya se contaron en aquel correo, tres de ellas incluidas (las de PaperCut). Quedan 70 genuinamente nuevas: 26 incluidas y 44 descartadas por no tener base instalada real aqui.",
 "grupos": [
  {"t": "Perimetro y balanceo", "ic": "ficheros", "e": [["adc", "Balanceadores y ADC"], ["cortafuegos", "Cortafuegos"], ["vpn", "VPN y acceso remoto"]]},
  {"t": "Servidores web y aplicaciones", "ic": "web", "e": [["httpd", "Servidores web"], ["iis", "IIS y ASP.NET"], ["cms", "Gestores de contenidos"], ["web", "Aplicaciones web"]]},
