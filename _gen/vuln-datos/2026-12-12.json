@@ -1,0 +1,577 @@
+{
+ "iso": "2026-12-12",
+ "fecha": "sabado 12 de diciembre de 2026",
+ "cierre": "07:55 CET",
+ "titular": "Vite entra en el catalogo de explotadas: lo expuesto no es tu web de produccion, es el servidor de desarrollo, y el plazo vence el lunes. Incus publica diecisiete criticas de una vez y las corrige todas en una sola version. El conector tedious de SQL Server para Node trae inyeccion SQL sin autenticar, y su parche es del 22 de noviembre. Exchange cumple tres dias con el plazo del catalogo vencido y sin parche.",
+ "kpi": {
+  "explotadas": 1,
+  "criticas": 31,
+  "umbral": 59,
+  "plazos": 10,
+  "caidas": 4
+ },
+ "nota": "496 fichas revisadas del 11 y del 12 de diciembre. 4 rechazadas y 477 con puntuacion publicada. 59 pasan el umbral de 9,0. 9 de ellas ya las cogio el correo de ayer y no se cuentan dos veces. De las 50 nuevas, 31 incluidas y 19 descartadas por no tener base instalada real aqui.",
+ "grupos": [
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "vite",
+     "Vite, Nuxt, Astro, SvelteKit, Laravel"
+    ],
+    [
+     "node",
+     "Node.js y SQL Server"
+    ],
+    [
+     "java",
+     "Java, Quarkus y Red Hat"
+    ]
+   ]
+  },
+  {
+   "t": "Bases de datos",
+   "ic": "sistemas",
+   "e": [
+    [
+     "postgres",
+     "PostgreSQL y extensiones"
+    ]
+   ]
+  },
+  {
+   "t": "Virtualizacion y contenedores",
+   "ic": "contenedor",
+   "e": [
+    [
+     "incus",
+     "Incus y LXD"
+    ]
+   ]
+  },
+  {
+   "t": "Gestores de contenidos",
+   "ic": "web",
+   "e": [
+    [
+     "cms",
+     "Magnolia"
+    ],
+    [
+     "foro",
+     "vBulletin"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "iam",
+     "OpenAM y OpenDJ"
+    ]
+   ]
+  },
+  {
+   "t": "Industrial y energia",
+   "ic": "industrial",
+   "e": [
+    [
+     "solar",
+     "Fotovoltaica y Sungrow"
+    ],
+    [
+     "vehiculo",
+     "Recarga de vehiculo electrico"
+    ],
+    [
+     "transporte",
+     "Transporte y vigilancia"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Vite",
+   "ini": "VI",
+   "area": "Desarrollo, servidor de desarrollo",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-140097",
+   "tags": [
+    "vite",
+    "node"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>6.4.6</code>, <code>7.3.8</code>, <code>8.1.7</code>, <code>8.2.5</code> o <code>8.3.7</code> segun tu rama, y <code>vite-plus 1.5.1</code>. <b>Mitigacion aplicable hoy sin tocar version:</b> quitar <code>--host</code> y <code>server.host</code> de los arranques y dejar el servidor de desarrollo escuchando solo en localhost. Si algun equipo necesita acceso remoto, que vaya por tunel SSH o VPN, no publicado. <b>Comprueba ademas el proxy inverso:</b> una regla que publique el puerto de desarrollo hacia fuera reabre la puerta aunque el arranque sea correcto.",
+   "apl": "<b>Vite de la 4.0.0 en adelante</b> por debajo de las versiones de arriba, y <code>vite-plus</code> por debajo de 1.5.1. <b>Condicionante, y es el que decide:</b> solo afecta si el servidor de desarrollo esta expuesto a la red a proposito, con <code>--host</code> o <code>server.host</code>, directamente o a traves de un proxy. El sitio ya compilado y servido por un servidor web no esta afectado. <b>Donde esta Vite sin que nadie lo haya decidido:</b> viaja dentro de Nuxt, Astro, SvelteKit, Remix y React Router, Qwik, Storybook, Vitest, Ionic y del plugin oficial de Vite para Laravel. <b>Base instalada espanola:</b> casi cualquier equipo de desarrollo web montado desde 2022, y sobre todo los contenedores de desarrollo, los entornos de vista previa por rama y los agentes de integracion continua, que es justo donde se arranca con <code>--host</code> para poder abrirlos desde fuera.",
+   "imp": "<b>Explotacion declarada por CISA:</b> entra en el catalogo el 11 de diciembre con plazo el lunes 14 y marcada para triage forense, que es la exigencia reforzada de la directiva BOD 26-04. <b>Esto no es una vulnerabilidad nueva:</b> la ficha del CNA es del 30 de noviembre y el parche existe desde entonces. Lo nuevo es la explotacion, no el fallo, y han pasado once dias. <b>El argumento de historial:</b> Vite es el unico producto con dos entradas en la lista de componentes del catalogo de 2026, la otra en enero. No es casualidad: un servidor de desarrollo expuesto es un objetivo barato y repetible. <b>Por que es el caso que mas se parece a Log4j de este correo:</b> nadie compra Vite ni lo ve en el inventario de software, y sin embargo esta en decenas de proyectos a la vez.",
+   "fu": [
+    [
+     "Catalogo de explotadas conocidas de CISA (JSON)",
+     "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    ],
+    [
+     "Ficha del CNA de GitHub",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-140097"
+    ],
+    [
+     "Directiva BOD 26-04",
+     "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    ]
+   ],
+   "det": "<p><b>Como funciona:</b> el servidor de desarrollo mete identificadores de modulo que vienen de la peticion, los de los modulos virtuales <code>__vite-browser-external:</code> y <code>__vite-optional-peer-dep:</code>, dentro del JavaScript que genera, sin escaparlos. Un atacante sin credenciales inyecta un <code>import</code> que anade un fichero de fuera a la lista blanca de <code>server.fs</code> y llega a evaluacion en servidor a traves de <code>new Worker</code> o del procesado de <code>import.meta.glob</code>: lectura de ficheros locales y ejecucion de codigo en el proceso del servidor de desarrollo.</p><p><b>Lo que no se ha podido verificar, y se dice:</b> varios rastreadores atribuyen la primera observacion de explotacion al equipo Unit 42 de Palo Alto Networks el 10 de diciembre. No se ha podido abrir la nota original, asi que el unico declarante oficial que se cita aqui es el catalogo de CISA.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "tedious, conector de SQL Server para Node.js",
+   "ini": "TD",
+   "area": "Desarrollo, acceso a datos",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-150443",
+   "tags": [
+    "node",
+    "postgres"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>tedious 20.4.2</code> o posterior. La rama publicada va ya por <code>20.4.4</code>, asi que lo sensato es ir a la ultima. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay opcion de configuracion que lo apague. Si no puedes subir, revisa cada uso de <code>BulkLoad</code> y valida los nombres de columna contra una lista cerrada antes de pasarlos, porque el fallo esta en como se construye la sentencia con esos nombres. <b>Donde mirar primero:</b> <code>npm ls tedious</code> en cada proyecto, porque casi nunca esta como dependencia directa.",
+   "apl": "<b>tedious desde la 1.3.0 hasta la 20.4.2</b> sin incluir. <b>No lo instala casi nadie a mano:</b> es el conector que usan por debajo el paquete <code>mssql</code>, Sequelize, TypeORM y Knex para hablar con Microsoft SQL Server. <b>Condicionante:</b> hace falta que la aplicacion use la carga masiva <code>BulkLoad</code> y que los nombres de columna vengan de algun sitio que el atacante pueda influir, tipico de importaciones de CSV o de Excel subidos por el usuario. <b>Base instalada espanola:</b> SQL Server es la base de datos dominante en la empresa mediana y grande de aqui, y el patron Node mas SQL Server es el habitual en las integraciones y los portales hechos en los ultimos anos.",
+   "imp": "<b>Esto no es parchea ya, es revisa por que no entro en el ciclo:</b> la ficha del registro es de ayer, pero la version corregida 20.4.2 se publico el 22 de noviembre de 2026. Son tres semanas en las que un <code>npm update</code> normal ya lo habria cerrado. La pregunta para el comite no es si hay parche, es por que un componente con inyeccion SQL sin autenticar lleva tres semanas sin llegar. <b>Por que va arriba aunque no sea el de mayor puntuacion del dia:</b> es un componente que viaja dentro de otros componentes, dos niveles por debajo de lo que el equipo cree que esta usando. <b>Exploit publico:</b> el aviso enlaza las lineas exactas del codigo vulnerable y la confirmacion que lo arregla. Eso no es explotacion observada, y asi se dice, pero acorta mucho el camino.",
+   "fu": [
+    [
+     "Ficha del CNA (VulnCheck)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-150443"
+    ],
+    [
+     "Publicacion de la version 20.4.2",
+     "https://github.com/tediousjs/tedious/releases/tag/v20.4.2"
+    ],
+    [
+     "Fechas de publicacion en el registro de npm",
+     "https://registry.npmjs.org/tedious"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremos:</b> 9,8 en CVSS 3.1 y 9,3 en CVSS 4.0, mismo emisor. Se dan las dos y no se arbitra.</p><p><b>Como se ha comprobado la fecha:</b> consultando <code>registry.npmjs.org/tedious</code>, que devuelve la fecha exacta de publicacion de cada version. Es la via barata y fiable de detectar esta trampa en cualquier componente de npm, y queda anotada como metodo.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "PostgreSQL Anonymizer (Dalibo)",
+   "ini": "PA",
+   "area": "Bases de datos, extension de PostgreSQL",
+   "ic": "sistemas",
+   "punt": "9,9",
+   "cves": "CVE-2026-136494 y CVE-2026-136498 (2 CVE)",
+   "tags": [
+    "postgres"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>PostgreSQL Anonymizer 3.4</code>, que corrige las dos. <b>Mitigacion aplicable hoy sin tocar version:</b> el propio aviso la da y es ejecutable en una ventana de mantenimiento corta. Retirar <code>EXECUTE</code> a <code>PUBLIC</code> sobre <code>anon.hash(text)</code>, <code>anon.random_hash(text)</code> y las funciones <code>anon.pseudo_*()</code> (<code>pseudo_first_name</code>, <code>pseudo_last_name</code>, <code>pseudo_email</code>, <code>pseudo_city</code>, <code>pseudo_country</code>, <code>pseudo_company</code>, <code>pseudo_iban</code>, <code>pseudo_siret</code>) y concederlo solo a los roles que de verdad pseudonimizan. Retirar tambien <code>TEMPORARY</code> a <code>PUBLIC</code> impide crear el dominio en <code>pg_temp</code> que suplanta el tipo. <b>El fabricante avisa de que son mitigaciones, no el arreglo.</b>",
+   "apl": "<b>De la 0.10.0 a la 3.4.0</b> sin incluir para CVE-2026-136494, y <b>de la 1.0 a la 3.4.0</b> sin incluir para CVE-2026-136498. <b>Condicionante:</b> hace falta un rol con permiso de conexion, cualquiera, incluido el de una aplicacion. No hace falta ser administrador. <b>Base instalada espanola, y es el gancho incomodo:</b> esta extension se instala precisamente para cumplir el RGPD, para enmascarar datos personales al copiar produccion a desarrollo y a preproduccion. Esta en bancos de pruebas, en entornos de integracion y en las copias que se entregan a proveedores. Esta disponible ademas en las bases gestionadas de Azure, Google Cloud SQL, IBM Cloud y Neon.",
+   "imp": "<b>Cualquier rol con login ejecuta codigo como el superusuario</b> que instalo la extension, que en la practica es <code>postgres</code>. Vuelca la base entera, incluida la que se suponia anonimizada. <b>El agravante de cumplimiento:</b> el control que se puso para proteger datos personales se convierte en la via de acceso a esos datos personales, y eso hay que saberlo contar antes de que lo pregunte un supervisor. <b>Trampa de fecha, aunque leve:</b> ficha del 11 de diciembre y version 3.4 publicada el 4 de diciembre, una semana. Y esa version 3.4 cierra SEIS CVE a la vez (136492, 136493, 136494, 136495, 136496 y 136498): quien suba, cierra las seis.",
+   "fu": [
+    [
+     "Notas de la version 3.4 de Dalibo, con las seis CVE",
+     "https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/latest/NEWS.md"
+    ],
+    [
+     "Ficha del CNA de PostgreSQL",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-136494"
+    ],
+    [
+     "Ficha del CNA de PostgreSQL",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-136498"
+    ]
+   ],
+   "det": "<p><b>Los dos caminos:</b> CVE-2026-136494 abusa de los argumentos polimorficos de funciones <code>SECURITY DEFINER</code>; CVE-2026-136498 crea en <code>pg_temp</code> un tipo que suplanta una conversion sin cualificar dentro de esas mismas funciones. Las dos acaban en el mismo sitio: ejecucion con los privilegios del instalador.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Incus",
+   "ini": "IN",
+   "area": "Virtualizacion, contenedores y maquinas virtuales",
+   "ic": "contenedor",
+   "punt": "9,9",
+   "cves": "CVE-2026-150314, 150315, 150319, 150320, 150330, 150331, 150333, 150334, 150336, 150337, 150338, 150339, 150340, 150341, 150342, 150346 y 150350 (17 CVE)",
+   "tags": [
+    "incus"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>7.7.0</code> en la rama estable, que corrige las diecisiete. En la rama de soporte largo, <code>6.0.8</code>, que es la que cierra CVE-2026-150315. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay parche parcial, pero se reduce mucho la exposicion cerrando el acceso remoto a la API de <code>incusd</code> y dejandola solo en el socket local, y desactivando la autenticacion OIDC si esta puesta, porque es la que permite entrar sin credenciales validas. <b>Si tienes proyectos restringidos como frontera de seguridad frente a terceros, trata esto como urgente:</b> es justo la frontera que se rompe.",
+   "apl": "<b>Incus por debajo de 7.7.0</b>, y la rama de soporte largo de la <code>6.0.0</code> a la <code>6.0.8</code> sin incluir. <b>A quien aplica de verdad:</b> Incus es el sucesor comunitario de LXD, el gestor de contenedores de sistema y maquinas virtuales de Linux. Esta en proveedores de alojamiento, en laboratorios y preproduccion sobre Linux, y en despliegues que se hicieron con LXD y migraron. <b>Condicionante que no acota tanto como parece:</b> trece de las diecisiete piden un cliente con credenciales, aunque sea restringido, pero el modelo de uso normal de Incus es precisamente dar a terceros un proyecto restringido. El atacante legitimo de este aviso es el inquilino.",
+   "imp": "<b>El encadenamiento, que es lo que convierte diecisiete fallos medianos en compromiso total:</b> CVE-2026-150341 permite entrar en la API sin credenciales validas presentando cualquier JWT firmado por el emisor configurado, y a partir de ahi CVE-2026-150319, 150320, 150339 y 150340 dan lectura y escritura de ficheros y dispositivos del anfitrion. De cero a root en la maquina fisica, en dos pasos. <b>Por que va arriba:</b> si Incus es la frontera entre clientes o entre entornos, esto no es escalada dentro de una maquina, es fuga del aislamiento que justifica la arquitectura. <b>Sin historial en el catalogo:</b> ni Incus ni LXC tienen ninguna entrada en el catalogo de explotadas, y no hay exploit publico conocido. Es el argumento para no entrar en panico, pero el salto de version es uno y cierra las diecisiete.",
+   "fu": [
+    [
+     "Ficha del CNA (VulnCheck), bypass OIDC",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-150341"
+    ],
+    [
+     "Ficha del CNA (VulnCheck), escape por volumenes",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-150340"
+    ],
+    [
+     "Ficha del CNA (VulnCheck), rama de soporte largo",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-150315"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremos, y es la mas instructiva de la serie:</b> el mismo emisor, en el mismo lote y el mismo dia, discrepa consigo mismo en LAS DOS DIRECCIONES. Diez fichas puntuan 9,9 en CVSS 3.1 y 9,4 en 4.0, donde 4.0 baja. Y otras cuatro van al contrario: CVE-2026-150341 es 9,2 en 4.0 contra 8,1 en 3.1, y CVE-2026-150331, 150333 y 150334 son 9,0 en 4.0 contra 8,5 en 3.1. <b>Cuatro de las diecisiete solo cruzan el umbral de 9,0 por el baremo nuevo.</b> Un correo que hubiera cribado solo por CVSS 3.1 se habria dejado fuera el bypass de autenticacion, que es la pieza que abre la cadena.</p><p><b>Reparto por vector:</b> dieciseis son <code>AV:N</code>, alcanzables por red; solo CVE-2026-150337 es <code>AV:L</code>, local.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Magnolia DX Core y Magnolia CMS",
+   "ini": "MA",
+   "area": "Web, gestor de contenidos",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-141170",
+   "tags": [
+    "cms"
+   ],
+   "res": "<b>Version a la que subir, y ojo con el numero:</b> <code>6.2.78-sp1</code>, <code>6.3.28-sp1</code> o <code>6.4.11-sp1</code> segun tu rama. <b>El detalle que se le escapa a todo el mundo:</b> la <code>6.4.11</code> a secas SI esta afectada; lo dice la propia nota de version de Magnolia. Quien subio a 6.4.11 creyendo estar al dia sigue vulnerable y necesita el service pack. <b>Mitigacion aplicable hoy sin tocar version:</b> las notas de incidencias conocidas de 6.4.11 publican soluciones temporales; en la practica pasa por bloquear o neutralizar la plantilla de renderizado de correo afectada.",
+   "apl": "<b>Magnolia DX Core y Magnolia CMS Community Edition</b> de la 6.2.0 a la 6.2.78-sp1, de la 6.3.0 a la 6.3.28-sp1 y de la 6.4.0 a la 6.4.11-sp1, en todos los casos sin incluir la version con service pack. <b>Sin condicionante de autenticacion:</b> el vector es <code>AV:N/AC:L/PR:N/UI:N</code>, remoto y sin credenciales. <b>Base instalada europea:</b> Magnolia es un gestor de contenidos empresarial suizo con presencia real en banca, seguros, administracion y grandes portales corporativos de Europa continental, el tipo de cliente que lo tiene porque lo eligio por soberania del dato.",
+   "imp": "<b>Inyeccion de plantilla en servidor sin autenticar, en el renderizado de correo basado en FreeMarker:</b> acaba en ejecucion de codigo en el servidor de contenidos, con confidencialidad, integridad y disponibilidad en alto. Un gestor de contenidos comprometido es a la vez fuga de datos y canal de distribucion hacia los visitantes. <b>El CNA es ENISA</b>, la agencia europea, lo que suele indicar coordinacion con el fabricante en Europa. <b>Sin historial en el catalogo:</b> Magnolia no tiene ninguna entrada en el catalogo de explotadas y no hay exploit publico conocido. Dicho eso, la combinacion de sin autenticar y plantilla en servidor es la que historicamente se arma rapido.",
+   "fu": [
+    [
+     "Notas de version de Magnolia DX Core 6.4.11",
+     "https://docs.magnolia-cms.com/product-docs/releases/release-notes-for-magnolia-dx-core-6.4.11/"
+    ],
+    [
+     "Ficha del CNA (ENISA)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-141170"
+    ]
+   ],
+   "det": "<p><b>Cita literal de la nota de version, por si hay que ensenarla:</b> Magnolia 6.4.11 tiene una vulnerabilidad critica de seguridad en el renderizado de correo (CVE-2026-141170), que corrige Magnolia 6.4.11-sp1.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Red Hat build of Quarkus",
+   "ini": "RH",
+   "area": "Desarrollo, marco de trabajo Java",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-121840 y CVE-2026-121844 (2 CVE)",
+   "tags": [
+    "java"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>3.33.4.SP4</code> en la rama 3.33 y <code>3.40.1.SP1</code> en la 3.40. <b>Mitigacion aplicable hoy sin tocar version, y Red Hat la publica:</b> para CVE-2026-121840, quitar las declaraciones explicitas de metodo HTTP (del tipo <code>permit.methods=GET,POST</code>) de las politicas de rutas publicas en <code>application.properties</code>. Para CVE-2026-121844, configurar el cortafuegos de aplicacion o el proxy inverso de delante para rechazar peticiones con barras codificadas (<code>%2F</code>, <code>%5c</code>) y parametros de matriz. <b>Las dos son apanos: cierran el caso conocido, no el fallo.</b>",
+   "apl": "<b>El componente afectado es <code>quarkus-vertx-http</code></b>, y por CVE-2026-121844 tambien <code>quarkus-keycloak-authorization</code>. <b>Donde viaja:</b> dentro de cualquier aplicacion Quarkus, y Red Hat lista como afectados ademas OpenShift Serverless y otros productos que lo empaquetan, asi que no basta con mirar las aplicaciones propias. <b>Condicionante:</b> hace falta que la aplicacion defina politicas de seguridad por ruta en configuracion, que es el uso normal. <b>Base instalada espanola:</b> Quarkus es la apuesta de Red Hat para Java en contenedores y esta en la modernizacion de aplicaciones de banca, seguros y administracion publica de aqui, casi siempre con soporte de Red Hat detras.",
+   "imp": "<b>Lo que se rompe es el control de acceso, no la memoria:</b> una peticion construida esquiva la politica de autorizacion y llega al extremo protegido. <b>Por que no es de hoy pero si de esta semana:</b> el vector es <code>PR:N</code>, sin credenciales, pero el impacto declarado es confidencialidad e integridad en alto y disponibilidad en nada, y la mitigacion del proxy es desplegable en horas. <b>Historial del fabricante:</b> Red Hat tiene 12 entradas en el catalogo de explotadas, 4 con campana de ransomware, y JBoss suma 5 mas con 3 de ransomware. Quarkus no tiene ninguna, todavia.",
+   "fu": [
+    [
+     "Errata RHSA-2026:112792 de Red Hat",
+     "https://access.redhat.com/errata/RHSA-2026:112792"
+    ],
+    [
+     "Ficha de Red Hat para CVE-2026-121840",
+     "https://access.redhat.com/security/cve/CVE-2026-121840"
+    ],
+    [
+     "Ficha de Red Hat para CVE-2026-121844",
+     "https://access.redhat.com/security/cve/CVE-2026-121844"
+    ]
+   ],
+   "det": "<p><b>Discrepancia interna del propio emisor:</b> Red Hat publica una puntuacion base de <b>9,1</b>, que esta en rango critico, y a la vez clasifica su propio aviso como <b>Important</b>, no como Critical. Se dan las dos y no se arbitra, pero a efectos de priorizacion conviene saber que el fabricante no lo considera critico.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "OpenDJ (Open Identity Platform)",
+   "ini": "OD",
+   "area": "Identidad, directorio LDAP",
+   "ic": "identidad",
+   "punt": "9,4",
+   "cves": "CVE-2026-77279",
+   "tags": [
+    "iam"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>5.1.2</code>. <b>Mitigacion aplicable hoy sin tocar version, y es la buena:</b> desplegar el componente <code>opendj-dsml-servlet</code> es opcional. Si no lo usas, retiralo; si lo usas, dejalo accesible solo desde la red interna y nunca publicado a internet. La pasarela DSML es un puente SOAP heredado que casi nadie necesita y que mucha gente tiene desplegado por venir en el paquete.",
+   "apl": "<b>OpenDJ por debajo de 5.1.2</b>, y concretamente la pasarela SOAP DSMLv2. <b>Condicionante:</b> hace falta que ese servlet este desplegado y alcanzable. <b>Base instalada espanola y europea:</b> OpenDJ es la continuacion comunitaria del directorio de ForgeRock, y aparece en despliegues de identidad de operadores, universidades y administracion que vienen de la epoca de Sun y ForgeRock y no migraron a la version comercial.",
+   "imp": "<b>Sin autenticar:</b> el vector es <code>PR:N</code>. El atacante hace que el directorio pida por el una direccion que elige (<code>xsd:anyURI</code>), lo que da peticiones desde dentro de la red (SSRF), lectura de ficheros locales y una denegacion de servicio por lectura sin limite. <b>Encadenamiento que conviene mirar junto:</b> si en el mismo despliegue hay OpenAM, esta de aqui sirve de puerta sin credenciales y la de OpenAM, que si las pide, remata con ejecucion de codigo. Se publican el mismo dia y son del mismo proyecto. <b>Historial:</b> ni OpenAM ni OpenDJ tienen entradas en el catalogo, pero ForgeRock si tiene una, CVE-2021-35464, y esta marcada con campana de ransomware.",
+   "fu": [
+    [
+     "Ficha del CNA de GitHub",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-77279"
+    ],
+    [
+     "Publicacion de la version 5.1.2",
+     "https://github.com/OpenIdentityPlatform/OpenDJ/releases/tag/5.1.2"
+    ]
+   ],
+   "det": ""
+  },
+  {
+   "p": "semana",
+   "prod": "OpenAM (Open Identity Platform)",
+   "ini": "OA",
+   "area": "Identidad, gestion de acceso",
+   "ic": "identidad",
+   "punt": "9,9",
+   "cves": "CVE-2026-62261",
+   "tags": [
+    "iam"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>16.1.2</code>. <b>Mitigacion aplicable hoy sin tocar version:</b> revisar quien tiene permiso para editar scripts en la consola de administracion y retirarlo a todo el que no lo necesite, porque el fallo se explota desde ahi. Si no usas scripts Groovy en los flujos de autenticacion ni en las politicas, desactiva el motor de scripts.",
+   "apl": "<b>OpenAM por debajo de 16.1.2</b>. <b>Condicionante importante, y es el que lo baja de prioridad:</b> el vector es <code>PR:L</code>, hace falta una cuenta con privilegios en la plataforma. No es un asalto desde internet. <b>Base instalada espanola y europea:</b> la misma que OpenDJ, con la que suele ir de la mano: despliegues de inicio de sesion unico heredados de ForgeRock en universidades, operadores y administracion.",
+   "imp": "<b>Fuga del aislamiento del motor de scripts Groovy:</b> la compilacion en servidor permite transformaciones en tiempo de compilacion, y con eso se sale del recinto y se ejecuta codigo en el servidor de identidad. <b>Por que importa mas de lo que sugiere el PR:L:</b> el servidor de gestion de acceso es donde viven las sesiones y las credenciales federadas de toda la organizacion. Un administrador delegado de un dominio concreto, que es una figura normal en estos despliegues, se convierte en administrador del anfitrion. <b>Alcance en el vector:</b> <code>S:C</code>, cambio de ambito, que es lo que explica el 9,9.",
+   "fu": [
+    [
+     "Ficha del CNA de GitHub",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-62261"
+    ],
+    [
+     "Publicacion de la version 16.1.2",
+     "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2"
+    ]
+   ],
+   "det": ""
+  },
+  {
+   "p": "semana",
+   "prod": "Sungrow Logger1000A",
+   "ini": "SU",
+   "area": "Industrial, fotovoltaica",
+   "ic": "industrial",
+   "punt": "9,9",
+   "cves": "CVE-2026-125938, CVE-2026-125936 y CVE-2026-125937 (3 CVE)",
+   "tags": [
+    "solar"
+   ],
+   "res": "<b>Version a la que subir:</b> firmware <code>LOGGER-SV300.001.00.P065B002</code> o posterior, que corrige las tres. <b>Mitigacion aplicable hoy sin tocar version, y en fotovoltaica suele ser lo unico factible:</b> sacar el registrador de internet. Nada de publicacion directa ni de reenvio de puertos; acceso solo por VPN y con la red del parque separada de la ofimatica. Es exactamente lo que recomienda el aviso de CISA. <b>Si el mantenimiento lo lleva un tercero</b>, el firmware es suyo: pidelo por escrito con fecha.",
+   "apl": "<b>Sungrow Logger1000A</b> con firmware anterior a <code>LOGGER-SV300.001.00.P065B002</code>. Es el registrador de datos que concentra la comunicacion de los inversores de una planta. <b>Condicionante:</b> para CVE-2026-125936 hace falta que la cuenta de servicio privilegiada este habilitada. <b>Base instalada espanola, y es de las mas altas del correo:</b> Sungrow es uno de los tres mayores fabricantes de inversores del mundo y Espana es uno de los primeros mercados fotovoltaicos de Europa. Esta en plantas en suelo, en autoconsumo industrial y en instalaciones de comunidades energeticas.",
+   "imp": "<b>Dos de las tres no piden credenciales:</b> CVE-2026-125938 usa material criptografico embebido en el firmware para el restablecimiento de contrasena, y CVE-2026-125936 explota un generador de contrasenas predecible de una cuenta de servicio. <b>El encadenamiento es el que importa:</b> con 125938 o 125936 se obtiene la cuenta, y con ella CVE-2026-125937 permite subir e instalar firmware sin verificar la firma, que es control permanente del equipo. <b>CISA lo dice expresamente y se recoge tal cual:</b> no se ha reportado explotacion publica conocida dirigida a estas vulnerabilidades. <b>Encaje normativo:</b> un parque fotovoltaico de cierto tamano es energia a efectos de NIS2, asi que esto entra en la gestion de vulnerabilidades del articulo 21, no en el apartado de curiosidades.",
+   "fu": [
+    [
+     "Aviso ICSA-26-344-04 de CISA, formato CSAF",
+     "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-04.json"
+    ],
+    [
+     "Ficha del CNA (ICS-CERT)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-125938"
+    ],
+    [
+     "Ficha del CNA (ICS-CERT)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-125937"
+    ]
+   ],
+   "det": "<p><b>Discrepancias de baremos dentro del mismo aviso:</b> CVE-2026-125936 es 9,9 en CVSS 3.1 y 9,5 en 4.0. Y CVE-2026-125937 es <b>8,2 en 3.1 y 9,3 en 4.0</b>: solo cruza el umbral de 9,0 por el baremo nuevo, porque 4.0 valora distinto la interaccion del usuario. Con criba por CVSS 3.1 se habria quedado fuera precisamente la que remata la cadena.</p><p><b>Cuarta del aviso, por debajo del umbral:</b> CVE-2026-125935, credenciales embebidas. Entra en el mismo firmware.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Sunhillo Sureline",
+   "ini": "SH",
+   "area": "Industrial, transporte y vigilancia",
+   "ic": "industrial",
+   "punt": "9,8",
+   "cves": "CVE-2026-91031",
+   "tags": [
+    "transporte"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>9.1.5</code>, que segun el fabricante corrige las seis del aviso. <b>Mitigacion aplicable hoy sin tocar version:</b> el equipo no debe estar alcanzable desde ninguna red que no sea la de gestion del sistema de vigilancia. Si hay interfaz web publicada, cierrala hoy. <b>El fabricante no publica el parche en abierto:</b> hay que pedirlo por su centro de soporte.",
+   "apl": "<b>Sunhillo Sureline por debajo de la 9.1.5.</b> Es software de distribucion de datos de vigilancia y comunicaciones, clasificado por CISA en el sector de sistemas de transporte. <b>Sin condicionante de autenticacion:</b> inyeccion de ordenes como root a traves de un script CGI, <code>PR:N</code>. <b>Base instalada espanola: limitada, y se dice claro.</b> Es un producto de nicho del ambito de control aereo y vigilancia, poco habitual aqui. Entra en el correo por el historial, no por la base instalada: si no aparece en tu inventario, pasa de largo sin mas.",
+   "imp": "<b>El historial es el argumento, y es fuerte:</b> Sunhillo ya tiene una entrada en el catalogo de explotadas, CVE-2021-36380, anadida en marzo de 2024. Es un producto que ya se ha explotado en la vida real, y el patron de entonces era el mismo: inyeccion de ordenes sin autenticar en un CGI. <b>El aviso trae seis, no una:</b> ademas de esta de 9,8 estan CVE-2026-112352 (9,1, salto de autenticacion por la cookie de sesion), CVE-2026-112351 (8,8), CVE-2026-105819 (8,3), CVE-2026-119676 (8,0) y CVE-2026-112350 (7,5). Se encadenan entre si con facilidad. <b>No hay explotacion declarada de estas</b>, y asi se dice.",
+   "fu": [
+    [
+     "Aviso ICSA-26-344-05 de CISA, formato CSAF",
+     "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-05.json"
+    ],
+    [
+     "Ficha del CNA (ICS-CERT)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-91031"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremos:</b> 9,8 en CVSS 3.1 y 9,3 en 4.0.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Iocharger",
+   "ini": "IO",
+   "area": "Industrial, recarga de vehiculo electrico",
+   "ic": "industrial",
+   "punt": "9,2",
+   "cves": "CVE-2026-56105",
+   "tags": [
+    "vehiculo"
+   ],
+   "res": "<b>Version a la que subir:</b> firmware <code>20261027</code> o posterior. <b>Mitigacion aplicable hoy sin tocar version:</b> el vector entra por el servidor de gestion OCPP, asi que lo que hay que asegurar es ese canal: conexion solo al servidor OCPP legitimo, con TLS y validacion de certificado, y sin aceptar servidores configurables desde la interfaz local. Si el operador de recarga es un tercero, el riesgo que importa es que le comprometan a el.",
+   "apl": "<b>Firmware de Iocharger anterior a 20261027.</b> <b>Condicionante que define el riesgo:</b> quien explota esto no es un atacante en la calle delante del cargador, es un servidor OCPP malicioso o comprometido. Es un fallo de cadena de suministro disfrazado de fallo de dispositivo. <b>Base instalada espanola:</b> Iocharger es un fabricante neerlandes de cargadores de corriente alterna y continua con presencia en Europa, incluida Espana, en flotas, aparcamientos de empresa y hoteles.",
+   "imp": "<b>Inyeccion de ordenes como root</b> a traves de mensajes <code>DataTransfer</code> de OCPP con campos del fabricante. <b>Por que esta aqui abajo y no arriba:</b> necesita que el canal de gestion ya este en manos del atacante, lo que es un requisito serio. <b>Por que merece mirarse igual:</b> un operador de recarga gestiona cientos o miles de puntos desde la misma plataforma, asi que el fallo no escala de uno en uno, escala de golpe. <b>Historial:</b> no hay ninguna entrada de recarga de vehiculo electrico en el catalogo de explotadas. Es un sector sin precedentes, lo que significa poco dato, no poco riesgo.",
+   "fu": [
+    [
+     "Ficha del CNA (VulnCheck)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-56105"
+    ],
+    [
+     "Aviso del investigador (Signal11)",
+     "https://signal11.io/advisories/iocharger-ocpp-remote-code-execution"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremos, y aqui cambia el vector:</b> 9,2 en CVSS 4.0 y 8,1 en 3.1. En 3.1 la condicion previa se contabiliza como complejidad alta (<code>AC:H</code>) y en 4.0 como complejidad baja con requisito de ataque presente (<code>AC:L/AT:P</code>). Mismo hecho, mas de un punto de diferencia, y en 3.1 no habria pasado el umbral.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "vBulletin",
+   "ini": "VB",
+   "area": "Web, foro",
+   "ic": "web",
+   "punt": "9,1",
+   "cves": "CVE-2026-137331",
+   "tags": [
+    "foro"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>6.2.2 Patch Level 2</code>, <code>6.2.3 Patch Level 2</code> o <code>6.2.4 Patch Level 2</code> segun tu rama. Son parches sobre la version que ya tengas, no un salto mayor. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay ajuste de configuracion que lo cierre. Lo unico practico es reforzar la copia de seguridad del contenido y vigilar los registros de borrado, porque el dano aqui es destructivo.",
+   "apl": "<b>vBulletin autoalojado</b> por debajo de los tres niveles de parche de arriba. <b>Sin condicionante de autenticacion:</b> <code>PR:N</code>. <b>Base instalada espanola:</b> queda bastante vBulletin en comunidades, foros de marca y areas de soporte de fabricantes, casi siempre con poco mantenimiento y colgando de una web corporativa.",
+   "imp": "<b>Lo que hace, y es atipico:</b> no roba nada. El vector es <code>C:N/I:H/A:H</code>, sin fuga de informacion y con integridad y disponibilidad en alto: un atacante sin credenciales borra contenido ajeno aprovechando una comparacion laxa de tipos en <code>validateDelete()</code>. <b>Por que importa aqui:</b> es borrado masivo de la comunidad de un cliente. Si no hay copia de seguridad reciente y verificada, no se recupera. <b>Historial:</b> vBulletin tiene dos entradas en el catalogo de explotadas, CVE-2019-16759 y CVE-2020-17496, las dos de 2021 y ninguna con ransomware. Es un producto que se explota cuando sale algo facil.",
+   "fu": [
+    [
+     "Ficha del CNA (VulnCheck)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-137331"
+    ],
+    [
+     "Anuncio del parche en el foro de vBulletin",
+     "https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4514123-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2-patch-level-2"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremos:</b> 9,1 en CVSS 3.1 y 8,8 en 4.0, mismo emisor. En 4.0 no habria pasado el umbral de este correo.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCIDO el 10/12",
+   "urgente": true,
+   "prod": "Microsoft Exchange Server",
+   "cve": "CVE-2026-145693",
+   "nota": "Tercer dia con el plazo vencido y sigue sin parche. La ficha del CNA, actualizada el 11 de diciembre, mantiene cero soluciones y cero remediaciones, y su propio vector publica RL:O, que significa que existe correccion oficial. Exchange es el producto con mas peso del catalogo en esto: 27 entradas y 15 con campana de ransomware. Si tienes Exchange en casa, esto es lo que hay que estar mirando"
+  },
+  {
+   "vence": "HOY sabado 12/12",
+   "urgente": true,
+   "prod": "Microsoft .NET Framework",
+   "cve": "CVE-2026-142748",
+   "nota": "La unica de la semana con campana de ransomware asociada en el catalogo. Microsoft pedia instalarla junto con la de IIS del 10 de diciembre, asi que las dos se cierran en la misma ventana"
+  },
+  {
+   "vence": "HOY sabado 12/12",
+   "urgente": true,
+   "prod": "F5 BIG-IP APM",
+   "cve": "CVE-2026-145717",
+   "nota": "Marcada para triage forense por la directiva BOD 26-04. F5 sigue sin publicar las versiones corregidas en un formato legible sin navegador, asi que la version exacta hay que sacarla del portal de soporte"
+  },
+  {
+   "vence": "HOY sabado 12/12",
+   "urgente": true,
+   "prod": "Cisco Secure Email Gateway",
+   "cve": "CVE-2026-131530",
+   "nota": "Se cierra subiendo el motor antispam a 3.13.3-118, sin reinicio y sin ventana de parada, asi que es alcanzable hoy mismo"
+  },
+  {
+   "vence": "HOY sabado 12/12",
+   "urgente": true,
+   "prod": "Linux Kernel",
+   "cve": "CVE-2026-52910",
+   "nota": "El cierre depende de la distribucion: hay que comprobar que la version de nucleo instalada incorpora la correccion, no solo que haya actualizaciones aplicadas"
+  },
+  {
+   "vence": "MANANA domingo 13/12",
+   "urgente": true,
+   "prod": "Microsoft Windows e IIS",
+   "cve": "CVE-2026-105519",
+   "nota": "El parche fuera de ciclo del 10 de diciembre. Recordatorio del aviso: si hubo sospecha de compromiso, parchear no basta, hay que rotar las claves de maquina de ASP.NET"
+  },
+  {
+   "vence": "MANANA domingo 13/12",
+   "urgente": true,
+   "prod": "JetBrains TeamCity",
+   "cve": "CVE-2026-136858",
+   "nota": "El producto con la peor proporcion de toda la serie: 5 entradas en el catalogo y 4 con campana de ransomware. Hay complemento de parche sin reinicio"
+  },
+  {
+   "vence": "MANANA domingo 13/12",
+   "urgente": true,
+   "prod": "Fortinet FortiAnalyzer y FortiManager",
+   "cve": "CVE-2026-147577",
+   "nota": "Fortinet acumula 33 entradas en el catalogo y 14 con ransomware. Entro en el catalogo el 10 de diciembre; la vulnerabilidad ya iba en este correo el dia 9"
+  },
+  {
+   "vence": "lunes 14/12",
+   "urgente": false,
+   "prod": "Vite",
+   "cve": "CVE-2026-140097",
+   "nota": "La entrada nueva de hoy. Es el unico plazo del fin de semana que todavia da margen de un dia laborable"
+  },
+  {
+   "vence": "lunes 14/12",
+   "urgente": false,
+   "prod": "TYPO3 CMS",
+   "cve": "CVE-2026-125160",
+   "nota": "En el catalogo desde el 30 de noviembre. TYPO3 tiene base instalada notable en Alemania, Austria y Suiza, asi que conviene mirarlo en clientes con matriz alli"
+  },
+  {
+   "vence": "jueves 17/12",
+   "urgente": false,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-87887",
+   "nota": "En el catalogo desde el 3 de diciembre. El servidor de copias de seguridad es el objetivo favorito del ransomware antes de cifrar, asi que esta no se deja para el final"
+  }
+ ],
+ "plazos_pie": "Encuadre juridico, y conviene repetirlo porque se malinterpreta: estos plazos obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola son una referencia de priorizacion excelente, no una obligacion legal. Lo que si obliga es el articulo 21 de NIS2 y, en financiero, DORA: los dos exigen gestion de vulnerabilidades basada en riesgo. Cumplir estos plazos, y poder demostrarlo con fecha, sirve como prueba de diligencia ante un supervisor y ante la aseguradora de ciber. Dato de calendario de este fin de semana: cuatro vencen hoy sabado y tres manana domingo, asi que el lunes se abre con siete plazos cumplidos o incumplidos, sin margen. De los once, dos tienen campana de ransomware asociada en el catalogo y cuatro estan marcados para triage forense por la directiva BOD 26-04.",
+ "discrepancias": {
+  "entrada": "Nueve discrepancias hoy, y el rasgo del dia es la de Incus: <b>un mismo emisor, en un mismo lote y el mismo dia, se contradice consigo mismo en las dos direcciones</b>. Diez fichas bajan de 3.1 a 4.0 y cuatro suben. Eso cierra la cuestion de si se puede generalizar la direccion entre baremos: no se puede, ni siquiera dentro de un mismo aviso. Se recogen tal cual y no se arbitra ninguna.",
+  "filas": [
+   [
+    "CVE-2026-140097",
+    "Explotada activamente (catalogo de CISA, 11/12)",
+    "El proyecto no afirma explotacion y acota el alcance (Vite)",
+    "Vite. El aviso del proyecto dice que solo afecta a quien expone el servidor de desarrollo a proposito, con --host o server.host, y no menciona explotacion. El catalogo la da por explotada y le pone plazo. No es contradiccion, es alcance frente a observacion, pero el equipo tiene que oir las dos cosas: hay explotacion real, y probablemente no te afecta si nunca expones el servidor de desarrollo"
+   ],
+   [
+    "CVE-2026-150341 y 3 mas de Incus",
+    "9,2 en CVSS 4.0",
+    "8,1 en CVSS 3.1",
+    "Incus. Suben al pasar de 3.1 a 4.0. Las cuatro cruzan el umbral de 9,0 solo por el baremo nuevo, y una de ellas es el salto de autenticacion que abre la cadena"
+   ],
+   [
+    "CVE-2026-150314 y 9 mas de Incus",
+    "9,9 en CVSS 3.1",
+    "9,4 en CVSS 4.0",
+    "Incus. Bajan al pasar de 3.1 a 4.0, el mismo emisor y el mismo dia que las anteriores, en sentido contrario"
+   ],
+   [
+    "CVE-2026-121840 y CVE-2026-121844",
+    "9,1, puntuacion base publicada por Red Hat",
+    "Important, no Critical, clasificacion del propio Red Hat",
+    "Quarkus. Discrepancia interna del emisor consigo mismo: publica una puntuacion de rango critico y a la vez clasifica su aviso como importante. Es el tipo mas incomodo porque no hay segunda fuente con la que contrastar"
+   ],
+   [
+    "CVE-2026-125937",
+    "9,3 en CVSS 4.0",
+    "8,2 en CVSS 3.1",
+    "Sungrow Logger1000A. La diferencia esta en como se valora la interaccion del usuario. En 3.1 no habria entrado en este correo, y es la que permite instalar firmware sin firma"
+   ],
+   [
+    "CVE-2026-125936",
+    "9,9 en CVSS 3.1",
+    "9,5 en CVSS 4.0",
+    "Sungrow Logger1000A. Misma ficha, mismo emisor, sentido contrario a la anterior"
+   ],
+   [
+    "CVE-2026-56105",
+    "9,2 en CVSS 4.0",
+    "8,1 en CVSS 3.1",
+    "Iocharger. La misma condicion previa se coloca como complejidad alta en 3.1 y como complejidad baja con requisito de ataque en 4.0. Mas de un punto por donde se coloca el mismo hecho"
+   ],
+   [
+    "CVE-2026-150443",
+    "9,8 en CVSS 3.1",
+    "9,3 en CVSS 4.0",
+    "tedious. Mismo emisor"
+   ],
+   [
+    "CVE-2026-145693",
+    "RL:O en el vector, existe correccion oficial",
+    "Cero soluciones y cero remediaciones en el boletin",
+    "Microsoft Exchange Server. Discrepancia interna que sigue abierta por tercer dia, con el plazo del catalogo vencido el 10 de diciembre"
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada: devolvieron 403 los avisos de seguridad de GitHub (GHSA) de Vite, Incus, OpenAM y OpenDJ, como todos los dias; la API de GitHub para las versiones publicadas de Incus; y cisa.gov en HTML, tambien como todos los dias, aunque el JSON del catalogo y los avisos ICS en formato CSAF desde GitHub si abrieron. Y una cuarta que no es un 403 sino un dato que no se ha podido confirmar: varios rastreadores atribuyen la primera observacion de explotacion de Vite al equipo Unit 42 de Palo Alto Networks el 10 de diciembre, pero no se ha dado con la ruta de la nota original, asi que el unico declarante oficial que se cita en este correo es el catalogo de CISA.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, cabecera last-modified del 11/12 a las 20:18:40 GMT, version 2026.12.11, de 1.825 a 1.826 entradas), registro nacional de vulnerabilidades del NIST (barrido del 11 y del 12 de diciembre sin filtro de severidad), cveawg.mitre.org para 35 identificadores, el registro de npm para las fechas de publicacion de tedious, y los avisos de Dalibo, Magnolia, Red Hat, Open Identity Platform, vBulletin, Signal11 y los CSAF de los avisos ICS de CISA para Sungrow y Sunhillo."
+}

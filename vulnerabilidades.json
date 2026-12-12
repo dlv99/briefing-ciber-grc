@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-12",
+  "fecha": "sabado 12 de diciembre de 2026",
+  "titular": "Vite entra en el catalogo de explotadas: lo expuesto no es tu web de produccion, es el servidor de desarrollo, y el plazo vence el lunes. Incus publica diecisiete criticas de una vez y las corrige todas en una sola version. El conector tedious de SQL Server para Node trae inyeccion SQL sin autenticar, y su parche es del 22 de noviembre. Exchange cumple tres dias con el plazo del catalogo vencido y sin parche.",
+  "explotadas": 1,
+  "criticas": 31,
+  "umbral": 59,
+  "plazos": 10,
+  "incluidas": 12
+ },
+ {
   "iso": "2026-12-11",
   "fecha": "viernes 11 de diciembre de 2026",
   "titular": "Microsoft publica parche fuera de ciclo para IIS, reconoce explotacion activa y avisa de que parchear no basta si te robaron las claves de maquina. Apache HTTP Server corrige catorce fallos y dos llegan a 9,8 en el registro. Citrix NetScaler saca seis criticas de corrupcion de memoria y una de las condiciones es tener un par en alta disponibilidad. Hoy es el ultimo dia laborable antes de que venzan siete plazos del catalogo.",
