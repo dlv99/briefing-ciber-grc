@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-13",
+  "fecha": "domingo 13 de diciembre de 2026",
+  "titular": "better-auth, con 21,8 millones de descargas por semana, trae dos saltos de autenticacion cuyo parche salio hace cinco semanas y media. OpenShift: un fallo de agregacion de permisos lleva de administrador de un proyecto a administrador del cluster, y actualizar no basta. Incus suma cuatro criticas mas al lote de ayer, ya van veintiuna. El catalogo de explotadas no ha publicado desde el viernes, pero tres plazos vencen hoy y dos manana.",
+  "explotadas": 0,
+  "criticas": 8,
+  "umbral": 17,
+  "plazos": 6,
+  "incluidas": 4
+ },
+ {
   "iso": "2026-12-12",
   "fecha": "sabado 12 de diciembre de 2026",
   "titular": "Vite entra en el catalogo de explotadas: lo expuesto no es tu web de produccion, es el servidor de desarrollo, y el plazo vence el lunes. Incus publica diecisiete criticas de una vez y las corrige todas en una sola version. El conector tedious de SQL Server para Node trae inyeccion SQL sin autenticar, y su parche es del 22 de noviembre. Exchange cumple tres dias con el plazo del catalogo vencido y sin parche.",

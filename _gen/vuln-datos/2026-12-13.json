@@ -1,0 +1,267 @@
+{
+ "iso": "2026-12-13",
+ "fecha": "domingo 13 de diciembre de 2026",
+ "cierre": "07:40 CET",
+ "titular": "better-auth, con 21,8 millones de descargas por semana, trae dos saltos de autenticacion cuyo parche salio hace cinco semanas y media. OpenShift: un fallo de agregacion de permisos lleva de administrador de un proyecto a administrador del cluster, y actualizar no basta. Incus suma cuatro criticas mas al lote de ayer, ya van veintiuna. El catalogo de explotadas no ha publicado desde el viernes, pero tres plazos vencen hoy y dos manana.",
+ "kpi": {
+  "explotadas": 0,
+  "criticas": 8,
+  "umbral": 17,
+  "plazos": 6,
+  "caidas": 3
+ },
+ "nota": "257 fichas revisadas del 12 y del 13 de diciembre. 1 rechazada y 250 con puntuacion publicada. 17 pasan el umbral de 9,0. 2 de ellas ya las vio el correo de ayer y no se cuentan dos veces. De las 15 nuevas, 8 incluidas y 7 descartadas por no tener base instalada real aqui.",
+ "grupos": [
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "auth",
+     "better-auth, Node.js y Electron"
+    ],
+    [
+     "elixir",
+     "Elixir, mint, Finch y Req"
+    ]
+   ]
+  },
+  {
+   "t": "Virtualizacion y contenedores",
+   "ic": "contenedor",
+   "e": [
+    [
+     "openshift",
+     "OpenShift, OLM y operadores"
+    ],
+    [
+     "incus",
+     "Incus y LXD"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "better-auth y @better-auth/electron",
+   "ini": "BA",
+   "area": "Desarrollo, inicio de sesion y segundo factor",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-150674 y CVE-2026-150675 (2 CVE)",
+   "tags": [
+    "auth"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>better-auth 1.7.16</code> o posterior y <code>@better-auth/electron 1.7.16</code> o posterior; en la rama beta, <code>1.8.0-beta.5</code> o posterior. La rama estable va ya por <code>1.7.30</code>, asi que el salto es corto. <b>Mitigacion aplicable hoy sin tocar version:</b> dejar de usar <code>emailOTP</code> como via de restablecimiento de contrasena, o hacer que la comparacion de la columna de correo distinga acentos. <b>Y en Electron, ademas:</b> invalidar los codigos de autorizacion de escritorio emitidos antes de la actualizacion, porque un codigo ya emitido sigue sirviendo.",
+   "apl": "<b>better-auth de la 1.3.7 por debajo de 1.7.16</b>, y la rama beta de <code>1.8.0-beta.0</code> por debajo de <code>1.8.0-beta.5</code>. <code>@better-auth/electron</code> desde <code>1.5.0-beta.12</code>. <b>Condicionante de la primera, y es el que decide:</b> solo afecta si usas el complemento <code>emailOTP</code> para restablecer contrasenas y tu base de datos compara los correos sin distinguir acentos. <b>Por que esto es un problema espanol en particular:</b> las colaciones que ignoran acentos son la norma aqui, desde las <code>_ai_ci</code> de MySQL y MariaDB hasta las colaciones por defecto de SQL Server y las ICU acento-insensibles de PostgreSQL, y los correos con tilde en el nombre son habituales. <b>Base instalada:</b> 21,8 millones de descargas de <code>better-auth</code> en la ultima semana y 380.000 del paquete de Electron.",
+   "imp": "<b>La trampa de fecha del dia, y da la vuelta al mensaje:</b> la ficha es del 12 de diciembre, pero <code>1.7.16</code> se publico en npm el 3 de noviembre. Son cinco semanas y media. Esto no es parchea ya, es revisa por que esto no entro en el ciclo. <b>Se encadenan entre ellas:</b> la primera entrega la cuenta sin credenciales de ningun tipo y la segunda salta el segundo factor de quien ya tenga la contrasena, asi que el mismo lote tumba la recuperacion de cuenta y el 2FA de la misma biblioteca. <b>Cruza el umbral solo por el baremo nuevo:</b> 9,1 en CVSS 4.0 y 7,4 en 3.1. Ninguna fuente oficial declara explotacion observada, y tampoco hay prueba de concepto publica conocida.",
+   "fu": [
+    [
+     "Ficha del CNA de CVE-2026-150674 (VulnCheck)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-150674"
+    ],
+    [
+     "Aviso de VulnCheck (emailOTP)",
+     "https://www.vulncheck.com/advisories/better-auth-1.3.7-before-1.7.16-and-1.8.0-beta.0-before-1.8.0-beta.5-account-takeover-via-emailotp"
+    ],
+    [
+     "Fechas de publicacion de cada version en npm",
+     "https://registry.npmjs.org/better-auth"
+    ]
+   ],
+   "det": "<p><b>Como funciona:</b> el atacante registra una direccion que solo se diferencia de la de la victima por un acento, por ejemplo con tilde en el nombre, y pide el restablecimiento por <code>requestPasswordResetEmailOTP</code> o <code>forgetPasswordEmailOTP</code>. Si la base de datos resuelve las dos direcciones como la misma, el codigo de un solo uso de la victima le llega a el. El tipo de fallo esta catalogado como CWE-289, salto de autenticacion por nombre alternativo.</p><p><b>El vector reconoce la friccion:</b> <code>AC:H/AT:P</code>, es decir complejidad alta y condiciones previas, que es justo el requisito de la colacion insensible. Eso explica el 7,4 de CVSS 3.1 y, al mismo tiempo, por que 4.0 lo sube a 9,1: el resultado es la cuenta entera.</p><p><b>En Electron:</b> el flujo de inicio de sesion de escritorio emite un codigo de autorizacion antes del segundo factor y el extremo de token lo canjea por sesion completa. Quien tenga la contrasena no necesita el segundo factor.</p><p><b>Las dos las corrige el mismo cambio</b> (peticion de integracion 12198 y confirmacion <code>f25081a</code>), lo que confirma que es un unico endurecimiento de los flujos de autenticacion y no dos parches distintos.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Red Hat OpenShift, agregacion de permisos de OLMv0",
+   "ini": "RH",
+   "area": "Contenedores, OpenShift y operadores",
+   "ic": "contenedor",
+   "punt": "9,9",
+   "cves": "CVE-2026-130877 (External Secrets), con la raiz en CVE-2026-133354",
+   "tags": [
+    "openshift"
+   ],
+   "res": "<b>Actualizar NO remedia un cluster que ya existe, y esto es lo importante:</b> los clusters nuevos desplegados desde una version corregida vienen con la agregacion de permisos desactivada, pero los que se actualizan la mantienen activa hasta que alguien aplica el cambio a mano. <b>Lo que hay que hacer:</b> aplicar el objeto <code>OLMConfig</code> que desactiva la agregacion de roles de OLMv0 en todo el cluster, y actualizar a la version corregida de tu canal cuando salga. <b>Antes de desactivarla, un paso que no se puede saltar:</b> revisar los <code>RoleBinding</code> y <code>ClusterRoleBinding</code> que apunten a los roles <code>admin</code>, <code>edit</code> o <code>view</code> y conceder de forma explicita el acceso a quien lo necesite de verdad, porque al reconciliar se pierde. Si hace falta mantener alguna API agregada, se puede listar una a una en <code>enableAPIs</code>.",
+   "apl": "<b>Red Hat OpenShift Container Platform 4 y 5</b>, autogestionado. El cambio de configuracion <b>no esta disponible en las ofertas gestionadas</b>, es decir OpenShift Dedicated ni Red Hat OpenShift Service on AWS. <b>Condicionantes, y tienen que darse los tres:</b> el operador esta instalado por OLMv0 y no por OLMv1, que no esta afectado; la agregacion de roles no se ha desactivado; y existe un usuario de poca confianza con <code>edit</code> o <code>admin</code> de ambito de proyecto, que en OpenShift es lo habitual porque el autoservicio de proyectos da <code>admin</code> del propio proyecto a quien lo pide. <b>Operadores que Red Hat nombra expresamente:</b> Advanced Cluster Security, OpenShift Virtualization SSP, Cluster Observability, cert-manager Operator, Migration Toolkit for Virtualization, External Secrets y Ansible Automation Platform. <b>Base instalada espanola:</b> OpenShift es la plataforma de contenedores de referencia en banca, seguros, utilities y sector publico de aqui.",
+   "imp": "<b>Un inquilino con admin de su propio proyecto llega a administrador del cluster:</b> en el caso de External Secrets, el usuario configura un proveedor que obliga al controlador a enviar su token de cuenta de servicio a un destino que el controla, y con ese token se queda con todo. <b>No es el fallo de un operador, es de arquitectura:</b> CVE-2026-130877 es una de las siete puertas del mismo problema de OLMv0, asi que mirar solo External Secrets deja el fallo abierto. <b>Discrepancia interna del emisor:</b> Red Hat publica 9,9, de rango critico, y clasifica su propia gravedad como Important, y ademas marca esa puntuacion como borrador. <b>Lo que si baja la urgencia:</b> hace falta acceso autenticado previo y permisos de creacion de recursos en un espacio de nombres, y ninguna fuente oficial declara explotacion observada.",
+   "fu": [
+    [
+     "Boletin de Red Hat RHSB-2026-022, con el procedimiento",
+     "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022"
+    ],
+    [
+     "Ficha de Red Hat para CVE-2026-130877",
+     "https://access.redhat.com/security/cve/CVE-2026-130877"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-130877"
+    ]
+   ],
+   "det": "<p><b>El mecanismo:</b> cuando un <code>ClusterServiceVersion</code> declara una definicion de recurso propia bajo <code>customresourcedefinitions.owned</code>, OLMv0 genera un <code>ClusterRole</code> con permisos <code>admin</code>, <code>edit</code> y <code>view</code> sobre ese tipo y lo etiqueta para que el agregador de RBAC de Kubernetes lo incorpore a los roles por defecto. El agregador no distingue entre un administrador del cluster y un inquilino que solo tiene <code>edit</code> en un espacio de nombres: los dos heredan los mismos derechos, y ademas en todo el cluster.</p><p><b>Por que existia:</b> para ahorrar a los administradores cablear el RBAC de cada operador a mano. OLMv1 cambia ese modelo y no hereda el fallo.</p><p><b>Estado del parche de producto:</b> la ficha de Red Hat marca los dos paquetes de External Secrets como <code>Affected</code>, es decir todavia sin correccion publicada para el operador. Lo que esta disponible hoy es la desactivacion de la agregacion, que es la que corta el camino.</p><p><b>Advertencia de Red Hat sobre el paso previo:</b> cualquier usuario, grupo o cuenta de servicio que dependiera de los roles por defecto para llegar a una API de operador pierde ese acceso en cuanto termina la reconciliacion. De ahi que el inventario de bindings vaya antes y no despues.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Incus",
+   "ini": "IN",
+   "area": "Contenedores de sistema y maquinas virtuales",
+   "ic": "contenedor",
+   "punt": "9,9",
+   "cves": "CVE-2026-150681 a CVE-2026-150684 (4 CVE), 21 con el lote de ayer",
+   "tags": [
+    "incus"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>7.7.0</code>, que es la que cierra las cuatro, y <code>6.0.8</code> en la rama de soporte largo para las de ayer. <b>Mitigacion aplicable hoy sin tocar version:</b> desactivar <code>core.trust_ca_certificates</code> si lo tienes activado, porque es la condicion de CVE-2026-150684, y revisar uno a uno los certificados TLS restringidos dados de alta en la API de confianza. <b>Y mientras no subas:</b> no publicar la API de Incus mas alla de la red de gestion.",
+   "apl": "<b>Incus por debajo de 7.7.0</b> en tres de las cuatro, y <b>desde 7.3.0</b> en CVE-2026-150682. <b>Condicionante comun:</b> las cuatro parten de un cliente ya dado de alta con permisos limitados, un certificado TLS restringido o un cliente emitido por la CA de confianza, no de un desconocido en internet. <b>Donde esta:</b> Incus es la bifurcacion de LXD mantenida por su autor original, esta empaquetada en Debian 13 y en Alpine, y es lo que se usa para contenedores de sistema en alojamiento propio y en laboratorios de virtualizacion ligera.",
+   "imp": "<b>Lo que anade a lo de ayer:</b> cuatro vias mas, y tres de ellas acaban en control del servidor o del anfitrion, asi que el aviso ya no son diecisiete fichas sino veintiuna y la version a la que subir sigue siendo la misma. <b>El rasgo de baremos se repite y conviene fijarlo:</b> dos de hoy cruzan el umbral de 9,0 solo por CVSS 4.0 (9,0 contra 8,5 en 3.1) y las otras dos bajan al pasar a 4.0 (9,9 contra 9,4). Mismo emisor, mismo lote, las dos direcciones. <b>Prioridad real:</b> va en esta semana y no en hoy porque hace falta un usuario ya autorizado, pero si tu Incus tiene usuarios restringidos de verdad, es decir inquilinos distintos, entonces es de hoy.",
+   "fu": [
+    [
+     "Ficha del CNA de CVE-2026-150683",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-150683"
+    ],
+    [
+     "Aviso de VulnCheck (cabeceras reenviadas de cluster)",
+     "https://www.vulncheck.com/advisories/incus-before-7.7.0-authentication-bypass-via-cluster-forwarded-requestor-headers"
+    ],
+    [
+     "Aviso de VulnCheck (carrera de renovacion de certificado)",
+     "https://www.vulncheck.com/advisories/incus-7.3.0-before-7.7.0-authorization-bypass-via-certificate-renewal-race"
+    ]
+   ],
+   "det": "<p><b>CVE-2026-150683, 9,9 en 3.1 y 9,4 en 4.0:</b> quien tiene un certificado restringido suplanta a otros usuarios enviando cabeceras <code>X-Incus-forwarded-*</code> en peticiones reenviadas dentro del cluster, y pasa los controles de permisos reclamando identidad de administrador local.</p><p><b>CVE-2026-150684, 9,9 y 9,4:</b> con <code>core.trust_ca_certificates</code> activado, un cliente emitido por la CA borra o rehace su entrada de confianza, reescribe firmas de certificado, abusa de los certificados de metricas o llama a <code>/internal/sql</code> durante el arranque, y acaba con control sin restricciones del servidor.</p><p><b>CVE-2026-150682, 9,0 y 8,5:</b> <code>Router.isRestrictedTLS</code> trata como no restringida cualquier huella de certificado que no encuentre en la cache. Renovando el certificado mientras hay otra peticion en vuelo se gana acceso completo al servidor y a root del anfitrion.</p><p><b>CVE-2026-150681, 9,0 y 8,5:</b> carrera de renombrado de perfil alrededor de un <code>PUT</code> o <code>PATCH</code> para colar claves <code>raw.lxc</code> bloqueadas, y con ellas ejecutar como root en el anfitrion o tumbar el demonio.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "mint, el cliente HTTP de Elixir",
+   "ini": "MI",
+   "area": "Desarrollo, validacion de certificados TLS",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-144982",
+   "tags": [
+    "elixir"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>mint 1.12.0</code>, publicada en Hex el 12 de diciembre a las 17:53 UTC, cinco minutos antes de la propia ficha. <b>Mitigacion aplicable hoy sin tocar version:</b> si fijas un servidor metiendo su certificado de entidad final en <code>:cacertfile</code> o <code>:cacerts</code>, sacarlo y poner la CA emisora, o pasar un <code>:partial_chain</code> propio que compruebe que el certificado de confianza es de verdad una CA. <b>Si usas el almacen del sistema</b> con <code>:public_key.cacerts_get/0</code>, no hay nada que hacer.",
+   "apl": "<b>mint de la 0.1.0 por debajo de 1.12.0.</b> <b>Condicionante, y es el que decide:</b> solo afecta si el almacen de confianza del cliente contiene un certificado de entidad final sin su emisor, que es exactamente lo que se hace al fijar un servidor concreto. Con el almacen por defecto del sistema operativo el manejador nunca coincide y la configuracion no esta afectada, y eso lo dice el propio CNA. <b>Dentro de que productos viaja:</b> Finch lo declara como dependencia (<code>mint ~> 1.8</code>) y Finch esta debajo de Req, de Swoosh para el correo y de Tesla. <b>Base instalada:</b> 73 millones de descargas acumuladas en Hex y 693.000 por semana; donde hay Elixir en Espana suele estar en pasarelas de mensajeria, de pagos y de telecomunicaciones, que es justo donde se fija un certificado.",
+   "imp": "<b>Es el patron del componente:</b> quien lo tiene dentro no sabe que lo tiene, porque llega a traves de Finch o de Req y no se declara en el proyecto. Un atacante en la red se hace pasar por cualquier servidor ante ese cliente y lee y modifica el trafico, credenciales incluidas. <b>Por que va en comprobar y no en hoy, aunque puntue 9,1:</b> el condicionante del certificado de entidad final descarta la configuracion por defecto, asi que la mayoria de instalaciones no estan afectadas; la pregunta que hay que hacerle al equipo es si alguien fijo un certificado. <b>Solo trae CVSS 4.0:</b> no hay 3.1 publicado, asi que un cribado por 3.1 la pierde entera. Sin explotacion declarada y sin prueba de concepto publica fuera de la del propio aviso.",
+   "fu": [
+    [
+     "Aviso del CNA de la Erlang Ecosystem Foundation",
+     "https://cna.erlef.org/cves/CVE-2026-144982.html"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-144982"
+    ],
+    [
+     "Fecha de publicacion de mint 1.12.0 en Hex",
+     "https://hex.pm/api/packages/mint"
+    ]
+   ],
+   "det": "<p><b>El fallo:</b> <code>partial_chain/2</code> en <code>lib/mint/core/transport/ssl.ex</code> compara la clave publica de cada certificado de la cadena presentada, el del propio servidor incluido, con los del almacen de confianza, y devuelve <code>{:trusted_ca, der}</code> en la primera coincidencia sin comprobar que ese certificado sea una CA. Cuando el que coincide es el certificado de entidad final del servidor, OTP valida una ruta vacia desde el y no comprueba el nombre del servidor.</p><p><b>Consecuencia:</b> un cliente que confia en un certificado de entidad final acepta a ese servidor para cualquier nombre, basta con que el servidor envie despues el certificado de su emisor. Y quien tenga la clave de ese certificado puede ademas firmar uno nuevo para el nombre que quiera.</p><p><b>El aviso trae la prueba reproducida</b> con OTP 29.1.3 y Elixir 1.20.5: dos servidores locales con <code>leaf_a</code> para <code>a.test</code> y <code>leaf_b</code> para <code>b.test</code>, almacen con solo <code>leaf_a</code>, y conexion aceptada pidiendo <code>b.test</code> y tambien <code>bank.example</code>, con la cabecera de autorizacion entregada al servidor equivocado.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCIDO el 10/12",
+   "urgente": true,
+   "prod": "Microsoft Exchange Server",
+   "cve": "CVE-2026-145693",
+   "nota": "Cuarto dia con el plazo vencido y sigue sin parche. La ficha del CNA, actualizada el 11 de diciembre a las 20:51, mantiene cero soluciones y cero remediaciones, y su propio vector publica RL:O, que significa que existe correccion oficial. Es el pendiente mas viejo y mas grave de la serie: si tienes Exchange en casa, esto es lo que hay que seguir mirando a diario"
+  },
+  {
+   "vence": "HOY domingo 13/12",
+   "urgente": true,
+   "prod": "Microsoft Internet Information Services",
+   "cve": "CVE-2026-105519",
+   "nota": "Microsoft declara explotacion detectada y divulgacion publica. La novedad es de alcance y es de este fin de semana: la revision del 11 de diciembre anadio a la tabla de actualizaciones Visual Studio 2017 version 15.9, 2019 version 16.11, 2022 version 17.14 y 2026 versiones 18.11 y 18.13, porque tambien estan afectados. Quien parcheo el servidor el martes puede seguir expuesto en los puestos de desarrollo. Microsoft puntua 8,1 y pide instalar la actualizacion fuera de ciclo y reiniciar"
+  },
+  {
+   "vence": "HOY domingo 13/12",
+   "urgente": true,
+   "prod": "Fortinet FortiAnalyzer, FortiAnalyzer Cloud y FortiManager",
+   "cve": "CVE-2026-147577",
+   "nota": "9,6 en CVSS 3.1 y con parche publicado: subir a FortiAnalyzer o FortiManager 8.0.3 o posterior, y 7.6.9 o posterior en la rama 7.6. Afecta a 8.0.1 y 8.0.2 y a 7.6.8. Es consola de gestion de cortafuegos, asi que compromete el perimetro entero de golpe"
+  },
+  {
+   "vence": "HOY domingo 13/12",
+   "urgente": true,
+   "prod": "JetBrains TeamCity",
+   "cve": "CVE-2026-136858",
+   "nota": "9,1 en CVSS 3.1, con parche desde el 2 de diciembre: subir a 2026.3, 2026.2.3 o 2026.1.7 segun rama. Servidor de integracion continua, es decir cadena de suministro de software y credenciales de despliegue"
+  },
+  {
+   "vence": "MANANA lunes 14/12",
+   "urgente": false,
+   "prod": "Vite",
+   "cve": "CVE-2026-140097",
+   "nota": "La entrada del viernes, la que documentamos ayer. Parche desde el 30 de noviembre. Marcada para triage forense por la directiva BOD 26-04, que es exigencia reforzada: no basta con parchear, hay que mirar si te entraron"
+  },
+  {
+   "vence": "MANANA lunes 14/12",
+   "urgente": false,
+   "prod": "TYPO3 CMS",
+   "cve": "CVE-2026-125160",
+   "nota": "Entro en el catalogo el 30 de noviembre. El CNA la puntua 6,3 en CVSS 4.0, bastante por debajo del umbral de este correo, y esta aqui precisamente por eso: la explotacion activa manda sobre la puntuacion. Afecta a las ramas 10, 11, 12, 13 y 14"
+  },
+  {
+   "vence": "jueves 17/12",
+   "urgente": false,
+   "prod": "Acronis Backup, complemento para cPanel y WHM y extension para Plesk",
+   "cve": "CVE-2026-87887",
+   "nota": "7,5 en CVSS 3.0. Afecta al complemento de copias de seguridad en paneles de alojamiento, que es escenario de proveedor de hosting mas que de empresa final"
+  }
+ ],
+ "plazos_pie": "Encuadre juridico, y conviene repetirlo porque se malinterpreta: estos plazos obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola son una referencia de priorizacion excelente, no una obligacion legal. Lo que si obliga es el articulo 21 de NIS2 y, en financiero, DORA: los dos exigen gestion de vulnerabilidades basada en riesgo. Cumplir estos plazos, y poder demostrarlo con fecha, sirve como prueba de diligencia ante un supervisor y ante la aseguradora de ciber. Dos datos de calendario. Primero: de los seis que vencen en los proximos siete dias, ninguno tiene campana de ransomware asociada en el catalogo, los seis figuran como Unknown. Segundo, y es el que hay que cerrar: los cuatro plazos que el correo de ayer daba para el sabado vencieron ayer, y entre ellos estaba el unico de la semana con campana de ransomware asociada, CVE-2026-142748 de Microsoft .NET Framework. Si esos cuatro no se cerraron ayer, hoy ya son incumplimiento y conviene dejarlo registrado con fecha.",
+ "discrepancias": {
+  "entrada": "Siete discrepancias hoy, y el rasgo del dia es que <b>cuatro de las ocho fichas cruzan el umbral de 9,0 solo por el baremo nuevo, o solo tienen baremo nuevo</b>. Es la confirmacion mas clara que llevamos de por que este correo no criba por CVSS 3.1: un filtro de 3.1 se habria dejado fuera hoy a better-auth y a mint enteras, es decir las dos fichas de componente. Como siempre, se dan las dos cifras y no se arbitra.",
+  "filas": [
+   [
+    "CVE-2026-150674 y CVE-2026-150675",
+    "9,1 en CVSS 4.0",
+    "7,4 en CVSS 3.1",
+    "better-auth. Suben al pasar de 3.1 a 4.0 y cruzan el umbral solo por el baremo nuevo. El vector es identico en los dos baremos en lo que comparten (AC:H y condiciones previas): lo que cambia es como se pondera que el resultado sea la cuenta completa"
+   ],
+   [
+    "CVE-2026-144982",
+    "9,1 en CVSS 4.0",
+    "Sin CVSS 3.1 publicado",
+    "mint. El CNA de la Erlang Ecosystem Foundation publica solo 4.0. No es una contradiccion entre fuentes, es una ficha que un cribado por 3.1 no ve en absoluto, y es precisamente una de componente"
+   ],
+   [
+    "CVE-2026-130877",
+    "9,9 en CVSS 3.1, rango critico",
+    "Red Hat clasifica su propia gravedad como Important",
+    "External Secrets en OpenShift. Es la misma discrepancia interna del emisor que vimos ayer con Quarkus, y aqui Red Hat ademas marca la puntuacion en estado borrador. Red Hat explica su criterio: hace falta acceso autenticado previo. Se dan las dos y no se resuelve"
+   ],
+   [
+    "CVE-2026-150681 y CVE-2026-150682",
+    "9,0 en CVSS 4.0",
+    "8,5 en CVSS 3.1",
+    "Incus. Suben, y cruzan el umbral solo por 4.0"
+   ],
+   [
+    "CVE-2026-150683 y CVE-2026-150684",
+    "9,9 en CVSS 3.1",
+    "9,4 en CVSS 4.0",
+    "Incus. Bajan, en el mismo lote, del mismo emisor y el mismo dia que las dos anteriores. Tercer dia consecutivo en que el mismo aviso se contradice en las dos direcciones: no se puede generalizar el sentido entre baremos"
+   ],
+   [
+    "CVE-2026-105519",
+    "El catalogo de explotadas nombra el producto Windows",
+    "Microsoft lo titula Internet Information Services, y desde el 11/12 incluye Visual Studio",
+    "Importa para el inventario, no es un detalle de redaccion: quien busque Windows en su parque no encuentra los puestos con Visual Studio, que es donde Microsoft amplio el alcance. Microsoft puntua 8,1, por debajo del umbral de este correo, y a la vez declara explotacion detectada"
+   ],
+   [
+    "CVE-2026-145693",
+    "RL:O en el vector de Microsoft, que significa correccion oficial disponible",
+    "Cero soluciones y cero remediaciones en el boletin",
+    "Exchange Server. Abierta por cuarto dia, con el plazo vencido el 10 de diciembre. Es la discrepancia que mas pesa de las siete, porque deja a quien tiene Exchange sin saber si hay algo que instalar"
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada: devolvieron 403 los avisos de seguridad de GitHub (GHSA) de better-auth, de Incus y de mint, como todos los dias, asi que el contenido de esas fichas se obtuvo de los CNA y, nuevo hoy, de los avisos propios de VulnCheck y del CNA de la Erlang Ecosystem Foundation, que si abren con 200. Devolvio 403 cisa.gov en HTML, tambien como todos los dias, aunque el JSON del catalogo si abrio. Y sigue sin localizarse la nota original de Unit 42 sobre la explotacion de Vite: varios rastreadores de terceros se la atribuyen, pero no se cita como fuente, de modo que el unico declarante oficial de esa explotacion sigue siendo el catalogo de CISA.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, version 2026.12.11 con last-modified del viernes 11 de diciembre a las 20:18:40 GMT), registro nacional de vulnerabilidades del NIST sin filtro de severidad, cveawg.mitre.org, el registro de npm y la API de Hex para las fechas de publicacion de cada version, los avisos de VulnCheck, el CNA de la Erlang Ecosystem Foundation, el boletin RHSB-2026-022 y la ficha de seguridad de Red Hat, la API de Microsoft Security Update Guide, y los avisos de Fortinet, JetBrains, Acronis y TYPO3."
+}
