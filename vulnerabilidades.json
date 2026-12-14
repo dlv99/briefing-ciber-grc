@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-14",
+  "fecha": "lunes 14 de diciembre de 2026",
+  "titular": "Image::ExifTool: ejecucion de codigo desde los metadatos de una imagen, en todas las versiones de produccion desde marzo de 2025, y sin ninguna puntuacion publicada. FusionPBX: una llamada entrante a un destino de fax ejecuta ordenes como servicio, y el fallo es publico desde el 1 de noviembre. El catalogo de explotadas sigue sin publicar desde el viernes.",
+  "explotadas": 0,
+  "criticas": 2,
+  "umbral": 12,
+  "plazos": 3,
+  "incluidas": 2
+ },
+ {
   "iso": "2026-12-13",
   "fecha": "domingo 13 de diciembre de 2026",
   "titular": "better-auth, con 21,8 millones de descargas por semana, trae dos saltos de autenticacion cuyo parche salio hace cinco semanas y media. OpenShift: un fallo de agregacion de permisos lleva de administrador de un proyecto a administrador del cluster, y actualizar no basta. Incus suma cuatro criticas mas al lote de ayer, ya van veintiuna. El catalogo de explotadas no ha publicado desde el viernes, pero tres plazos vencen hoy y dos manana.",

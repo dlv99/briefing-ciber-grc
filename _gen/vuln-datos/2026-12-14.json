@@ -1,0 +1,191 @@
+{
+ "iso": "2026-12-14",
+ "fecha": "lunes 14 de diciembre de 2026",
+ "cierre": "07:50 CET",
+ "titular": "Image::ExifTool: ejecucion de codigo desde los metadatos de una imagen, en todas las versiones de produccion desde marzo de 2025, y sin ninguna puntuacion publicada. FusionPBX: una llamada entrante a un destino de fax ejecuta ordenes como servicio, y el fallo es publico desde el 1 de noviembre. El catalogo de explotadas sigue sin publicar desde el viernes.",
+ "kpi": {
+  "explotadas": 0,
+  "criticas": 2,
+  "umbral": 12,
+  "plazos": 3,
+  "caidas": 3
+ },
+ "nota": "242 fichas revisadas del 13 y del 14 de diciembre. Ninguna rechazada y 229 con puntuacion publicada. 12 pasan el umbral de 9,0. 2 de ellas ya las vio el correo de ayer y no se cuentan dos veces. De las 10 nuevas, 1 incluida y 9 descartadas por no tener base instalada real aqui. Y la ficha mas grave del dia no esta entre esas 12: entra sin ninguna puntuacion publicada.",
+ "grupos": [
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "exiftool",
+     "Image::ExifTool y Perl"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas y comunicaciones",
+   "ic": "sistemas",
+   "e": [
+    [
+     "voip",
+     "Centralitas IP y FreeSWITCH"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Image::ExifTool",
+   "ini": "EX",
+   "area": "Desarrollo, componente de tratamiento de imagenes",
+   "ic": "dev",
+   "punt": "Sin puntuacion",
+   "cves": "CVE-2026-151084",
+   "tags": [
+    "exiftool"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>Image-ExifTool 13.68</code> o posterior, publicada el 10 de diciembre. <b>Ojo con las versiones recientes:</b> la <code>13.65</code> del 3 de diciembre y la <code>13.66</code> del 6 de diciembre son versiones de produccion y estan afectadas, asi que haber actualizado la semana pasada no sirve. <b>Mitigacion aplicable hoy sin tocar version:</b> no invocar <code>-tagsFromFile</code> ni <code>SetNewValuesFromFile</code> sobre ficheros de origen externo, y no leer con la opcion <code>Struct</code> activada; si el canal solo extrae metadatos sin copiarlos entre ficheros, la ruta peligrosa no se toca.",
+   "apl": "<b>Rango afectado:</b> de la <code>13.20</code> por debajo de la <code>13.68</code>. <b>Cuanto tiempo lleva:</b> la <code>13.20</code> es una version de desarrollo que no llego a CPAN, asi que la primera version de produccion dentro del rango es la <code>13.25</code>, del 11 de marzo de 2025. Son veintiun meses. <b>Donde esta instalado aqui:</b> ExifTool es la herramienta de facto para leer y escribir metadatos, y viaja dentro de canales de ingesta de imagenes, gestores de activos digitales, archivos fotograficos, flujos de digitalizacion documental y complementos de gestores de contenidos. <b>El condicionante que decide:</b> hay que copiar etiquetas entre ficheros o leer con <code>Struct</code>, que es exactamente lo que hacen los procesos por lotes.",
+   "imp": "<b>Historial del propio producto, y es el argumento de prioridad del dia:</b> ExifTool ya tiene una entrada en el catalogo de explotadas de CISA, CVE-2021-22204, incorporada el 17 de noviembre de 2021, y era el mismo patron, codigo ejecutado desde metadatos de imagen. No es un producto sin antecedentes. <b>Por que lo pierde cualquier cribado automatico:</b> el CNA no publica ninguna puntuacion, ni 3.1 ni 4.0, de modo que un filtro por nota la deja fuera entera, y nosotros la hemos cogido por el barrido completo. <b>Lo que pasa cuando se explota:</b> se ejecuta codigo Perl arbitrario con los permisos del usuario que procesa el fichero, que en un canal de ingesta suele ser un servicio con acceso al almacen entero. Ninguna fuente oficial declara explotacion observada de esta vulnerabilidad, y no hay prueba de concepto publica conocida.",
+   "fu": [
+    [
+     "Ficha del CNA de CPANSec (CVE-2026-151084)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-151084"
+    ],
+    [
+     "Historial de versiones de ExifTool, version 13.68",
+     "https://exiftool.org/history.html"
+    ],
+    [
+     "Fechas de publicacion de cada version en MetaCPAN",
+     "https://metacpan.org/release/EXIFTOOL/Image-ExifTool-13.68/changes"
+    ]
+   ],
+   "det": "<p><b>Como funciona:</b> <code>GetValue</code> trata el valor de tipo hash de cualquier etiqueta que tenga <code>ValueConv</code> como si fuera la lista de etiquetas que necesita una etiqueta compuesta, y se llama a si misma sobre cada entrada. Una entrada que a su vez es un hash se toma como informacion de etiqueta, y su cadena <code>ValueConv</code> acaba pasando por <code>eval</code>. Con la opcion <code>Struct</code> activada, el lector de JSON guarda un objeto JSON precisamente como ese hash, y la etiqueta <code>AdjustmentsSettingsStatisticsLightMap</code> tiene <code>ValueConv</code>. Un JPEG puede transportar ese JSON en la etiqueta EXIF <code>0x9999</code>, la de ajustes de Xiaomi.</p><p><b>Por que la ruta peligrosa es la habitual:</b> <code>SetNewValuesFromFile</code>, que es la que sirve a <code>exiftool -tagsFromFile</code> y a las redirecciones de etiquetas, activa <code>Struct</code> por su cuenta. Es decir, no hace falta que nadie haya pedido <code>Struct</code> a mano: basta con copiar etiquetas de un fichero a otro.</p><p><b>Lo que dice el historial de versiones:</b> la entrada de la <code>13.68</code> se limita a <q>Security update</q>, sin un solo detalle mas, junto a cuatro cambios funcionales. Esa es la razon practica de que una correccion disponible desde el 10 de diciembre no haya entrado en ningun ciclo: desde el registro de cambios no habia forma de saber que era una ejecucion de codigo.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "FusionPBX",
+   "ini": "FP",
+   "area": "Sistemas, centralita IP sobre FreeSWITCH",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-151154",
+   "tags": [
+    "voip"
+   ],
+   "res": "<b>No hay version corregida publicada:</b> la ficha del CNA no trae ninguna solucion y el rango afectado es <q>hasta la 5.6.5</q>, es decir todas. Lo unico que hay son tres confirmaciones en el repositorio del proyecto. <b>El apano aplicable hoy:</b> desactivar el gancho de colgado del fax entrante, o quitar la ejecucion de ordenes de <code>hangup_rx.lua</code> y dejar solo el registro, hasta que el proyecto etiquete una version. <b>Y la medida que corta el vector de entrada:</b> si no se usa fax entrante, retirar los destinos de fax del plan de numeracion, porque el vector es una llamada a un destino de fax.",
+   "apl": "<b>FusionPBX hasta la 5.6.5 incluida</b>, segun el CNA, en el fichero <code>app/switch/resources/scripts/app/fax/resources/scripts/hangup_rx.lua</code>. <b>Condicionante:</b> hay que tener al menos un destino de fax entrante publicado. <b>Sin autenticacion de ninguna clase:</b> el vector es una llamada telefonica, no una peticion web, asi que no sirve de nada tener la interfaz de administracion cerrada por lista de direcciones o detras de VPN. <b>Base instalada aqui:</b> FusionPBX es la capa de gestion web de FreeSWITCH, y es habitual en operadores de telefonia IP pequenos y medianos, en integradores de voz y en centralitas alojadas de pyme, que es un tejido denso en Espana.",
+   "imp": "<b>Trampa de fecha, y de las largas:</b> la ficha es de hoy, 14 de diciembre, pero el CNA fecha la divulgacion publica el 1 de noviembre de 2026. Son seis semanas. No es parchea ya, porque no hay version que instalar: es revisa por que un fallo publico desde noviembre no ha llegado a tu inventario de centralitas. <b>Historial de esta familia de producto en el catalogo de explotadas:</b> FreeSWITCH, que es el motor que FusionPBX gobierna, entro en el catalogo el 9 de noviembre de 2026 con CVE-2026-116779, y Sangoma FreePBX, que es el equivalente en el otro gran ecosistema, acumula tres entradas desde 2025. La capa web de gestion de las centralitas IP es un objetivo recurrente y demostrado. <b>Que se consigue:</b> ejecucion de ordenes con la cuenta de servicio de FreeSWITCH, es decir el control del encaminamiento de llamadas, de las grabaciones y de las credenciales SIP.",
+   "fu": [
+    [
+     "Ficha del CNA de VulnCheck (CVE-2026-151154)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-151154"
+    ],
+    [
+     "Aviso publico de VulnCheck con el analisis",
+     "https://www.vulncheck.com/advisories/fusionpbx-through-5.6.5-os-command-injection-via-caller-id-name-in-hangup-rx-lua"
+    ]
+   ],
+   "det": "<p><b>Como funciona:</b> el gancho de colgado del fax entrante construye una orden del sistema con el nombre del identificador de llamada y la ejecuta con <code>os.execute()</code>. Las funciones de escapado del propio proyecto, <code>quote()</code> y <code>shell_esc()</code>, se pueden saltar con una carga util que no lleve ningun espacio en blanco, de modo que el atacante llama a un destino de fax con el nombre de identificador manipulado y la orden se ejecuta en el servidor.</p><p><b>Las dos cifras, y no se arbitra:</b> el mismo CNA publica <code>9,8</code> en CVSS 3.1 y <code>9,3</code> en CVSS 4.0 sobre la misma vulnerabilidad. Baja con el baremo nuevo, al reves de lo que hemos visto estos dias. Las dos cifras estan muy por encima del umbral, asi que aqui la discrepancia no cambia la decision, pero conviene saber cual se esta citando.</p><p><b>Lo que no se ha podido comprobar:</b> la fecha de las tres confirmaciones de correccion. El acceso a GitHub de esta ejecucion esta limitado al repositorio del briefing, asi que ni la interfaz ni la API del proyecto responden desde aqui. Con la fecha de divulgacion publica del 1 de noviembre basta para situar el caso, pero no se puede afirmar cuando se corrigio en el codigo ni si alguna rama ya lo lleva.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCIDO el 10/12",
+   "urgente": true,
+   "prod": "Microsoft Exchange Server",
+   "cve": "CVE-2026-145693",
+   "nota": "Cuatro dias con el plazo vencido y sigue sin parche. Comprobado hoy en la API de Microsoft: explotacion declarada que si, divulgacion publica que no, gravedad critica, 9,3 de base y 8,6 temporal, cero mitigaciones, cero soluciones alternativas y cero actualizaciones publicadas. La ultima revision, del 10 de diciembre, solo anade una pregunta frecuente sobre la instalacion de la actualizacion acumulativa 1 de Exchange Subscription Edition. Es el pendiente mas viejo y mas grave de la serie"
+  },
+  {
+   "vence": "HOY lunes 14/12",
+   "urgente": true,
+   "prod": "Vite",
+   "cve": "CVE-2026-140097",
+   "nota": "El unico declarante de la explotacion sigue siendo el catalogo de CISA. No hay prueba de concepto publica conocida, el proyecto no ha reconocido la explotacion, y la nota original de Unit 42 que varios rastreadores le atribuyen sigue sin localizarse. Vence hoy"
+  },
+  {
+   "vence": "HOY lunes 14/12",
+   "urgente": true,
+   "prod": "TYPO3 CMS",
+   "cve": "CVE-2026-125160",
+   "nota": "Entro en el catalogo el 30 de noviembre, con lo cual ha tenido dos semanas de plazo. TYPO3 tiene base instalada real en administracion publica y en medios europeos, asi que este conviene cerrarlo hoy y dejarlo fechado"
+  },
+  {
+   "vence": "17/12",
+   "urgente": false,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-87887",
+   "nota": "Unico plazo de la semana que no vence hoy ni esta vencido. Copias de seguridad, es decir justo el sistema del que depende la recuperacion si algo sale mal en el resto de la lista"
+  },
+  {
+   "vence": "VENCIO el 13/12",
+   "urgente": true,
+   "prod": "Microsoft Internet Information Services",
+   "cve": "CVE-2026-105519",
+   "nota": "Vencio ayer. Microsoft declara explotacion detectada y divulgacion publica, y puntua 8,1, por debajo del umbral de este correo. El alcance se amplio en la revision del 11 de diciembre para incluir Visual Studio 2017 version 15.9, 2019 version 16.11, 2022 version 17.14 y 2026 versiones 18.11 y 18.13: quien parcheo el servidor puede seguir expuesto en los puestos de desarrollo. Si no se cerro, hoy ya es incumplimiento del plazo y conviene registrarlo con fecha"
+  },
+  {
+   "vence": "VENCIO el 13/12",
+   "urgente": true,
+   "prod": "Fortinet FortiAnalyzer y FortiManager",
+   "cve": "CVE-2026-147577",
+   "nota": "Vencio ayer. Gestion centralizada de cortafuegos, es decir el sistema desde el que se administra el perimetro entero. Si sigue abierto, es de los que hay que cerrar antes que cualquier cosa de esta lista"
+  },
+  {
+   "vence": "VENCIO el 13/12",
+   "urgente": true,
+   "prod": "JetBrains TeamCity",
+   "cve": "CVE-2026-136858",
+   "nota": "Vencio ayer. Servidor de integracion continua, con credenciales de despliegue y firma dentro"
+  },
+  {
+   "vence": "VENCIO el 12/12",
+   "urgente": true,
+   "prod": "Microsoft .NET Framework",
+   "cve": "CVE-2026-142748",
+   "nota": "Vencio el sabado, y es el unico de toda la cola que figura en el catalogo con campana de ransomware conocida. Si sigue abierto, este es el de mayor riesgo real de los vencidos"
+  },
+  {
+   "vence": "VENCIO el 12/12",
+   "urgente": true,
+   "prod": "F5 BIG-IP APM, Cisco Secure Email Gateway y nucleo de Linux",
+   "cve": "CVE-2026-145717, CVE-2026-131530 y CVE-2026-52910",
+   "nota": "Los otros tres que vencieron el sabado. Acceso remoto, pasarela de correo y nucleo del sistema operativo. Ninguno figura con campana de ransomware asociada"
+  }
+ ],
+ "plazos_pie": "Encuadre juridico, y conviene repetirlo porque se malinterpreta: estos plazos obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola son una referencia de priorizacion excelente, no una obligacion legal. Lo que si obliga es el articulo 21 de NIS2 y, en financiero, DORA: los dos exigen gestion de vulnerabilidades basada en riesgo. Cumplir estos plazos, y poder demostrarlo con fecha, sirve como prueba de diligencia ante un supervisor y ante la aseguradora de ciber. Dos datos de calendario. Primero: solo tres plazos vencen dentro de los proximos siete dias, y dos de los tres vencen hoy mismo. Segundo, y es lo que hay que cerrar: la cola de vencidos ya son siete, desde Exchange el dia 10 hasta los tres de ayer, y el catalogo no ha publicado desde el viernes, asi que esa cola no se ha movido en todo el fin de semana. De los siete vencidos, uno solo figura con campana de ransomware conocida, el de .NET Framework.",
+ "discrepancias": {
+  "entrada": "Cuatro discrepancias hoy, y el rasgo del dia es de otra clase que el de ayer. Ayer el problema era que cuatro fichas cruzaban el umbral solo por el baremo nuevo. Hoy el problema es peor: <b>la vulnerabilidad mas grave del dia no tiene ninguna puntuacion publicada</b>, ni 3.1 ni 4.0, asi que no hay cribado por nota que la encuentre. Como siempre, se dan las dos cifras cuando las hay y no se arbitra.",
+  "filas": [
+   [
+    "CVE-2026-151084",
+    "Sin CVSS publicado",
+    "Ejecucion de codigo sin autenticacion",
+    "Image::ExifTool. El CNA de CPANSec no publica puntuacion de ninguna clase. Cualquier correo o cuadro de mando que criba por nota la pierde entera, aunque el efecto sea ejecucion de codigo arbitrario. Es la mejor justificacion que hemos tenido de barrer el dia completo sin filtro de severidad"
+   ],
+   [
+    "CVE-2026-151154",
+    "9,8 en CVSS 3.1",
+    "9,3 en CVSS 4.0",
+    "FusionPBX. Baja con el baremo nuevo, al reves que la mayoria de los casos de esta semana. Las dos cifras pasan el umbral, asi que aqui no cambia la decision, pero conviene saber cual se cita"
+   ],
+   [
+    "CVE-2026-145693",
+    "El vector publica RL:O, que significa correccion oficial disponible",
+    "La API de Microsoft devuelve cero actualizaciones, cero mitigaciones y cero soluciones alternativas",
+    "Microsoft Exchange Server. Abierta por quinto dia consecutivo. Es una contradiccion dentro de la misma fuente, no entre dos fuentes: el emisor se contradice consigo mismo"
+   ],
+   [
+    "CVE-2026-105519",
+    "El catalogo nombra el producto Windows",
+    "Microsoft lo titula Internet Information Services y desde el 11 de diciembre incluye Visual Studio",
+    "Importa para el inventario, no es cuestion de redaccion: quien busque Windows en su inventario no encontrara los puestos de desarrollo. Y Microsoft puntua 8,1, por debajo del umbral de este correo, mientras declara explotacion detectada"
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada. Primero, y es la fuente que mas falta ha hecho hoy: <b>GitHub devuelve 403 para el repositorio de FusionPBX</b>, tanto la API como la interfaz web, porque el acceso a GitHub de esta ejecucion esta limitado al repositorio del briefing. Por eso no se han podido fechar las tres confirmaciones de correccion de CVE-2026-151154, y por eso tampoco se puede decir si existe ya una version etiquetada que lo lleve. Segundo, <b>qa.debian.org devuelve 403</b>, de modo que no se ha podido medir la base instalada de <code>libimage-exiftool-perl</code> por el concurso de popularidad de Debian, que era la via mas limpia para cuantificarla. Tercero, <b>la raiz de exiftool.org corta la conexion</b>, aunque su historial de versiones si abre con 200 y es de donde sale la fecha de la 13.68. Lo que si ha abierto sin problema: el JSON del catalogo de CISA con su cabecera, el registro nacional del NIST, cveawg.mitre.org, el aviso publico de VulnCheck, la API de Microsoft Security Update Guide, MetaCPAN y Packagist.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, version 2026.12.11 con last-modified del viernes 11 de diciembre a las 20:18:40 GMT y 1.826 entradas, identico al de ayer y al de anteayer), registro nacional de vulnerabilidades del NIST barrido sin filtro de severidad sobre los dias 13 y 14 completos, cveawg.mitre.org para las cinco fichas de hoy, el historial de versiones de exiftool.org y MetaCPAN para las fechas de publicacion de cada version, el aviso publico de VulnCheck, la API de Microsoft Security Update Guide para Exchange, y Packagist para medir la base instalada de los componentes PHP descartados. El catalogo tambien se ha usado como historial de producto, que es de donde sale la entrada de ExifTool de 2021 y las de FreeSWITCH y FreePBX."
+}

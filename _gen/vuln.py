@@ -55,6 +55,19 @@ def tono(ini):
     return sum(ord(c) for c in ini) % 4
 
 
+def nota_num(punt):
+    """Puntuacion como numero, o None si la ficha no trae ninguna publicada.
+
+    Hay fichas, sobre todo de CNA pequenos, que no publican ni CVSS 3.1 ni 4.0.
+    No se les inventa un numero: se ordenan las primeras de su grupo de
+    prioridad y la pastilla sale en ambar.
+    """
+    try:
+        return float(str(punt).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
 CSS = """
 :root{--bg:#f7f4ef;--paper:#fffdfa;--ink:#14161a;--ink2:#3f464f;--ink3:#767d87;
 --rule:#d9d3c8;--hair:#ebe6dd;--hot:HOT_;--hot-t:#FDECEA;--amb:AMB_;--amb-t:#FDEEE2;
@@ -217,7 +230,8 @@ for a, b in [("HOT_", HOT), ("AMB_", AMB), ("VER_", VER), ("GRI_", GRI),
 
 def ficha(it):
     t = tono(it["ini"])
-    am = " am" if float(it["punt"].replace(",", ".")) < 9.5 else ""
+    _n = nota_num(it["punt"])
+    am = " am" if _n is None or _n < 9.5 else ""
     cves = it["cves"].replace(", ", ",<br>")
     fu = "<br>".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener noreferrer">{html.escape(n)}</a>'
                      for n, u in it["fu"])
@@ -337,7 +351,7 @@ def construye(d, manifiesto):
     A.append(f'<p class="pie"><b>Fuentes.</b> {d["fuentes_pie"]} Esta página no lleva imágenes externas ni '
              'rastreadores, y lo que marques en los filtros se guarda solo en tu navegador.</p></main>')
 
-    datos = {"grupos": d["grupos"], "items": sorted(d["items"], key=lambda x: (ORDEN[x["p"]], -float(x["punt"].replace(",", "."))))}
+    datos = {"grupos": d["grupos"], "items": sorted(d["items"], key=lambda x: (ORDEN[x["p"]], -(nota_num(x["punt"]) if nota_num(x["punt"]) is not None else 99.0)))}
     fichas = "".join(ficha(x) for x in datos["items"])
     # "</" escapado: un texto con "</script>" no puede cerrar el bloque antes de tiempo
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
