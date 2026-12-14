@@ -4,7 +4,7 @@ con particion de palabras, ladillos interrogativos e iconos de navegacion."""
 import re, json, os, html
 import pwa  # aplicacion instalable en el movil
 from contenido import (SEC, SEC_DARK, HOT, HOTBG, ITEMS, PLAZOS, BULOS,
-                       SILENCIO, TITULAR, ENTRADA, CLAVE_1, CLAVE_2, counts,
+                       SILENCIO, TITULAR, TITULAR_TXT, ENTRADA, CLAVE_1, CLAVE_2, counts,
                        NUM, FECHA_ISO, FECHA_TXT, PERIODO, TITS)
 from glosario import entradas as GLOS, CATS as GCATS
 from mapa import EST, REJILLA, PAIS, NORMAS, D as MAPA
@@ -24,6 +24,9 @@ def marcar(t, v, modo='web', contexto=None):
 TOTAL = sum(counts.values())
 
 def slug(t):
+    # Las etiquetas se quitan ANTES de normalizar, o un <b> deja una «b» suelta
+    # dentro del ancla y el enlace que se comparte sale ilegible.
+    t = re.sub(r"<[^>]+>", " ", t)
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", t.lower())).strip("-")[:52]
 
@@ -160,6 +163,19 @@ section[hidden]{{display:none}}
 color:var(--es);margin:34px 0 13px;text-align:left}}
 h2.tit{{margin:0;font:700 clamp(30px,4.8vw,44px)/1.1 var(--ser);
 letter-spacing:-.025em;text-wrap:balance;text-align:left;hyphens:none}}
+ol.tsum{{margin:0;padding:0;list-style:none;counter-reset:ts}}
+ol.tsum li{{border-top:1px solid var(--rule)}}
+ol.tsum li:first-child{{border-top:none}}
+ol.tsum a{{display:grid;grid-template-columns:auto 1fr;gap:4px 13px;align-items:baseline;
+padding:15px 0;text-decoration:none;color:inherit}}
+ol.tsum a:hover .tt{{text-decoration:underline;text-underline-offset:3px}}
+.tsum .tn{{grid-row:1/3;align-self:start;margin-top:5px;width:25px;height:25px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;color:#fff;
+font:700 13px/1 var(--san);flex:none}}
+.tsum .tt{{font:700 clamp(22px,3vw,30px)/1.17 var(--ser);letter-spacing:-.02em;
+text-wrap:balance;hyphens:none}}
+.tsum .ts{{font:600 12px/1 var(--san);text-transform:uppercase;letter-spacing:.07em}}
+@media(max-width:560px){{ol.tsum a{{gap:3px 10px}}.tsum .tn{{width:22px;height:22px;font-size:12px}}}}
 .entradilla{{margin:19px 0 0;font:400 21px/1.55 var(--ser);color:var(--ink2)}}
 .firma{{margin:20px 0 0;padding:10px 0;border-top:1px solid var(--rule);
 border-bottom:1px solid var(--rule);font:500 11.5px/1.5 var(--san);color:var(--ink3);
@@ -281,6 +297,9 @@ td .cd.urg{{color:var(--hot)}} td .cd.pron{{color:#E65100}}
 .ancla{{flex:none;margin-top:9px;background:none;border:none;cursor:pointer;padding:4px;
 color:var(--ink3);opacity:0;transition:opacity .15s;border-radius:3px}}
 article:hover .ancla{{opacity:1}}
+article.resalta{{animation:res 2s ease-out}}
+@keyframes res{{0%,55%{{background:var(--hair)}}100%{{background:transparent}}}}
+@media(prefers-reduced-motion:reduce){{article.resalta{{animation:none}}}}
 .ancla:hover{{color:var(--ink);background:var(--hair)}}
 .ancla svg{{width:15px;height:15px;display:block}}
 .ancla.ok{{color:#2E7D32;opacity:1}}
@@ -600,7 +619,14 @@ def render(eds, permalink=False):
     # ── PORTADA ──
     A(f'<section id="t-portada"><div class="col">'
       f'<p class="ante">Lo más importante de la semana</p>'
-      f'<h2 class="tit">{TITULAR}</h2>'
+      f'<ol class="tsum">')
+    for _n, (_txt, _sec, _itit) in enumerate(TITULAR, 1):
+        _sid = slug(_itit)
+        A(f'<li><a href="#a-{_sid}" data-go="a-{_sid}">'
+          f'<span class="tn" style="background:var(--{_sec})">{_n}</span>'
+          f'<span class="tt">{_txt}</span>'
+          f'<span class="ts" style="color:var(--{_sec})">{NOMBRES[_sec]}</span></a></li>')
+    A(f'</ol>'
       f'<p class="entradilla">{ENTRADA}</p>'
       f'<div class="firma"><span><b>Periodo</b> {PERIODO}</span>'
       f'<span><b>{TOTAL} asuntos</b></span><span><b>{VIVOS} plazos vivos</b></span>'
@@ -1050,11 +1076,17 @@ def render(eds, permalink=False):
       '<p><b>Próxima edición</b> lunes 17 de agosto de 2026.</p></footer></main>'
       '<script>'
       'const tabs=[...document.querySelectorAll("nav button")];'
-      'function go(id){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));'
+      'function go(id){let art=null,hash=id;'
+      'if(id&&id.indexOf("a-")===0){art=document.getElementById(id);'
+      'if(art){const sc=art.closest("main>section");if(sc)id=sc.id.slice(2);}else{art=null;hash=id="portada"}}'
+      'tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));'
       'document.querySelectorAll("main>section").forEach(s=>s.hidden=(s.id!=="t-"+id));'
-      'if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);'
+      'if(location.hash.slice(1)!==hash)history.replaceState(null,"","#"+hash);'
       'const n=document.querySelector("nav button[aria-selected=true]");'
-      'if(n)n.scrollIntoView({block:"nearest",inline:"center"});window.scrollTo(0,0);}'
+      'if(n)n.scrollIntoView({block:"nearest",inline:"center"});'
+      'if(art){art.scrollIntoView({block:"start",behavior:"instant"});'
+      'art.classList.add("resalta");setTimeout(()=>art.classList.remove("resalta"),2000);}'
+      'else window.scrollTo(0,0);}'
       'tabs.forEach(b=>b.onclick=()=>go(b.dataset.t));'
       'document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go)});'
       'const hoy=new Date();hoy.setHours(0,0,0,0);'
@@ -1239,7 +1271,7 @@ os.makedirs(RAIZ, exist_ok=True)
 MAN = f"{RAIZ}/ediciones.json"
 eds = json.load(open(MAN, encoding="utf-8")) if os.path.exists(MAN) else []
 eds = [e for e in eds if e["iso"] != FECHA_ISO]
-eds.insert(0, {"n": NUM, "iso": FECHA_ISO, "fecha": FECHA_TXT, "titular": TITULAR,
+eds.insert(0, {"n": NUM, "iso": FECHA_ISO, "fecha": FECHA_TXT, "titular": TITULAR_TXT,
                "entrada": ENTRADA, "periodo": PERIODO,
                "asuntos": TOTAL, "plazos": VIVOS})
 eds.sort(key=lambda x: x["iso"], reverse=True)

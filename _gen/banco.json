@@ -761,6 +761,11 @@
      "ed": 16,
      "fecha": "2026-11-25",
      "nota": "<b>Cuarta sala de prensa de las ocho cadenas leída entera y a cero limpio.</b> La del grupo irlandés se alcanzó por fin con captador en modo sigiloso y devolvió el listado completo: entradas del 25, 18 y 11 de noviembre y cinco de octubre, <b>todas de aperturas de tienda y premios</b>. <b>Ni una entrada sobre el incidente de refrigeración, ni sobre la retirada de producto en sus trece tiendas, ni sobre ciberseguridad.</b> <b>Estado del pendiente:</b> cuatro verificadas a cero limpio, cuatro sin alcanzar. Una responde pero sirve solo cáscara de navegador, otra es una aplicación que no entrega las noticias en el documento servido, de otra no se ha localizado la ruta pese a que su fichero de robots responde y no bloquea, y la cuarta deniega el acceso de forma sistemática con dos juegos de cabeceras. <b>Conclusión del punto:</b> ninguna de las ocho cadenas ha publicado comunicado propio sobre la campaña, y lo que circula sigue siendo prensa internacional y portavoces sin cita atribuida."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Dos cosas, y la segunda es una corrección a lo que este registro venía sosteniendo.</b> <b>Primera, las dos promesas del fabricante siguen en futuro, y van veinticuatro días.</b> El registro del identificador crítico sin parche, asignado por el propio fabricante como autoridad de numeración, publicado el 20 de noviembre y <b>actualizado por última vez el 1 de diciembre de 2026</b>, sigue diciendo que la vulnerabilidad <b>se abordará</b> en la próxima versión de programario y que <b>se retirará</b> la opción de desactivar el modo estricto. <b>A 14 de diciembre las dos siguen siendo promesas</b>, no existe esa versión y la opción no se ha retirado. <b>Segunda, LA CORRECCIÓN: el fabricante no declara explotación activa de ningún identificador.</b> Este registro venía publicando que había una discrepancia entre un identificador del que el fabricante declaraba explotación y su ausencia del catálogo estadounidense. <b>No es así.</b> Los dos registros que el fabricante asigna <b>no llevan declaración de explotación ni marca de madurez de explotación</b>, y la madurez consta como no definida. <b>La atribución de explotación es del catálogo estadounidense, no del fabricante.</b> <b>Lo que sí hay, verificado sobre el catálogo íntegro:</b> <b>tres</b> identificadores de la serie nueva dados de alta el 25 de noviembre, con plazos de corrección del 28 de noviembre y del <b>9 de diciembre, ya vencido</b>, y <b>el crítico sin parche NO está en el catálogo</b>, con el aviso de la agencia estadounidense diciendo expresamente que no consta explotación pública conocida de ese identificador. <b>Y la alerta francesa está CERRADA desde el 1 de diciembre</b>, con cuatro revisiones y su campo de identificadores todavía vacío. <b>Cautela:</b> su fórmula de cierre es de plantilla y habla de la vulnerabilidad correspondiente en una alerta sin identificador; <b>eso no se convierte en atribución</b>. <b>La regla sigue intacta: ninguna autoridad ha vinculado la campaña a ningún identificador.</b> <b>Laguna:</b> las tres rutas de avisos propios del fabricante siguen denegando el acceso. <b>No reconfirmado en el índice de avisos del fabricante esta semana</b>, cuatro intentos con dos captadores."
     }
    ]
   },
@@ -1564,6 +1569,11 @@
      "ed": 16,
      "fecha": "2026-12-03",
      "nota": "<b>Sin novedad, quinta edición, y la decisión se mantiene: no fusionar.</b> <b>La autoridad española de protección de datos responde y no dice nada:</b> leída entera la primera página de su listado de notas de prensa, con entradas del 3 y del 30 de noviembre en ventana, <b>cero menciones de ferrocarril en toda la lista</b>. <b>La sala de prensa buena del operador responde y da cero:</b> entradas del 3, 2 y 1 de diciembre y del 30 de noviembre, todas de accesibilidad, cierres de estaciones y obras, <b>ni una palabra del ciberataque</b>. <b>Corrección de rutas para el fichero de fuentes:</b> el subdominio de prensa fichado no resuelve y la ruta de notas de prensa del sitio principal devuelve error; la sala de prensa válida es la del portal de grupo. <b>Hallazgo de método que vale por sí mismo:</b> la <b>página corporativa de ciberseguridad</b> del operador no tiene comunicado del incidente, pero sí tiene sus certificados con fecha, <b>certificación en el Esquema Nacional de Seguridad y norma de gestión de seguridad de la información, con el certificado fechado seis semanas antes del acceso que la propia entidad data en septiembre</b>. Ese contraste lo sostienen documentos propios de la entidad. <b>Cifra de afectados: sigue habiendo negativa expresa a darla, que no es lo mismo que ausencia.</b> <b>Y una discrepancia de prensa que refuerza el no fusionar:</b> unos medios atribuyen la detención a un cuerpo y otros a otro. Si ni el cuerpo actuante está claro en prensa, menos se puede cerrar con prensa que las tres entradas son un solo suceso."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Sin cambio, NO FUSIONAR, y la discrepancia policial sigue viva. Sexta edición con el aviso.</b> Ninguna pieza nueva en la ventana: toda la cobertura de la detención sigue siendo del 20 y el 21 de noviembre de 2026. <b>Y la discrepancia se puede documentar con titulares enfrentados del mismo día:</b> cuatro medios atribuyen la detención a un cuerpo policial y otro medio al otro cuerpo. <b>No hay nota de ninguno de los dos cuerpos localizada.</b> <b>Se mantienen separadas las tres entradas del caso.</b>"
     }
    ]
   },
@@ -2026,7 +2036,9 @@
     "rgpd"
    ],
    "vec": [
-    "desc"
+    "end",
+    "cred",
+    "mfa"
    ],
    "hecho": "oficial",
    "causa": "oficial",
@@ -2067,6 +2079,11 @@
      "ed": 8,
      "fecha": "2026-10-12",
      "nota": "Seguido en la edición 008."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>El regulador ha publicado el requerimiento, y con él la cadena completa del ataque. Es el mejor dato de vector de todo el registro.</b> <b>Qué es:</b> la autoridad francesa de protección de datos <b>requiere formalmente</b> a la hacienda francesa para que se ponga en conformidad. <b>No es una multa</b> y <b>no lleva importe</b>: es una mise en demeure, con verificación anunciada al vencer el plazo. <b>Fechas, y la que cuenta no es la de prensa:</b> decisión <b>MED-2026-199 de 26 de noviembre de 2026</b>; deliberación <b>MEDP-2026-001 de 3 de diciembre</b>, que es la que decide publicarlo; y publicación el <b>10 de diciembre de 2026</b>. <b>Plazo de seis meses</b> para la puesta en conformidad desde el requerimiento, lo que sitúa el vencimiento hacia finales de mayo de 2027. <b>CORRECCIÓN DE VECTOR, y se hace porque la fuente lo publica.</b> Esta entrada iba con vector sin determinar desde la edición 003. Pasa a <b>equipo de un empleado comprometido, credenciales y falta de autenticación de varios factores</b>, los tres <b>declarados por el regulador</b> con palabras propias. <b>No se ha tocado ni un hecho, ni una cifra, ni una fuente, ni una etiqueta de confirmación: solo la casilla y esta nota.</b> <b>Los seis fallos encadenados que publica la autoridad.</b> <b>Uno, equipo personal:</b> los agentes podían acceder a aplicaciones del ministerio desde ordenadores propios, y el atacante instaló <b>programa espía</b> en esos equipos. <b>Dos, robo de credenciales:</b> el espía capturó identificadores y contraseñas profesionales, y el atacante tomó el control de varias cuentas de agentes. <b>Tres, sin segundo factor:</b> el acceso remoto a dos portales carecía de protección adecuada <b>por ausencia de autenticación multifactor</b>. <b>Cuatro, permisos de más:</b> algunos agentes veían datos a los que no debían acceder, y el atacante llegó a ellos por las cuentas comprometidas. <b>Cinco, red plana:</b> la aplicación de contactos electrónicos no separaba los servicios locales, lo que permitió alcanzar datos <b>a escala nacional</b>. <b>Seis, ceguera de detección:</b> algunas consultas no quedaban trazadas y ninguna alerta señaló actividad anómala, de modo que el ataque pasó inadvertido. <b>Lo que la fuente NO menciona:</b> phishing, vulnerabilidad sin parche y participación de terceros. <b>Y el fundamento jurídico, que conviene citar:</b> la autoridad ata el incumplimiento no solo al deber de seguridad del Reglamento General de Protección de Datos, sino <b>también a la política estatal francesa de seguridad de los sistemas de información</b>."
     }
    ]
   },
@@ -4692,6 +4709,11 @@
      "ed": 16,
      "fecha": "2026-12-05",
      "nota": "<b>NOVEDAD en la recuperación, y la hipótesis del proveedor queda desmentida como confirmación.</b> <b>Hallazgo de método:</b> el hospital tiene <b>un sitio de crisis en dominio propio</b>, fuera de su web, declarado suyo en los metadatos y remitido desde sus canales oficiales, con última actualización declarada el 5 de diciembre. <b>¿Ha confirmado la agencia nacional francesa el proveedor comprometido meses antes? NO, rotundamente.</b> Buscadas en el sitio entero las palabras proveedor, suministrador y subcontratista: <b>cero apariciones</b>. La agencia aparece dos veces y siempre con el mismo papel: se estableció contacto con ella <b>para coordinar las acciones necesarias</b>. <b>Es coordinación, no conclusión forense.</b> <b>El vector sigue sin determinar y la hipótesis de cadena de suministro la sostiene solo prensa:</b> no es el caso del año en sanidad europea hasta que alguien lo confirme, y hoy no lo confirma nadie. <b>Sobre datos personales, el propio sitio se cuida de no afirmar nada:</b> dice que <b>si</b> hubiera datos personales afectados informaría a las personas en las condiciones del artículo 34, y entretanto pide vigilancia. <b>No hay confirmación de robo de datos</b>, que es el contraste limpio con el otro hospital universitario francés. <b>Recuperación, con fechas propias:</b> el 5 de diciembre <b>la preparación de los tratamientos de quimioterapia ha reanudado</b>, y el servicio <b>sigue funcionando en modo degradado</b>. <b>El 4 de diciembre, el dato duro:</b> <b>los expedientes médicos siguen inaccesibles</b>, y se pide contactar con las secretarías para consultas, intervenciones y hospitalizaciones de día programadas. <b>El 30 de noviembre planifican en degradado para diciembre y enero.</b> <b>El plan blanco sigue activo:</b> el encabezado del sitio, vigente a 5 de diciembre, lo mantiene en presente y <b>no hay anuncio de levantamiento</b>. <b>Un detalle operativo que ilustra el daño:</b> un servicio de genética clínica con la secretaría ilocalizable por teléfono, veinticuatro días después. <b>Reserva honesta:</b> no se pudo extraer el texto íntegro de la ficha de radioterapia, de modo que no se afirma su estado exacto; lo que consta es que a 5 de diciembre sigue bajo ficha de crisis."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Se ha movido, y la corrección se mantiene intacta.</b> Fuente oficial alcanzada y leída, la página de la agencia regional de salud, con cabecera del 10 de diciembre y actualizaciones fechadas una a una. <b>Hecho nuevo mayor:</b> en la actualización del <b>jueves 10 de diciembre</b> la <b>historia médica del paciente vuelve a ser consultable</b> y la <b>radioterapia reinicia progresivamente</b>. <b>Lo que NO se puede afirmar:</b> que se haya levantado el plan blanco. La página dice que se activó y <b>en ningún punto dice que se haya levantado</b>. <b>Cronología oficial añadida:</b> quimioterapia suspendida el 2 de diciembre y reanudada el 3; apoyo psicológico al personal activado el 4; imagen y teleimagen operativas desde el 5; preparación de quimioterapia en modo degradado el 7. <b>LA CORRECCIÓN SE REFUERZA:</b> en toda la página de la agencia regional, que es la fuente oficial de coordinación, <b>no aparece ni la agencia nacional de ciberseguridad ni ningún proveedor, suministrador o subcontratista</b>. <b>Sigue sin haber confirmación oficial del proveedor comprometido.</b> <b>Laguna:</b> el canal propio del hospital no se ha alcanzado. <b>No reconfirmado en el canal del propio hospital esta semana</b>, dos intentos."
     }
    ],
    "cifra_pag": "",
@@ -4849,6 +4871,11 @@
      "ed": 16,
      "fecha": "2026-12-04",
      "nota": "<b>NOVEDAD GRANDE, con fuente primaria, fecha y cifra. Y la entidad ya nombra el producto.</b> <b>Comunicado propio del 4 de diciembre</b>, con la fecha leída en el cuerpo del documento y confirmada en el listado y en la portada. <b>Literal:</b> se ha restablecido el funcionamiento completo de la plataforma de recogida y gestión de datos de proyectos de investigación, <b>tras un incidente de seguridad detectado el 26 de noviembre</b>, y <b>se han restablecido todos los datos sin ninguna pérdida</b>. <b>Cifra declarada por la entidad: 9.144 personas</b> participantes en proyectos de investigación. <b>Categorías de datos declaradas, y son del artículo 9:</b> datos de contacto, y también <b>indicadores del estado de salud, sexo, género, origen racial o étnico u orientación sexual</b>. <b>Perímetro declarado:</b> el incidente se ha limitado al servidor que alojaba la plataforma, sin afectar al resto de sistemas ni a la actividad habitual. <b>Comunicación a afectados:</b> informará a las personas de las que disponga canales directos, con buzón propio de protección de datos. <b>Autoridad que acompaña:</b> ha trabajado con la agencia catalana de ciberseguridad, <b>que es el equipo de respuesta y no la autoridad de protección de datos</b>. <b>El vector sigue sin confirmar:</b> el comunicado no menciona ninguna vulnerabilidad, ningún identificador y ninguna vía de entrada. <b>Lo que ha cambiado es que el producto queda fijado con fuente primaria</b>, y la cadena del catálogo de explotadas al incidente sigue sin poder afirmarse: identificador en el catálogo con plazo el 21 de noviembre, producto confirmado por la entidad y detección confirmada el 26. <b>Ocho días.</b> Lo que no se puede decir es que fuera esa la vía. <b>Notificación a la autoridad catalana de protección de datos: no consta por ninguno de los dos lados.</b> El comunicado no la menciona, y su listado de actualidad, leído, no trae ninguna entrada del caso. <b>Trampa de índice evitada:</b> las dos apariciones de ciberataques en esa página son etiquetas del índice alfabético de temas, no una entrada."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Sin cambio, y ahora el cero está verificado en el índice correcto.</b> Alcanzado y leído el índice de noticias de la autoridad catalana de protección de datos <b>en su dominio nuevo</b>: lista cinco entradas de 2026 y <b>ninguna se refiere a este hospital ni a ningún ciberataque</b>, siendo la más reciente del 3 de diciembre. <b>La trampa de índice queda confirmada:</b> las apariciones de la etiqueta de ciberataques en el listado de actualidad <b>son entradas del índice alfabético de temas, no noticias</b>. <b>A 14 de diciembre de 2026 no consta ninguna publicación de la autoridad catalana sobre este caso.</b> <b>Y una confusión que conviene evitar:</b> el ciberataque a otro gran hospital de Barcelona es un caso distinto y sale en las mismas búsquedas."
     }
    ],
    "cifra_pag": "",
@@ -5313,6 +5340,11 @@
      "ed": 16,
      "fecha": "2026-12-01",
      "nota": "<b>NOVEDAD parcial, y una trampa de fecha de manual.</b> <b>El análisis de causa raíz sigue sin publicarse</b>, con el compromiso fechado y condicionado a que concluya la investigación. <b>La novedad en ventana es el cierre de la notificación a afectados:</b> literal del 1 de diciembre, han <b>completado la notificación a todos los clientes afectados</b>. <b>TRAMPA DE FECHA, y es el caso inverso al habitual:</b> los metadatos de la página declaran fecha de publicación y de modificación del 25 de noviembre, <b>y el cuerpo lleva una actualización del 1 de diciembre que los metadatos no reflejan</b>. Si se fecha la pieza por sus metadatos se pierde la novedad entera: aquí el mobiliario es <b>más antiguo</b> que el contenido. <b>Y hay avance de sustancia que el registro no tenía:</b> el documento ya describe parte del mecanismo. Literal: el 19 de noviembre empezaron a investigar indicios de que un atacante había accedido a la cuenta corporativa de repositorio de un empleado, y <b>el actor usó la cuenta para acceder al código fuente y empujar código malicioso a servicios de respaldo, que descargaron datos administrativos de sus clientes</b>; también copió código de repositorios privados y <b>obtuvo acceso a su sistema de integración y despliegue continuos</b>, que contiene secretos de infraestructura, con rotación de todas las credenciales que pudieran haber quedado expuestas. <b>Es decir: ya se sabe cómo pasó de la cuenta a los datos.</b> <b>Lo que sigue sin decirse es cómo se comprometió la cuenta</b>, que es lo que el análisis de causa raíz debería traer. <b>Y por eso la etiqueta del vector sigue sin poder ser equipo de empleado comprometido:</b> es una cuenta y una cadena de construcción, no un equipo. <b>Medidas declaradas:</b> cuenta deshabilitada y credencial revocada, rotación de credenciales internas, <b>ampliación de los códigos de invitación y recuperación de seis dígitos numéricos a diez caracteres alfanuméricos</b> y controles reforzados. <b>Cifra de afectados: ninguna, y sigue sin darla.</b>"
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Sin cambio en la ventana, y la laguna sigue siendo exactamente la misma.</b> Leído el hilo de anuncios completo: la última actualización es del 3 de diciembre y <b>no hay movimiento entre el 7 y el 14</b>. <b>Sigue sin decir cómo se comprometió la cuenta</b>, que es lo único que falta. En palabras de su gestor de comunidad, no tiene más detalle sobre cómo estaban alojados los repositorios, ni sobre qué políticas de acceso se aplicaban a esa cuenta, ni sobre cómo obtuvo el atacante las credenciales, ni sobre si se exigía autenticación de varios factores resistente a phishing. <b>El análisis de causa raíz sigue prometido y no publicado.</b> <b>Y por eso el vector sigue sin determinar:</b> una cuenta no es un equipo, y la empresa dice expresamente que no sabe si había doble factor, de modo que ni equipo de empleado comprometido ni falta de doble factor son etiquetas sostenibles aquí."
     }
    ],
    "cifra_pag": "",
@@ -6688,6 +6720,11 @@
      "ed": 16,
      "fecha": "2026-12-02",
      "nota": "<b>Alta en el registro.</b> Entra con hecho y causa oficiales por declaración escrita del proveedor, y con las tres reclamaciones de informantes anónimos registradas aparte como atribuidas. <b>Pendiente para la próxima edición:</b> si publica alcance, si confirma o niega la toma de las claves de red privada, y si nombra al organismo federal alemán entre las autoridades notificadas."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Las dos preguntas abiertas tienen respuesta, y las dos están en el canal propio.</b> <b>Sí nombra al organismo federal:</b> declara trabajar con las autoridades competentes, <b>entre ellas la oficina federal alemana de seguridad de la información</b>, y añade que también se informó a las autoridades de control de protección de datos. <b>Sobre las claves, ni confirma ni niega la reclamación concreta, pero confirma algo contiguo y mayor:</b> <b>acceso no autorizado a datos de acceso y de configuración en partes de la plataforma</b>, y renovación de credenciales y claves. <b>En ningún punto usa la expresión claves de red privada.</b> <b>Por qué sigue sin vector:</b> la entidad declara expresamente que no publica más detalle técnico para no perjudicar la investigación en curso. <b>Aviso de método:</b> la <b>página de estado no nombra al organismo federal</b> y la sala de prensa sí. Son dos canales propios de la misma empresa con distinto nivel de detalle, y el bueno fue la sala de prensa. <b>Lo que vale como argumento de venta entero:</b> la compañía declara su posición de <b>encargado del tratamiento</b> y dice que informa a los clientes afectados y que <b>son los clientes, como responsables, quienes evalúan si existe deber de notificar</b>. Es el artículo 33.2 explicado por el propio encargado. <b>Lo que no se debe fundir:</b> su página de estado recoge una interrupción de red del 12 de diciembre, y <b>la propia compañía no la vincula al incidente de seguridad</b>."
     }
    ],
    "id": "ionos",
@@ -6768,6 +6805,11 @@
      "ed": 16,
      "fecha": "2026-12-04",
      "nota": "<b>Alta en el registro.</b> Entra con hecho y causa oficiales por página propia de incidente, con la cifra de 14 millones etiquetada como tamaño de base de datos y no como afectados. <b>Pendiente para la próxima edición:</b> si publica el número real de afectados, si verifica la muestra de la web oscura y si en algún momento menciona clientes europeos."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Segundo incidente en cuatro días, y las dos preguntas abiertas siguen sin respuesta.</b> <b>8 de diciembre:</b> nuevo anuncio al mercado por actividad potencialmente no autorizada <b>en sistemas adicionales</b>, con aislamiento preventivo. <b>La compañía no dice si se llevaron datos de esos sistemas ni si está vinculado al primero.</b> <b>Afectados reales: sigue sin publicarlos</b> frente al tamaño de su base; lo que sí precisa son categorías, nombre y apellidos, correo, teléfono, dirección, fecha de nacimiento y número de tarjeta de fidelización. <b>La muestra de la web oscura: NO verificada</b>, y lo dice un portavoz. Los diez millones largos que se anuncian son del vendedor, no de la compañía. <b>Consecuencia operativa:</b> cierre de la venta en línea de sus cadenas y del programa de fidelización, con tiendas abiertas y puntos del 8 al 12 de diciembre excluidos del saldo hasta la restauración. <b>Autoridades declaradas:</b> la dirección de señales, la oficina nacional de ciberseguridad y el comisionado de información, más los gobiernos australiano y neozelandés. <b>Vector: sigue sin determinar.</b> Que el primer ministro diga que no hay indicios de actor estatal <b>no es un vector</b>. <b>Trampa de datación anotada:</b> su página de actualización <b>no lleva fecha</b> ni línea de última actualización."
     }
    ],
    "id": "woolworths",
@@ -6807,6 +6849,11 @@
      "ed": 16,
      "fecha": "2026-12-04",
      "nota": "<b>Alta en el registro.</b> Única entrada de la edición con vector declarado por la entidad, y con dos vías: ingeniería social y vulnerabilidad en su sitio web. <b>Pendiente para la próxima edición:</b> abrir la comunicación original en el servidor de anuncios del mercado australiano y fijar en el documento del emisor el literal de los dos vectores y la fecha, que hoy los sostiene prensa; y ver si publica número de afectados y si declara corregida la vulnerabilidad web."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Pendiente cerrado: el literal queda fijado en el documento del emisor.</b> Localizado el anuncio al mercado, <b>fechado el 4 de diciembre de 2026</b>, que declara acceso obtenido <b>por dos vías: un intento exitoso de ingeniería social y, por separado, acceso a través de una vulnerabilidad del sitio web</b>, y que la compañía identificó entre el 1 y el 2 de diciembre que se había producido acceso no autorizado material. <b>Ya no lo sostiene la prensa: lo sostiene el emisor.</b> <b>Autoridades declaradas por la entidad:</b> la oficina del comisionado de información, el centro nacional de ciberseguridad y los reguladores de tecnología de reproducción asistida. El supervisor de mercados no se menciona y el anuncio no menciona rescate. <b>Afectados: sigue sin publicarlos</b>, la compañía trabaja en confirmar número e identidad. <b>Laguna que queda:</b> el documento se ha leído reproducido íntegro por un agregador de anuncios y no en el servidor del mercado. <b>No reconfirmado en el servidor del mercado esta semana</b>, un intento."
     }
    ],
    "id": "monash-ivf",
@@ -7974,6 +8021,11 @@
      "ed": 16,
      "fecha": "2026-12-06",
      "nota": "<b>Alta en el registro.</b> Hecho, causa y vector de tercero oficiales por declaración de la entidad; todas las cifras del atacante. <b>Pendiente:</b> si nombra al proveedor, si confirma alguna cifra y si se aclara si el nexo del proveedor de fotografías es el mismo que el del centro médico universitario reclamado por el mismo grupo."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Las dos preguntas abiertas se cierran en negativo.</b> <b>No nombra al proveedor de fotografías:</b> preguntada, no lo nombró, y solo lo describe como un servicio de tercero usado para el envío de fotografías en la función de siniestros de hogar de su aplicación móvil. Cortó el acceso del proveedor al conocer el caso. <b>El nexo con el centro médico universitario NO está confirmado:</b> no consta que los casos reclamados por el mismo grupo compartan proveedor, y ninguna de las dos entidades había respondido. <b>Todas las cifras siguen siendo de atacante y sin verificar.</b> <b>Dato de método que se lleva un cliente:</b> el atacante escribió directamente a los clientes de la aseguradora, lo que convierte la comunicación del artículo 34 <b>en una carrera y no en una decisión</b>."
     }
    ],
    "detalle": "tabla",
@@ -8013,6 +8065,11 @@
      "ed": 16,
      "fecha": "2026-12-06",
      "nota": "<b>Alta en el registro con hecho y causa atribuidos.</b> Reclamación del mismo grupo que el caso de la aseguradora estadounidense, registrada por separado porque nadie confirma el nexo. <b>Pendiente:</b> pronunciamiento del centro y verificación del nexo de proveedor común."
+    },
+    {
+     "ed": 17,
+     "fecha": "2026-12-14",
+     "nota": "<b>Sin cambio y sin respuesta.</b> No consta que el nexo con la brecha de la aseguradora reclamada por el mismo grupo esté confirmado, y la entidad no había respondido. <b>Todas las cifras siguen siendo de atacante.</b>"
     }
    ],
    "detalle": "tabla",
@@ -8470,6 +8527,687 @@
    "causa": "prensa",
    "conf": "2026-12-03",
    "url": "https://www.bankinfosecurity.com/cryptohack-roundup-apechain-pauses-after-99m-theft-a-33596"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: la entidad no da ninguna cifra de pacientes",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "<b>Confirmado por la entidad en su propio canal.</b> Aviso de seguridad publicado en su web sobre <b>la publicación no autorizada en internet, por parte de terceros, de información personal relativa a pacientes del Grupo</b>. <b>Matiz que hay que publicar:</b> la entidad <b>nunca usa la palabra ciberataque</b> en todo el aviso. <b>Asistencia no afectada:</b> con palabras propias, el incidente no ha tenido consecuencias sobre la actividad asistencial.",
+   "fecha": "<b>4 de diciembre de 2026:</b> fecha en que la entidad declara haber tenido conocimiento del incidente. <b>Entre el 11 y el 12 de diciembre:</b> aviso en la web y comunicación a los pacientes afectados. <b>Ocho días entre el conocimiento y la publicación.</b> <b>Cautela de datación:</b> el cuerpo del aviso <b>no lleva fecha</b> y solo los metadatos de la página dan publicación el 11 y modificación el 12, de modo que la fecha de conocimiento público que se sostiene es la del <b>12 de diciembre</b>, que es la de las dos fuentes fechadas en cuerpo.",
+   "sabe": "<b>Categorías declaradas por la entidad:</b> nombre y apellidos, DNI, número de paciente, datos de contacto (teléfono, correo y domicilio) <b>y datos de salud de la historia clínica</b>. <b>Canal de atención habilitado:</b> un buzón propio para los afectados. <b>Vector sin determinar, y lo dice la propia entidad:</b> sigue abierta una investigación para establecer <b>cuándo y cómo se produjo el acceso</b> a los datos, de modo que no hay casilla que rellenar. <b>Lo que no publica nadie:</b> cuántos pacientes, de qué centros, desde cuándo, dónde se publicaron los datos y si hay reivindicación.",
+   "quien": "<b>Lo sostiene la entidad afectada</b>, en aviso propio alojado en su dominio. <b>Dos medios fechados en cuerpo lo recogen el 12 de diciembre</b>, uno a las 11.49 y otro a las 17.13. <b>Ninguna autoridad ha publicado nada</b> sobre este caso.",
+   "obl": "<b>Solo consta lo que declara la propia entidad, y es mucho:</b> ha informado a la <b>Agencia Española de Protección de Datos</b>, lo ha puesto en conocimiento del <b>INCIBE</b> y de las <b>Fuerzas y Cuerpos de Seguridad</b>, y ha comunicado individualmente a los afectados. <b>Eso cubre los artículos 33 y 34 del Reglamento General de Protección de Datos</b>, y lo sostiene la entidad, no la prensa. <b>Lo que NO se afirma:</b> que dispare NIS2 o el Real Decreto-ley 12/2018, porque nada publicado sitúa al grupo como entidad esencial o importante obligada a notificar, y la propia entidad no lo dice.",
+   "lec": "<b>Publicar pronto y nombrar autoridades no obliga a dar cifras:</b> esta entidad ha hecho en ocho días lo que el caso ferroviario español no ha hecho en siete semanas, y aun así no da ni un número de afectados. <b>Son dos decisiones independientes:</b> el detalle descriptivo y la cuantificación. <b>Lo que se lleva un cliente sanitario:</b> este aviso es una plantilla útil de qué se puede publicar sin comprometer una investigación abierta.",
+   "act": [],
+   "id": "hm-hospitales",
+   "ent": "Grupo Hospitalario HM (HM Hospitales)",
+   "pais": "España",
+   "sec": "san",
+   "tips": [
+    "rgpd"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-12",
+   "detalle": "ficha",
+   "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "cerca de 150 intervenciones quirúrgicas anuladas el 7 y el 8 de diciembre",
+   "afec_org": "prensa",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "<b>Confirmado por la clínica en su propio canal y por la fiscalía.</b> La clínica escribe que <b>ha sido objetivo de un ciberataque que perturba el funcionamiento de sus sistemas informáticos</b>. <b>La fiscalía de París confirma el ciberataque</b> a un diario, con su sección de cibercriminalidad investigando. <b>Daño medido en quirófanos:</b> toda la cirugía del lunes y del martes anulada, con consultas y anestesia mantenidas.",
+   "fecha": "<b>Noche del domingo al lunes 7 de diciembre:</b> momento del ataque. <b>Lunes 7 y martes 8:</b> anulación de toda la actividad quirúrgica. <b>Reanudación progresiva</b> con prioridad a lo urgente y reprogramación gradual. <b>Trampa de datación del canal propio:</b> la página de preguntas frecuentes <b>no lleva ninguna fecha ni línea de actualización</b>, y el único sello es el de los metadatos, de modo que <b>la cronología de este caso no se puede construir desde el canal propio</b>.",
+   "sabe": "<b>Confirmado por la clínica:</b> perturbación de los sistemas informáticos, anulación quirúrgica de dos días, y <b>sin evidencia hasta ahora de robo de datos</b>, que es afirmación propia. <b>Lo que sostiene solo la prensa:</b> que el ataque afectó a todo el programario del personal sanitario y a la telefonía, y que <b>hubo exigencia de rescate</b>, sin importe. <b>Vector sin determinar:</b> la clínica no publica causa técnica, y el alcance que describe un medio <b>no es un vector</b>. <b>Desconocido:</b> autor, exfiltración, importe del rescate y fecha de normalización.",
+   "quien": "<b>El hecho y la causa los sostiene la clínica</b>, en página propia dentro de su dominio. <b>La investigación penal la sostiene la fiscalía de París</b>, a través de un diario. <b>El rescate lo sostiene una sola emisora</b> y no lleva importe.",
+   "obl": "<b>Ninguna obligación acreditada, y hay que decirlo así.</b> <b>La clínica no nombra a ninguna autoridad:</b> ni a la autoridad francesa de protección de datos, ni a la agencia nacional de ciberseguridad, ni a la agencia regional de salud. <b>Lo único firme es la apertura de investigación penal</b>, y la sostiene la fiscalía, no la clínica.",
+   "lec": "<b>La ruta buena fue la página de contacto, no la de actualidad:</b> la clínica no tiene sala de prensa, y su página dedicada se alcanza desde un aviso en contacto y acceso. <b>Añade esa ruta a la rutina de canales propios.</b> <b>Y el dato que se lleva un cliente sanitario:</b> ciento cincuenta intervenciones anuladas en dos días es la unidad de medida que entiende un consejo, mucho mejor que cualquier porcentaje de disponibilidad.",
+   "act": [],
+   "id": "clinique-bizet",
+   "ent": "Clinique Bizet (Groupe Hexagone Santé Paris)",
+   "pais": "Francia",
+   "sec": "san",
+   "tips": [
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-08",
+   "detalle": "ficha",
+   "url": "https://www.bizet-cliniques-paris.fr/cyberattaque-informations-a-destination-de-nos-patients/"
+  },
+  {
+   "cifra": "80.000.000 de dólares de rescate exigido, con plazo de publicación el 26 de diciembre de 2026",
+   "cifra_org": "atacante",
+   "cifra_pag": "",
+   "afec": "no publicado por la entidad, que solo describe categorías: algunos datos de la compañía, incluida información de empleados y determinados datos de consumidores y de socios",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "<b>Confirmado por la entidad en canal propio.</b> Acceso no autorizado de un tercero a datos de la compañía. <b>Incidente contenido</b> y especialistas externos contratados. <b>Operaciones no afectadas</b>, en palabras propias: las operaciones de negocio y la capacidad de servir a clientes y consumidores siguen sin verse afectadas. <b>Dos grupos extorsionadores reclaman el mismo nombre</b> con cifras casi idénticas y categorías distintas.",
+   "fecha": "<b>7 de diciembre de 2026:</b> primera entrada propia, investigando indicios. <b>10 de diciembre de 2026:</b> confirmación, con nota de prensa. <b>26 de diciembre de 2026:</b> plazo que uno de los grupos fija para publicar, y por tanto la fecha que hay que vigilar. <b>Dónde está la cronología:</b> no en la nota de prensa, que no la tiene, sino en su <b>centro de respuestas</b>, con dos entradas selladas el 7 y el 10 de diciembre.",
+   "sabe": "<b>Confirmado por la entidad:</b> acceso no autorizado, contención, peritos externos, información a las autoridades pertinentes y, cuando proceda, a las personas, y consejo de vigilancia ante correos, mensajes o llamadas inesperadas. <b>Reclamado por atacantes y NO verificado:</b> un grupo afirma 51 GB en unos 360.000 ficheros, 987.909 registros presentados como ficheros de empleado, 138.421 fotografías de identificación, 354.000 registros de prestaciones sociales y 24,4 millones de mensajes de registro de pagos; otro grupo afirma 987.400 registros de directorio corporativo en un archivo de 62 MB. <b>Las dos cifras no se suman y no se pueden cruzar</b>, pese a parecerse. <b>Contradicción publicable:</b> un medio especializado dice no haber hallado datos de tarjeta ni datos personales de consumidor en las muestras que revisó, lo que choca con el marco de titular de datos de consumidor. <b>Vector sin determinar:</b> nadie lo declara.",
+   "quien": "<b>El hecho y la contención los sostiene la entidad</b>, en nota de prensa y en centro de respuestas. <b>El rescate, el volumen y los recuentos los sostienen los atacantes</b>, y van con esa procedencia. <b>Ninguna autoridad ha publicado nada.</b>",
+   "obl": "<b>La entidad no nombra ni una sola autoridad.</b> Decir las autoridades pertinentes <b>no es una notificación acreditada</b> ante ningún regulador concreto. <b>No se afirma notificación</b> ni al supervisor suizo de protección de datos ni a ninguna autoridad de la Unión. <b>Lo que sí es firme es una obligación pendiente:</b> la propia entidad declara que contactará con los afectados cuando termine la investigación, lo que un cliente debe leer como artículo 34 del Reglamento General de Protección de Datos <b>pendiente, no cumplido</b>.",
+   "lec": "<b>Repetición exacta de la lección del gran robo de criptoactivos, y hay que escribirla otra vez:</b> la nota de prensa no tenía cronología y el centro de respuestas sí. <b>Añade centro de respuestas a la rutina de canales propios</b>, junto a centro de anuncios, página de estado, centro de ayuda, banner de portada y preguntas frecuentes: ya son seis sitios distintos. <b>Y la regla de las cifras gemelas:</b> dos reclamaciones casi idénticas no se promedian ni se suman, se publican por separado con su procedencia.",
+   "act": [],
+   "id": "nestle",
+   "ent": "Nestlé S.A.",
+   "pais": "Suiza",
+   "sec": "ind",
+   "tips": [
+    "rgpd",
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-07",
+   "detalle": "ficha",
+   "url": "https://www.nestle.com/ask-nestle/our-company/answers/cyber-security-incident"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "aproximadamente 500.000 pasajeros",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "<b>Confirmado por la entidad afectada y por el proveedor.</b> Acceso no autorizado a la base de datos de su <b>proveedor de servicios de pago</b>, en torno al 3 de diciembre de 2026. <b>Vector declarado y no inferido, que es lo raro:</b> la aerolínea escribe que <b>el incidente ocurrió dentro de los sistemas del proveedor y no afectó a los sistemas propios</b>. <b>El proveedor lo corrobora</b> y dice haber identificado recientemente un incidente de seguridad que afecta a parte de sus sistemas.",
+   "fecha": "<b>En torno al 3 de diciembre de 2026:</b> acceso no autorizado a la base de datos del proveedor. <b>11 de diciembre de 2026:</b> conocimiento público, con declaraciones de las dos compañías. <b>Alcance total todavía abierto:</b> el proveedor dice seguir investigando alcance e impacto y declina más detalle.",
+   "sabe": "<b>Categorías declaradas:</b> nombre, datos de contacto y <b>referencia de reserva</b>. <b>Lo que la aerolínea afirma expresamente:</b> que <b>no se comprometió información de pago</b>. <b>Desconocido:</b> el vector técnico dentro del proveedor, el alcance en sus otros clientes y si hay reivindicación.",
+   "quien": "<b>Lo sostienen las dos partes</b>, la aerolínea y el proveedor, con citas literales. <b>Laguna declarada:</b> no se ha alcanzado un canal propio de ninguna de las dos con el comunicado, de modo que las citas proceden de declaraciones a un medio especializado. <b>No reconfirmado en fuente primaria esta semana</b>, dos intentos.",
+   "obl": "<b>Firme porque lo declara la entidad:</b> notificó a la <b>Comisión de Protección de Datos de Irlanda</b>, que es su autoridad principal. <b>Lo que NO se afirma:</b> nada sobre NIS2 ni sobre el régimen de notificación del transporte aéreo, porque no hay soporte publicado. <b>Y lo que un cliente debe mirar:</b> el reparto de papeles del artículo 28, porque aquí el responsable notifica y el encargado es quien tuvo la brecha.",
+   "lec": "<b>Nombre, teléfono y localizador de reserva en vísperas de Navidad es el kit exacto del fraude de cambio de vuelo.</b> <b>Que el dato de pago no se comprometiera no reduce el riesgo operativo</b> del pasajero, solo el financiero directo. <b>Y es una de las pocas altas de la tanda con vector declarado</b>, precisamente porque señalar al proveedor es lo único que una entidad gana contando cómo entraron.",
+   "act": [],
+   "id": "ryanair-apexx",
+   "ent": "Ryanair DAC, por brecha en APEXX Fintech",
+   "pais": "Irlanda",
+   "sec": "tra",
+   "tips": [
+    "sum",
+    "rgpd"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-11",
+   "detalle": "ficha",
+   "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: el ministro afirma que los datos de los ciudadanos probablemente no se filtraron, con conclusión definitiva pendiente de la investigación",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "<b>Confirmado oficialmente, y el ministerio lo llama ciberataque.</b> Cayeron el portal del ciudadano, el portal de la administración pública, <b>la identidad digital nacional</b>, los puntos de atención, los registros base y la expedición de documento de identidad, pasaporte y permiso de conducir. <b>También cayeron</b> los sitios de la policía y de bomberos. <b>Causa técnica sin publicar:</b> el ministro dice que el origen no está confirmado y <b>advierte expresamente contra la especulación infundada</b>.",
+   "fecha": "<b>Jueves 10 de diciembre de 2026:</b> ataque, con desconexión de sistemas esa tarde y esa noche. <b>Viernes 11:</b> no se pueden tramitar documentos ni actos del registro de población; registros base restaurados durante la madrugada. <b>Sábado 12:</b> el ministro anuncia restaurada la expedición de documentos y el registro de población. <b>Lunes 14:</b> pleno funcionamiento previsto de los puestos de documentos. <b>Sin fecha publicada</b> de restauración para el portal y para la identidad digital.",
+   "sabe": "<b>Confirmado:</b> la caída de la identidad digital nacional por dependencia de los sistemas del ministerio, según la agencia digital del país. <b>Lo que no se debe fundir:</b> la agencia del medicamento apagó preventivamente la receta electrónica del viernes a las 22.00 al sábado a las 06.00, y <b>el ministro dice expresamente que los dos incidentes no están relacionados</b>. No se suman. <b>Vector sin determinar:</b> nadie declara tipo ni vía de entrada. <b>Alcance de datos:</b> probablemente no se filtraron, en condicional y por boca del ministro.",
+   "quien": "<b>Lo sostiene el ministerio por boca de su titular</b> y la agencia digital del país para la parte de identidad digital. <b>Laguna declarada:</b> no se ha alcanzado ni el canal propio del ministerio ni el de la autoridad nacional de ciberseguridad checa. <b>No reconfirmado en fuente primaria esta semana</b>, un intento por ruta. La fuente usada es prensa especializada en administración electrónica que cita al ministro y a la agencia.",
+   "obl": "<b>No consta ninguna, y aquí hay que ser estricto.</b> <b>No se afirma notificación a la autoridad nacional de ciberseguridad checa:</b> la fuente no dice que esté interviniendo y solo la menciona por su informe trimestral. <b>Y aunque un ministerio del interior es de manual sujeto de NIS2</b> y la ley checa de ciberseguridad está en vigor, <b>no se afirma la activación de un plazo sobre una noticia de prensa</b>.",
+   "lec": "<b>Un Estado miembro ha tenido su identidad digital nacional caída dos días</b> y lo que se publica es que probablemente no se filtraron datos. <b>Es la plantilla del hecho oficial con alcance desconocido</b>, y es la que se va a repetir con cada cartera de identidad europea. <b>La pregunta para el cliente:</b> cuántos de sus procesos dependen de una identidad digital pública que el Estado puede apagar un jueves por la tarde.",
+   "act": [],
+   "id": "mvcr-chequia",
+   "ent": "Ministerstvo vnitra, Ministerio del Interior de Chequia",
+   "pais": "Chequia",
+   "sec": "adm",
+   "tips": [
+    "acc",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-11",
+   "detalle": "ficha",
+   "url": "https://www.isvs.cz/kyberutok-na-vnitro-doklady-a-evidence-obyvatel-znovu-funguji-erecept-mel-nocni-odstavku/"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "un subconjunto pequeño de clientes, informados directamente, sin número publicado",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "<b>Confirmado por la entidad, y el hecho es que un proveedor ha apagado su propio servicio.</b> Acceso no autorizado dentro del entorno de su plataforma gestionada de infraestructura como código. <b>Contención por suspensión del servicio</b>, que seguía suspendido el 11 de diciembre en fase de endurecimiento previo a la restauración. <b>Alcance de datos sin determinar:</b> la propia compañía dice que no ha establecido qué datos, si alguno, fueron accedidos.",
+   "fecha": "<b>7 de diciembre de 2026:</b> boletín de seguridad propio. <b>8 y 9 de diciembre:</b> actualizaciones, y aquí hay una <b>discrepancia documental publicable</b>, porque la página de estado describe un boletín del 9 y el enlace a ese boletín lleva fecha del 8. <b>Regla que se deriva:</b> citar siempre la fecha del cuerpo del boletín, nunca la del enlace. <b>11 de diciembre a las 14.33 UTC:</b> servicio todavía suspendido.",
+   "sabe": "<b>Confirmado por la entidad:</b> acceso no autorizado en el entorno gestionado; suspensión del servicio como contención; <b>sin evidencia de compromiso de las versiones publicadas</b> de producto, ni comunitarias ni empresariales; productos autogestionados fuera de alcance; y <b>rotación de credenciales potencialmente afectadas, incluidas credenciales de firma</b>. <b>Desconocido:</b> el vector, la fecha de inicio, y si el incidente de los sistemas de integración continua y esta intrusión son el mismo suceso. <b>Lo que sostiene un investigador y no la entidad:</b> la vinculación con dos cuentas automatizadas que empujaron código ladrón de secretos a doce repositorios. <b>Eso no es vector declarado.</b>",
+   "quien": "<b>Lo sostiene la entidad</b>, en boletín de seguridad propio y en página de estado. <b>La parte de los repositorios la sostiene una firma de investigación</b>, y va con esa procedencia.",
+   "obl": "<b>Ninguna acreditada.</b> No hay comunicación de hecho relevante localizada ni autoridad nombrada. <b>Lo que sí queda planteado por los hechos</b> es la pregunta del artículo 28 del Reglamento General de Protección de Datos y la del registro de información de DORA: <b>si tu proveedor apaga el servicio para contener, tienes una indisponibilidad de tercero sin causa publicada</b>.",
+   "lec": "<b>Entra pese a ser de fuera de la Unión porque está en la cadena de despliegue de infraestructura de muchas empresas españolas.</b> <b>Es el caso que convierte la concentración de proveedor en algo tangible:</b> no hubo rescate, no hubo multa y no hubo filtración confirmada, hubo un proveedor que decidió apagar. <b>Y es el escenario que casi ningún plan de continuidad contempla:</b> el corte no lo causa el atacante, lo causa la contención del proveedor.",
+   "act": [],
+   "id": "hashicorp-hcp",
+   "ent": "HashiCorp, HCP Terraform (grupo IBM)",
+   "pais": "Estados Unidos",
+   "sec": "tec",
+   "tips": [
+    "acc",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-07",
+   "detalle": "ficha",
+   "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "hasta unos 15.000.000 de pacientes según la ministra de Sanidad francesa; la entidad no da ninguna cifra de pacientes y habla de un número muy limitado",
+   "afec_org": "regulador",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "<b>Alta tardía, y es la cifra más grande del registro sanitario europeo.</b> Entra ahora porque <b>no estaba en ninguna edición</b> y porque se puede fechar con comunicado propio. <b>Es de febrero de 2026, no de esta ventana, y así figura.</b> <b>Confirmado por la entidad:</b> datos personales de pacientes del parque de su programa médico <b>consultados o extraídos ilegalmente</b>, con el incidente contenido y los médicos contactados a principios de enero.",
+   "fecha": "<b>Finales de 2025:</b> la entidad identifica un comportamiento anormal de peticiones de aplicación sobre cuentas de médicos usuarios del programa. <b>Octubre de 2025:</b> la autoridad francesa de protección de datos recibe el aviso. <b>Noviembre de 2025:</b> la fiscalía de París abre investigación por ataque a sistema automatizado de datos. <b>26 de febrero de 2026:</b> comunicado propio, que es la fecha de conocimiento público que se sostiene. <b>27 de febrero de 2026:</b> la ministra de Sanidad da la cifra de hasta quince millones.",
+   "sabe": "<b>Categorías declaradas por la entidad:</b> nombre, apellidos, sexo, fecha de nacimiento, teléfono, dirección, correo <b>y un comentario administrativo de texto libre</b> que en un número muy reducido de casos puede contener notas sensibles. <b>Lo que la entidad afirma que NO se afectó:</b> la historia clínica estructurada. <b>Tres magnitudes distintas que no se suman:</b> hasta quince millones de pacientes, cifra de la ministra; <b>1.500 médicos afectados de 3.800 usuarios</b>, cifra de la entidad; y unos 164.000 con datos sensibles en el campo libre, cifra de prensa. <b>Lo que la entidad DESMIENTE expresamente:</b> que el cibercriminal la contactara en ningún momento, contra lo emitido por una cadena de televisión. <b>Vector sin determinar:</b> lo que publica es la detección, no la vía de entrada.",
+   "quien": "<b>El hecho y las categorías los sostiene la entidad</b>, en comunicado propio fechado. <b>La cifra grande la sostiene la ministra de Sanidad</b>, que además precisa que el incidente no procede de fallos en los sistemas del ministerio ni de infraestructura estatal. <b>La cifra de los datos sensibles la sostiene una cadena de televisión.</b>",
+   "obl": "<b>Firmes porque las declara la entidad:</b> notificación a la autoridad francesa de protección de datos y <b>denuncia ante el fiscal de la República</b>. <b>Y hay fechas de autoridad:</b> la autoridad recibió el aviso en octubre de 2025 y la fiscalía abrió investigación en noviembre de 2025. <b>Lo que no consta:</b> la entidad <b>no menciona a la agencia nacional de ciberseguridad</b>.",
+   "lec": "<b>El campo de texto libre es el talón de Aquiles del secreto médico digital.</b> <b>Las notas del médico viajaron en un comentario llamado administrativo</b>, y ningún control sobre la historia clínica estructurada lo habría impedido. <b>La tarea concreta para un cliente sanitario:</b> inventariar los campos libres de sus aplicaciones y clasificarlos por el dato que de hecho contienen, no por el nombre que les puso el fabricante.",
+   "act": [],
+   "id": "cegedim-sante",
+   "ent": "Cegedim Santé, editor del programa MonLogicielMedical",
+   "pais": "Francia",
+   "sec": "tec",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-02-26",
+   "detalle": "ficha",
+   "url": "https://www.cegedim.fr/Communique/Cegedim_Communique26022026.pdf"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: la empresa sigue evaluando el alcance",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "jp-politikens",
+   "ent": "JP/Politikens Hus, con nueve cabeceras",
+   "pais": "Dinamarca",
+   "sec": "med",
+   "tips": [
+    "rgpd"
+   ],
+   "vec": [
+    "vul"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-03",
+   "url": "https://www.kristeligt-dagblad.dk/danmark/hackere-har-faaet-fat-i-personoplysninger-fra-abonnenter-paa-ni-danske-medier"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "unos 275.000 ficheros y 626 GB, incluidos datos de niños y padres de un sistema de guardería, sin verificar",
+   "afec_org": "atacante",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "alsbach",
+   "ent": "Gemeinde Alsbach-Hähnlein",
+   "pais": "Alemania",
+   "sec": "adm",
+   "tips": [
+    "ran"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-07",
+   "url": "https://borncity.com/blog/2026/12/11/sicherheits-news-zum-11-12-2026"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: la entidad no cuantifica",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "dhl-2026",
+   "ent": "DHL Group",
+   "pais": "Alemania",
+   "sec": "tra",
+   "tips": [
+    "rgpd"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-10",
+   "url": "https://group.dhl.com/en/media-relations/press-releases/2026/statement-regarding-an-unauthorized-third-party-data-access.html"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: sin reclamación de acceso a datos; los registros de Citius, IRN e INPI no afectados",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "minjus-pt",
+   "ent": "Ministério da Justiça, Plataforma Digital da Justiça",
+   "pais": "Portugal",
+   "sec": "adm",
+   "tips": [
+    "acc",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-08",
+   "url": "https://www.dn.pt/sociedade/ciberataque-plataforma-digital-da-justia-e-sites-institucionais-novamente-acessveis"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: la entidad afirma que no se vieron afectados el abastecimiento ni la calidad del agua",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "epal",
+   "ent": "EPAL, Empresa Portuguesa das Águas Livres (Grupo Águas de Portugal)",
+   "pais": "Portugal",
+   "sec": "ene",
+   "tips": [
+    "acc",
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-08",
+   "url": "https://eco.sapo.pt/2026/12/09/ciberataque-a-epal-sem-impacto-no-abastecimento-e-qualidade-da-agua/"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: sin indicios de fuga de datos a sábado a las 05.00, según la entidad",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "bolzano",
+   "ent": "Provincia Autónoma de Bolzano, universidad y servicio sanitario",
+   "pais": "Italia",
+   "sec": "adm",
+   "tips": [
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-12",
+   "url": "https://www.tageszeitung.it/2026/12/12/den-angriff-eingedaemmt/"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: la entidad no cuantifica",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "obi",
+   "ent": "Obi",
+   "pais": "Alemania",
+   "sec": "com",
+   "tips": [
+    "rgpd"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-09",
+   "url": "https://borncity.com/blog/2026/12/11/sicherheits-news-zum-11-12-2026"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: datos de pago no afectados, según la entidad",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "messe-dortmund",
+   "ent": "Messe Dortmund, por brecha en Axess AG",
+   "pais": "Alemania",
+   "sec": "oci",
+   "tips": [
+    "sum",
+    "rgpd"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-11",
+   "url": "https://borncity.com/blog/2026/12/11/sicherheits-news-zum-11-12-2026"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: alcance en análisis",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "haix",
+   "ent": "Haix, calzado de seguridad",
+   "pais": "Alemania",
+   "sec": "ind",
+   "tips": [
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-11",
+   "url": "https://borncity.com/blog/2026/12/11/sicherheits-news-zum-11-12-2026"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: accedieron a facturas en PDF",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "whic",
+   "ent": "whic GmbH",
+   "pais": "Alemania",
+   "sec": "com",
+   "tips": [
+    "acc"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-11",
+   "url": "https://borncity.com/blog/2026/12/11/sicherheits-news-zum-11-12-2026"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: afecta a datos recogidos antes del 16 de octubre de 2024",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "invoiceocean",
+   "ent": "InvoiceOcean y Fakturownia",
+   "pais": "Polonia",
+   "sec": "tec",
+   "tips": [
+    "rgpd",
+    "sum"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-11",
+   "url": "https://borncity.com/blog/2026/12/11/sicherheits-news-zum-11-12-2026"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "unos 70.000 registros de clientes y proveedores",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "bunnings",
+   "ent": "Wesfarmers, marca Bunnings",
+   "pais": "Australia",
+   "sec": "com",
+   "tips": [
+    "rgpd"
+   ],
+   "vec": [
+    "ter"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-10",
+   "url": "https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+  },
+  {
+   "cifra": "",
+   "cifra_org": "ninguna",
+   "cifra_pag": "",
+   "afec": "no publicado: nombres y correos, sin datos financieros",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "david-jones",
+   "ent": "David Jones",
+   "pais": "Australia",
+   "sec": "com",
+   "tips": [
+    "rgpd"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "oficial",
+   "conf": "2026-12-10",
+   "url": "https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+  },
+  {
+   "cifra": "unos 2.000 dólares de media por agencia como compensación",
+   "cifra_org": "prensa",
+   "cifra_pag": "",
+   "afec": "no publicado: la compañía no ha dado número de clientes afectados",
+   "afec_org": "entidad",
+   "conf_aprox": false,
+   "ed": 17,
+   "retro": false,
+   "estado": "",
+   "fecha": "",
+   "sabe": "",
+   "quien": "",
+   "obl": "",
+   "lec": "",
+   "act": [],
+   "detalle": "tabla",
+   "id": "allstate",
+   "ent": "The Allstate Corporation",
+   "pais": "Estados Unidos",
+   "sec": "fin",
+   "tips": [
+    "cont"
+   ],
+   "vec": [
+    "desc"
+   ],
+   "hecho": "oficial",
+   "causa": "desconocida",
+   "conf": "2026-11-30",
+   "url": "https://techcrunch.com/2026/11/30/allstates-tech-outage-enters-second-week-as-some-systems-come-back-online/"
   }
  ]
 }

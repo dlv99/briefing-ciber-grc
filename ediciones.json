@@ -1,5 +1,15 @@
 [
  {
+  "n": 17,
+  "iso": "2026-12-14",
+  "fecha": "14 de diciembre de 2026",
+  "titular": "Suecia notifica y España se queda sola con Bulgaria en entidades críticas · El plazo de organismos notificados del Reglamento de Ciberresiliencia vence sin un solo organismo · Francia tumba la ventanilla única: avisar a la agencia nacional no cuenta como avisar a la autoridad de datos · El supervisor bancario dice que casi la mitad de la banca va corta en DORA · MAGERIT se actualiza después de catorce años, y casi nadie se ha enterado · Tres vulnerabilidades de Microsoft explotadas en la misma semana, una usada para pedir rescate",
+  "entrada": "<b>El dato que este boletín llevaba cinco ediciones esperando ya está confirmado:</b> Suecia notificó a la Comisión seis medidas de entidades críticas el <b>9 de diciembre de 2026</b>, dos semanas después de aprobar su ley. <b>Consecuencia para España:</b> en entidades críticas <b>ya se puede decir que se ha quedado sola con Bulgaria</b>, y hasta esta semana no se podía decir. <b>Pero el matiz importa y es favorable al cliente:</b> Suecia notifica con su asunto C-529/26 todavía abierto, igual que hicieron Francia y Países Bajos en julio, de modo que <b>notificar no hace desaparecer el asunto de forma automática</b>. <b>El segundo hallazgo es europeo y es de calendario:</b> el hito del artículo 35.2 del Reglamento de Ciberresiliencia venció el <b>11 de diciembre</b> con <b>cero organismos notificados</b> en toda la Unión. <b>Y la Comisión lo documentó sin decirlo:</b> ese mismo día publicó unas preguntas frecuentes cuya pregunta 23 solo tiene sentido si el hito no se ha cumplido, y la responde cerrando la salida. <b>El tercero es una corrección nuestra, y es gorda:</b> hace siete días publicamos que el asunto C-1089/26 contra Francia <b>no existía</b>. <b>Existe, y lo hemos leído entero:</b> recurso interpuesto el 1 de octubre de 2026 por no transponer NIS2, con 62.546,40 euros diarios pedidos a tanto alzado. <b>Y lo que más escuece:</b> el dato correcto estaba desde el 23 de noviembre dentro de nuestro propio módulo de cálculo, que es la fuente que el boletín usa para no escribir cifras a mano. <b>Y el cuarto es español y llevaba seis meses publicado sin que nadie lo contara:</b> <b>MAGERIT v4</b>, que sustituye a la versión de 2012 y mete por primera vez inteligencia artificial, criptografía postcuántica y cadena de suministro en la metodología de análisis de riesgos del sector público.",
+  "periodo": "del 8 al 13 de diciembre de 2026",
+  "asuntos": 25,
+  "plazos": 13
+ },
+ {
   "n": 16,
   "iso": "2026-12-07",
   "fecha": "7 de diciembre de 2026",

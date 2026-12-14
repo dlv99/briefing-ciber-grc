@@ -2180,3 +2180,264 @@ El PASO 7 sube la edición a **Google Drive**, que sí se alcanza desde la nube.
    HTML pide `registro-NNN.json` por red, y eso **no funciona abriendo el fichero desde el disco**,
    porque `fetch` está bloqueado sobre `file://`. La copia sirve para leer la edición de la semana;
    para el histórico completo, la web.
+
+## Lo aprendido y lo pendiente de la edición 017 (14/12/2026)
+
+### LA EDICIÓN NO SE PUDO PUBLICAR, y no es un fallo que se arregle reintentando
+
+`add_repo` y `push_check` **siguen sin existir** en la sesión, como ya avisaba el PASO 0. Pero esta
+vez **tampoco funcionó la comprobación alternativa**: `gh api repos/dlv99/briefing-ciber-grc`
+devolvió **HTTP 403** con este literal, que conviene conocer porque es nuevo:
+
+> «GitHub access to this repository is not enabled for this session. This is a run of a scheduled
+> task, and a run cannot add repositories, so do not retry this request.»
+
+Y el `git push` murió en el proxy, no en GitHub:
+
+> «access denied by the git proxy: dlv99/briefing-ciber-grc is not in this session's authorized
+> repository set, so the proxy will not inject a credential for it.»
+
+**Lo que sí funcionó, y es el hallazgo operativo de la semana:** el repositorio es **público**, de
+modo que `git clone https://github.com/dlv99/briefing-ciber-grc.git` **sin autenticar funciona** y
+trae `_gen` entero. Es decir, **la edición se puede construir aunque no se pueda publicar**. Si
+vuelve a pasar, clona en anónimo y sigue adelante: lo único que se pierde es el paso 6b.
+
+**Las variables de entorno engañan:** `GH_TOKEN` y `GITHUB_TOKEN` están definidas, y aun así el
+proxy no inyecta credencial para este repositorio. **Que haya token no significa que haya acceso.**
+
+**Remedio, y hay dos versiones:** la del prompt dice reautorizar en
+`https://github.com/apps/claude/installations/select_target`. La que da el propio proxy dice que
+David, **en un chat nuevo de claude.ai**, pida añadir **todos** los repositorios que la tarea
+necesita, no solo el que falta, y **después sustituya esta tarea programada por una nueva creada en
+ese chat**. Conviene darle las dos.
+
+**Consecuencia encadenada:** el PASO 6c no se pudo hacer contra la web publicada, y el aviso por
+correo **NO se lanzó**, que es lo correcto según el PASO 6d.
+
+### EL PASO 7 SÍ SE HIZO, Y POR ONEDRIVE
+
+**David activó «Requerir este ordenador».** Esta ejecución tenía herramientas
+`mcp__remote-devices__` y alcanzó su ordenador. La carpeta
+`C:\Users\david\OneDrive\3. Proyectos\Briefing GRC` existe y **ya tenía la edición 016 dentro**, de
+modo que el paso también funcionó la semana pasada. Copiados `ed-2026-12-14.html`,
+`registro-017.json` y `ediciones.json` con `device_commit_files` usando los `file_uuid` que devuelve
+`SendUserFile`, que es más barato que volver a leer los ficheros. **Ya no hace falta Google Drive.**
+
+### LA CORRECCIÓN MÁS CARA DEL BOLETÍN: el C-1089/26 SÍ existe
+
+La edición 016 publicó, en su segunda clave y en el mapa, que **el asunto C-1089/26 contra Francia
+no existe**, a partir de un barrido por tramos de numeración del repositorio europeo.
+
+**Existe.** `publications.europa.eu/resource/celex/62026CN1089`, con `Accept: application/xhtml+xml`
+y `Accept-Language`, devuelve el aviso íntegro: Comisión Europea contra República Francesa, recurso
+interpuesto el **1 de octubre de 2026** por no transponer la Directiva 2022/2555, publicado el
+**16 de noviembre de 2026** como **C/2026/5894**, con 62.546,40 euros diarios, mínimo de 14.557.000
+y 374.227,20 diarios de coercitiva.
+
+**Y lo que convierte el error en lección:** ese dato estaba desde el 23/11/2026 en
+`NIS2_OTROS["FR"]` de **nuestro propio `contador.py`**, con el número de asunto, la referencia del
+Diario Oficial y las tres cuantías exactas.
+
+> **REGLA NUEVA, y es la más importante de esta edición. Antes de publicar que algo NO existe,
+> comprueba si el propio generador ya dice lo contrario.** `contador.py`, `mapa.py` y `banco.json`
+> son fuentes fichadas y verificadas en su día. Un barrido por tramos de numeración que contradice a
+> uno de ellos es un **falso negativo del barrido**, no un hallazgo. Una corrección mal hecha destruye
+> más confianza que el error que pretendía arreglar.
+
+Los tres asuntos indexados sin metadatos el 7 de diciembre quedan resueltos: C-1071/26, C-1084/26 y
+C-1090/26 son **peticiones prejudiciales danesas** (competencia, matrices y filiales, impuesto de
+repostería). **Ninguna es ciber.**
+
+### Correcciones de recuento que arrastraba el mapa
+
+- **Las cifras de la edición 016 eran 302 y 220; las correctas de aquella semana eran 305 y 221.**
+  Se comprueba sin histórico: 221 más las 6 medidas suecas del 9/12 dan las **227** de hoy, y NIS2
+  sigue en **305** sin notificaciones nuevas. Aquella bajada fue un **artefacto transitorio**.
+- **No se puede llamar «reindexación» a lo que el registro no declara:** el registro europeo no
+  publica su histórico. La edición 016 lo publicó como hecho y había que darlo como hipótesis.
+
+### Trampa de SPARQL nueva, y casi publica una oleada que no existe
+
+`MAX(?dn)` combinado con un `OPTIONAL` sobre la fecha de notificación devuelve **falsos positivos
+masivos** en Virtuoso: dio el 9/12/2026 como última notificación para una docena de Estados **en las
+tres directivas a la vez**. Se detectó cruzando dos consultas y comprobando Bélgica, que devolvió sus
+dos fechas reales de 2024. **La forma fiable es el filtro explícito sobre `?dn` tipado como
+`xsd:date`, nunca el agregado con OPTIONAL.**
+
+### Otras correcciones a este LEEME
+
+- **Los paquetes de infracción de 2026 son SIETE, no seis.** Faltaba el del **19 de noviembre
+  (INF/26/2269)**. Lista correcta: 30 ene (115), 11 mar (431), 29 abr (720), 4 jun (1084), 8 jul
+  (1376), 1 oct (1760) y 19 nov (2269).
+- **La API de presscorner exige `reference` con barras Y `&language=en`.** Con guiones bajos o sin
+  idioma devuelve **cuerpo vacío, que es la misma señal que una referencia inexistente**: un formato
+  mal puesto se lee como ausencia.
+- **La revisión del Reglamento de Ciberseguridad no es expediente propio:** va dentro de
+  **2026/0012(COD)**, con plenaria indicativa el 8/03/2027.
+- **La ISO/IEC 27028 SÍ está publicada:** `27028:2026`, etapa 60.60 el **11/11/2026**. El aviso de
+  arrastre de la edición 010 queda **invertido**: ahora hay que corregir a quien diga que no lo está.
+- **`committee.iso.org` necesita cabeceras de navegador.** Sin `User-Agent` de navegador devuelve 400.
+- **La lista de proveedores críticos de TIC se ancla el 18/11/2025, no el 25.** La edición 015 daba
+  384 días y la cuenta iba **siete días corta**: hoy son **391**.
+- **El defecto de cita del 31(8) frente al 31(9) está en la fuente, no en el boletín:** la página de
+  vigilancia de las AES dice 31(8) y el propio PDF de la lista dice 31(9). Se cita el del documento.
+- **El expediente 121/000088 NO es la transposición de NIS2, es la de entidades críticas.** De NIS2
+  **no hay ni ha habido nunca proyecto** en la XV Legislatura.
+- **El corchete del RDL 41/2026 está abierto Y cerrado**, no sin cerrar. Es un marcador de redacción
+  completo publicado en una norma con rango de ley, y sigue sin corrección de erratas tras la
+  convalidación del 26/11/2026.
+- **El Consejo de Estado lleva 21 días de retraso, no un mes:** su base declara cobertura hasta el
+  23/11/2026.
+- **Ruta que resuelve seis ediciones de laguna:** `www.ccn.cni.es/es/actualidad-ccn` publica los
+  avisos del CCN-CERT y los anuncios de guías, con fecha declarada en el cuerpo. El portal
+  `ccn-cert.cni.es` sigue denegando el acceso, y eso ya es patrón.
+- **La huella de error del INCIBE-CERT ha cambiado de forma:** ya no alternan 200/404/conexión
+  cerrada, ahora **predomina el 302 de cero bytes**. Una respuesta de ~71 KB con HTTP 200 sigue
+  siendo cáscara sin avisos; solo la de más de 250 KB trae el listado.
+
+### Dos huecos de taxonomía, y uno NO era un hueco
+
+- **El sector de agua NO hace falta:** `ene` se llama literalmente **«Energía y agua»**, de modo que
+  la empresa de aguas de Lisboa entra en su casilla correcta y **no por aproximación**. Se propuso
+  añadir `agu` y se descartó. **No se tocó `web.py` y no hizo falta icono nuevo.**
+- **Sigue abierto el hueco de vector** de «vulnerabilidad propia, no identificada y declarada por la
+  víctima», que ha aparecido dos veces más (clínica australiana y grupo de medios danés). Hoy van
+  forzadas a `vul`. **Necesita decisión de David.**
+- **HUECO NUEVO, de nivel de causa:** no existe etiqueta para **una entidad que niega expresamente
+  que el origen fuera un ataque**. `desconocida` dice en su propia explicación que «no es lo mismo
+  que negarlo», así que la caída de Azure Storage del 13/12, con la causa cibernética descartada por
+  el proveedor, **no entró en el registro y se contó como asunto**. Es lo honesto, pero deja fuera
+  incidentes de consecuencia material. **Necesita decisión de David.**
+
+### El vector `mfa` ya tiene su primera entrada, y la ha puesto un regulador
+
+Se añadió el 7/12 y se dejó vacío a propósito. Esta semana lo llena la **autoridad francesa de
+protección de datos**, que en su requerimiento a la DGFiP (MED-2026-199, de 26/11/2026, publicado el
+10/12) declara por escrito la ausencia de autenticación multifactor, más equipo personal y robo de
+credenciales. **La entrada `dgfip` existía desde la edición 003 con `["desc"]` y se ha corregido a
+`["end","cred","mfa"]`, con su nota en `act` y sin tocar un solo hecho, cifra, fuente ni etiqueta.**
+Es exactamente como debía llenarse esa casilla.
+
+### Resultado de la prueba del filtro, edición 017
+
+Contra el HTML local con `page.route` interceptando y origen https inventado, a 380 px: al abrir,
+**«32 de 248»** con 14 fichas más 18 filas y **cero peticiones** del fichero aparte; con todo el
+histórico, **«248 incidentes»** con 50 fichas más 198 filas y **`data-ord` estrictamente ascendente
+en los dos grupos por separado**; ida y vuelta entre periodos, **una sola petición en total**;
+filtro por `mfa`, «1 de 248» y la opción declaraba 1; **sin desbordamiento** (`scrollWidth` 380 =
+`clientWidth`); y simulando 500 en el fichero, **el aviso de error aparece, la edición en curso sigue
+funcionando y el siguiente intento vuelve a pedirlo**.
+
+> **Aviso de método para la prueba, porque costó un falso negativo:** `[data-inc][data-id]` **también
+> casa con las filas `<tr>`**, de modo que contar fichas con ese selector mezcla los dos grupos y el
+> `data-ord` sale «no ascendente» cuando sí lo es. Hay que filtrar con `e.tagName !== 'TR'` para
+> fichas y `tr[data-id]:not(.det)` para filas. Y **el único 404 de consola es `fonts.googleapis.com`**,
+> que es un artefacto de servir todo desde disco, no un defecto de la página.
+
+### FORMATO DEL TITULAR DE PORTADA (14/12/2026, decidido por David). ESTO CAMBIA `contenido.py` Y `web.py`
+
+**Lo que pidió:** que los titulares sean **más concisos y claros**, que si son tres asuntos distintos
+**no vayan en la misma línea**, y que la portada sea **un resumen de titulares pinchable** que lleve a
+la noticia en su sección.
+
+**Qué es `TITULAR` ahora.** Ha dejado de ser una cadena y es una **lista de tuplas**
+`(titular_corto, seccion, titular_completo_del_asunto)`:
+
+```python
+TITULAR = [
+ ("Suecia notifica y España se queda sola con Bulgaria en entidades críticas",
+  *_ancla("eu", "Suecia notifica <b>seis medidas")),
+ ...
+]
+TITULAR_TXT = " · ".join(t[0] for t in TITULAR)
+```
+
+**`_ancla()` es un guardián y hay que conservarlo.** Recorre `ITEMS`, busca en esa sección el asunto
+cuyo titular contenga el fragmento, y **si no lo encuentra el generador ABORTA**. Así no se puede
+publicar un titular de portada que lleve a ninguna parte. Ya saltó una vez hoy, al apuntar a MAGERIT
+antes de escribir el asunto, y funcionó.
+
+**`TITULAR` va DESPUÉS de todos los bloques `ITEMS += [...]`**, porque los recorre. Si se coloca
+arriba, como estaba la cadena, revienta con `NameError`.
+
+**`TITULAR_TXT` es obligatorio** y lo importa `web.py`: `ediciones.json` guarda una cadena y el
+archivo histórico de ediciones antiguas la espera así. **Se calcula, no se escribe a mano.**
+
+### Y de paso se ha arreglado un fallo que llevaba meses: los enlaces a un asunto estaban MUERTOS
+
+**El síntoma:** el botón de copiar enlace de cada asunto, la clase `.ancla`, genera direcciones del
+tipo `...#a-<slug>`. Pero `go(id)` **solo entendía identificadores de sección** y hacía
+`s.hidden = (s.id !== "t-" + id)`. Con un ancla de asunto, **ninguna sección casaba y se ocultaban
+todas**: la página quedaba con la navegación y el cuerpo vacío.
+
+**Comprobado antes de tocar nada**, con Playwright sobre la edición publicada: `seccionesVisibles: []`.
+Es decir, **todo enlace a un asunto que alguien haya compartido desde que existe ese botón no llevaba
+a ninguna parte**.
+
+**El arreglo, en `go()`:** si el identificador empieza por `a-`, se busca el elemento, se sube a su
+`main>section` con `closest()`, se abre esa sección, se desplaza hasta el asunto y se le pone dos
+segundos la clase `resalta` para que el lector vea cuál es. Si el ancla no existe, cae a portada en
+vez de dejar la página en blanco. El `hash` que se escribe en la barra conserva el ancla del asunto,
+no la de la sección.
+
+**Y `slug()` ahora quita las etiquetas antes de normalizar.** Sin eso, un `<b>` dentro del titular
+dejaba una «b» suelta en el ancla y salían direcciones como `a-suecia-notifica-b-seis-medidas`. Se ha
+cambiado hoy **porque los enlaces profundos no funcionaban**, de modo que nadie tiene ninguno guardado
+y no se rompe nada. **Si vuelve a tocarse `slug()`, hay que saber que sí rompería enlaces ya
+compartidos.**
+
+### Consecuencia para el PASO 6b: esta vez `web.py` SÍ va en el commit
+
+Es la segunda excepción anotada, después de la del icono de sector. **La regla sigue siendo que en una
+edición normal `web.py` no aparece**; aquí aparece porque David pidió un cambio de maqueta. Si
+aparece sin que se haya tocado maqueta ni añadido un sector, es un error.
+
+### El troceado en puntos en el móvil sigue SIN hacer
+
+La decisión del 3/12/2026 dice que en el móvil cada frase se convierta en un punto con su título
+encima. **Sigue sin existir esa función**, y hoy tampoco se ha hecho: lo que se ha cambiado es el
+titular de portada, que es otra cosa. Queda pendiente.
+
+### MAGERIT v4: cuatro fechas para el mismo documento
+
+Entra en esta edición como asunto de España y es un **hallazgo tardío, no una novedad de la ventana**,
+y así está escrito. Las fechas, todas verificadas:
+
+| Qué | Cuándo |
+|---|---|
+| Edición electrónica declarada en el cuerpo | **junio de 2026** |
+| Creación del PDF (metadatos) y nombre del fichero | 7 de julio de 2026 |
+| Última modificación del PDF (metadatos) | 19 de octubre de 2026 |
+| Subida del fichero al servidor (`last-modified`) | **4 de diciembre de 2026** |
+| Cobertura de la prensa sectorial | 10 de diciembre de 2026 |
+
+**Vale la del cuerpo**, por la regla de siempre. El sufijo `corregido` del nombre explica el 4 de
+diciembre: es una reposición accesible del mismo documento.
+
+**Datos fijados, leídos en el PDF y no en la prensa:** 92 páginas, NIPO 230-26-008-4, elaborada y
+coordinada por la **Agencia Estatal de Administración Digital**, editada por el Ministerio para la
+Transformación Digital y de la Función Pública. Sustituye a la v3 de **octubre de 2012**. Un solo
+libro con anexos A a D. Tres productos: Análisis del Riesgo, Plan de Tratamiento del Riesgo y
+Declaración de Aplicabilidad. Tareas operativas **T0 a T4**. La vulnerabilidad pasa a ser elemento
+central, con riesgo inherente y residual separados. Ámbitos nuevos: IA, criptografía postcuántica y
+cadena de suministro.
+
+**Errata del documento oficial:** el campo de título y los metadatos dicen «Análisis y Gestión **del**
+Riesgos»; la portada dice «de Riesgos».
+
+**Pregunta abierta y NO verificada, que es la primera que hará un cliente:** si la herramienta del
+Centro Criptológico que implementa MAGERIT soporta ya la versión 4. **No se afirma nada.**
+
+### Pendiente para la edición 018
+
+- **Publicar la 017**, que está hecha y commiteada en local pero **sin subir**. El commit es
+  `Edición 017: 2026-12-14`.
+- **El 26 de diciembre**, plazo que un grupo extorsionador fijó para publicar los datos de Nestlé.
+- **El informe preliminar de la caída de Azure Storage**, prometido hacia el 17 de diciembre.
+- **Los dieciséis avisos de asunto nuevo del 14/12** que no se abrieron uno a uno: es donde aparecería
+  un recurso de DORA o el cuarto de NIS2.
+- **El resultado de las votaciones francesas del 14 y el 15 de diciembre.**
+- **La constitución de las Cortes el 23 de diciembre.**
+- Siguen abiertos: el análisis de causa raíz de 1Password y el de HashiCorp, la cifra de afectados de
+  HM Hospitales, el 8-K de Allstate, la decisión de la autoridad letona, y la autorización del censo
+  NANDO, que esta semana volvió a bloquearse en los cinco intentos.
