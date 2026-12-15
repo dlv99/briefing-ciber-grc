@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-15",
+  "fecha": "martes 15 de diciembre de 2026",
+  "titular": "Apache CXF: un mensaje JMS deserializa objetos Java antes de que corran los interceptores de seguridad, y el parche lleva once dias publicado. Eclipse Mojarra: inyeccion de expresiones en JSF, con parche nuevo para dos ramas y ninguna version nueva para las otras tres. Trellix HX: ejecucion de ordenes sin autenticar en la consola que gobierna los agentes de endpoint, sin version corregida publicada. ShareFile: seis fallos medianos que encadenados dan ejecucion de codigo sin autenticar. El catalogo de explotadas lleva cuatro dias sin publicar.",
+  "explotadas": 0,
+  "criticas": 9,
+  "umbral": 49,
+  "plazos": 1,
+  "incluidas": 9
+ },
+ {
   "iso": "2026-12-14",
   "fecha": "lunes 14 de diciembre de 2026",
   "titular": "Image::ExifTool: ejecucion de codigo desde los metadatos de una imagen, en todas las versiones de produccion desde marzo de 2025, y sin ninguna puntuacion publicada. FusionPBX: una llamada entrante a un destino de fax ejecuta ordenes como servicio, y el fallo es publico desde el 1 de noviembre. El catalogo de explotadas sigue sin publicar desde el viernes.",

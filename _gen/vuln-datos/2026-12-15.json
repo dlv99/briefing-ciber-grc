@@ -1,0 +1,424 @@
+{
+ "iso": "2026-12-15",
+ "fecha": "martes 15 de diciembre de 2026",
+ "cierre": "08:05 CET",
+ "titular": "Apache CXF: un mensaje JMS deserializa objetos Java antes de que corran los interceptores de seguridad, y el parche lleva once dias publicado. Eclipse Mojarra: inyeccion de expresiones en JSF, con parche nuevo para dos ramas y ninguna version nueva para las otras tres. Trellix HX: ejecucion de ordenes sin autenticar en la consola que gobierna los agentes de endpoint, sin version corregida publicada. ShareFile: seis fallos medianos que encadenados dan ejecucion de codigo sin autenticar. El catalogo de explotadas lleva cuatro dias sin publicar.",
+ "kpi": {
+  "explotadas": 0,
+  "criticas": 9,
+  "umbral": 49,
+  "plazos": 1,
+  "caidas": 3
+ },
+ "nota": "940 fichas revisadas del 14 y del 15 de diciembre, el dia mas grande de la serie. 7 rechazadas y 331 sin ninguna puntuacion publicada, de las que 268 son de Apple y 35 de Apache. 49 pasan el umbral de 9,0. 2 ya las vio el correo de ayer. De las 47 nuevas, 9 fichas incluidas agrupando por producto y 24 identificadores descartados por no tener base instalada real aqui. Cuatro de las nueve fichas suben sin puntuacion o con puntuacion por debajo del umbral.",
+ "grupos": [
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "cxf",
+     "Apache CXF y pilas SOAP"
+    ],
+    [
+     "jsf",
+     "Eclipse Mojarra y JSF"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas y seguridad gestionada",
+   "ic": "sistemas",
+   "e": [
+    [
+     "edr",
+     "Consolas de endpoint"
+    ],
+    [
+     "ficheros",
+     "Transferencia de ficheros"
+    ]
+   ]
+  },
+  {
+   "t": "Web y gestores de contenidos",
+   "ic": "web",
+   "e": [
+    [
+     "wiki",
+     "Wikis corporativos"
+    ],
+    [
+     "cms",
+     "Joomla y PrestaShop"
+    ]
+   ]
+  },
+  {
+   "t": "Puesto de trabajo",
+   "ic": "puesto",
+   "e": [
+    [
+     "apple",
+     "Apple macOS e iOS"
+    ],
+    [
+     "driver",
+     "Controladores firmados"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Apache CXF",
+   "ini": "CX",
+   "area": "Desarrollo, componente de servicios web SOAP",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-135912, CVE-2026-126696, CVE-2026-130013, CVE-2026-130642",
+   "tags": [
+    "cxf"
+   ],
+   "res": "<b>Versiones a las que subir:</b> <code>4.2.5</code>, <code>4.1.10</code> o <code>3.6.14</code>, segun la rama. <b>Y el dato que cambia el mensaje:</b> las tres estan en Maven Central desde el 4 de diciembre, comprobado por la cabecera <code>last-modified</code> de cada POM, asi que el parche lleva once dias disponible. <b>Mitigacion aplicable hoy sin tocar version:</b> en el transporte JMS, no consumir de destinos a los que pueda publicar nadie que no sea de confianza, y cambiar el proveedor JMS por uno que limite <code>StreamMessage</code> a los tipos primitivos que permite la especificacion; el cliente JMS de RabbitMQ, en su configuracion por defecto, es precisamente el que no lo hace. <b>Lo que no sirve:</b> dejar <code>allowObjectMessages</code> desactivado, porque esa es justamente la restriccion que el fallo salta.",
+   "apl": "<b>Rangos afectados:</b> de la <code>4.2.0</code> por debajo de la <code>4.2.5</code>, de la <code>4.0.0</code> por debajo de la <code>4.1.10</code>, y todo lo anterior a la <code>3.6.14</code>. <b>El condicionante que decide:</b> para la grave, la de deserializacion, hay que usar el transporte JMS de CXF y tener un proveedor JMS cuya implementacion de <code>StreamMessage</code> sepa decodificar objetos Java serializados. Las otras tres no tienen condicionante de proveedor: afectan a cualquiera que lea mensajes multiparte, que use la vinculacion de datos Aegis con codificacion SOAP 1.1, o que use la vinculacion CORBA. <b>Dentro de que productos viaja, que es lo que importa aqui:</b> Apache CXF es la pila de servicios web de facto del mundo Java empresarial y no se suele instalar sola. Viaja dentro de servidores de aplicaciones y productos que la empaquetan, de integraciones y buses de servicio, y de aplicaciones a medida de banca, seguros y administracion publica que exponen servicios SOAP heredados. <b>Donde buscar:</b> en el arbol de dependencias, no en la lista de software instalado.",
+   "imp": "<b>Por que va la primera aunque no sea la nota mas alta del dia:</b> es un componente, no un producto. Quien lo tiene casi nunca sabe que lo tiene, porque le llego dentro de otra cosa, y por eso este es el tipo de fallo que pilla a todo el mundo desprevenido, como paso con Log4j. <b>Lo que hace peor a esta en concreto:</b> la deserializacion ocurre <b>antes</b> de que corran los interceptores de seguridad de CXF, de modo que la autenticacion y la autorizacion que se hayan configurado no llegan a ejecutarse. Si hay una cadena de gadgets utilizable en el classpath, y en una aplicacion Java empresarial con anos encima suele haberla, el resultado es ejecucion de codigo remoto. <b>Historial de esta familia en el catalogo de explotadas:</b> Apache Axis, que es el antecesor directo de CXF y cubre el mismo hueco, entro en el catalogo el 18 de noviembre de 2026; en total el catalogo acumula 96 entradas de Apache, Oracle y el ecosistema Java, y 24 de ellas con uso conocido en campanas de ransomware. <b>Explotacion:</b> ninguna fuente oficial declara explotacion observada de ninguna de las cuatro, y no hay prueba de concepto publica conocida.",
+   "fu": [
+    [
+     "Aviso de Apache en oss-security (CVE-2026-135912)",
+     "http://www.openwall.com/lists/oss-security/2026/12/11/21"
+    ],
+    [
+     "Confirmacion de la correccion en el repositorio de CXF",
+     "https://github.com/apache/cxf/commit/bfb81ca9f977f5ba8d63fdb94d3812730d257c4b"
+    ],
+    [
+     "Fechas de publicacion de cada version en Maven Central",
+     "https://repo1.maven.org/maven2/org/apache/cxf/cxf-core/"
+    ]
+   ],
+   "det": "<p><b>Como funciona la grave:</b> el transporte JMS de CXF rechaza los <code>ObjectMessage</code> entrantes salvo que se active <code>allowObjectMessages</code>, que es la proteccion pensada contra la deserializacion. Pero los <code>StreamMessage</code> entrantes los lee siempre con <code>StreamMessage.readObject()</code>. Con un proveedor JMS cuya implementacion de <code>StreamMessage</code> sepa decodificar objetos Java serializados, quien pueda publicar en un destino que consuma un extremo o un cliente CXF dispara la deserializacion aunque <code>allowObjectMessages</code> este desactivado. Los proveedores que limitan <code>StreamMessage</code> a los tipos primitivos de la especificacion no estan afectados.</p><p><b>Las otras tres, todas de denegacion de servicio sin autenticar:</b> en los mensajes multiparte, CXF busca la frontera MIME que el propio mensaje declara y no limitaba su longitud, de modo que una frontera muy larga con un cuerpo grande construido a proposito consume mucha CPU por peticion; unas pocas en paralelo tumban el servicio, y lo mismo le pasa a un cliente CXF que lea respuestas multiparte de un servidor malicioso. En la vinculacion Aegis, los arrays con codificacion SOAP 1.1 se creaban del tamano declarado en el atributo <code>arrayType</code> sin mirar cuantos elementos traia el mensaje, asi que una peticion pequena que declare un array enorme reserva memoria enorme; en maquinas virtuales configuradas para salir ante <code>OutOfMemoryError</code>, una sola peticion termina el proceso. La correccion limita a un millon de elementos por array y por mensaje, configurable con <code>org.apache.cxf.aegis.encoded.maxArrayElements</code>. En la vinculacion CORBA, la longitud de una secuencia se leia del mensaje y se reservaba memoria antes de leer dato alguno, sin contrastarla con el limite declarado de la secuencia.</p><p><b>Nota sobre las puntuaciones:</b> Apache no publica puntuacion para ninguna de las cuatro. El 9,8 en CVSS 3.1 de la de deserializacion lo pone un emisor secundario, no el CNA, y las otras tres siguen hoy sin ninguna nota publicada. Va recogido en el apartado de discrepancias.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Eclipse Mojarra",
+   "ini": "MO",
+   "area": "Desarrollo, implementacion de referencia de JSF",
+   "ic": "dev",
+   "punt": "9,2",
+   "cves": "CVE-2026-147453",
+   "tags": [
+    "jsf"
+   ],
+   "res": "<b>Versiones a las que subir, y solo existen para dos ramas:</b> <code>4.1.23</code> y <code>4.0.32</code>, las dos publicadas en Maven Central el 13 de diciembre, comprobado por la cabecera <code>last-modified</code> del POM. <b>Para las otras tres ramas no hay version nueva que instalar:</b> el CNA cierra los rangos en <code>2.3.21</code>, <code>3.0.5</code> y <code>5.0.0-M15</code>, pero en Maven Central la <code>2.3.21</code> es del 8 de septiembre de 2023 y la <code>3.0.5</code> del 22 de julio de 2023, las dos son las mas altas de su rama, y la <code>5.0.0-M15</code> devuelve 404. Es decir: tres anos antes de que esto se divulgara. No se arbitra, se da el dato. <b>Mitigacion aplicable hoy sin tocar version, y es la que hay que aplicar si se esta en 2.3 o en 3.0:</b> auditar las plantillas Facelets y quitar del cuerpo de cualquier <code>c:set</code> todo valor que el cliente pueda influir, directamente o a traves de un valor almacenado.",
+   "apl": "<b>Rangos afectados:</b> de la <code>2.3.3.102</code> por debajo de la <code>2.3.21</code>, de la <code>3.0.0</code> por debajo de la <code>3.0.5</code>, de la <code>4.0.0</code> por debajo de la <code>4.0.32</code>, de la <code>4.1.0</code> por debajo de la <code>4.1.23</code>, y de la <code>5.0.0-M1</code> por debajo de la <code>5.0.0-M15</code>. <b>El condicionante que decide:</b> hace falta una plantilla con un <code>c:set</code> cuyo cuerpo acabe conteniendo datos influidos por el cliente, como un parametro de peticion o un valor guardado antes. <b>Dentro de que productos viaja:</b> Mojarra es la implementacion de referencia de JSF y Jakarta Faces, y llega empaquetada dentro de servidores de aplicaciones Java (la familia de WildFly y JBoss EAP, Payara y GlassFish), y dentro de practicamente cualquier aplicacion empresarial construida con JSF o con las bibliotecas de componentes que se montan encima. <b>Base instalada aqui:</b> JSF es la tecnologia de las aplicaciones de gestion de banca, seguros, utilities y administracion publica espanola de la decada pasada, muchas de ellas todavia en produccion y precisamente en las ramas 2.3 y 3.0, que son las que hoy se quedan sin version nueva.",
+   "imp": "<b>Por que es grave de verdad:</b> la etiqueta <code>c:set</code> evalua las expresiones de su cuerpo y despues vuelve a evaluar el texto resultante como expresion del lenguaje de expresiones. Quien controle ese texto manda una expresion que el servidor ejecuta, con acceso a los objetos y metodos alcanzables desde el contexto de la aplicacion. Es inyeccion de expresiones, que en la practica es ejecucion en el servidor. <b>Historial de esta familia en el catalogo de explotadas:</b> JBoss RichFaces, que es una biblioteca de componentes JSF, esta en el catalogo con CVE-2018-14667 desde el 28 de septiembre de 2023, y era exactamente esto, inyeccion en el lenguaje de expresiones. La clase de fallo tiene explotacion demostrada. <b>El matiz de prioridad:</b> el vector es <code>AC:H</code>, complejidad alta, lo que explica que se quede en 9,2 y no suba mas, porque hace falta conocer una plantilla concreta que cumpla el condicionante. Eso lo hace menos inmediato que un fallo sin requisitos, pero no menos grave donde se cumpla. <b>Explotacion:</b> ninguna fuente oficial la declara explotada y no hay prueba de concepto publica conocida.",
+   "fu": [
+    [
+     "Ficha del CNA de la Fundacion Eclipse (CVE-2026-147453)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-147453"
+    ],
+    [
+     "Confirmaciones de la correccion en el repositorio de Mojarra",
+     "https://github.com/eclipse-ee4j/mojarra/commit/014dc642675ac243da6628b4fe7a699ca6184e08"
+    ],
+    [
+     "Versiones y fechas en Maven Central",
+     "https://repo1.maven.org/maven2/org/glassfish/jakarta.faces/"
+    ]
+   ],
+   "det": "<p><b>El mecanismo:</b> en Facelets, <code>c:set</code> toma el contenido de su cuerpo, resuelve las expresiones que haya y despues pasa el texto resultante otra vez por el evaluador del lenguaje de expresiones. Esa segunda pasada es el fallo: si el texto resultante incluye algo que venia de fuera, lo que llegue como <code>#{...}</code> se ejecuta. No es una inyeccion de plantilla clasica sobre el fichero, es una reevaluacion del resultado.</p><p><b>Lo que se alcanza:</b> el contexto del lenguaje de expresiones de una aplicacion JSF da acceso a los beans gestionados y, a traves de ellos, a los metodos que expongan. En aplicaciones con anos encima eso suele incluir objetos con acceso a la base de datos o al sistema de ficheros.</p><p><b>Lo que hay que mirar antes de dar esto por resuelto:</b> Mojarra casi nunca se gestiona como dependencia propia, sino que viene dentro del servidor de aplicaciones. Subir la version de Mojarra en el POM no sirve de nada si el servidor impone la suya. Hay que comprobar que version de Jakarta Faces carga realmente el servidor en tiempo de ejecucion, y esperar a la nota del fabricante del servidor de aplicaciones, que todavia no ha salido.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Trellix HX Console",
+   "ini": "TX",
+   "area": "Sistemas, consola de gestion de endpoint",
+   "ic": "sistemas",
+   "punt": "10,0",
+   "cves": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101",
+   "tags": [
+    "edr"
+   ],
+   "res": "<b>No hay version corregida publicada que se pueda citar:</b> el CNA declara afectada <q>la 10.0.5 y todas las anteriores</q> y no da version de salida, y el aviso del fabricante exige inicio de sesion, asi que no se ha podido leer. Esto es lo que mas pesa hoy en esta ficha. <b>Lo que hay que hacer esta manana, sin esperar al parche:</b> comprobar si la consola HX tiene su interfaz web accesible desde fuera de la red de gestion, y si la tiene, cerrarla ya a una lista de direcciones o meterla detras de la VPN. <b>Y la comprobacion que no se puede saltar:</b> revisar el directorio de actualizacion de contenido de seguridad en busca de ficheros que no deberian estar, porque uno de los tres fallos permite escribir ahi sin autenticar.",
+   "apl": "<b>Trellix HX Console 10.0.5 y todas las versiones anteriores</b>, segun el CNA. <b>Condicionante:</b> ninguno para las dos sin autenticar; basta con poder alcanzar la consola por red. <b>Base instalada aqui:</b> HX es la plataforma de deteccion y respuesta en el puesto que viene de la linea FireEye y despues McAfee Enterprise, y su consola se despliega habitualmente en grandes cuentas espanolas, en administracion publica y en los centros de operaciones de seguridad gestionados que atienden a varios clientes desde una misma consola. <b>Y de ahi sale el alcance real:</b> en un servicio gestionado, una consola compromete a toda la cartera de clientes que cuelga de ella.",
+   "imp": "<b>Lo que convierte esto en lo mas grave del dia en terminos de alcance:</b> no es un servidor cualquiera, es la consola que gobierna los agentes de seguridad del puesto. CVE-2026-107105 salta todos los controles de autorizacion de la aplicacion sin autenticar y permite subir ficheros arbitrarios, sin restriccion ninguna, al directorio de actualizacion de contenido de seguridad. Es decir, el canal por el que la consola distribuye contenido a los agentes. <b>Encadenamiento, y es el que importa:</b> 107105 da la escritura y CVE-2026-13403 da la ejecucion de ordenes sin autenticar a traves del extremo de generacion de PDF. Juntas convierten la herramienta de defensa en el vehiculo de distribucion, que es el escenario que cualquier equipo de seguridad pone el primero en su lista de lo que no puede pasar. CVE-2026-107101 anade un salto de autenticacion por inyeccion en la cabecera Host. <b>Historial del fabricante en el catalogo de explotadas:</b> una sola entrada, CVE-2021-23874 de McAfee Total Protection, del 3 de noviembre de 2021, y sin uso conocido en ransomware. Es decir, la consola HX no tiene antecedentes de explotacion, y eso es lo unico que rebaja hoy esta ficha. <b>Explotacion:</b> ninguna fuente oficial declara explotacion observada, y no hay prueba de concepto publica conocida.",
+   "fu": [
+    [
+     "Ficha del CNA de Trellix (CVE-2026-13403)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-13403"
+    ],
+    [
+     "Ficha del CNA de Trellix (CVE-2026-107105)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-107105"
+    ],
+    [
+     "Aviso del fabricante, que exige inicio de sesion y no se ha podido leer",
+     "https://support.trellix.com/s/article/000015975"
+    ]
+   ],
+   "det": "<p><b>Las tres, por orden de lo que dan:</b> CVE-2026-13403, con 10,0 en CVSS 4.0, expone un extremo de generacion de PDF accesible sin autenticar al que se le pasa un parametro de consulta de codigo arbitrario. CVE-2026-107105, con 9,2, permite a un atacante remoto sin autenticar mandar datos construidos a proposito que saltan todos los controles de autorizacion de la aplicacion entera, y con eso subir ficheros arbitrarios y sin restricciones al directorio de actualizacion de contenido de seguridad. CVE-2026-107101, con 9,2, es un salto de autenticacion por inyeccion en la cabecera Host que entrega informacion protegida.</p><p><b>Una discrepancia interna del emisor que conviene conocer:</b> la descripcion de CVE-2026-13403 dice que un usuario sin autenticar ejecuta ordenes arbitrarias, pero el mecanismo que describe a continuacion es una falsificacion de peticiones del lado del servidor. El vector que publica el propio CNA puntua 10,0 con impacto alto en confidencialidad, integridad y disponibilidad tambien en los sistemas posteriores, que es coherente con ejecucion de ordenes y no con una falsificacion de peticiones a secas. Se recoge tal cual y no se resuelve aqui.</p><p><b>Por que no hay mas detalle:</b> el articulo 000015975 del soporte de Trellix redirige a un inicio de sesion por Okta. Se intento tambien por el dominio thrive.trellix.com, con el mismo resultado. Todo lo que se afirma arriba sale de las fichas del CNA en cveawg.mitre.org, que si responden.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Progress ShareFile Storage Zones Controller",
+   "ini": "SF",
+   "area": "Ficheros, transferencia y almacenamiento gestionado",
+   "ic": "ficheros",
+   "punt": "9,1",
+   "cves": "CVE-2026-133833, CVE-2026-130604, CVE-2026-130605, CVE-2026-130606, CVE-2026-130607, CVE-2026-133834",
+   "tags": [
+    "ficheros"
+   ],
+   "res": "<b>Versiones a las que subir:</b> <code>5.12.8</code> para la rama 5, y la rama <code>6.1.x</code> para la rama 6, que es la que el fabricante recomienda expresamente porque va sobre .NET 10. <b>A quien aplica cada una:</b> CVE-2026-133833 y CVE-2026-133834 afectan de la <code>6.0.0</code> a la <code>6.0.3</code>; las otras cuatro afectan a la <code>5.12.7</code> y anteriores. <b>Mitigacion aplicable hoy sin tocar version:</b> la cadena arranca en un extremo de inicio de sesion unico del conector que el propio fabricante describe como expuesto pero sin uso, asi que bloquearlo en el proxy inverso corta la entrada; y revisar que la cuenta de servicio del controlador no pueda escribir en ningun directorio servido por IIS, que es el paso que convierte la escritura en ejecucion.",
+   "apl": "<b>Zonas de almacenamiento gestionadas por el cliente</b>, que es justamente el despliegue que se elige cuando los ficheros no pueden salir de la casa. <b>Rangos:</b> rama 5 hasta la <code>5.12.7</code> incluida, y rama 6 de la <code>6.0.0</code> a la <code>6.0.3</code>. <b>Base instalada aqui:</b> ShareFile es una de las plataformas habituales de intercambio de ficheros con clientes en despachos profesionales, asesorias, firmas juridicas y departamentos financieros, y el controlador de zona de almacenamiento es la pieza que se instala en casa del cliente precisamente para no dejar los documentos en la nube del fabricante. <b>El condicionante que decide si se llega hasta el final:</b> para la ejecucion de codigo hace falta que la cuenta de servicio pueda escribir en un directorio que sirva IIS.",
+   "imp": "<b>Por que esta ficha va arriba aunque ninguna de las seis llegue a 9,5:</b> es el ejemplo de manual de lo que convierte varios fallos medianos en un compromiso total, y lo dice el propio fabricante. Encadenadas, un atacante remoto sin autenticar alcanza el extremo de inicio de sesion unico del conector, induce al controlador a hacer peticiones a servicios internos, crea trabajos de copia no autorizados y escribe contenido que el elige en cualquier sitio donde pueda escribir la cuenta de servicio. Si eso cae en un directorio servido por IIS, es ejecucion de codigo remoto. Por separado puntuan 9,1, 7,7, 7,3, 7,2, 6,5 y 5,0, y cuatro de las seis no habrian entrado nunca en un correo que cribe por 9,0. <b>Historial del fabricante en el catalogo de explotadas, y es el argumento de prioridad mas fuerte de hoy:</b> Progress acumula 13 entradas en el catalogo y 6 de ellas con uso conocido en campanas de ransomware, entre ellas WS_FTP Server en 2023 y WhatsUp Gold en 2024, las dos marcadas como usadas por ransomware. Progress es ademas el fabricante de MOVEit. Un producto de transferencia de ficheros de este fabricante con una cadena hasta ejecucion de codigo es exactamente el patron que ya se ha explotado a escala. <b>Explotacion:</b> ninguna fuente oficial declara explotacion observada de ninguna de las seis.",
+   "fu": [
+    [
+     "Aviso de Progress para el controlador de zonas de almacenamiento",
+     "https://support.sharefile.com/s/article/Security-vulnerability-fix-for-ShareFile-Storage-Zones-Controller-5-x-and-6-x-November-2026"
+    ],
+    [
+     "Ficha del CNA de Progress (CVE-2026-133833)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-133833"
+    ]
+   ],
+   "det": "<p><b>Las seis piezas:</b> CVE-2026-130604, 6,5, validacion insuficiente de un valor que da el cliente y que elige el destino de las peticiones que inicia el servidor, es decir falsificacion de peticiones del lado del servidor sin autenticar. CVE-2026-130605, 7,3, el servicio de cola interno se fia del origen de red de la peticion en lugar de autenticar a quien llama. CVE-2026-130606, 7,7, el servicio de copia de ficheros no valida suficientemente las ubicaciones de recurso que recibe antes de acceder a ellas, lo que da lectura de ficheros arbitrarios. CVE-2026-130607, 7,2, validacion insuficiente de las rutas de ubicacion de almacenamiento y de los datos de sesion de subida, que permite a un usuario autenticado con privilegios administrativos colocar contenido ejecutable. CVE-2026-133833, 9,1, verificacion insuficiente de la autenticidad de los testigos de acceso WOPI, que permite a un atacante remoto sin autenticar falsificar testigos que el servicio WOPI acepta, con lectura y modificacion no autorizadas. CVE-2026-133834, 5,0, el servicio WOPI no valida suficientemente los destinos derivados de los datos del testigo antes de lanzar peticiones del lado del servidor.</p><p><b>Dos cosas de fecha y de encuadre que hay que decir:</b> el articulo del fabricante se titula <q>noviembre de 2026</q> y la pagina se fecha el 14 de diciembre de 2026, de modo que no queda claro desde cuando esta disponible la correccion; se recoge en discrepancias y no se resuelve. Y el fabricante califica el conjunto de <q>gravedad alta</q> mientras la ficha principal puntua 9,1, que en la escala es critica.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "XWiki Pro Macros",
+   "ini": "XW",
+   "area": "Web, wiki corporativo",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-151563, CVE-2026-151668",
+   "tags": [
+    "wiki"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>1.31.3</code> o posterior, que corrige las dos con la misma confirmacion. <b>Mitigacion aplicable hoy sin tocar version:</b> XWiki Pro Macros no viene con XWiki Standard y hay que instalarlo a mano, asi que si no se usa, desinstalarlo resuelve el problema entero. Si se usa, cerrar la edicion de paginas a usuarios identificados, porque los dos fallos los puede disparar cualquiera, invitados incluidos.",
+   "apl": "<b>Rangos afectados:</b> CVE-2026-151563, por la macro Float de Confluence, de la <code>1.23.2</code> por debajo de la <code>1.31.3</code>; CVE-2026-151668, por la macro Button, de la <code>1.31.0</code> por debajo de la <code>1.31.3</code>. <b>El condicionante que decide:</b> solo estan afectadas las instancias donde el complemento este instalado. <b>Base instalada aqui:</b> XWiki es el wiki corporativo de origen europeo que se elige cuando la documentacion interna no puede salir a una nube de fuera, y el conjunto Pro Macros es justamente el que se instala para importar espacios que venian de Confluence, que es la migracion mas habitual de los ultimos dos anos.",
+   "imp": "<b>Historial del propio producto en el catalogo de explotadas:</b> XWiki Platform entro en el catalogo con CVE-2025-24893 el 30 de octubre de 2025. No es un producto sin antecedentes de explotacion, y eso es lo que sube esta ficha por encima de otras de nota parecida. En conjunto, el catalogo acumula 15 entradas de wikis corporativos y espacios de documentacion, 8 con uso conocido en ransomware, casi todas de Confluence. <b>Que se consigue:</b> ejecucion de codigo en el servidor, y la puede disparar cualquier usuario, invitados incluidos, metiendo la carga en el parametro de anchura de la macro Float o en el parametro de color de la macro Button. <b>Por que va en esta semana y no en hoy:</b> hay version corregida publicada, el complemento es opcional y no siempre esta, y no hay explotacion observada declarada por ninguna fuente oficial ni prueba de concepto publica conocida. Pero si esta instalado y la wiki admite invitados, sube a hoy.",
+   "fu": [
+    [
+     "Ficha del CNA de XWiki (CVE-2026-151563)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-151563"
+    ],
+    [
+     "Ficha del CNA de XWiki (CVE-2026-151668)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-151668"
+    ],
+    [
+     "Confirmacion que corrige las dos",
+     "https://github.com/xwikisas/xwiki-pro-macros/commit/dde8dfd7875f8947bc3dd1ccd2982b18924b4609"
+    ]
+   ],
+   "det": "<p><b>El patron es el mismo en las dos:</b> un parametro de la macro que se espera que sea un valor de presentacion, la anchura en un caso y el color en el otro, acaba evaluado en el servidor en lugar de tratarse como texto. Las dos se corrigen con la misma confirmacion y las dos puntuan 9,3 en CVSS 4.0, con el mismo vector, accesible por red, complejidad baja, sin privilegios y sin interaccion del usuario.</p><p><b>Nota de fuentes:</b> los avisos propios del proyecto estan publicados como avisos de seguridad de GitHub, que devuelven 403 a esta ejecucion igual que todos los dias. Los datos de rango de versiones, version corregida y puntuacion salen de las fichas del CNA en cveawg.mitre.org, que si responden, y la confirmacion de la correccion se ha podido leer porque esta en una ruta de repositorio y no de aviso.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Fabrik para Joomla",
+   "ini": "FK",
+   "area": "Web, extension de gestor de contenidos",
+   "ic": "web",
+   "punt": "9,2",
+   "cves": "CVE-2026-145514, CVE-2026-145515, CVE-2026-142142",
+   "tags": [
+    "cms"
+   ],
+   "res": "<b>No hay numero de version corregida que citar:</b> las tres fichas del CNA del proyecto Joomla no traen campo de solucion, y lo unico que hay es un anuncio de seguridad en el foro del fabricante de la extension. <b>Lo que hay que hacer hoy:</b> abrir ese anuncio, que es la unica fuente que puede decir que version instalar, y mientras tanto cerrar al publico los formularios y listados de Fabrik que no necesiten estar abiertos. <b>Y la comprobacion que cierra el peor de los tres:</b> revisar si el registro de usuarios esta abierto, porque el fallo de escalada entrega el perfil de administrador a una cuenta recien registrada.",
+   "apl": "<b>Fabrik de la <code>1.0.0</code> a la <code>4.7.9</code> y de la <code>5.0.0</code> a la <code>5.5.0</code></b>, segun el CNA, salvo la escalada de privilegios, que el CNA limita a la rama de la <code>1.0.0</code> a la <code>4.7.9</code>. <b>Condicionante:</b> las tres llevan <code>AT:P</code> en el vector, requisitos de ataque presentes, lo que significa que no basta con alcanzar el sitio: hace falta que haya formularios o listados que procesen los valores afectados. <b>Base instalada aqui:</b> Joomla sigue vivo en administracion local, asociaciones, colegios profesionales y pymes espanolas, y Fabrik es su constructor de formularios y bases de datos, es decir la extension que se instala precisamente cuando el sitio deja de ser informativo y empieza a recoger datos. No es un complemento marginal: es la pieza que gestiona los datos.",
+   "imp": "<b>El encadenamiento es lo que convierte esto en una ficha y no en tres lineas:</b> CVE-2026-145514 da inyeccion SQL sin autenticar en el procesado de formularios y listados, CVE-2026-145515 permite que un usuario recien registrado obtenga privilegios de administrador a traves del complemento Juser, y CVE-2026-142142 da ejecucion de codigo PHP arbitrario a un usuario registrado a traves de los marcadores de usuario en plantillas evaluadas. Es decir: la segunda convierte el registro publico en administrador y la tercera convierte a ese usuario registrado en ejecucion en el servidor. La cadena va de visitante anonimo a control del sitio. <b>Por que va en esta semana:</b> el requisito de ataque presente y la necesidad de conocer el despliegue concreto lo hacen menos inmediato, y ninguna fuente oficial declara explotacion observada ni hay prueba de concepto publica conocida. <b>El antecedente que conviene tener presente:</b> el catalogo de explotadas tiene tres entradas del ecosistema Joomla, y dos de las tres son de extensiones y no del nucleo, Page Builder de Joomlack en julio de 2026 y Joomla Content Editor en junio de 2026. En Joomla, lo que se explota suelen ser las extensiones.",
+   "fu": [
+    [
+     "Anuncio de seguridad del fabricante de Fabrik",
+     "https://fabrikar.com/kunena/important-announcements/47-security-announcement-fabrik-4-and-fabrik-5"
+    ],
+    [
+     "Ficha del CNA de Joomla (CVE-2026-145514)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-145514"
+    ],
+    [
+     "Ficha del CNA de Joomla (CVE-2026-142142)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-142142"
+    ]
+   ],
+   "det": "<p><b>Las tres, con su mecanismo:</b> en CVE-2026-145514, con 9,2, valores controlados por el usuario se insertan en sentencias SQL durante el procesado de formularios y listados sin escapar como es debido, lo que permite a usuarios sin autenticar leer o modificar la base de datos. En CVE-2026-145515, con 9,2, el complemento de formulario Juser no valida correctamente la entrada enviada, de modo que un usuario recien registrado puede obtener privilegios de administrador. En CVE-2026-142142, con 9,0, marcadores de usuario del tipo <code>{$my->name}</code> se insertan sin escapar en plantillas PHP y SQL que despues se evaluan, lo que permite a un usuario registrado ejecutar PHP arbitrario; su vector es el unico de los tres con impacto alto tambien en los sistemas posteriores.</p><p><b>Lo que falta y conviene pedir:</b> ninguna de las tres fichas da version corregida. El anuncio del foro es la unica via, y es un hilo de foro y no un aviso estructurado, lo que no permite comprobar automaticamente si una instalacion esta al dia.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Modulo NACEX para PrestaShop",
+   "ini": "NX",
+   "area": "Web, comercio electronico y logistica",
+   "ic": "web",
+   "punt": "9,2",
+   "cves": "CVE-2026-144899, CVE-2026-144897, CVE-2026-144898, CVE-2026-144900",
+   "tags": [
+    "cms"
+   ],
+   "res": "<b>Version a la que subir:</b> la ultima publicada del modulo, que es lo unico que dicen tanto INCIBE como el CNA; ninguno de los dos da numero de version, lo que obliga a comprobarlo en el panel de modulos de cada tienda. <b>Mitigacion aplicable hoy sin tocar version, y es la que de verdad corre prisa:</b> bloquear el acceso web a los ficheros de registro del modulo, porque son accesibles sin autenticar y guardan credenciales en claro. <b>Y la que no se puede saltar aunque se parchee:</b> rotar las credenciales de acceso a los servicios de NACEX, porque si los registros han sido accesibles, ya estan expuestas. El parche no deshace eso.",
+   "apl": "<b>Todas las versiones anteriores a la ultima</b>, segun el fabricante; ni INCIBE ni el CNA concretan mas. <b>A que aplica:</b> al modulo de NACEX para PrestaShop, que es el que gestiona los envios de la tienda. <b>Base instalada aqui, y es la ficha mas espanola del dia:</b> NACEX es una de las empresas de transporte urgente de referencia en Espana y Portugal, y PrestaShop es el gestor de comercio electronico mas extendido en la pyme espanola. La combinacion de los dos es exactamente la tienda en linea de talla media espanola. <b>El condicionante:</b> ninguno. El atacante es remoto y no necesita autenticarse.",
+   "imp": "<b>Lo que se filtra, que es el motivo de que esto puntue 9,2 y no 5:</b> los ficheros de registro guardan las credenciales de acceso a los servicios de NACEX en texto plano, y junto a ellas los datos de contacto y de entrega de los clientes, las referencias de pedido y los mensajes de error. Son datos personales de clientes finales, asi que esto no es solo un incidente tecnico: es una brecha de datos personales con su reloj de 72 horas del articulo 33 del Reglamento General de Proteccion de Datos si se confirma el acceso. <b>El argumento de prioridad:</b> el divulgador es INCIBE-CERT, que es el CNA que asigna el identificador y que ha coordinado la divulgacion de las cuatro, descubiertas por Hugo Leal Vara, de Greenlock Cybersecurity. Cuando el aviso viene de INCIBE, la base instalada afectada es espanola por definicion. <b>Las otras tres, que no llegan al umbral pero van en el mismo modulo:</b> CVE-2026-144897, 6,9, inyeccion SQL ciega por valor booleano en la gestion de pedidos; CVE-2026-144898, 6,9, inyeccion SQL ciega por tiempo en la gestion de la cesta; CVE-2026-144900, 5,1, secuencias de comandos en sitios cruzados reflejada. Las dos inyecciones son tambien sin autenticar. <b>Explotacion:</b> ninguna fuente oficial declara explotacion observada.",
+   "fu": [
+    [
+     "Aviso de INCIBE-CERT sobre el modulo NACEX para PrestaShop",
+     "https://www.incibe.es/en/incibe-cert/notices/aviso/multiple-vulnerabilities-nacex-module-prestashop"
+    ],
+    [
+     "Ficha del CNA de INCIBE (CVE-2026-144899)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-144899"
+    ]
+   ],
+   "det": "<p><b>Las cuatro, con su tipo:</b> CVE-2026-144899, 9,2 en CVSS 4.0 y CWE-532, exposicion de informacion sensible en ficheros de registro. CVE-2026-144897, 6,9 y CWE-89, inyeccion SQL ciega de tipo booleano: el modulo incorpora el identificador de pedido a una consulta sin validarlo, y un atacante remoto sin autenticar deduce datos de la base por las diferencias en las respuestas de la aplicacion. CVE-2026-144898, 6,9 y CWE-89, inyeccion SQL ciega por tiempo: el modulo concatena un valor de la cesta de la compra a una consulta sin validarlo, y el atacante manipula el tiempo que tarda la base en responder. CVE-2026-144900, 5,1 y CWE-79, secuencias de comandos en sitios cruzados reflejada: el modulo empotra valores de la peticion en la pagina sin codificarlos.</p><p><b>El hueco operativo que deja este aviso:</b> decir <q>la ultima version</q> y no dar numero impide comprobar el estado de una tienda sin entrar en su panel. Para una cartera de tiendas, eso significa revision manual una por una.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Apple macOS, iOS e iPadOS",
+   "ini": "AP",
+   "area": "Puesto de trabajo, sistemas operativos",
+   "ic": "puesto",
+   "punt": "9,8",
+   "cves": "CVE-2026-132473, CVE-2026-145393",
+   "tags": [
+    "apple"
+   ],
+   "res": "<b>Versiones a las que subir:</b> <code>macOS Golden Gate 27.3</code>, <code>macOS Sequoia 15.8.4</code>, <code>macOS Tahoe 26.7.4</code>, <code>iOS y iPadOS 27.3</code>, <code>iOS y iPadOS 26.7.4</code>, y para el resto del parque <code>tvOS 27.3</code>, <code>watchOS 27.3</code>, <code>visionOS 27.3</code> y <code>Safari 27.3</code>. <b>Por donde empezar si hay que priorizar:</b> por los dos equipos que ejecutan codigo desde la red, que son los macOS, y dentro de ellos por los que esten en Sequoia 15.8.3 o anterior, que es la rama de soporte prolongado donde suele quedarse el parque corporativo. <b>No hay mitigacion aplicable sin actualizar:</b> Apple no publica soluciones alternativas.",
+   "apl": "<b>Las dos criticas:</b> CVE-2026-132473 afecta a macOS por debajo de la <code>27.3</code> y es un problema de tratamiento de rutas que permite a un atacante remoto ejecutar codigo arbitrario; CVE-2026-145393 afecta a <code>macOS Golden Gate</code> por debajo de la 27.3, a <code>Sequoia</code> por debajo de la 15.8.4 y a <code>Tahoe</code> por debajo de la 26.7.4, y es un problema de validacion que permite a un usuario remoto provocar un cierre inesperado de la aplicacion o ejecutar codigo arbitrario. <b>El tamano real de la tanda, que es lo que no se ve en esas dos:</b> 332 fichas de Apple en el barrido de hoy, de las que 99 describen ejecucion de codigo, acceso a memoria del nucleo, privilegios de root o salto de alguna proteccion. <b>Base instalada aqui:</b> el parque de Mac en empresa espanola ya no es anecdotico, sobre todo en direccion, diseno, marketing y desarrollo, y el iPhone corporativo esta en practicamente todas las plantillas.",
+   "imp": "<b>El dato que ordena esta ficha, y es bueno:</b> ninguna de las 332 fichas de Apple de hoy menciona explotacion activa ni dice que Apple tenga constancia de informe alguno de explotacion, comprobado buscando esas formulas en el texto de las 940 fichas del barrido. Es una tanda grande de mantenimiento, no una respuesta a un ataque en curso. Eso es exactamente lo que separa una actualizacion de esta semana de una de hoy. <b>Por que entonces entra en el correo:</b> porque el volumen importa. Una tanda de 332 identificadores con 99 de efecto grave es la clase de actualizacion que un parque corporativo tarda semanas en desplegar, y conviene que la ventana empiece a contar hoy y no cuando aparezca la primera explotada. <b>Historial del fabricante en el catalogo de explotadas:</b> 163 entradas de Apple, 12 de ellas con uso conocido en campanas de ransomware, y tres incorporaciones en 2026, la ultima el 4 de noviembre. Apple es uno de los fabricantes con mas entradas del catalogo, de modo que la probabilidad de que alguna de estas 332 acabe entrando no es despreciable. <b>Y el motivo de que estas dos sean las unicas con nota:</b> Apple no publica puntuacion CVSS. Las 330 restantes no tienen ninguna, y el 9,8 de estas dos lo pone un emisor secundario. Va en discrepancias.",
+   "fu": [
+    [
+     "Nota de seguridad de macOS Golden Gate 27.3",
+     "https://support.apple.com/en-us/150143"
+    ],
+    [
+     "Nota de seguridad de macOS Sequoia 15.8.4",
+     "https://support.apple.com/en-us/150145"
+    ],
+    [
+     "Nota de seguridad de iOS 27.3 y iPadOS 27.3",
+     "https://support.apple.com/en-us/150141"
+    ]
+   ],
+   "det": "<p><b>Como se ha medido la tanda:</b> de las 940 fichas del barrido del 14 y el 15 de diciembre, 332 tienen a <code>product-security@apple.com</code> como emisor. De esas, 268 no traen ninguna metrica publicada, lo que las hace invisibles para cualquier cribado por nota, y por eso se han revisado por el texto de la descripcion siguiendo el criterio que se incorporo al metodo ayer. 99 describen ejecucion de codigo arbitrario, acceso a memoria del nucleo, obtencion de privilegios de root o salto de alguna proteccion.</p><p><b>Las notas de seguridad afectadas, por si hay que repartir el trabajo:</b> la 150143 cubre 267 de las fichas y corresponde a macOS Golden Gate 27.3; la 150145 cubre 203 y corresponde a Sequoia 15.8.4; la 150144 cubre 196; la 150141 cubre 136 y corresponde a iOS y iPadOS 27.3; la 150148 cubre 115; la 150142 cubre 92 y corresponde a iOS y iPadOS 26.7.4. El resto se reparten entre tvOS, watchOS, visionOS y Safari.</p><p><b>Lo que no se ha podido comprobar:</b> no se han abierto una a una las notas de soporte de Apple, porque son doce y el barrido completo del dia ya ha consumido el tiempo disponible. Lo que se afirma arriba sale del texto de las fichas del registro nacional, que es donde Apple vuelca la misma informacion, y de la ficha del CNA de Apple para CVE-2026-132473.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Controladores firmados de utilidades de hardware",
+   "ini": "WR",
+   "area": "Puesto de trabajo, controladores de nucleo",
+   "ic": "puesto",
+   "punt": "9,3",
+   "cves": "CVE-2026-151108, CVE-2026-140077, CVE-2026-140080",
+   "tags": [
+    "driver"
+   ],
+   "res": "<b>No hay version a la que subir que resuelva el fondo:</b> en CVE-2026-151108 el fabricante fue avisado y no respondio, segun el CNA, y las dos de EVGA no traen version corregida. <b>Lo que hay que hacer, y no es parchear:</b> aplicar la lista de bloqueo de controladores vulnerables de Microsoft, que es el mecanismo pensado exactamente para esto, y comprobar que esta activa y actualizada en el parque. <b>Y la comprobacion de inventario:</b> buscar <code>WinRing0x64.sys</code> y <code>driver-x64.sys</code> en los equipos, porque son controladores que llegan dentro de utilidades de hardware que la gente instala por su cuenta y que casi nunca estan en el inventario de software corporativo.",
+   "apl": "<b>MSI Gaming App 6.2.0.98</b>, por el controlador de nucleo <code>WinRing0x64.sys</code>, y <b>EVGA Precision X1 1.3.7.0</b>, por <code>driver-x64.sys</code>. <b>Condicionante:</b> las tres exigen acceso local y privilegios bajos, de modo que no son una puerta de entrada: son el peldano siguiente una vez dentro. <b>Base instalada aqui:</b> son utilidades de tarjeta grafica y de placa base, es decir software de consumo, pero aparecen con mucha frecuencia en equipos de desarrollo, de diseno, de laboratorio y de ingenieria dentro de empresas, y en portatiles corporativos donde el usuario tiene permisos de instalacion. <b>Donde mirar primero:</b> en los equipos con tarjeta grafica dedicada, que son los que llevan estas utilidades.",
+   "imp": "<b>Por que esto merece una ficha aunque las tres sean locales:</b> porque un controlador firmado y vulnerable no es un fallo del equipo donde esta, es una herramienta que el atacante se trae puesta. Es el patron de traerse el propio controlador vulnerable, y <code>WinRing0</code> es el ejemplo canonico: permite escribir en registros especificos del modelo de procesador y, en el caso de EVGA, escribir datos arbitrarios en direcciones de memoria fisica a traves de <code>MmMapIoSpace</code> sin control de acceso ninguno. Con eso se desactivan protecciones del nucleo desde un proceso de usuario. <b>El argumento de prioridad:</b> el catalogo de explotadas acumula 27 entradas relacionadas con controladores, 7 de ellas con uso conocido en campanas de ransomware, y la mas reciente es de agosto de 2026. La escalada local por controlador es un paso habitual y documentado en los despliegues de ransomware, justo antes del cifrado. <b>Por que va en comprobar y no mas arriba:</b> hace falta acceso previo al equipo, no hay explotacion observada declarada por ninguna fuente oficial, y la defensa real no es un parche sino la lista de bloqueo, que la mayoria de los parques ya tiene activa. Lo que hay que hacer hoy es confirmar que de verdad lo esta.",
+   "fu": [
+    [
+     "Ficha del CNA de VulDB (CVE-2026-151108)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-151108"
+    ],
+    [
+     "Ficha del registro nacional (CVE-2026-140077)",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-140077"
+    ],
+    [
+     "Ficha del registro nacional (CVE-2026-140080)",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-140080"
+    ]
+   ],
+   "det": "<p><b>Las tres, con su mecanismo:</b> CVE-2026-151108, en MSI Gaming App 6.2.0.98, es una asignacion incorrecta de privilegios en el controlador <code>WinRing0x64.sys</code>. CVE-2026-140077, en EVGA Precision X1 1.3.7.0, expone el control de entrada y salida <code>0x80006410</code>, que permite a usuarios locales ejecutar <code>WRMSR</code> sobre casi cualquier indice de registro especifico del modelo con un filtrado por lista de bloqueo minimo. CVE-2026-140080, en el mismo controlador, expone el control <code>0x80006418</code>, que permite escribir datos arbitrarios en direcciones de memoria fisica a traves de <code>MmMapIoSpace</code> sin control de acceso.</p><p><b>La discrepancia de puntuacion, que aqui si cambia como se lee:</b> CVE-2026-151108 puntua 9,3 en CVSS 4.0 y 8,8 en CVSS 3.1, las dos del mismo CNA. Con el baremo antiguo no habria entrado en este correo y con el nuevo si. Las dos de EVGA no traen ninguna puntuacion publicada y han entrado por revision del texto. Es el tercer dia seguido en que el baremo decide si una ficha se ve o no.</p><p><b>Que las dos de EVGA no esten puntuadas es lo que las hace interesantes:</b> describen escritura arbitraria en memoria fisica, que es tan grave como se puede ser en una escalada local, y no llevan nota. Es el mismo agujero de metodo que la ficha de ExifTool de ayer.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCIDO el 10/12",
+   "urgente": true,
+   "prod": "Microsoft Exchange Server",
+   "cve": "CVE-2026-145693",
+   "nota": "Cinco dias con el plazo vencido y sigue sin parche. Sexto dia consecutivo en este correo y es el pendiente mas viejo y mas grave de la serie. Comprobado hoy otra vez en la API de Microsoft, sin un solo cambio respecto a ayer: explotacion declarada que si, divulgacion publica que no, gravedad critica, 9,3 de base y 8,6 temporal, cero actualizaciones publicadas, cero mitigaciones y cero soluciones alternativas. La ultima revision sigue siendo la del 10 de diciembre"
+  },
+  {
+   "vence": "VENCIDO el 12/12",
+   "urgente": true,
+   "prod": "Microsoft .NET Framework",
+   "cve": "CVE-2026-142748",
+   "nota": "Tres dias vencido, y es el unico de toda la cola de vencidos que el catalogo marca con uso conocido en campanas de ransomware. Si hay que elegir uno de los diez por donde empezar a cerrar la cola, es este"
+  },
+  {
+   "vence": "VENCIDO el 12/12",
+   "urgente": true,
+   "prod": "Cisco Secure Email Gateway, F5 BIG-IP APM y nucleo de Linux",
+   "cve": "CVE-2026-131530, CVE-2026-145717, CVE-2026-52910",
+   "nota": "Tres dias vencidos los tres. Van juntos porque comparten fecha y porque los tres son perimetro o base: pasarela de correo, acceso remoto y nucleo del sistema operativo"
+  },
+  {
+   "vence": "VENCIDO el 13/12",
+   "urgente": true,
+   "prod": "Microsoft Windows, JetBrains TeamCity y Fortinet FortiAnalyzer y FortiManager",
+   "cve": "CVE-2026-105519, CVE-2026-136858, CVE-2026-147577",
+   "nota": "Dos dias vencidos. En CVE-2026-105519 sigue abierta la discrepancia de producto de la semana pasada: el catalogo dice Windows, Microsoft dice Servicios de Informacion de Internet y desde el 11 de diciembre incluye tambien Visual Studio, y Microsoft puntua 8,1 mientras declara explotacion detectada"
+  },
+  {
+   "vence": "VENCIDO el 14/12",
+   "urgente": true,
+   "prod": "TYPO3 CMS y Vite",
+   "cve": "CVE-2026-125160, CVE-2026-140097",
+   "nota": "Vencieron ayer y son los dos mas recientes de la cola. En Vite, el unico declarante de la explotacion sigue siendo el catalogo de CISA: no hay prueba de concepto publica conocida, el proyecto no ha reconocido la explotacion, y la nota de Unit 42 que varios rastreadores le atribuyen sigue sin localizarse despues de varias semanas buscandola"
+  },
+  {
+   "vence": "Miercoles 17/12",
+   "urgente": false,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-87887",
+   "nota": "Es el unico plazo que vence dentro de los proximos siete dias, y vence pasado manana. Incorporado al catalogo el 3 de diciembre. Un producto de copia de seguridad explotado activamente merece atencion propia: es la pieza que se ataca justo antes de cifrar, para que no haya de donde restaurar"
+  }
+ ],
+ "plazos_pie": "Encuadre juridico, y conviene repetirlo porque se malinterpreta: estos plazos obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola son una referencia de priorizacion excelente, no una obligacion legal. Lo que si obliga es el articulo 21 de NIS2 y, en financiero, DORA: los dos exigen gestion de vulnerabilidades basada en riesgo. Cumplir estos plazos, y poder demostrarlo con fecha, sirve como prueba de diligencia ante un supervisor y ante la aseguradora de ciber. Dos datos de calendario, y los dos son malos. Primero: <b>solo un plazo vence dentro de los proximos siete dias</b>, el de Acronis Backup, pasado manana. Segundo, y es lo que de verdad hay que mirar: <b>la cola de vencidos sin cerrar es ya de diez identificadores</b>, desde el Exchange del 10 de diciembre hasta TYPO3 y Vite, que vencieron ayer. La cola crece todos los dias porque el catalogo lleva cuatro dias sin publicar y nada sale de ella. Que haya un solo plazo proximo no significa que haya poco trabajo: significa que el trabajo esta todo atrasado.",
+ "discrepancias": {
+  "entrada": "Seis discrepancias hoy, y el rasgo del dia tiene nombre: <b>cuatro de las seis son el mismo problema, un fabricante que no publica puntuacion y un tercero que se la pone</b>. Apache no puntua sus cuatro de CXF y un emisor secundario le pone 9,8 a una de ellas; Apple no puntua ninguna de sus 332 y un secundario le pone 9,8 a dos. Es la continuacion directa del hallazgo de ayer: el problema ya no es que se criben mal las notas, es que para los fabricantes grandes no hay notas que cribar. Como siempre, se dan las dos cifras cuando las hay y no se arbitra.",
+  "filas": [
+   [
+    "CVE-2026-147453",
+    "El CNA cierra los rangos en 2.3.21, 3.0.5 y 5.0.0-M15",
+    "Maven Central fecha la 2.3.21 en septiembre de 2023 y la 3.0.5 en julio de 2023, las dos son las mas altas de su rama, y la 5.0.0-M15 devuelve 404",
+    "Eclipse Mojarra. Es la discrepancia mas util del dia y tiene consecuencia operativa directa. Para las ramas 4.0 y 4.1 si hay version nueva, la 4.0.32 y la 4.1.23, las dos del 13 de diciembre. Para las ramas 2.3 y 3.0, que son las que quedan en las aplicaciones JSF antiguas, la version que el CNA nombra como corregida es tres anos anterior a la divulgacion. Puede leerse como que esas ramas ya no estaban afectadas o como que no hay correccion para ellas. No se resuelve aqui: quien este en 2.3 o en 3.0 debe aplicar la mitigacion y no dar por hecho que existe un parche"
+   ],
+   [
+    "CVE-2026-135912",
+    "Apache no publica puntuacion",
+    "9,8 en CVSS 3.1 de un emisor secundario",
+    "Apache CXF. El CNA no publica nota para ninguna de las cuatro de hoy. La de deserializacion tiene 9,8 puesto por un tercero, y las otras tres siguen sin nota. Entran las cuatro, pero conviene saber que la cifra que se cita no es la del fabricante"
+   ],
+   [
+    "CVE-2026-132473 y CVE-2026-145393",
+    "Apple no publica puntuacion CVSS",
+    "9,8 en CVSS 3.1 de un emisor secundario",
+    "Apple macOS. Apple no puntua, por politica, ninguna de sus 332 fichas de hoy. Dos han acabado con 9,8 porque un tercero se las ha puesto, y las otras 330 siguen sin nota pese a que 99 describen ejecucion de codigo o acceso a memoria del nucleo. Es el mismo agujero de ayer, pero a escala de fabricante entero"
+   ],
+   [
+    "CVE-2026-13403",
+    "La descripcion del CNA dice ejecucion de ordenes arbitrarias",
+    "El mecanismo que describe a continuacion es una falsificacion de peticiones del lado del servidor",
+    "Trellix HX Console. El vector que publica el propio CNA puntua 10,0 con impacto alto tambien en los sistemas posteriores, que encaja con ejecucion de ordenes y no con una falsificacion de peticiones. No se puede contrastar con el aviso del fabricante porque exige inicio de sesion. Se recoge tal cual"
+   ],
+   [
+    "CVE-2026-151108",
+    "9,3 en CVSS 4.0",
+    "8,8 en CVSS 3.1, del mismo CNA",
+    "MSI Gaming App. Aqui la discrepancia si cambia la decision: con el baremo antiguo no habria entrado en este correo y con el nuevo si. Tercer dia seguido en que el baremo decide si una ficha se ve"
+   ],
+   [
+    "Conjunto de ShareFile",
+    "Progress lo califica de gravedad alta y titula el aviso noviembre de 2026",
+    "La ficha principal puntua 9,1, que en la escala es critica, y la pagina del aviso se fecha el 14 de diciembre de 2026",
+    "Progress ShareFile. Dos desajustes en el mismo aviso. El de la etiqueta de gravedad es menor. El de la fecha no lo es: no queda claro si la correccion lleva disponible desde noviembre, en cuyo caso esto seria una trampa de fecha de un mes, o si el aviso es de ayer. No se resuelve aqui y se pide comprobarlo con el soporte del fabricante"
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada. Primero, y es la que mas ha pesado hoy: <b>el aviso de seguridad de Trellix exige inicio de sesion</b>. El articulo 000015975 del soporte redirige a un inicio de sesion por Okta, y se ha intentado tambien por el dominio thrive.trellix.com y por la pagina de boletines de seguridad de trellix.com, que corta la conexion. Consecuencia concreta: <b>no hay version corregida que citar para las tres de la consola HX</b>, y no se ha podido contrastar la discrepancia entre la descripcion y el vector de CVE-2026-13403. Todo lo que se dice de Trellix sale de las fichas del CNA. Segundo, <b>los avisos de seguridad de GitHub siguen devolviendo 403</b>, como todos los dias, de modo que los dos avisos propios de XWiki Pro Macros no se han podido leer; sus datos salen de las fichas del CNA, y la confirmacion que los corrige si abre porque esta en una ruta de repositorio. Tercero, <b>no se han abierto una a una las doce notas de seguridad de Apple</b>: con 940 fichas en el barrido, el tiempo se ha ido en el cribado. Lo que se dice de Apple sale del texto de las fichas del registro nacional. Lo que si ha abierto sin problema: el JSON del catalogo de CISA con su cabecera de ultima modificacion, el registro nacional del NIST barrido sin filtro de severidad sobre los dos dias, cveawg.mitre.org para once identificadores, la API de MSRC para el Exchange, el aviso de INCIBE-CERT, el aviso de Progress sobre ShareFile, y <b>Maven Central, que es la fuente nueva del dia</b> y de donde salen las fechas de publicacion de las versiones corregidas de CXF y de Mojarra.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, version 2026.12.11, con last-modified del viernes 11 de diciembre a las 20:18:40 GMT y 1.826 entradas; cuarto dia consecutivo sin publicar, comprobado con curl -D y no por la fecha del fichero), registro nacional de vulnerabilidades del NIST barrido sin filtro de severidad sobre los dias 14 y 15 completos, cveawg.mitre.org para once identificadores, API del Centro de Respuesta de Seguridad de Microsoft para CVE-2026-145693, aviso de INCIBE-CERT sobre el modulo NACEX para PrestaShop, aviso de Progress sobre el controlador de zonas de almacenamiento de ShareFile, notas de seguridad de Apple referenciadas desde las fichas, y Maven Central para fechar las versiones corregidas de Apache CXF y de Eclipse Mojarra."
+}
