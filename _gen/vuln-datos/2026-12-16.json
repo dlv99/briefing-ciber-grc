@@ -1,0 +1,437 @@
+{
+ "iso": "2026-12-16",
+ "fecha": "miercoles 16 de diciembre de 2026",
+ "cierre": "08:10 CET",
+ "titular": "VMware vCenter: el catalogo la da por explotada y Broadcom dice que se le reporto en privado, con el parche fuera desde el 26 de noviembre. ONLYOFFICE Workspace: ejecucion sin autenticar en Linux, corregida en una nota de version de noviembre que no menciona la vulnerabilidad. Apache Tomcat: dos saltos de autenticacion sin puntuacion publicada. Chrome 159: 236 correcciones, 22 criticas. Oracle estrena boletin fuera de ciclo con 305 parches.",
+ "kpi": {
+  "explotadas": 2,
+  "criticas": 30,
+  "umbral": 73,
+  "plazos": 5,
+  "caidas": 4
+ },
+ "nota": "1.138 fichas revisadas del 15 y el 16 de diciembre. 10 rechazadas y 281 sin ninguna metrica publicada, de las que 236 son de Chrome. 73 nuevas pasan el umbral de 9,0 tras descontar 3 de solape con el correo de ayer. 30 identificadores entran y 43 se descartan por no tener base instalada real aqui.",
+ "grupos": [
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "tomcat",
+     "Apache Tomcat y Java"
+    ],
+    [
+     "firma",
+     "Verificacion de firma y JWT"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "sso",
+     "Keycloak y SSO"
+    ],
+    [
+     "saml",
+     "Bibliotecas SAML"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas y bases de datos",
+   "ic": "sistemas",
+   "e": [
+    [
+     "virt",
+     "Virtualizacion"
+    ],
+    [
+     "oracle",
+     "Oracle y bases de datos"
+    ]
+   ]
+  },
+  {
+   "t": "Puesto y perimetro",
+   "ic": "puesto",
+   "e": [
+    [
+     "nav",
+     "Navegadores"
+    ],
+    [
+     "vpn",
+     "Perimetro y VPN"
+    ]
+   ]
+  },
+  {
+   "t": "Web y gestores de contenidos",
+   "ic": "web",
+   "e": [
+    [
+     "wiki",
+     "Wikis corporativos"
+    ],
+    [
+     "gestion",
+     "Gestion de TI y CMS"
+    ],
+    [
+     "ofi",
+     "Ofimatica y ficheros"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "VMware vCenter Server",
+   "ini": "VM",
+   "area": "Virtualizacion, servicio de directorio vmdir",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-123903",
+   "tags": [
+    "virt"
+   ],
+   "res": "<b>Versiones a las que subir:</b> <code>9.1.2</code> para la rama 9.1, <code>9.0.2.0300</code> para la 9.0 y <code>8.0 U3m</code> para la 8.0; Cloud Foundation 5.x a la <code>5.2.5</code> y Telco Cloud Platform por el articulo KB463501. <b>El dato que cambia el mensaje:</b> el aviso VMSA-2026-0011 de Broadcom es del 26 de noviembre, asi que el parche lleva tres semanas disponible y hoy no es una vulnerabilidad nueva, es una entrada en el catalogo de explotadas. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay ninguna publicada, asi que lo unico que reduce exposicion mientras tanto es sacar el puerto de vmdir de cualquier red que no sea la de administracion.",
+   "apl": "<b>Rangos afectados:</b> vCenter Server 9.1.x.x por debajo de 9.1.2, 9.0.x.x por debajo de 9.0.2.0300 y la rama 8.0 por debajo de 8.0 U3m. <b>Tambien arrastra:</b> VMware Cloud Foundation 5.x y Telco Cloud Platform de la 3.0 a la 5.2, que son despliegues donde el vCenter va empaquetado y se parchea tarde. <b>El gancho de base instalada:</b> vSphere sigue siendo el hipervisor de referencia del centro de datos espanol, y vCenter es el panel unico desde el que se gestiona todo el parque de maquinas virtuales.",
+   "imp": "<b>Por que corre prisa de verdad:</b> es un salto de autenticacion sin credenciales contra el servicio de directorio, de modo que quien alcance la red de gestion se crea una cuenta de administrador y se queda con el inventario completo. <b>Encadenamiento que lo empeora:</b> el mismo aviso trae CVE-2026-123904, escritura de ficheros arbitrarios como root desde el repositorio de copias de seguridad, de forma que el salto de autenticacion da la entrada y esa otra convierte el acceso en ejecucion de codigo como root sobre el appliance. <b>Historial del producto:</b> la familia VMware acumula 37 entradas en el catalogo y 12 con uso conocido en campanas de ransomware, y es la segunda entrada de vCenter en menos de un mes, tras CVE-2026-123890 el 20 de noviembre.",
+   "fu": [
+    [
+     "Aviso VMSA-2026-0011 de Broadcom",
+     "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+    ]
+   ],
+   "det": "<p><b>Lo que dice cada fuente, sin arbitrar:</b> el catalogo de CISA la incorporo el 15 de diciembre con fecha limite el 18 y con requisito de triaje forense, es decir que CISA no solo pide parchear sino conservar evidencia. El aviso de Broadcom, por su parte, abre diciendo que las vulnerabilidades <i>se reportaron de forma privada a Broadcom</i> y no menciona explotacion en ningun punto. Las dos cosas constan y no se resuelven aqui.</p><p><b>El plazo:</b> 18 de diciembre, es decir pasado manana. Para una empresa espanola no es obligacion legal, pero con un salto de autenticacion sin credenciales en el panel de virtualizacion y triaje forense exigido, el plazo del catalogo es la referencia razonable.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "ONLYOFFICE Workspace",
+   "ini": "OO",
+   "area": "Ofimatica web y ficheros, despliegues Linux sobre Mono",
+   "ic": "ficheros",
+   "punt": "9,8",
+   "cves": "CVE-2026-142119",
+   "tags": [
+    "ofi"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>12.9.0</code> o posterior. <b>El dato que cambia el mensaje:</b> la 12.9.0 se publico en noviembre y su nota de version no menciona ninguna vulnerabilidad ni ningun CVE; habla de <i>componentes actualizados que cierran huecos de seguridad conocidos</i> y de que se activa la validacion MAC del ViewState en portales sobre Mono, que es exactamente la correccion. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay ninguna publicada, asi que si no se puede actualizar lo unico que sirve es sacar el portal de internet.",
+   "apl": "<b>Rangos afectados:</b> de la <code>1.0</code> a la <code>12.8.0</code> incluida; la <code>12.9.0</code> ya no lo esta. <b>El condicionante que decide:</b> solo afecta a los despliegues de Linux que corren sobre Mono, que es la plataforma con la que ONLYOFFICE Workspace funciona en servidor Linux. Un despliegue en Windows o en contenedor con otra pila de ejecucion no entra. <b>El gancho de base instalada:</b> es la suite ofimatica autoalojada que mas se elige aqui para no depender de Microsoft 365 ni de Google, sobre todo en sector publico y en despachos.",
+   "imp": "<b>Por que corre prisa de verdad:</b> el ViewState sin firmar en la pagina de autenticacion significa que el atacante no necesita cuenta, y lo que ejecuta corre con los privilegios de la cuenta de servicio de ONLYOFFICE, que es la que da acceso a todos los documentos del portal. <b>Lo que lo hace peor:</b> es una pagina de inicio de sesion, es decir justo la que esta expuesta a internet por definicion. <b>Historial del producto:</b> es la primera entrada de ONLYOFFICE en el catalogo, pero la familia de ofimatica web autoalojada acumula 13 entradas y 2 con ransomware conocido, incluidas las dos de ownCloud que arrasaron en 2023.",
+   "fu": [
+    [
+     "Nota de version 12.9.0 de ONLYOFFICE",
+     "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+    ]
+   ],
+   "det": "<p><b>El mecanismo, en una linea:</b> ASP.NET serializa el estado de la pagina en el campo ViewState y lo devuelve al cliente; si no se valida su integridad al volver, el servidor deserializa lo que el cliente le mande, y de ahi a ejecutar ordenes hay un paso conocido desde hace anos.</p><p><b>Lo que conviene mirar ademas de la version:</b> la propia nota avisa de que tras actualizar todos los usuarios tendran que volver a iniciar sesion, porque cambia la clave de seguridad de la instalacion. Es un efecto operativo que conviene anunciar antes de aplicar el parche, no despues.</p><p><b>El plazo:</b> 18 de diciembre, igual que el de vCenter, y tambien con triaje forense exigido.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Apache Tomcat",
+   "ini": "TC",
+   "area": "Desarrollo, contenedor de aplicaciones Java",
+   "ic": "dev",
+   "punt": "sin nota",
+   "cves": "CVE-2026-135902, CVE-2026-138046",
+   "tags": [
+    "tomcat"
+   ],
+   "res": "<b>Versiones a las que subir:</b> <code>11.0.30</code>, <code>10.1.63</code> o <code>9.0.125</code>, segun la rama, y las dos se arreglan con la misma actualizacion. <b>Si estas en 8.5:</b> esa rama esta fuera de soporte y Apache la declara afectada igualmente de la 8.5.71 a la 8.5.100 para la primera de las dos, asi que ahi no hay version a la que subir y toca migrar. <b>Mitigacion aplicable hoy sin tocar version:</b> para CVE-2026-138046, desactivar WebDAV o quitar los metodos PUT, DELETE y PROPPATCH; para CVE-2026-135902, revisar si hay valvulas de filtrado de peticiones con <code>invalidAuthenticationWhenDeny</code> configurado y no apoyar en ellas ninguna decision de autorizacion.",
+   "apl": "<b>Rangos afectados:</b> para el fallo de las valvulas, de la <code>11.0.0-M1</code> a la <code>11.0.29</code>, de la <code>10.1.0-M5</code> a la <code>10.1.62</code> y de la <code>9.0.0.M1</code> a la <code>9.0.124</code>; para el de WebDAV, de la <code>11.0.1</code> a la <code>11.0.29</code>, de la <code>10.1.32</code> a la <code>10.1.62</code> y de la <code>9.0.97</code> a la <code>9.0.124</code>. <b>El condicionante que decide:</b> el primero solo afecta si hay una valvula Remote* con <code>invalidAuthenticationWhenDeny</code>; el segundo, solo si WebDAV esta activado. <b>El gancho de base instalada:</b> Tomcat no se instala, llega dentro, y aqui viaja dentro de media administracion publica y de casi cualquier aplicacion Java empaquetada por un integrador.",
+   "imp": "<b>Por que va arriba pese a no tener puntuacion:</b> Apache no ha publicado nota para ninguna de las dos y el registro nacional tampoco se la ha asignado todavia, asi que un cribado por 9,0 las habria tirado las dos; son saltos de autenticacion en el componente mas extendido del parque Java. <b>Dentro de que productos viaja:</b> Spring Boot con contenedor embebido, los servidores de aplicaciones que lo reempaquetan, y buena parte del software de gestion y de sede electronica que se entrega como un WAR. <b>Historial del producto:</b> Apache suma 43 entradas en el catalogo y 8 con ransomware conocido, y el propio Tomcat ya entro en agosto de 2026 con CVE-2026-34486.",
+   "fu": [
+    [
+     "Aviso de CVE-2026-135902 en oss-security",
+     "https://lists.apache.org/thread.html/towho7hhzlo7r3k758jt3cdvwm1h4r7p"
+    ],
+    [
+     "Aviso de CVE-2026-138046 en oss-security",
+     "https://lists.apache.org/thread.html/rmkwp7pmbqxsl9ocp031g36c4f2ktnvw"
+    ]
+   ],
+   "det": "<p><b>El fallo de WebDAV, en una linea:</b> una barra final en la ruta hace que Tomcat deje de reconocer la coincidencia exacta de ruta y de extension, de modo que una restriccion de seguridad escrita para <code>/ruta</code> no se aplica a <code>/ruta/</code>, y con PUT activo eso permite escribir donde la configuracion creia tener cerrado.</p><p><b>El de las valvulas:</b> <code>invalidAuthenticationWhenDeny</code> existe precisamente para que una peticion denegada por filtro de origen no se de por autenticada. Al dejar de dispararse, una peticion rechazada puede seguir arrastrando una identidad valida, que es el peor resultado posible para una opcion cuya razon de ser es lo contrario.</p><p><b>Lo que no se puede decir hoy:</b> ninguna fuente oficial declara explotacion de ninguna de las dos, y tampoco hay prueba de concepto publica conocida.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Google Chrome",
+   "ini": "GC",
+   "area": "Puesto de trabajo, navegador",
+   "ic": "puesto",
+   "punt": "sin nota",
+   "cves": "236 CVE en total, 22 de gravedad critica segun Google",
+   "tags": [
+    "nav"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>159.0.8154.107</code> en Windows, Mac y Linux, y <code>.108</code> es la variante que a algunos les llega en Windows y Mac. <b>Lo que hay que hacer de verdad:</b> forzar el reinicio del navegador en el parque, porque Chrome descarga la actualizacion solo pero no la aplica hasta que se cierra, y en un puesto que no se apaga eso puede tardar semanas. <b>Mitigacion aplicable hoy sin tocar version:</b> ninguna; en un navegador la unica correccion es la version.",
+   "apl": "<b>Rangos afectados:</b> cualquier Chrome anterior a la 159.0.8154.107, en Windows, macOS, Linux y Android. <b>Tambien arrastra:</b> todo lo construido sobre Chromium, es decir Edge, Opera, Brave y las aplicaciones de escritorio empaquetadas con Electron, que publican sus propias versiones con dias de retraso. <b>El gancho de base instalada:</b> es el navegador por defecto de practicamente todo el parque de puesto en Espana, y el navegador es hoy la puerta de entrada por la que llegan la mayoria de los compromisos de puesto.",
+   "imp": "<b>Por que va arriba pese a no tener puntuacion:</b> Google no publica CVSS por politica, asi que las 236 fichas entran en el registro sin nota y un cribado por 9,0 no ve ni una; lo que si publica Google es su propia escala, y hay 22 marcadas como criticas. <b>Lo que distingue a esas 22:</b> casi todas permiten ejecutar codigo <i>fuera</i> del aislamiento del navegador, que es la diferencia entre una pestana comprometida y el puesto comprometido. <b>Por que es menos urgente de lo que suena:</b> ninguna de las 236 esta declarada explotada por Google ni figura en el catalogo, y no hay prueba de concepto publica conocida; el mecanismo de actualizacion automatica hace el trabajo si el puesto se reinicia.",
+   "fu": [
+    [
+     "Nota de version del canal estable de Chrome",
+     "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"
+    ]
+   ],
+   "det": "<p><b>Por que 236 de golpe:</b> es el mayor lote de correcciones de seguridad que Chrome publica en una sola version en lo que llevamos de ano. El reparto por gravedad de Google: 22 criticas, 196 altas, 11 medias y 7 bajas.</p><p><b>Donde se concentran las criticas:</b> seis de las 22 estan en Tint y Dawn, que son los compiladores de sombreadores y la capa de WebGPU, es decir la superficie grafica del navegador, y afectan sobre todo a Android. Las demas estan repartidas entre navegacion, cache de retroceso, aislamiento de sitio y red.</p><p><b>El apunte de metodo:</b> esta ficha es el ejemplo del dia de por que hay que barrer el registro sin filtro de severidad. Con filtro de criticas, el dia de Chrome no existe.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Oracle, boletin de diciembre de 2026",
+   "ini": "OR",
+   "area": "Bases de datos, middleware, ERP y CRM",
+   "ic": "sistemas",
+   "punt": "9,9",
+   "cves": "305 parches en total; sobre 9,0 destacan CVE-2026-127506, 127507, 127448, 127451, 127454, 127463, 127438, 127470, 127583, 127566",
+   "tags": [
+    "oracle"
+   ],
+   "res": "<b>Lo que hay que hacer:</b> abrir el boletin, localizar en la matriz los productos que se tengan y aplicar el parche de cada uno; Oracle no publica mitigacion alternativa para ninguno. <b>Por donde empezar, si hay que elegir:</b> por los que no piden autenticacion, que son Oracle Internet Directory por LDAP, Managed File Transfer por SOAP y el componente XML Database de la base de datos por HTTPS. <b>El dato de contexto:</b> esto no es el boletin trimestral de siempre; Oracle ha estrenado un formato nuevo, el Critical Security Patch Update, pensado para sacar correcciones urgentes fuera del ciclo de enero, abril, julio y octubre, asi que es probable que a quien lleve el calendario de parcheo le pille sin hueco reservado.",
+   "apl": "<b>Rangos afectados, los que mas pesan aqui:</b> Oracle Database Server de la <code>19.3</code> a la <code>19.33</code>, de la <code>21.3</code> a la <code>21.24</code> y de la <code>23.4.0</code> a la <code>23.26.4</code>; Oracle Internet Directory <code>12.2.1.4.0</code> y <code>14.1.2.1.0</code>; Fusion Middleware <code>12.2.1.4.0</code> y <code>14.1.2.0.0</code>. <b>Tambien entran:</b> PeopleSoft, Siebel CRM, Business Intelligence, Hyperion, JD Edwards, Helidon, VirtualBox y Hospitality OPERA. <b>El gancho de base instalada:</b> es el bloque de base de datos y ERP de la gran empresa y de la banca espanola, y OPERA es el sistema de gestion hotelera mas extendido del pais.",
+   "imp": "<b>Por que merece la prisa que se le da:</b> hay al menos cuatro vias de compromiso total sin credenciales, y el directorio LDAP de Oracle concentra 19 fichas de golpe, de las cuales cinco son de 9,8 sin autenticar. <b>Lo que el propio Oracle avisa:</b> el boletin abre recordando que recibe periodicamente informes de intentos de explotacion de fallos ya corregidos, y que lo que funciona es que el cliente no habia aplicado el parche disponible. <b>Historial del producto:</b> Oracle acumula 46 entradas en el catalogo y 13 con ransomware conocido, y la ultima de PeopleSoft, CVE-2026-35273, esta marcada con uso conocido en campanas de ransomware.",
+   "fu": [
+    [
+     "Boletin de Oracle de diciembre de 2026",
+     "https://www.oracle.com/security-alerts/cspudec2026.html"
+    ],
+    [
+     "Ficha de CVE-2026-127507",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-127507"
+    ]
+   ],
+   "det": "<p><b>Las que no piden autenticacion, una a una:</b> CVE-2026-127448, 127451, 127454 y 127463 en el servidor LDAP de Oracle Internet Directory, las cuatro de 9,8 y las cuatro con toma de control del directorio; CVE-2026-127438, 9,8, en el servidor de ejecucion de Managed File Transfer por SOAP; CVE-2026-127507, 9,8, en el componente XML Database de la base de datos por HTTPS; y CVE-2026-127566, 9,1, en la capa de seguridad de Business Intelligence.</p><p><b>Las de 9,9 piden credenciales pero minimas:</b> CVE-2026-127506 en Oracle Text necesita solo el privilegio de crear sesion, es decir cualquier cuenta de la base; CVE-2026-127470 en Oracle Forms y CVE-2026-127430 en Service Delivery Platform piden un usuario de pocos privilegios.</p><p><b>Reparto por producto de las 158 fichas de Oracle del dia:</b> Internet Directory 19, Helidon 15, Business Intelligence 14, PeopleSoft Tools 10, Siebel CRM 10, Business Process Management 9, Hospitality OPERA 6.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Keycloak y Red Hat Single Sign-On",
+   "ini": "KC",
+   "area": "Identidad, federacion de proveedores externos",
+   "ic": "identidad",
+   "punt": "9,6",
+   "cves": "CVE-2026-127227",
+   "tags": [
+    "sso"
+   ],
+   "res": "<b>Versiones a las que subir:</b> Red Hat build of Keycloak <code>26.4.19-2</code> o posterior en la rama 26.4, y Red Hat Single Sign-On <code>7.6.15</code>, que en paquete es <code>18.0.22-1</code>. <b>Si usas Keycloak de la comunidad:</b> la version corregida es la equivalente de la rama 26.4; conviene comprobarlo en el propio proyecto porque el aviso que hay publicado es el de Red Hat. <b>Mitigacion aplicable hoy sin tocar version:</b> si no se puede actualizar ya, desactivar temporalmente el inicio de sesion por proveedores de identidad externos corta la via, porque el fallo solo se alcanza completando un flujo de federacion.",
+   "apl": "<b>Rangos afectados:</b> la rama 26.4 del Red Hat build of Keycloak por debajo de 26.4.19-2, Red Hat Single Sign-On 7.6 por debajo de 18.0.22-1 en RHEL 7, 8 y 9, y los contenedores de middleware basados en RHEL 8 por debajo de 7.6-89. <b>El condicionante que decide:</b> hace falta tener configurada federacion con algun proveedor de identidad externo y que el atacante tenga una cuenta valida en ese proveedor. Un Keycloak con usuarios solo locales no entra. <b>El gancho de base instalada:</b> Keycloak es el gestor de identidad de facto de los desarrollos a medida en Espana, y en sector publico aparece casi siempre que hay que federar con Cl@ve o con el directorio corporativo.",
+   "imp": "<b>Por que merece la prisa que se le da:</b> permite entrar como cualquier usuario local, administradores del dominio de seguridad incluidos, sin la contrasena de la victima y <b>saltandose el segundo factor</b>, que es exactamente el escenario que el segundo factor existe para impedir. <b>El mecanismo, en una linea:</b> Keycloak anota que el flujo de federacion se completo, pero no anota <i>quien</i> lo completo, asi que basta con cambiar el usuario activo de la sesion despues de haber completado el flujo con una cuenta propia. <b>Historial del producto:</b> la familia Red Hat suma 9 entradas en el catalogo y 4 con ransomware conocido, y entre ellas esta JBoss RichFaces, que es el precedente mas cercano de un componente de la pila Java convertido en via de entrada.",
+   "fu": [
+    [
+     "Errata RHSA-2026:115616 de Red Hat",
+     "https://access.redhat.com/errata/RHSA-2026:115616"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-127227"
+    ]
+   ],
+   "det": "<p><b>Lo que hay que revisar aunque se parchee:</b> si el fallo se hubiera usado, en los registros no quedaria un intento de contrasena fallido ni un segundo factor rechazado, porque no se intenta ninguno de los dos. Lo que queda es un inicio de sesion federado seguido de actividad con otra identidad en la misma sesion. Merece la pena buscar ese patron en los registros de autenticacion de las ultimas semanas.</p><p><b>El alcance del vector:</b> el CVSS 3.1 de Red Hat es 9,6 con alcance cambiado, que es la forma de decir que el fallo esta en Keycloak pero el dano ocurre en todas las aplicaciones que dependen de el para autenticar. Esa es la razon de que una puntuacion de 9,6 con privilegios requeridos bajos pese mas que varias de 9,8 del dia.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "python3-saml y Apache Grails Spring Security REST",
+   "ini": "VF",
+   "area": "Componentes de identidad, verificacion de firma",
+   "ic": "identidad",
+   "punt": "9,8",
+   "cves": "CVE-2026-129701, CVE-2026-152871, CVE-2026-118031, CVE-2026-113635, CVE-2026-93663",
+   "tags": [
+    "firma",
+    "saml"
+   ],
+   "res": "<b>Para Grails Spring Security REST:</b> subir a <code>7.0.18</code>, <code>7.1.8</code>, <code>7.2.5</code> o <code>8.0.1</code> segun la rama; si se usa el complemento antiguo, de la <code>1.5.0.M3</code> a la <code>7.0.0-M3</code>, no hay version de salida en esa linea. <b>Mitigacion aplicable hoy sin tocar version:</b> desactivar <code>grails.plugin.springsecurity.rest.token.storage.jwt.useEncryptedJwt</code>, que es el interruptor que habilita la via. <b>Para python3-saml:</b> no hay version corregida publicada por encima de la <code>1.16.0</code>, asi que el apano es no llamar a <code>validate_metadata_sign()</code> sobre metadatos que puedan venir de fuera y fijar los metadatos del proveedor de identidad a mano en lugar de aceptarlos dinamicamente.",
+   "apl": "<b>Rangos afectados:</b> Grails Spring Security REST de la <code>7.0.0-M4</code> a la <code>7.0.17</code>, de la <code>7.1.0</code> a la <code>7.1.7</code>, de la <code>7.2.0</code> a la <code>7.2.4</code> y de la <code>8.0.0-M1</code> a la <code>8.0.0</code>; python3-saml hasta la <code>1.16.0</code> incluida. <b>El condicionante que decide:</b> en Grails, tener activado el JWT cifrado; en python3-saml, usar esa funcion concreta de validacion de metadatos. <b>El gancho de base instalada:</b> python3-saml es la biblioteca que casi todo desarrollo Python usa para integrarse con un proveedor SAML corporativo, y viaja dentro de productos de terceros que no la nombran.",
+   "imp": "<b>Por que van juntas:</b> las dos son el mismo error conceptual, aceptar algo firmado o cifrado sin comprobar que la firma cubre lo que se esta leyendo, y las dos estan en la capa de identidad, que es donde ese error cuesta mas caro. <b>La de Grails es la peor:</b> con la clave publica de la aplicacion, que es publica por definicion, se entra como cualquier usuario sin autenticarse, y ademas el complemento deserializa la reclamacion del principal, de modo que si hay en el classpath una clase aprovechable se pasa de suplantar a ejecutar codigo. <b>La de python3-saml es la que mas lejos llega:</b> permite suplantar al proveedor de identidad entero anidando un descriptor legitimamente firmado dentro de una raiz falsificada, y a partir de ahi iniciar sesion como cualquiera.",
+   "fu": [
+    [
+     "Aviso de Apache Grails en oss-security",
+     "https://lists.apache.org/thread.html/zp06lyrqodptzl94x7gpo95x13yhhv40"
+    ],
+    [
+     "Aviso de VulnCheck sobre python3-saml",
+     "https://www.vulncheck.com/advisories/python3-saml-through-1.16.0-signature-wrapping-via-validate-metadata-sign"
+    ]
+   ],
+   "det": "<p><b>El lote completo de Grails del dia son cuatro, no una:</b> ademas de la de la firma del JWT, hay CVE-2026-118031, falta de autorizacion en la inicializacion de la cadena de filtros de seguridad en contenedor embebido; CVE-2026-113635, salto del aislamiento entre inquilinos en la multi-tenencia de GORM por discriminador; y CVE-2026-93663, inyeccion de operadores NoSQL en GORM para MongoDB. <b>Las tres ultimas no tienen puntuacion publicada</b> y solo entran por haber leido el texto de las fichas.</p><p><b>El dato que conviene tener claro sobre python3-saml:</b> la familia de bibliotecas SAML no tiene ni una sola entrada en el catalogo de explotadas. Eso no dice que no importe; dice que si esta se empieza a usar seria la primera, y que no hay historial sobre el que apoyar una prioridad alta.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "XWiki Platform",
+   "ini": "XW",
+   "area": "Wikis corporativos y espacios de documentacion",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-152679, CVE-2026-152762, CVE-2026-151668",
+   "tags": [
+    "wiki"
+   ],
+   "res": "<b>Versiones a las que subir:</b> <code>16.10.18</code>, <code>17.10.9</code> o <code>18.4.1</code> segun la rama; la 18.4.1 es la que cubre las dos del nucleo, porque la 18.4.0 solo cierra la primera. <b>Mitigacion aplicable hoy sin tocar version:</b> las dos se pueden tapar sin actualizar editando a mano las paginas afectadas, y el propio aviso explica como: en el caso de WikiManager, las paginas JoinWiki, LeaveWiki y WikiActivityServiceCode; en el de la macro Children, aplicando el cambio del commit publicado. <b>Si tienes Pro Macros instalado:</b> es un complemento aparte que no viene con XWiki Standard, y arrastra ademas CVE-2026-151668.",
+   "apl": "<b>Rangos afectados:</b> la de WikiManager, desde la <code>5.3-milestone-2</code> hasta la <code>16.10.18</code>, la <code>17.10.9</code> y la <code>18.4.0</code>, es decir trece anos de versiones; la de la macro Children, desde la <code>17.3.0</code> y desde la <code>16.10.6</code> en la rama 16.10. <b>El condicionante que decide:</b> en las dos del nucleo, ninguno; basta con que el wiki permita visitantes anonimos, que es la configuracion habitual de una base de conocimiento interna publicada en intranet. <b>El gancho de base instalada:</b> XWiki es la alternativa autoalojada a Confluence que mas se elige aqui cuando la documentacion no puede salir de casa.",
+   "imp": "<b>Por que merece la prisa que se le da:</b> las dos del nucleo permiten a un usuario invitado, sin cuenta ninguna, ejecutar codigo en el servidor, y una de ellas lleva ahi desde 2013. <b>El matiz de hoy:</b> estas dos son del nucleo de XWiki Platform, no del complemento Pro Macros de ayer, asi que la respuesta de ayer, <i>comprueba si tienes el complemento</i>, hoy ya no vale: afecta a cualquier XWiki. <b>Historial del producto:</b> la familia de wikis y espacios de documentacion acumula 10 entradas en el catalogo y 7 con ransomware conocido, y el propio XWiki Platform ya esta dentro desde el 30 de octubre de 2025 con CVE-2025-24893, que tambien era ejecucion de codigo por un invitado.",
+   "fu": [
+    [
+     "Aviso GHSA-p7gw-pf6q-2q8x de XWiki",
+     "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-p7gw-pf6q-2q8x"
+    ],
+    [
+     "Incidencia XWIKI-24391",
+     "https://jira.xwiki.org/browse/XWIKI-24391"
+    ]
+   ],
+   "det": "<p><b>Por que esto es un patron y no una casualidad:</b> es el segundo dia seguido con ejecucion de codigo por invitado en XWiki, y el tercero en seis semanas contando el complemento. El mecanismo es siempre el mismo, un parametro de macro que acaba evaluandose como codigo del lado del servidor, que es la version XWiki del problema que en su dia tuvo RichFaces con el lenguaje de expresiones.</p><p><b>Lo que hay que mirar en los registros:</b> peticiones de usuarios no autenticados a las paginas de WikiManager o con parametro <code>root</code> en la macro Children, especialmente con contenido que parezca una expresion en lugar de un nombre de pagina.</p><p><b>Fuente no alcanzada:</b> el aviso GHSA devuelve 403 como todos los dias, asi que rangos, versiones corregidas y vector salen de la API del CNA. El enlace se deja porque funciona desde un navegador.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Pandora ITSM, GLPI y TYPO3",
+   "ini": "GT",
+   "area": "Gestion de TI y gestores de contenidos",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-107109, CVE-2026-107111, CVE-2026-75788, CVE-2026-75789, CVE-2026-133468, CVE-2026-138254, CVE-2026-149917",
+   "tags": [
+    "gestion"
+   ],
+   "res": "<b>Pandora ITSM:</b> el fabricante dice que esta corregido en <i>Pandora ITSM 111</i>, que no es un numero de la misma serie que la version afectada; hay que pedir confirmacion a Artica antes de dar por hecho a que hay que subir. <b>GLPI:</b> subir a <code>11.0.12</code> o a <code>12.0.1</code>; la mitigacion sin tocar version es dejar de autenticar con variables entregadas por el servidor web, o asegurarse de que la variable usada no la pueda fijar el cliente. <b>TYPO3:</b> subir a <code>14.3.14</code>, <code>13.4.42</code>, <code>12.4.53</code>, <code>11.5.58</code> o <code>10.4.64</code> segun la rama.",
+   "apl": "<b>Rangos afectados:</b> Pandora ITSM <code>5.0.109-260603</code>; GLPI desde la <code>0.71</code> por debajo de la <code>11.0.12</code> y la rama 12.0 por debajo de la <code>12.0.1</code>; TYPO3 de la <code>10.0.0</code> a la <code>14.3.13</code>, repartido en cinco ramas. <b>El condicionante que decide:</b> en GLPI, solo si esta configurada la autenticacion por variables del servidor web, que no es la configuracion por defecto; en TYPO3, para la segunda de las dos hace falta tener activado <code>sendCacheControlHeaderRedirectAfterCacheTimeout</code>, que es el valor por defecto desde la 15.2.0. <b>El gancho de base instalada:</b> Pandora es producto espanol, de Artica, con mucha implantacion en administracion publica y operadores de aqui; GLPI es el inventario y la mesa de ayuda del sector publico espanol; y TYPO3 es el CMS corporativo de referencia en Europa continental.",
+   "imp": "<b>Por que esta en comprueba y no mas arriba:</b> las tres son saltos de autenticacion o de autorizacion con efecto serio, pero las tres dependen de una configuracion concreta, y en el caso de Pandora ni siquiera esta claro a que version hay que subir. <b>La que mas vigilaria:</b> Pandora ITSM, porque son cuatro fallos del mismo modulo, el despachador AJAX y la API de chat, y el cuarto, CVE-2026-75789, encadena el salto de autenticacion con escritura de ficheros sin validar destino ni tipo, es decir de visitante anonimo a ejecucion de codigo. <b>Historial del producto:</b> la familia de gestion de TI suma 9 entradas en el catalogo y 2 con ransomware conocido, y TYPO3 entro en el catalogo el 30 de noviembre con CVE-2026-125160, hace diecisiete dias.",
+   "fu": [
+    [
+     "Aviso TYPO3-CORE-SA-2026-035",
+     "https://news.typo3.com/security/advisory/typo3-core-sa-2026-035"
+    ],
+    [
+     "Aviso GHSA-x3fr-83qm-c3w5 de GLPI",
+     "https://github.com/glpi-project/glpi/security/advisories/GHSA-x3fr-83qm-c3w5"
+    ]
+   ],
+   "det": "<p><b>Las cuatro de Pandora ITSM, por si hay que priorizar dentro:</b> CVE-2026-107109, excepciones de autenticacion controladas por la propia peticion en el despachador AJAX; CVE-2026-75788, secreto compartido escrito en el codigo y sin comprobacion de autenticacion en la API de chat; CVE-2026-107111, falta de autorizacion a nivel de objeto que permite leer, modificar y borrar salas y mensajes y falsificar autores; y CVE-2026-75789, la que acaba en ejecucion de codigo.</p><p><b>La de TYPO3 que mas se parece a un clasico:</b> CVE-2026-138254 resuelve marcadores una segunda vez despues de haber metido los valores enviados, de modo que quien escriba <code>{request.serverParams}</code> en un campo del formulario se lleva los parametros del servidor en el mensaje de confirmacion o en el asunto del correo. Es fuga de informacion, no ejecucion, pero lo que se fuga suele incluir credenciales de entorno.</p><p><b>Fuentes no alcanzadas:</b> la pagina de avisos de TYPO3 no respondio y la de Pandora FMS devolvio 403, asi que los datos de las dos salen de la API del CNA.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "DrayTek Vigor",
+   "ini": "DK",
+   "area": "Perimetro y VPN, equipos de gama empresarial",
+   "ic": "puesto",
+   "punt": "10,0",
+   "cves": "CVE-2026-151937",
+   "tags": [
+    "vpn"
+   ],
+   "res": "<b>Version a la que subir:</b> <code>4.4.6.4</code>. <b>Mitigacion aplicable hoy sin tocar version:</b> el fallo esta en el tratamiento de respuestas DNS, asi que limitar a que servidores DNS consulta el equipo y bloquear respuestas de cualquier otro origen reduce la superficie, aunque no la cierra. <b>Lo que no sirve:</b> cerrar la administracion remota, porque la via no es el panel de gestion sino el trafico DNS que el propio equipo genera.",
+   "apl": "<b>Rangos afectados:</b> Vigor2962, Vigor2962P, Vigor3910, Vigor3912 y Vigor3912S, de la <code>4.4.6.0</code> a la <code>4.4.6.3</code>; la <code>4.4.6.4</code> ya no lo esta. <b>El condicionante que decide:</b> ninguno aparente; es el tratamiento de respuestas DNS de DrayOS y no requiere autenticacion. <b>El gancho de base instalada:</b> esta es la gama empresarial de DrayTek, no la domestica: son los concentradores VPN con los que se montan las sedes y el teletrabajo en buena parte de la pequena y mediana empresa espanola.",
+   "imp": "<b>Por que esta en comprueba pese al 10,0:</b> porque lo unico que hay es el registro de VulDB; DrayTek no tiene aviso propio accesible, su pagina de avisos devuelve 403, y la nota de 10,0 es de un emisor secundario, no del fabricante. <b>Lo que si sostiene la prioridad:</b> hay prueba de concepto publica, segun el propio vector de VulDB, y hay version corregida; <b>exploit publico no es explotacion observada</b>, y ninguna fuente oficial la declara explotada. <b>Historial del producto:</b> DrayTek acumula 5 entradas en el catalogo, ninguna con ransomware conocido, pero cuatro de las cinco son de la gama Vigor y la ultima, CVE-2024-12987, entro en mayo de 2025.",
+   "fu": [
+    [
+     "Registro de VulDB para CVE-2026-151937",
+     "https://vuldb.com/cve/CVE-2026-151937"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-151937"
+    ]
+   ],
+   "det": "<p><b>Por que un desbordamiento de pila en el tratamiento de DNS es peor de lo que parece:</b> el equipo no espera a que nadie le ataque, sino que consulta DNS por su cuenta para resolver nombres de tuneles, actualizaciones y filtrado. Quien pueda contestar a esas consultas, por estar en la ruta o por envenenar el resolutor, llega al fallo sin tocar ningun puerto expuesto.</p><p><b>Lo que hay que comprobar ademas de la version:</b> que el 4.4.6.4 esta realmente publicado para el modelo concreto, porque DrayTek saca firmware por modelo y no siempre a la vez para toda la gama.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCIDO el 10/12",
+   "urgente": true,
+   "prod": "Microsoft Exchange Server",
+   "cve": "CVE-2026-145693",
+   "nota": "Septimo dia con el plazo vencido y sigue sin parche. Es el pendiente mas viejo y mas grave de la serie: explotacion declarada por Microsoft, sin divulgacion publica, 9,3 de base, y cero actualizaciones, cero mitigaciones y cero soluciones alternativas publicadas"
+  },
+  {
+   "vence": "VENCIDO el 12/12",
+   "urgente": true,
+   "prod": "Microsoft .NET Framework",
+   "cve": "CVE-2026-142748",
+   "nota": "Cuatro dias vencido. Es el unico de los doce vencidos que el catalogo marca con uso conocido en campanas de ransomware, asi que si hay que elegir por donde empezar a cerrar la cola, es este"
+  },
+  {
+   "vence": "VENCIDO, cola de doce",
+   "urgente": true,
+   "prod": "Doce identificadores con el plazo pasado",
+   "cve": "de CVE-2026-139934 a CVE-2026-140097",
+   "nota": "La cola de vencidos sin cerrar crecio hasta doce durante los cuatro dias habiles en que el catalogo no publico. Incluye Azure API Management, dos de PingIDM, el Exchange, Linux Kernel, .NET, BIG-IP APM, Cisco Secure Email Gateway, TeamCity, FortiAnalyzer y FortiManager, Windows y Vite"
+  },
+  {
+   "vence": "MANANA 17/12",
+   "urgente": true,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-87887",
+   "nota": "Ultimo dia util para actuar con antelacion. Entro el 3 de diciembre y lleva catorce dias en la lista. Sin uso conocido en campanas de ransomware segun el catalogo"
+  },
+  {
+   "vence": "18/12",
+   "urgente": true,
+   "prod": "VMware vCenter Server y ONLYOFFICE Workspace",
+   "cve": "CVE-2026-123903 y CVE-2026-142119",
+   "nota": "Las dos entradas nuevas de hoy, las dos con plazo el viernes y las dos con requisito de triaje forense, es decir que ademas de parchear hay que conservar evidencia. Son los dos primeros plazos de la serie que vencen el mismo dia en que entran al correo con solo tres dias de margen"
+  },
+  {
+   "vence": "23/12",
+   "urgente": false,
+   "prod": "WhatsApp y F5 AI Guardrails and Red Team",
+   "cve": "CVE-2026-23871 y CVE-2026-144435",
+   "nota": "Los dos entraron el 9 de diciembre. Ninguno con uso conocido en campanas de ransomware"
+  }
+ ],
+ "plazos_pie": "De los seis bloques, solo CVE-2026-142748 figura en el catalogo con uso conocido en campanas de ransomware. Los plazos obligan juridicamente solo a las agencias federales estadounidenses: para una empresa espanola son referencia de priorizacion, no obligacion legal, aunque el articulo 21 de NIS2 y DORA si exigen gestion de vulnerabilidades basada en riesgo, y cumplirlos sirve como prueba de diligencia ante un supervisor o ante la aseguradora de ciber.",
+ "discrepancias": {
+  "entrada": "Seis discrepancias hoy, y las dos primeras son de las que cambian lo que uno hace. Se recogen tal cual y no se arbitran.",
+  "filas": [
+   [
+    "CVE-2026-123903",
+    "El catalogo de CISA la incorpora como explotada el 15 de diciembre, con plazo el 18 y triaje forense exigido",
+    "El aviso VMSA-2026-0011 de Broadcom abre diciendo que las vulnerabilidades se reportaron de forma privada y no menciona explotacion en ningun punto",
+    "VMware vCenter. Es la discrepancia del dia y es la clasica de fabricante contra catalogo. No se resuelve aqui. Lo que si es un hecho, y no depende de a quien se crea, es que el parche esta disponible desde el 26 de noviembre: tres semanas"
+   ],
+   [
+    "CVE-2026-142119",
+    "El catalogo la da por explotada y le pone plazo el 18 de diciembre",
+    "La nota de version 12.9.0 de ONLYOFFICE, de noviembre, no cita ningun CVE ni menciona vulnerabilidad alguna: habla de componentes actualizados que cierran huecos conocidos y de activar la validacion MAC del ViewState en Mono",
+    "ONLYOFFICE Workspace. El fabricante no ha publicado aviso de seguridad, solo una nota de producto. La correccion esta descrita, pero quien lea solo el cambio de version no tiene forma de saber que ahi dentro hay una ejecucion de codigo sin autenticar"
+   ],
+   [
+    "CVE-2026-135902 y CVE-2026-138046",
+    "Apache publica el aviso y los rangos exactos",
+    "Ni Apache ni el registro nacional publican puntuacion de ninguna de las dos",
+    "Apache Tomcat. Segundo dia seguido en que el componente mas extendido del parque Java entra sin nota. No es contradiccion entre fuentes sino ausencia de dato, y el efecto practico es el mismo: un cribado por numero no las ve"
+   ],
+   [
+    "CVE-2026-151937",
+    "VulDB publica 10,0 en CVSS 4.0 y 10,0 en 3.1, con prueba de concepto y correccion disponible",
+    "DrayTek no tiene aviso propio accesible y su pagina de avisos devuelve 403",
+    "DrayTek Vigor. La nota maxima la pone un emisor secundario y no hay confirmacion del fabricante que abrir. Por eso la ficha va en comprueba y no en actua hoy, pese al 10,0"
+   ],
+   [
+    "CVE-2026-107109 y las otras tres de Pandora",
+    "El CNA declara afectada la version 5.0.109-260603",
+    "Y dice que esta corregido en Pandora ITSM 111, que no pertenece a la misma serie de numeracion",
+    "Pandora ITSM. No se arbitra. La consecuencia practica es que no se puede escribir una instruccion de a que version subir, y por eso la ficha dice expresamente que hay que confirmarlo con Artica"
+   ],
+   [
+    "CVE-2026-152871",
+    "CVSS 4.0 de 9,1, que es critica",
+    "CVSS 3.1 de 7,4, que es alta, del mismo emisor",
+    "python3-saml. Cuarto dia seguido en que el baremo decide si una ficha se ve: con 3.1 no habria entrado en este correo. Se dan las dos cifras y no se arbitra"
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada: devolvieron 403 la pagina de avisos de seguridad de DrayTek, los avisos de seguridad de GitHub (GHSA) de XWiki y GLPI, que llevan fallando todos los dias, y la pagina de vulnerabilidades de Pandora FMS; y la pagina de avisos de TYPO3 no llego a responder. En los cuatro casos los datos de rangos, versiones corregidas y vectores salen de la API del CNA en cveawg.mitre.org, que respondio para los ocho identificadores consultados. Lo que no se ha podido contrastar por la caida de DrayTek es si el fabricante reconoce el fallo y si la 4.4.6.4 esta publicada para los cinco modelos.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, cabecera last-modified del 15 de diciembre a las 17:48:53 GMT, version 2026.12.15, 1.828 entradas), registro nacional de vulnerabilidades del NIST barrido sin filtro de severidad, cveawg.mitre.org, el aviso VMSA-2026-0011 de Broadcom, la nota de version de ONLYOFFICE, las dos de oss-security de Apache, la nota del canal estable de Chrome, el boletin de Oracle de diciembre de 2026, la errata de Red Hat y el aviso de VulnCheck."
+}

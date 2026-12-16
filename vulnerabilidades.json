@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-16",
+  "fecha": "miercoles 16 de diciembre de 2026",
+  "titular": "VMware vCenter: el catalogo la da por explotada y Broadcom dice que se le reporto en privado, con el parche fuera desde el 26 de noviembre. ONLYOFFICE Workspace: ejecucion sin autenticar en Linux, corregida en una nota de version de noviembre que no menciona la vulnerabilidad. Apache Tomcat: dos saltos de autenticacion sin puntuacion publicada. Chrome 159: 236 correcciones, 22 criticas. Oracle estrena boletin fuera de ciclo con 305 parches.",
+  "explotadas": 2,
+  "criticas": 30,
+  "umbral": 73,
+  "plazos": 5,
+  "incluidas": 10
+ },
+ {
   "iso": "2026-12-15",
   "fecha": "martes 15 de diciembre de 2026",
   "titular": "Apache CXF: un mensaje JMS deserializa objetos Java antes de que corran los interceptores de seguridad, y el parche lleva once dias publicado. Eclipse Mojarra: inyeccion de expresiones en JSF, con parche nuevo para dos ramas y ninguna version nueva para las otras tres. Trellix HX: ejecucion de ordenes sin autenticar en la consola que gobierna los agentes de endpoint, sin version corregida publicada. ShareFile: seis fallos medianos que encadenados dan ejecucion de codigo sin autenticar. El catalogo de explotadas lleva cuatro dias sin publicar.",
