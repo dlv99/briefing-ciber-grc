@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-17",
+  "fecha": "jueves 17 de diciembre de 2026",
+  "titular": "Cisco Secure Firewall ASA y FTD: ejecucion de codigo como root sin autenticar, explotada desde noviembre y con el parche fuera desde septiembre. Barracuda Email Security Gateway: el fabricante declara explotacion con acceso root y borrado de registros, y el catalogo no la recoge. Fortinet FortiWeb: salto de autenticacion en el interfaz de gestion que ya se explota. SAP NetWeaver: el verificador de firma SAML deja suplantar cuentas privilegiadas con nota 10,0. El catalogo suma veintidos entradas de golpe y trece de ellas no habrian pasado un filtro de 9,0.",
+  "explotadas": 22,
+  "criticas": 26,
+  "umbral": 45,
+  "plazos": 24,
+  "incluidas": 11
+ },
+ {
   "iso": "2026-12-16",
   "fecha": "miercoles 16 de diciembre de 2026",
   "titular": "VMware vCenter: el catalogo la da por explotada y Broadcom dice que se le reporto en privado, con el parche fuera desde el 26 de noviembre. ONLYOFFICE Workspace: ejecucion sin autenticar en Linux, corregida en una nota de version de noviembre que no menciona la vulnerabilidad. Apache Tomcat: dos saltos de autenticacion sin puntuacion publicada. Chrome 159: 236 correcciones, 22 criticas. Oracle estrena boletin fuera de ciclo con 305 parches.",
