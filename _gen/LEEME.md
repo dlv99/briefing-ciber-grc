@@ -2441,3 +2441,39 @@ Centro Criptológico que implementa MAGERIT soporta ya la versión 4. **No se af
 - Siguen abiertos: el análisis de causa raíz de 1Password y el de HashiCorp, la cifra de afectados de
   HM Hospitales, el 8-K de Allstate, la decisión de la autoridad letona, y la autorización del censo
   NANDO, que esta semana volvió a bloquearse en los cinco intentos.
+
+### Encargo de David del 18/12/2026: brecha de Chollometro (y del resto del grupo Atolls)
+
+**David es afectado directo**: el 18/12/2026 a las 22:54 (hora de Madrid) recibió en davidlv4850@gmail.com
+el correo «Aviso de seguridad importante sobre tu cuenta de Chollometro», de incident@chollometro.com.
+Pide que entre en el registro de incidentes de la 018. Lo leído en ese correo:
+
+- **Detección:** 16/12/2026, «durante una auditoría de seguridad rutinaria».
+- **Inicio del acceso:** noche del 3 al 4 de diciembre de 2026. Trece días de permanencia.
+- **Vector declarado por la entidad:** «una herramienta de software de un proveedor externo que
+  utilizamos internamente». El proveedor y la herramienta **no se nombran**.
+- **Datos copiados de la base de usuarios:** nombre de usuario, email, ID interno, **hash de la
+  contraseña** y, en algunos casos, fecha de registro. Dicen no ver datos modificados.
+- **Medidas:** herramienta desactivada, rotación de contraseñas y claves internas, y **notificación a la
+  autoridad bávara de protección de datos (BayLDA)**, no a la AEPD. Responsables que firman: Digital Link
+  Marketing S.L. (Dos Hermanas, Sevilla) y **Atolls GmbH (Múnich)**. DPD externo: DataGuard.
+- **No dan cifra de afectados.**
+
+**Ya es público y no es solo Chollometro.** Hay comunicado oficial en el foro de Chollometro
+(https://www.chollometro.com/temas, categoría «Comunicados oficiales»; **falta sacar la URL exacta del
+hilo**) y el mismo aviso, con las mismas fechas, en mydealz:
+https://www.mydealz.de/diskussion/wichtiger-sicherheitshinweis-unbefugter-zugriff-auf-mydealz-nutzerdaten-2897843
+Comprobar si también lo han publicado hotukdeals, Dealabs, Preisjäger y Pepper.pl (todas de Atolls) y
+contarlo como **un solo incidente de grupo**, no como varios.
+
+**Propuesta de etiquetas, a confirmar en fuente primaria el lunes:** hecho `oficial`, causa `oficial`,
+`vec: ["ter"]` (lo dice la propia entidad, no se infiere), `cifra_org`/`afec_org` `ninguna` mientras no
+publiquen número. Sector: revisar si encaja mejor `com` o `tec`.
+
+**En `obl`, rigor:** que hayan notificado a la BayLDA indica que la autoridad principal es la bávara
+(establecimiento principal en Múnich, art. 56 RGPD). **No afirmar** nada sobre la AEPD sin fuente.
+
+**Lo que te llevas, para la ficha:** la lección es de reutilización de contraseñas y de phishing
+dirigido con usuario y correo reales de una comunidad de compras; y de nuevo el **proveedor de
+software interno** como puerta. Ojo: en las mismas dos semanas han notificado brechas parecidas Wizz
+Air, Gumtree, Travelodge, Renfe y otros. **No relacionarlas** con esta sin una fuente que lo diga.
