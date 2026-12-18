@@ -1,0 +1,471 @@
+{
+ "iso": "2026-12-18",
+ "fecha": "viernes 18 de diciembre de 2026",
+ "cierre": "07:55 CET",
+ "titular": "Node.js 26: corrupcion de memoria en JSON.parse con ejecucion de codigo reproducida por el propio proyecto, y el parche salio como version normal sin avisar de que era de seguridad. PHP: cinco criticas de golpe, dos de ellas saltos de escapado que convierten codigo correcto en inyeccion. Drupal: fallo de JSON:API explotandose en el mundo real, con parche de urgencia hasta para Drupal 10, que ya estaba retirado.",
+ "kpi": {
+  "explotadas": 3,
+  "criticas": 35,
+  "umbral": 88,
+  "plazos": 26,
+  "caidas": 4
+ },
+ "nota": "933 fichas revisadas del 17 y del 18 de diciembre. 88 pasan el umbral de 9,0. Una ya iba en el correo de ayer, asi que quedan 87 nuevas. De esas 87, una es del catalogo de explotadas y 35 entran por base instalada real aqui: 51 se descartan. Aparte entran 29 identificadores sin ninguna puntuacion publicada, porque la ausencia de nota no es ausencia de riesgo.",
+ "grupos": [
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "lenguaje",
+     "Lenguajes y motores"
+    ],
+    [
+     "comp",
+     "Bibliotecas y componentes"
+    ]
+   ]
+  },
+  {
+   "t": "Web y gestores de contenidos",
+   "ic": "web",
+   "e": [
+    [
+     "portal",
+     "Gestores de contenidos"
+    ],
+    [
+     "proxy",
+     "Proxy inverso y cache"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "sso",
+     "SSO y registro de usuarios"
+    ]
+   ]
+  },
+  {
+   "t": "Puesto y perimetro",
+   "ic": "puesto",
+   "e": [
+    [
+     "correo",
+     "Pasarelas y filtros de correo"
+    ],
+    [
+     "nav",
+     "Navegadores y puesto"
+    ],
+    [
+     "vpn",
+     "Perimetro y VPN"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas y virtualizacion",
+   "ic": "sistemas",
+   "e": [
+    [
+     "virt",
+     "Virtualizacion"
+    ],
+    [
+     "admin",
+     "Herramientas de administracion"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Node.js 26 y el motor V8",
+   "ini": "NO",
+   "area": "Lenguajes y motores, componente",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-143945",
+   "tags": [
+    "lenguaje",
+    "comp"
+   ],
+   "res": "<b>La version a la que subir:</b> Node.js <code>26.15.1</code>. En la rama 27 alfa, <code>27.0.0-alpha.0.4.0</code>. <b>No basta con instalar:</b> hay que reiniciar todos los procesos de Node, incluidos servicios de larga vida y contenedores construidos sobre imagenes base antiguas. <b>Mitigacion aplicable hoy sin tocar version:</b> un proxy inverso delante. Node dice que con nginx por delante el exploit que recibieron no funciono, pero avisa de que la aplicacion se puede seguir tumbando y de que pueden existir otras vias.",
+   "apl": "<b>A que aplica:</b> toda la rama 26 hasta la 26.15.0 incluida, y las alfa de la 27 hasta la 0.3.0. <b>El condicionante que mas alivia:</b> Node.js 24 y 22 <b>no estan afectadas</b>, porque llevan versiones anteriores de V8 que no contienen el codigo del fallo. Si su parque esta en 22 o 24 LTS, no hay nada que hacer. <b>El gancho de base instalada:</b> casi cualquier API o portal moderno con back end en JavaScript, mas los cientos de herramientas internas que arrancan con Node sin que nadie las tenga inventariadas como tal.",
+   "imp": "<b>Por que es lo primero del dia:</b> el fallo esta en el analizador JSON de V8, asi que lo dispara cualquier peticion con un cuerpo JSON manipulado. <b>Lo que lo hace peor de lo normal:</b> capturar la excepcion no sirve de nada. <code>JSON.parse()</code> lanza el <code>SyntaxError</code> que se espera, pero el proceso sigue corriendo con la memoria ya corrompida, de modo que un <code>try / catch</code> o el analizador de cuerpo de un marco web no protegen. <b>Exploit, con las palabras exactas:</b> se reporto al proyecto un exploit funcional de ejecucion de codigo contra un binario oficial de la 26.15.0 y el equipo de seguridad de Node lo reprodujo. Eso es <b>exploit funcional conocido, no explotacion observada</b>: ninguna fuente oficial declara explotacion en el mundo real.",
+   "fu": [
+    [
+     "Aviso de Node.js, 17/12/2026",
+     "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    ]
+   ],
+   "det": "<p><b>La trampa de fecha de hoy, y va al reves de lo habitual:</b> la correccion <b>ya salio</b>, el 17 de diciembre, dentro de la version 26.15.1, que se publico como una entrega normal. El propio proyecto explica que el impacto de seguridad se confirmo despues de preparar esa entrega y que por eso publica el aviso a posteriori, pidiendo expresamente que se trate la 26.15.1 como actualizacion de seguridad y no se posponga. Consecuencia practica en dos sentidos: quien actualiza automaticamente ya esta cubierto y no lo sabe, y quien vio una version menor ordinaria un jueves y la dejo para enero esta expuesto con un exploit funcional por ahi. Node reconoce ademas que no suele publicar parches de seguridad en jueves ni en viernes ni cerca de fiestas, y que ha decidido hacerlo igualmente por la gravedad.</p><p><b>Condiciones del exploit que recibieron</b>, tal y como las publica el proyecto, y que no son garantia de nada: un extremo que devuelva el JSON analizado en la respuesta, para que el atacante controle el tamano de esta; el binario exacto de Node para el que se escribio, que hay que adaptar; y una conexion que llegue a Node sin proxy inverso HTTP por medio.</p><p><b>Historial del producto en el catalogo:</b> Node.js tiene 2 entradas, ninguna con campana de ransomware asociada. V8 como tal no figura. Es un historial corto, que es justo lo que hace de esta un estreno y no una repeticion.</p><p><b>Credito:</b> el fallo lo reporto Tyler Nighswander en colaboracion con Claude y Anthropic Research.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "PHP",
+   "ini": "PH",
+   "area": "Lenguajes y motores, componente",
+   "ic": "dev",
+   "punt": "9,3",
+   "cves": "CVE-2026-151070, CVE-2026-128988, CVE-2026-150630, CVE-2026-150691, CVE-2026-151113 (5 CVE)",
+   "tags": [
+    "lenguaje",
+    "comp"
+   ],
+   "res": "<b>Las versiones a las que subir:</b> <code>8.6.1</code>, <code>8.5.14</code>, <code>8.4.29</code>, <code>8.3.38</code> y <code>8.2.37</code>, segun rama. <b>Mitigacion aplicable hoy sin tocar version, solo para dos de las cinco:</b> las dos de corrupcion de memoria del modulo de Apache dejan de aplicar si se pasa de <code>apache2handler</code> a PHP-FPM, que es ademas la configuracion recomendada desde hace anos. <b>Para las dos de escapado no hay apano:</b> no se arreglan desde la aplicacion, porque el fallo esta en las propias funciones de escapado.",
+   "apl": "<b>A que aplica:</b> todas las ramas vivas. Afectadas las anteriores a 8.2.37, y las 8.3.0 a 8.3.37, 8.4.0 a 8.4.28, 8.5.0 a 8.5.13 y 8.6.0. <b>Los condicionantes por fallo:</b> la de MySQL exige que la conexion use el juego de caracteres <code>gb18030</code>; la de shell afecta a <code>escapeshellcmd()</code>, <code>escapeshellarg()</code> y al quinto argumento de <code>proc_open()</code> con juegos de caracteres heredados; y las dos de corrupcion de memoria exigen PHP corriendo como modulo de Apache. <b>El gancho de base instalada:</b> PHP sigue siendo el motor de la mayoria de los portales, intranets y aplicaciones de gestion de pyme y administracion local en Espana, y viaja dentro de WordPress, Drupal, Joomla, Moodle, Nextcloud, PrestaShop y de casi cualquier desarrollo a medida heredado.",
+   "imp": "<b>Por que va arriba pese a no llegar a 9,8:</b> es el caso que pidio David explicitamente, el de octubre de 2026, repetido. No es un producto, es el interprete, y cualquier parche que no se aplique aqui deja expuestos a la vez todos los productos que lo llevan dentro. <b>Las dos que de verdad asustan:</b> las de escapado. Convierten en vulnerable <b>codigo que esta bien escrito</b>: el programador llamo a la funcion de escapado que tocaba y aun asi le entra la inyeccion. No hay revision de codigo que lo encuentre. <b>Historial del producto en el catalogo:</b> PHP tiene 10 entradas, <b>2 con campana de ransomware conocida</b>, y una de ellas es CVE-2024-4577, la inyeccion de argumentos de PHP-CGI que se exploto en masa en 2024 a las pocas horas de publicarse. Ese es el precedente a ensenar a quien pida posponer.",
+   "fu": [
+    [
+     "Aviso de php-src para la de MySQL (GHSA-2pc2-jj6q-5rph)",
+     "https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph"
+    ],
+    [
+     "Ficha del CNA de PHP en MITRE",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-128988"
+    ]
+   ],
+   "det": "<p><b>Las cinco, una a una.</b> <code>CVE-2026-151070</code> (9,3): el controlador nativo de MySQL, <code>mysqlnd</code>, no escapa el byte inicial de <code>gb18030</code>, asi que el escapado de cadenas se puede saltar y la consulta se convierte en inyeccion SQL. <code>CVE-2026-128988</code> (9,2): el mismo tipo de salto, pero sobre el escapado de shell con juegos de caracteres heredados, y el resultado es inyeccion de comandos. <code>CVE-2026-150630</code> (9,2): corrupcion de memoria en el modulo de Apache cuando se aborta un script incluido. <code>CVE-2026-150691</code> (9,2): corrupcion de memoria del compilador JIT de OPcache si el proceso termina mientras esta compilando una funcion o una traza. <code>CVE-2026-151113</code> (9,2): uso despues de liberar en el modulo de Apache durante redirecciones internas.</p><p><b>Por que importa el orden en que se tratan:</b> las dos de escapado se arreglan solo subiendo de version y afectan a cualquier modo de ejecucion. Las tres de memoria dependen de como se despliegue PHP, y dos de las tres desaparecen con PHP-FPM. Si hoy solo da tiempo a una cosa, que sea inventariar donde queda <code>apache2handler</code> y donde se usa <code>gb18030</code>.</p><p><b>Lo que hay que comprobar en el proveedor de alojamiento:</b> en alojamiento compartido la version de PHP la decide el proveedor. Merece la pena un correo hoy mismo preguntando por la version exacta y por si el sitio corre como modulo de Apache o como FPM. Es la pregunta que distingue estar cubierto de creerlo.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Drupal core y seis modulos de servicios web",
+   "ini": "DR",
+   "area": "Gestores de contenidos, servicios web",
+   "ic": "web",
+   "punt": "sin nota",
+   "cves": "CVE-2026-154269 (nucleo) y CVE-2026-154271 a 154276 (6 modulos)",
+   "tags": [
+    "portal"
+   ],
+   "res": "<b>Las versiones a las que subir:</b> Drupal <code>12.0.1</code>, <code>11.5.1</code> o <code>11.4.15</code> segun rama. <b>Y una version de urgencia para Drupal 10, que ya estaba retirado:</b> Drupal ha publicado <code>10.6.24</code> expresamente por la gravedad de esta, aunque la rama 10 esta fuera de soporte. Las 11.3 y anteriores no reciben cobertura. <b>Mitigacion aplicable hoy sin tocar version:</b> desinstalar el modulo JSON:API hasta poder actualizar. Es la que propone el propio Drupal para quien no pueda subir ya.",
+   "apl": "<b>A que aplica:</b> el nucleo por debajo de 10.6.24, de 11.0.0 a 11.4.14, 11.5.0 y 12.0.0. <b>El condicionante que decide:</b> los sitios que <b>no tienen instalado el modulo JSON:API no son vulnerables</b> a la del nucleo. Es la primera comprobacion y resuelve el caso en un minuto. <b>Pero no se queda ahi:</b> el propio aviso del nucleo pide actualizar tambien los demas modulos de servicios web, y hoy salen seis avisos hermanos, todos de autorizacion incorrecta: GraphQL, GraphQL Core Schema, JSON:API Resources, JSON:API Search API, Key auth y REST Log. <b>El gancho de base instalada:</b> Drupal es el gestor de contenidos de buena parte de los portales de ayuntamientos, diputaciones, universidades y ministerios en Espana, y en esos portales JSON:API suele estar activo porque es lo que alimenta las aplicaciones moviles y los portales de transparencia.",
+   "imp": "<b>Explotacion declarada por las dos partes:</b> el aviso de Drupal dice literalmente que se esta explotando en el mundo real, y el catalogo de explotadas la incorpora el mismo dia con fecha limite el 20 de diciembre. Fabricante y catalogo coinciden, sin discrepancia. <b>Lo que expone:</b> el modulo no comprueba suficientemente el acceso a datos y valores restringidos, asi que un atacante remoto y <b>sin autenticar</b> lee informacion que deberia estar protegida. En un portal publico eso suele querer decir datos personales de un formulario o contenido todavia sin publicar. <b>Historial del producto en el catalogo:</b> Drupal tiene 8 entradas, <b>2 con campana de ransomware conocida</b>, y las dos son de 2018: CVE-2018-7600 y CVE-2018-7602, es decir Drupalgeddon 2 y su secuela, que se explotaron en masa en cuestion de dias. Cuando un fallo sin autenticar del nucleo de Drupal entra en este catalogo, el precedente dice que el margen se mide en dias.",
+   "fu": [
+    [
+     "Aviso SA-CORE-2026-020 de Drupal",
+     "https://www.drupal.org/sa-core-2026-020"
+    ],
+    [
+     "Entrada en el catalogo de explotadas de CISA",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
+    ]
+   ],
+   "det": "<p><b>Ninguna fuente publica puntuacion CVSS.</b> Ni el nucleo ni los seis modulos traen nota. Drupal usa su propio baremo y da <b>17 sobre 25, Critical</b>, con el vector <code>AC:None/A:None/CI:Some/II:None/E:Exploit/TD:Default</code>, que no es CVSS y no se puede comparar con el. Es decir: una vulnerabilidad que se esta explotando hoy en un producto con base instalada enorme en la administracion espanola <b>no habria aparecido en ningun cribado por 9,0</b>. Es el argumento del encargo en estado puro.</p><p><b>Drupal Steward no basta.</b> Para quien tenga contratado ese servicio de proteccion, el propio aviso advierte de que bloquea algunas vias de ataque conocidas pero no todas, y de que los datos sensibles pueden quedar expuestos igualmente. Hay que actualizar.</p><p><b>Los seis modulos, por si estan instalados:</b> <code>CVE-2026-154271</code> GraphQL, <code>154272</code> JSON:API Resources, <code>154273</code> GraphQL Core Schema, <code>154274</code> Key auth, <code>154276</code> JSON:API Search API, todos de navegacion forzada por autorizacion incorrecta, y <code>154275</code> REST Log, que mete informacion sensible en el fichero de registro. Ninguno trae nota.</p><p><b>Dato de procedencia:</b> el aviso acredita el hallazgo al escaner de codigo abierto de Anthropic, como ANT-2026-A0G3R7C7, ANT-2026-5W3IZJDE y ANT-2026-6Q59KHDW.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Barracuda Email Security Gateway",
+   "ini": "BA",
+   "area": "Pasarelas de correo, perimetro",
+   "ic": "correo",
+   "punt": "9,2",
+   "cves": "CVE-2026-151754",
+   "tags": [
+    "correo",
+    "vpn"
+   ],
+   "res": "<b>Lo que hay que aplicar:</b> el parche <code>BNSF-40690</code> y el ultimo firmware disponible. Quien venga de firmware 9.1.x o anterior tiene que subir a <code>9.4.0.033</code>, porque para esas ramas <b>no se va a publicar parche</b>. <b>Puede que ya este puesto:</b> el parche se ha desplegado automaticamente en los equipos que tienen el parcheado automatico activado. Hay que confirmarlo, no suponerlo. <b>Mitigacion aplicable hoy:</b> la explotacion exige acceso de red a la interfaz web del equipo. Quien no la tenga publicada en internet esta bastante menos expuesto, y cerrarla es lo primero si no se puede parchear.",
+   "apl": "<b>A que aplica:</b> Barracuda Email Security Gateway, el equipo fisico o virtual. Si hay firmware muy atrasado puede hacer falta mas de una actualizacion encadenada. <b>El condicionante que decide:</b> exposicion de la interfaz web de administracion. <b>El gancho de base instalada:</b> es una pasarela de correo con presencia real en pyme y mediana empresa espanola, muchas veces instalada hace anos por un integrador y desde entonces sin tocar, que es exactamente el perfil de equipo que esta en 9.1.x.",
+   "imp": "<b>Lo que confirma el dia de hoy:</b> ayer este correo la dio como explotada <b>solo porque lo decia el fabricante</b>, mientras el catalogo no la recogia. Hoy el catalogo la incorpora, con fecha limite el 20 de diciembre. El correo se adelanto al catalogo en 24 horas, que es exactamente para lo que esta hecho. <b>Lo que hace el atacante:</b> inyeccion de comandos sin credenciales validas. Barracuda dice por escrito que en la actividad que investigo el atacante obtuvo <b>acceso root</b> al equipo, instalo ficheros maliciosos persistentes y borro entradas del registro. <b>El aviso que mas se suele pasar por alto:</b> aplicar el parche impide que sigan entrando, pero <b>no retira los ficheros ni los cambios de configuracion que el atacante ya haya hecho</b>. Barracuda esta contactando con los clientes cuyos equipos muestran indicios.",
+   "fu": [
+    [
+     "Aviso de Barracuda para CVE-2026-151754",
+     "https://trust.barracuda.com/security/cve-2026-151754"
+    ]
+   ],
+   "det": "<p><b>Que buscar si se quiere descartar compromiso, con las palabras del fabricante:</b> ficheros inesperados, tareas programadas inesperadas, o huecos sin explicar en los registros del equipo. Cualquiera de las tres es motivo para contactar con el soporte de Barracuda, no para seguir adelante.</p><p><b>Y una precision que evita un error caro:</b> esta vulnerabilidad es <b>distinta</b> de CVE-2026-116606 y CVE-2026-111560, las del aviso del 2 de noviembre de 2026, y Barracuda dice expresamente que los parches de aquellas <b>no corrigen esta</b>. Quien parcheo en noviembre y lo dio por cerrado no esta cubierto.</p><p><b>Historial del producto en el catalogo:</b> Barracuda tiene 4 entradas y ninguna con campana de ransomware asociada, pero una de ellas es CVE-2023-2868, el fallo del propio Email Security Gateway que en 2023 se exploto durante meses antes de detectarse y que acabo con Barracuda recomendando sustituir el equipo en lugar de parchearlo. Es el mismo producto y la misma superficie.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Ping Identity PingAM y Wren:IDM",
+   "ini": "PI",
+   "area": "SSO y registro de usuarios",
+   "ic": "identidad",
+   "punt": "9,5",
+   "cves": "CVE-2026-133146 (PingAM) y CVE-2026-152656 (Wren:IDM)",
+   "tags": [
+    "sso"
+   ],
+   "res": "<b>PingAM:</b> subir a la version corregida de su rama. Estan afectadas las 7.0.0 a 7.0.2, 7.1.0 a 7.1.4, 7.2.0 a 7.2.2, 7.3.0 a 7.3.3, 7.4.0 a 7.4.2, 7.5.0 a 7.5.3, 8.0.0 a 8.0.2 y 8.1.0 a 8.1.1, es decir practicamente todo lo desplegado. <b>Mitigacion aplicable hoy sin tocar version:</b> el fallo solo se da en despliegues por defecto, sin endurecer, con el registro autoservicio expuesto en el dominio de nivel superior. Retirar el autorregistro de ese dominio corta la via. <b>Wren:IDM:</b> subir a <code>7.3.4</code>, y si el proyecto tiene copia propia de <code>script/access.js</code>, aplicarle tambien los cambios de reglas de acceso del parche.",
+   "apl": "<b>A que aplica:</b> PingAM autoalojado, incluido el PingAM suelto junto a PingIDM y los despliegues de la plataforma ForgeOps. El servicio gestionado no entra. <b>El condicionante que decide, y hay que leerlo entero:</b> despliegue por defecto, sin endurecer, con registro autoservicio habilitado en el dominio de nivel superior. Si el autorregistro esta cerrado o vive en otro dominio, no aplica. <b>El gancho de base instalada:</b> PingAM, antes ForgeRock Access Management, es el proveedor de identidad de buena parte de la banca y de las grandes utilities espanolas, justo donde el registro de clientes esta abierto por diseno.",
+   "imp": "<b>Explotacion declarada, y por partida doble:</b> el catalogo la incorpora hoy con plazo el 20 de diciembre, y el propio vector de Ping lleva <code>E:A</code>, es decir madurez de explotacion <b>Attacked</b>. El fabricante esta diciendo en su propia puntuacion que se esta atacando. <b>Lo que consigue el atacante:</b> registrarse con un nombre de usuario que coincide con una identidad reservada y obtener asi acceso elevado temporal no previsto. Un formulario de alta publico se convierte en una via de escalada. <b>El patron del dia, y es el hallazgo que merece la pena llevarse:</b> el mismo fallo de diseno aparece hoy en dos productos distintos de la misma estirpe. Wren:IDM es la bifurcacion libre de ForgeRock IDM, y <code>CVE-2026-152656</code> (9,8) permite exactamente lo mismo, acceso de administrador sin autenticar cuando el registro autoservicio esta habilitado.",
+   "fu": [
+    [
+     "Aviso SECADV202609 de Ping Identity",
+     "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    ],
+    [
+     "Ficha del CNA de Wren Security en MITRE",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-152656"
+    ]
+   ],
+   "det": "<p><b>El encadenamiento que convierte esto en algo peor:</b> las dos entradas de Ping Identity que ya estaban en el catalogo son <code>CVE-2026-80325</code> y <code>CVE-2026-80326</code>, de <b>PingIDM</b>, y llevan el plazo vencido desde el 7 de diciembre. La de hoy afecta, con las palabras del propio aviso, a despliegues que usan PingIDM o ForgeOps. Es decir: el mismo conjunto de servidores acumula dos plazos vencidos y uno que vence el domingo. Para un cliente con PingAM y PingIDM, el acceso elevado temporal de hoy aterriza sobre una plataforma que ya tiene dos fallos explotados sin cerrar. Eso es lo que convierte tres entradas medianas en un compromiso de la identidad entera.</p><p><b>Lo que no se ha podido verificar, y se dice:</b> la pagina de aviso de Ping no abre con <code>curl</code> (portal sobre Salesforce, mismo fallo de hoja de estilos que F5 o ShareFile). Los rangos de version y el vector salen de la ficha del CNA en MITRE. Queda una duda abierta: el identificador <code>SECADV202609</code> sugiere que el aviso podria ser de septiembre de 2026 y no de ayer, lo que lo convertiria en una trampa de fecha; no se ha podido confirmar porque la pagina no abre. Si se confirma, el mensaje cambia de parchear ya a revisar por que esto no entro en el ciclo.</p><p><b>Historial del producto en el catalogo:</b> Ping Identity tiene 3 entradas, ninguna con ransomware conocido, pero las tres son de las ultimas seis semanas. Es un fabricante que ha pasado de no figurar a figurar tres veces en mes y medio.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Apache Traffic Server",
+   "ini": "AT",
+   "area": "Proxy inverso y cache, componente",
+   "ic": "web",
+   "punt": "10,0 / 7,8",
+   "cves": "CVE-2026-150543, 150577, 150536, 150523, 150531, 150532, 150537, 150549 (8 de 39)",
+   "tags": [
+    "proxy",
+    "comp"
+   ],
+   "res": "<b>Las versiones a las que subir:</b> <code>9.2.17</code> para la rama 9.x, y <code>10.2.2</code> para las ramas 10.1.x y 10.2.x. <b>Mitigacion aplicable hoy sin tocar version:</b> cinco de las ocho estan en complementos que se pueden desactivar. Las de <code>wasm</code>, <code>prefetch</code> y <code>stale_response</code> son complementos experimentales; si no se usan, desactivarlos cierra el asunto. <b>Para las dos graves no hay apano:</b> el fallo de las listas de control de acceso y el de contrabando de peticiones estan en el nucleo del proxy.",
+   "apl": "<b>A que aplica:</b> ATS 9.2.0 a 9.2.16, 10.0.0 a 10.1.5 y 10.2.0 a 10.2.1. <b>Los condicionantes por fallo:</b> la de las ACL solo aplica si <code>proxy.config.acl.subjects</code> selecciona PLUGIN y no hay complemento que aporte una direccion de cliente verificada; la de OCSP exige el grapado OCSP activado; y la de <code>prefetch</code> exige <code>--cmcd-nor</code>. <b>El gancho de base instalada:</b> ATS no esta en la pyme, pero si en operadores, medios y plataformas de video que montan su propia cache. Donde esta, esta delante de todo lo demas.",
+   "imp": "<b>Por que esta semana y no hoy:</b> no hay explotacion declarada por nadie y los dos fallos peores piden configuraciones concretas. <b>Pero la de contrabando de peticiones merece atencion:</b> dos cabeceras <code>Transfer-Encoding: chunked</code> duplicadas hacen que el proxy trate la peticion como si no tuviera cuerpo, y entonces el cuerpo se interpreta como peticiones siguientes en la misma conexion. Eso contamina la cache y salta las autorizaciones de todo lo que haya detras. <b>Y la de las ACL es de las que no se ven venir:</b> las listas de control de acceso por direccion IP <b>fallan en abierto</b>, es decir dejan pasar en lugar de bloquear. La proteccion sigue configurada y aparentemente correcta, y no protege.",
+   "fu": [
+    [
+     "Anuncio de seguridad de Apache Traffic Server, 39 vulnerabilidades",
+     "https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3"
+    ]
+   ],
+   "det": "<p><b>Este aviso es la mejor ilustracion del ano del problema de los dos baremos, y por eso va con las dos cifras en la cabecera.</b> Las dos de 10,0 (<code>150543</code> y <code>150577</code>) tienen <b>CVSS 3.1 de 10,0 y CVSS 4.0 de 7,8</b>, puestas por el mismo emisor en el mismo documento, y el propio emisor las clasifica como <b>important</b>, no como critical. Por CVSS 4.0 no pasarian un cribado por 9,0. Y las otras cinco van justo al reves: <code>150523</code>, <code>150531</code>, <code>150532</code> y <code>150549</code> tienen 8,1 en 3.1 y <b>9,2 en 4.0</b>, y <code>150537</code> tiene 7,4 en 3.1 y <b>9,1 en 4.0</b>; el emisor las llama <b>moderate</b>. Esas cinco entran en esta lista <b>solo</b> porque el barrido mira CVSS 4.0. Con el filtro de severidad del registro nacional, que es lo que el encargo prohibe usar, se habrian perdido las cinco.</p><p><b>El aviso corrige 39 vulnerabilidades en total.</b> Las 31 restantes quedan por debajo de 9,0 en los dos baremos. Entre ellas hay una de 8,8 en el complemento <code>stek_share</code> que desborda un buffer de clave de 48 bytes con un prefijo de longitud enviado por un par de Raft autenticado.</p><p><b>Historial del producto en el catalogo:</b> Apache Traffic Server tiene <b>cero entradas</b>. El fabricante Apache tiene 45, 8 con campana de ransomware conocida, pero ninguna de ellas es de ATS. No hay historial sobre el que apoyar prioridad alta, y por eso esto va en esta semana y no hoy.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "VMware ESX, Workstation y Fusion",
+   "ini": "VM",
+   "area": "Virtualizacion",
+   "ic": "sistemas",
+   "punt": "9,3",
+   "cves": "CVE-2026-149556, CVE-2026-149557, CVE-2026-149558 (3 de 13)",
+   "tags": [
+    "virt"
+   ],
+   "res": "<b>Las versiones a las que subir:</b> ESX 9.1.x a <code>ESXi-9.1.2.0-25946735</code>, ESX 9.0.x a <code>ESXi-9.0.2.0200-25953133</code>, ESX 8.0 a <code>ESXi80U3m-25926933</code>, y Workstation y Fusion de 26H1 a <code>26H2</code>. vCenter a <code>9.1.2.0100</code>. <b>Mitigacion aplicable hoy sin tocar version:</b> las tres dependen de una funcion que se puede apagar. Desactivar la aceleracion grafica 3D cierra la primera; las carpetas compartidas 9PFS <b>vienen desactivadas de serie</b>, asi que la segunda normalmente ya no aplica; y cambiar el adaptador de red virtual a uno que no sea VMXNET3 cierra la tercera. <b>Broadcom no publica solucion temporal oficial</b> para ninguna de las tres, de modo que lo anterior es endurecimiento, no parche.",
+   "apl": "<b>A que aplica:</b> la de SVGA afecta a ESX, Workstation y Fusion, y a Cloud Foundation con ESX. Las de 9PFS y VMXNET3 afectan <b>solo</b> a Workstation y Fusion, no al hipervisor de servidor. <b>El condicionante que decide:</b> las tres exigen <b>privilegios administrativos locales dentro de una maquina virtual</b>. No son atacables desde la red. <b>El gancho de base instalada:</b> ESX sigue siendo el hipervisor dominante en centro de datos espanol pese a la migracion abierta por los cambios de licencia de Broadcom, y la de SVGA es la unica de las tres que toca al servidor.",
+   "imp": "<b>Por que esta semana y no hoy:</b> hacen falta privilegios de administrador dentro de la maquina virtual, y Broadcom dice que las trece se reportaron de forma privada. No hay explotacion declarada ni exploit publico conocido. <b>Por que aun asi hay que mirarlo:</b> lo que se consigue es <b>salir de la maquina virtual y ejecutar codigo en el anfitrion</b>. En un entorno donde el aislamiento entre maquinas es la frontera de seguridad (alojamiento compartido, entornos de desarrollo, maquinas de cliente), eso rompe el modelo entero. <b>Historial del producto en el catalogo:</b> VMware tiene 36 entradas, <b>12 con campana de ransomware conocida</b>, una de cada tres, entre ellas CVE-2021-21972 de vCenter y CVE-2019-5544 de ESXi, las dos usadas en campanas de cifrado de hipervisores. Es el fabricante con mas historial de ransomware de la tabla de hoy.",
+   "fu": [
+    [
+     "Aviso VMSA-2026-0012 de Broadcom",
+     "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    ]
+   ],
+   "det": "<p><b>Las tres, una a una.</b> <code>CVE-2026-149556</code>: acceso fuera de limites en el monton en el dispositivo SVGA, con la aceleracion grafica 3D activada. <code>CVE-2026-149557</code>: desbordamiento de monton en las carpetas compartidas 9PFS, que estan desactivadas por defecto. <code>CVE-2026-149558</code>: escritura fuera de limites en el adaptador de red virtual VMXNET3; los adaptadores que no sean VMXNET3 no estan afectados.</p><p><b>El aviso cubre 13 identificadores</b>, de 149556 a 149568, incluidos vCenter y Remote Console. Las diez restantes quedan por debajo de 9,0, entre ellas una de 8,8 de escritura fuera de limites en Workstation, Fusion y Remote Console que se dispara convenciendo al usuario de abrir un enlace manipulado, y una travesia de directorios de 7,3 en el manejo de la ruta del fichero de registro de los ficheros VMX de Workstation.</p><p><b>Pendiente que se cierra hoy:</b> se ha comprobado si Broadcom ha actualizado VMSA-2026-0011 para reconocer explotacion de <code>CVE-2026-123903</code> de vCenter, cuyo plazo vence hoy. <b>No lo ha hecho.</b> La discrepancia se cierra como irresoluble y pasa a la cola de vencidos.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Google Chrome 159",
+   "ini": "CH",
+   "area": "Navegadores y puesto",
+   "ic": "puesto",
+   "punt": "9,6",
+   "cves": "CVE-2026-155242 y CVE-2026-155244, 155245, 155252, 155256, 155257 (6 CVE)",
+   "tags": [
+    "nav"
+   ],
+   "res": "<b>La version a la que subir:</b> <code>159.0.8154.112</code> o posterior en escritorio. <b>Mitigacion aplicable hoy sin tocar version:</b> ninguna. En un navegador no hay apano intermedio: o se actualiza o no. <b>Lo que si se puede hacer hoy:</b> forzar el reinicio del navegador en el parque, porque Chrome descarga la actualizacion sola pero no la aplica hasta que se cierra, y en un portatil que no se apaga en semanas eso significa seguir expuesto con la version nueva ya descargada.",
+   "apl": "<b>A que aplica:</b> Chrome de escritorio anterior a 159.0.8154.112, en Windows, macOS y Linux. <b>Y a mas de lo que parece:</b> todo lo construido sobre Chromium hereda el fallo, es decir Edge, Brave, Opera y, sobre todo, <b>las aplicaciones de escritorio hechas con Electron</b>, que son muchas de las que el usuario no considera un navegador. <b>El gancho de base instalada:</b> es el navegador del puesto de trabajo en practicamente todos los clientes, y el unico software de esta lista que esta instalado en el 100 % de los equipos.",
+   "imp": "<b>Por que esta merece mas atencion que un lote normal de Chrome:</b> <code>CVE-2026-155242</code> es un uso despues de liberar en FileAPI y permite ejecutar codigo <b>fuera de la caja de arena</b> con solo visitar una pagina manipulada. La caja de arena es justo lo que normalmente convierte un fallo de Chrome en un susto y no en un incidente. <b>No hay explotacion declarada:</b> ni Google ni el catalogo la dan por explotada, y no hay exploit publico conocido. <b>Historial del producto en el catalogo:</b> Chrome tiene 6 entradas y Google 78, ninguna con campana de ransomware asociada. Es un historial de espionaje y de acceso inicial, no de cifrado, lo que encaja con el perfil de quien explota navegadores.",
+   "fu": [
+    [
+     "Ficha del CNA de Chrome en MITRE",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-155242"
+    ]
+   ],
+   "det": "<p><b>De las seis, solo una trae puntuacion.</b> <code>CVE-2026-155242</code> figura con 9,6 y con severidad Critical segun el propio Chromium. Las otras cinco no tienen nota publicada: <code>155244</code> autorizacion incorrecta en Descargas, que obtiene datos de otro origen; <code>155245</code> uso despues de liberar en Paint, que lee memoria dentro de la caja de arena; <code>155252</code> desbordamiento de entero en Scroll y <code>155257</code> autorizacion incorrecta en Scroll, las dos saltos de la politica de origen; y <code>155256</code> falseamiento de interfaz en Animation, que necesita ingenieria social.</p><p><b>Lo que se aprendio ayer y hoy se aplica:</b> el registro de ayer dejo constancia de que el lote de Chrome sin metrica del dia anterior aparecio puntuado por el registro nacional en menos de 24 horas. Asi que estas cinco probablemente tendran nota manana, y hay que acordarse de <b>no volver a contarlas</b> como criticas nuevas cuando la tengan. El solape se calcula por fecha de publicacion de la ficha, no por si tenia nota.</p><p><b>Dos fichas aparte que no son de esta version:</b> <code>CVE-2026-155412</code> y <code>CVE-2026-155413</code>, implementacion inadecuada en Maglev, son de las ramas 154 y 156, ya superadas. Se cuentan aparte para no inflar el recuento del dia.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Apache SpamAssassin",
+   "ini": "SA",
+   "area": "Filtros de correo, componente",
+   "ic": "correo",
+   "punt": "10,0",
+   "cves": "CVE-2026-116373, CVE-2026-138228 y 17 mas sin nota (19 CVE)",
+   "tags": [
+    "correo",
+    "comp"
+   ],
+   "res": "<b>La version a la que subir:</b> <code>4.0.3</code>. Corrige las diecinueve de golpe. <b>Mitigacion aplicable hoy sin tocar version, para la de 10,0:</b> desactivar SSL en <code>spamd</code> y dejar que escuche solo en bucle local o por socket de dominio, que es la configuracion habitual cuando el filtro corre en el mismo equipo que el servidor de correo. <b>Para las de preferencias de usuario:</b> el grueso del lote exige que el usuario pueda fijar sus propias preferencias de <code>spamd</code>. Donde las preferencias las gestiona solo el administrador, casi ninguna aplica.",
+   "apl": "<b>A que aplica:</b> de la 3.0.0 a la 4.0.2 incluida, es decir toda la vida del producto. <b>El condicionante que decide:</b> la de 10,0 exige que <code>spamd</code> corra con SSL activado y sea alcanzable; las de abuso de preferencias exigen usuarios que puedan escribir sus propias preferencias; y dos exigen poder manipular las respuestas DNS que recibe <code>sa-update</code>. <b>El gancho de base instalada:</b> SpamAssassin es el filtro antispam de facto de los servidores de correo Linux, y viaja dentro de cPanel, Plesk, Zimbra, iRedMail y de la mayoria de los correos corporativos autoalojados de pyme espanola.",
+   "imp": "<b>Por que es un componente y no un producto:</b> casi nadie instala SpamAssassin a proposito; llega dentro del panel de alojamiento o de la suite de correo. Eso significa que la version la decide el proveedor y que el cliente no sabe que lo tiene. Merece una pregunta expresa al proveedor hoy. <b>Las tres que de verdad importan:</b> <code>CVE-2026-133529</code> y <code>CVE-2026-133550</code> permiten que un canal de actualizacion de reglas, o un fichero de reglas manipulado, hagan que SpamAssassin <b>ejecute codigo</b>; y <code>CVE-2026-133506</code> permite que quien pueda manipular el DNS que ve <code>sa-update</code> le haga instalar reglas sin firmar. Ninguna de las tres trae puntuacion. <b>Historial del producto en el catalogo:</b> SpamAssassin tiene <b>cero entradas</b>. No hay historial que invocar, y por eso va en esta semana.",
+   "fu": [
+    [
+     "Ficha del CNA de Apache para la de 10,0",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-116373"
+    ],
+    [
+     "Hilo de anuncio de Apache SpamAssassin",
+     "https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99"
+    ]
+   ],
+   "det": "<p><b>Discrepancia que se recoge sin arbitrar:</b> <code>CVE-2026-116373</code> se publica con <b>10,0 en CVSS 4.0</b> y vector <code>VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</code>, es decir impacto total en confidencialidad, integridad y disponibilidad, tanto en el sistema vulnerable como en los sistemas siguientes. Pero el titulo que le pone el propio emisor es <b>denegacion de servicio en spamd cuando SSL esta habilitado</b>, y la descripcion habla de abrir conexiones SSL. Una denegacion de servicio no deberia puntuar impacto alto en confidencialidad ni en integridad. La puntuacion publicada no cuadra con la descripcion del propio CNA. Se dan las dos cosas y no se arbitra: el que decida si merece 10,0 o no tiene que leer el aviso.</p><p><b>El resto del lote, por familias.</b> Once son abusos de las preferencias de <code>spamd</code>: un usuario puede cambiar como se puntua, se descarta o se escanea el correo <b>de los demas</b> usuarios (<code>120392</code>, <code>120393</code>, <code>120395</code>, <code>120396</code>, <code>133485</code>, <code>133962</code>, <code>134738</code>, <code>140344</code>, <code>140458</code>, <code>134926</code>). Cuatro son evasiones del filtro: pasar un mensaje sin escanear (<code>120182</code>), agotar los limites de tiempo (<code>120193</code>), pasar sin puntuar aprovechando el modulo Encode de Perl (<code>134726</code>), y conseguir aprobados de SPF, DMARC y lista blanca para correo falsificado (<code>141153</code> y <code>145774</code>). Esta ultima familia es la que de verdad afecta al negocio: significa que el fraude del correo corporativo pasa el filtro con el sello de legitimo puesto.</p><p><b>Ninguna de las 17 tiene puntuacion publicada</b>, de modo que diecisiete de diecinueve se habrian perdido con un cribado por 9,0.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "XStream, Eclipse Vert.x y Wasmtime",
+   "ini": "XS",
+   "area": "Bibliotecas y componentes",
+   "ic": "dev",
+   "punt": "9,2",
+   "cves": "CVE-2026-154293, CVE-2026-153857, CVE-2026-153824, CVE-2026-147383, CVE-2026-147386 (5 CVE)",
+   "tags": [
+    "comp",
+    "lenguaje"
+   ],
+   "res": "<b>XStream:</b> subir a <code>1.4.21</code> o posterior. Afectadas de la 1.4.19 a la 1.4.21. <b>Eclipse Vert.x:</b> subir por encima de <code>5.2.4</code>; afectadas las 4.0.0 a 4.5.37 y las 5.0.0 a 5.2.4 en el caso de LDAP, y solo las 5.2.0 a 5.2.4 en el del cliente de PostgreSQL. <b>Wasmtime:</b> subir a la version corregida del generador de codigo Cranelift. <b>Mitigacion aplicable hoy para la de Vert.x:</b> rechazar en la aplicacion las contrasenas vacias antes de pasarlas a <code>LdapAuthentication.authenticate</code>. Es una linea de codigo y cierra el agujero.",
+   "apl": "<b>A que aplica, y es la parte dificil:</b> ninguno de los tres se instala por separado. Viajan dentro. <b>XStream</b> esta en herramientas de administracion Java, en productos de Atlassian y de SAP, y en una cantidad enorme de aplicaciones corporativas que serializan configuracion a XML. El fallo solo se da sobre JDK 14 o posterior, que es el condicionante que decide. <b>Vert.x</b> esta en pasarelas de API y microservicios Java. <b>Wasmtime</b> esta en pasarelas de borde y en tiempos de ejecucion de complementos. <b>El gancho de base instalada:</b> lo que hay que hacer hoy es un inventario de dependencias, no un parcheo: estos no salen en el inventario de software.",
+   "imp": "<b>Por que estan aqui pese a puntuar menos que otras del dia:</b> son componentes, que es lo que el encargo pide poner arriba, y lo que les pasa a los tres es del tipo que pilla a todos desprevenidos. <b>La de XStream es un clasico que vuelve:</b> el conversor de registros de Java <b>se salta la lista blanca de tipos permitidos</b> al deserializar XML a registros. Es decir, la proteccion que se puso precisamente para evitar la ejecucion de codigo por deserializacion deja de aplicar. Quien creia estar cubierto por configurar permisos de tipo, no lo esta. <b>La de Vert.x es de las que dan verguenza ajena y mucho dano:</b> <code>LdapAuthentication.authenticate</code> <b>no rechaza una contrasena vacia</b>. Muchos directorios LDAP tratan una peticion con contrasena vacia como enlace anonimo y la dan por buena, asi que el resultado es entrar como cualquier usuario sin saber su contrasena.",
+   "fu": [
+    [
+     "Ficha del CNA de XStream en MITRE",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-154293"
+    ],
+    [
+     "Ficha del CNA de Eclipse en MITRE",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-153857"
+    ]
+   ],
+   "det": "<p><b>Las cinco, una a una.</b> <code>CVE-2026-154293</code> (9,2): el <code>RecordConverter</code> de XStream se salta los permisos de tipo configurados al deserializar XML en registros de Java en JDK 14 o posterior, y acaba en ejecucion remota de codigo. <code>CVE-2026-153857</code> (9,1): Vert.x acepta contrasena vacia en la autenticacion LDAP. <code>CVE-2026-153824</code> (9,1): el cliente de PostgreSQL de Vert.x no aplica la opcion <code>ChannelBinding.REQUIRE</code> fuera de la autenticacion SCRAM, con lo que la proteccion contra intermediario que se creia activa no lo esta. <code>CVE-2026-147383</code> y <code>CVE-2026-147386</code> (9,8 las dos): fallos del generador de codigo Cranelift de Wasmtime, explotables por un atacante remoto que aporte un modulo WebAssembly manipulado.</p><p><b>Otros componentes del dia que no dan para ficha propia pero conviene tener fichados:</b> <b>Template Toolkit para Perl</b>, con <b>trece identificadores</b> (<code>CVE-2026-155034</code> a <code>155046</code>) anteriores a la 3.107, varios de ellos de ejecucion de Perl desde la plantilla, y ninguno con puntuacion publicada; <b>Nette php-generator</b> (<code>CVE-2026-154729</code>, 9,8), inyeccion de codigo PHP en <code>Dumper::dumpArguments()</code>; <b>XWiki Platform</b> (<code>CVE-2026-154961</code>, 9,3) en la aplicacion de adjuntos, que viene de serie en XWiki Standard; y <b>Apache Pinot</b>, con <b>23 identificadores</b> de los que solo <code>CVE-2026-138352</code> (9,8) trae nota, y que se deja fuera por base instalada escasa aqui.</p><p><b>Historial en el catalogo:</b> XStream tiene 1 entrada, Wasmtime y Vert.x ninguna. Apache tiene 45 entradas, 8 con ransomware conocido, entre ellas CVE-2017-5638 de Struts, que es el precedente de lo que pasa cuando una biblioteca Java de deserializacion se explota en masa.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "SonicWall SMA 1000",
+   "ini": "SW",
+   "area": "Perimetro y VPN",
+   "ic": "puesto",
+   "punt": "sin nota",
+   "cves": "CVE-2026-152654",
+   "tags": [
+    "vpn"
+   ],
+   "res": "<b>Lo que hay que mirar:</b> el aviso <code>SNWLID-2026-0024</code> del PSIRT de SonicWall. La ficha del CNA da como afectadas la <code>12.4.3-03670</code> (platform-hotfix) y anteriores, pero <b>no publica version corregida</b>. <b>Mitigacion aplicable hoy sin tocar version:</b> el fallo esta en la API REST de la consola de administracion, asi que restringir el acceso a esa consola a una red de gestion, y nunca a internet, es lo primero y vale aunque no haya parche. <b>Lo que no se ha podido hacer:</b> confirmar la version corregida, porque la pagina del PSIRT es una aplicacion JavaScript y no devuelve contenido con <code>curl</code>.",
+   "apl": "<b>A que aplica:</b> equipos de la serie SMA 1000 con firmware 12.4.x. La serie SMA 100 no esta nombrada en la ficha. <b>El condicionante que decide:</b> exposicion de la consola de administracion, no del portal de VPN de usuario. <b>El gancho de base instalada:</b> la SMA es la VPN de acceso remoto de mediana empresa y de administracion local en Espana, y es tipicamente un equipo que se publica entero a internet porque de eso va el producto.",
+   "imp": "<b>Por que una ficha sin puntuacion y sin entrada en el catalogo:</b> por el historial, que aqui es el argumento entero. <b>SonicWall tiene 20 entradas en el catalogo de explotadas y 13 llevan campana de ransomware conocida</b>, entre ellas CVE-2021-20016 y CVE-2019-7481, las de la propia serie SMA. Es <b>el 65 %, la proporcion mas alta de todos los fabricantes de la tabla de hoy</b>, por encima incluso de Fortinet. <b>Lo que eso significa en la practica:</b> cuando sale un fallo de administracion sin autenticar en una SMA, el precedente dice que acaba en el catalogo y en una campana de cifrado. No esta explotada hoy y ninguna fuente oficial lo declara, pero es la que mas vale la pena adelantar.",
+   "fu": [
+    [
+     "Ficha del CNA de SonicWall en MITRE",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-152654"
+    ]
+   ],
+   "det": "<p><b>Lo que se sabe y lo que no.</b> Se sabe, por la ficha del CNA, que el problema esta en la API REST de la consola de administracion de los equipos SMA 1000 con firmware 12.4.x. No se sabe la version corregida, ni el tipo exacto de fallo, ni la puntuacion, porque <b>ni SonicWall ni el registro nacional publican metrica</b> y la pagina del aviso no abre. Se dice tal cual en lugar de rellenar el hueco.</p><p><b>La accion concreta para hoy, que no depende de nada de lo anterior:</b> comprobar si la consola de administracion de la SMA responde desde internet. Si responde, cerrarla hoy. Esa accion es correcta tenga la puntuacion que tenga esta vulnerabilidad y resuelve de paso la mitad de las que vendran.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Tenable, Microsoft e IBM",
+   "ini": "TE",
+   "area": "Herramientas de administracion y nube",
+   "ic": "sistemas",
+   "punt": "9,9",
+   "cves": "CVE-2026-119314, 131888, 131889, 131897, 103947 (Tenable); 125148, 122186 (Microsoft); 137661, 137380 (IBM)",
+   "tags": [
+    "admin"
+   ],
+   "res": "<b>Tenable:</b> Identity Exposure autoalojado a <code>3.93.6</code>, o a <code>3.77.18</code> en la rama 3.77. Security Center a <code>6.10.0</code>. Nessus a <code>10.12.5</code>. <b>Microsoft:</b> no hay nada que instalar. Purview y Dataverse son servicios en la nube y Microsoft los corrige en su lado; lo que toca es comprobar en el panel de estado del servicio si pide alguna accion. <b>IBM:</b> aplicar el arreglo de WebSphere Application Server 8.5 y 9.0 y el de WebSphere eXtreme Scale 8.6.1.0 a 8.6.2.2.",
+   "apl": "<b>Tenable:</b> solo las instalaciones autoalojadas. El servicio gestionado no entra. <b>Microsoft:</b> Purview y Dataverse, es decir gobierno del dato y la plataforma de datos de Dynamics y Power Platform. <b>IBM:</b> WebSphere Application Server 8.5 y 9.0, que sigue sosteniendo aplicaciones de banca y seguros en Espana mucho despues de lo previsto. <b>El gancho comun:</b> las tres familias son infraestructura de administracion, no aplicaciones de negocio, y eso cambia el calculo: quien compromete la herramienta que audita la red tiene por definicion credenciales sobre toda la red.",
+   "imp": "<b>La mas incomoda de las nueve:</b> <code>CVE-2026-103947</code> (9,1) en Nessus anterior a 10.12.5. El producto <b>no verifica suficientemente la integridad de los archivos de complementos</b> que descarga por su propio canal de actualizacion. Un escaner de vulnerabilidades que se actualiza sin comprobar bien lo que instala es un vector de cadena de suministro con permisos sobre toda la red. <b>Las dos de 9,9:</b> <code>CVE-2026-119314</code>, inyeccion de comandos en el escuchador de eventos de Active Directory de Identity Exposure, y <code>CVE-2026-131888</code>, inyeccion SQL en un filtro de analisis de Security Center. Las dos piden atacante autenticado. <b>Historial en el catalogo:</b> Tenable tiene cero entradas; Microsoft 396 con 118 de ransomware; IBM 9 con 2, entre ellas CVE-2022-47986 de Aspera Faspex.",
+   "fu": [
+    [
+     "Ficha del CNA de Tenable en MITRE",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-119314"
+    ],
+    [
+     "API de seguridad de Microsoft para Purview",
+     "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-125148"
+    ]
+   ],
+   "det": "<p><b>Microsoft Purview, <code>CVE-2026-125148</code> (9,8):</b> salto de autenticacion por falseamiento que permite a un atacante no autorizado elevar privilegios por red. La API de seguridad de Microsoft la marca como <b>Critical</b> y publicada el 17 de diciembre, y a la vez devuelve <code>exploited = No</code>. Es servicio en la nube: no hay parche de cliente. <b>Microsoft Dataverse, <code>CVE-2026-122186</code> (9,3):</b> inyeccion SQL que permite elevar privilegios. Mismo caso.</p><p><b>IBM WebSphere, las dos.</b> <code>CVE-2026-137661</code> (9,1): falta de autenticacion en Application Server 8.5 y 9.0 que acaba en denegacion de servicio por escritura arbitraria. <code>CVE-2026-137380</code> (9,1): eXtreme Scale 8.6.1.0 a 8.6.2.2 expone informacion sensible a un atacante remoto autenticado. Se incluyen por base instalada heredada, que en banca y seguros espanoles es mas grande de lo que nadie admite en un inventario.</p><p><b>Las otras dos de Tenable:</b> <code>CVE-2026-131897</code> y <code>CVE-2026-131889</code> (9,1 las dos), inyeccion de comandos en Security Center, una por los nombres de fichero dentro de un archivo subido y otra por los datos de peticion que maneja un proceso en segundo plano.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCE HOY 18/12",
+   "urgente": true,
+   "prod": "Broadcom VMware vCenter Server",
+   "cve": "CVE-2026-123903",
+   "nota": "Ultimo dia. Se ha vuelto a comprobar y <b>Broadcom no ha actualizado VMSA-2026-0011</b> para reconocer explotacion, ni siquiera hoy que publica VMSA-2026-0012 sobre los mismos productos. La discrepancia que se arrastraba desde el registro 36 <b>se cierra como irresoluble</b> y la entrada pasa manana a la cola de vencidos."
+  },
+  {
+   "vence": "VENCE HOY 18/12",
+   "urgente": true,
+   "prod": "ONLYOFFICE Workspace",
+   "cve": "CVE-2026-142119",
+   "nota": "Ultimo dia. ONLYOFFICE sigue <b>sin publicar aviso con identificador CVE</b>. Segunda discrepancia que se cierra hoy como irresoluble: el catalogo la da por explotada y el fabricante no la reconoce por escrito en ningun sitio."
+  },
+  {
+   "vence": "MANANA 19/12",
+   "urgente": true,
+   "prod": "Dieciocho entradas de golpe",
+   "cve": "el vencimiento en bloque mas grande de la serie",
+   "nota": "Manana vencen <b>dieciocho</b> entradas a la vez: Cisco ASA y FTD (<code>131524</code>), Fortinet FortiWeb (<code>142383</code>), SAP NetWeaver (<code>120017</code>), Veeam Service Provider Console (<code>58072</code> y <code>58073</code>), F5 BIG-IP (<code>41225</code>), Microsoft Windows HTTP.sys (<code>145705</code>), Liferay (<code>4576</code> y <code>4388</code>), Apache HTTP Server (<code>38474</code>), Apache Tomcat (<code>45648</code>), Argo CD (<code>37152</code>), ADOdb (<code>46337</code>), Zyxel (<code>0342</code>), Claris FileMaker (<code>86934</code>), Next.js (<code>29927</code>) y dos de Apple (<code>32793</code> y <code>26771</code>). Es viernes: lo que no se cierre hoy entra en fin de semana vencido."
+  },
+  {
+   "vence": "Domingo 20/12",
+   "urgente": true,
+   "prod": "Barracuda ESG, Drupal core y Ping Identity PingAM",
+   "cve": "CVE-2026-151754, CVE-2026-154269, CVE-2026-133146",
+   "nota": "Las tres entradas nuevas de hoy, y las tres con plazo a <b>tres dias vista</b>, que es el plazo mas corto que da el catalogo. Cae en domingo, asi que en la practica el margen util es hoy y manana."
+  },
+  {
+   "vence": "Miercoles 23/12",
+   "urgente": false,
+   "prod": "Meta WhatsApp y F5 AI Guardrails",
+   "cve": "CVE-2026-23871, CVE-2026-144435",
+   "nota": "Sin novedad desde el correo anterior."
+  },
+  {
+   "vence": "Jueves 24/12",
+   "urgente": false,
+   "prod": "Palo Alto Networks PAN-OS",
+   "cve": "CVE-2026-0342",
+   "nota": "Firma SAML. Sigue en pie el aviso del patron de SAML que se documento el 17/12: si un cliente tiene SSO con SAML, hay que inventariar <b>que biblioteca lo implementa</b>, no solo que producto."
+  },
+  {
+   "vence": "Cola de vencidos",
+   "urgente": true,
+   "prod": "Dieciseis entradas con el plazo pasado",
+   "cve": "del 7 al 17 de diciembre",
+   "nota": "<b>El recuento se estabiliza, que era el pendiente de ayer.</b> Contando entrada a entrada sobre el JSON de hoy salen <b>quince</b> en el tramo del 7 al 14 de diciembre, la misma cifra que ayer, asi que el doce del registro 36 era el erroneo. Con Acronis Backup (<code>CVE-2026-87887</code>), vencido el 17, la cola queda en <b>dieciseis</b>. La mas vieja y la mas grave sigue siendo Microsoft Exchange Server (<code>CVE-2026-145693</code>), con nueve dias de retraso y explotacion declarada por Microsoft y por el catalogo a la vez."
+  }
+ ],
+ "plazos_pie": "Las 26 entradas que vencen en los proximos siete dias figuran en el catalogo con uso en campanas de ransomware como «Unknown». Atencion a un efecto de calendario: el catalogo no publica sabados ni domingos, asi que las tres entradas de hoy, con plazo el domingo 20, no tendran ninguna actualizacion oficial entre esta tarde y el lunes.",
+ "discrepancias": {
+  "entrada": "Cinco discrepancias abiertas y <b>tres que se cierran hoy</b>. Se cierran: la de Barracuda, porque el catalogo ha incorporado el identificador que ayer no tenia; y las de vCenter y ONLYOFFICE, que se cierran como irresolubles al vencer hoy su plazo sin que el fabricante haya dicho nada. De las cinco abiertas, <b>tres son del mismo tipo</b>: dos baremos distintos sobre la misma vulnerabilidad. No se arbitra ninguna: se dan las dos cifras y decide quien tenga que decidir.",
+  "filas": [
+   [
+    "CVE-2026-150543 y CVE-2026-150577",
+    "CVSS 3.1 de <b>10,0</b>, publicado por el CNA de Apache",
+    "CVSS 4.0 de <b>7,8</b>, publicado por el mismo CNA en el mismo documento, y clasificadas como «important», no como «critical»",
+    "Apache Traffic Server. Dos puntos y dos decimas de diferencia sobre la misma vulnerabilidad y del mismo emisor. Por CVSS 4.0 no pasarian un cribado por 9,0. No se resuelve: se dan las dos."
+   ],
+   [
+    "CVE-2026-150523, 150531, 150532, 150549 y 150537",
+    "CVSS 3.1 entre <b>7,4 y 8,1</b>, y el CNA las clasifica como «moderate»",
+    "CVSS 4.0 entre <b>9,1 y 9,2</b>, del mismo emisor y el mismo documento",
+    "Apache Traffic Server, al reves que las anteriores. Estas cinco entran en el correo <b>solo</b> porque el barrido mira CVSS 4.0. Es la demostracion empirica de por que el encargo prohibe el filtro de severidad del registro nacional."
+   ],
+   [
+    "CVE-2026-145705",
+    "El catalogo de explotadas la incorpora como explotada, con fecha limite <b>manana 19/12</b>",
+    "La API de seguridad de Microsoft sigue devolviendo <code>exploited = No</code> y severidad <b>Important</b>, no critica, con ultima revision del 16/12 y sin cambios desde entonces",
+    "Microsoft Windows HTTP.sys. <b>Segundo dia consecutivo con el fabricante negandolo por escrito en su propia API</b> mientras el plazo del catalogo vence manana. Se ha vuelto a consultar hoy: la respuesta es identica."
+   ],
+   [
+    "CVE-2026-154269",
+    "Drupal y el catalogo coinciden en que <b>se esta explotando en el mundo real</b>",
+    "<b>Nadie publica puntuacion CVSS.</b> Drupal da su propio baremo, 17 sobre 25 y «Critical», que no es CVSS y no se puede comparar",
+    "Drupal core. No es una contradiccion sino una ausencia de dato, y es la mas elocuente del dia: una vulnerabilidad explotandose hoy en la administracion espanola no aparece en ningun cribado por puntuacion."
+   ],
+   [
+    "CVE-2026-116373",
+    "El CNA publica <b>10,0 en CVSS 4.0</b> con vector de impacto total en confidencialidad, integridad y disponibilidad, y ademas en los sistemas siguientes",
+    "El titulo y la descripcion del <b>mismo</b> emisor la describen como una <b>denegacion de servicio</b> en spamd con SSL habilitado",
+    "Apache SpamAssassin. La puntuacion publicada no cuadra con la descripcion del propio CNA: una denegacion de servicio no deberia puntuar impacto alto en confidencialidad ni en integridad. Se recoge sin resolver."
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que «no hay nada»: devolvieron 403 los avisos de seguridad de GitHub, que es donde php-src publica el detalle de las cinco de PHP, asi que los rangos de version de PHP salen de la ficha del CNA en MITRE y no del aviso original. La pagina del PSIRT de SonicWall (<code>SNWLID-2026-0024</code>) es una aplicacion JavaScript y devuelve 729 bytes sin contenido, lo que deja sin confirmar la version corregida de la SMA 1000. La pagina de aviso de Ping Identity no abre: es un portal sobre Salesforce y devuelve una redireccion de 1.710 bytes, el mismo fallo que F5 y ShareFile, lo que deja sin confirmar si el aviso <code>SECADV202609</code> es de ayer o de septiembre. Y el archivo de listas de Apache no devuelve contenido por HTML; hay que pedirle el hilo por su API <code>thread.lua</code>, que si responde y es de donde salen las 39 vulnerabilidades de Traffic Server con sus dos baremos.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, version 2026.12.17, 1.853 entradas, publicado el 17/12 a las 20:04:47 GMT y comprobado con la cabecera last-modified), registro nacional de vulnerabilidades del NIST (barrido completo del 17 y del 18 de diciembre, sin filtro de severidad), cveawg.mitre.org para veinte identificadores, la API de seguridad de Microsoft, y los avisos de Node.js, Drupal, Barracuda, Broadcom, Apache (Traffic Server y SpamAssassin) y php-src."
+}
