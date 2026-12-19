@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-19",
+  "fecha": "sabado 19 de diciembre de 2026",
+  "titular": "Mitel MiCollab: ocho fallos explotados entran de golpe en el catalogo con plazo el domingo, y los tres de 10,0 del mismo aviso no son los que se estan explotando. HPE iLO 5, 6 y 7: acceso sin autenticar a informacion de autenticacion por IPMI, en cada ProLiant del parque. TCPDF: ficha nueva sobre un parche de abril de 2025, en la biblioteca que emite las facturas.",
+  "explotadas": 10,
+  "criticas": 34,
+  "umbral": 69,
+  "plazos": 32,
+  "incluidas": 13
+ },
+ {
   "iso": "2026-12-18",
   "fecha": "viernes 18 de diciembre de 2026",
   "titular": "Node.js 26: corrupcion de memoria en JSON.parse con ejecucion de codigo reproducida por el propio proyecto, y el parche salio como version normal sin avisar de que era de seguridad. PHP: cinco criticas de golpe, dos de ellas saltos de escapado que convierten codigo correcto en inyeccion. Drupal: fallo de JSON:API explotandose en el mundo real, con parche de urgencia hasta para Drupal 10, que ya estaba retirado.",

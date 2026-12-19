@@ -1,0 +1,558 @@
+{
+ "iso": "2026-12-19",
+ "fecha": "sabado 19 de diciembre de 2026",
+ "cierre": "07:55 CET",
+ "titular": "Mitel MiCollab: ocho fallos explotados entran de golpe en el catalogo con plazo el domingo, y los tres de 10,0 del mismo aviso no son los que se estan explotando. HPE iLO 5, 6 y 7: acceso sin autenticar a informacion de autenticacion por IPMI, en cada ProLiant del parque. TCPDF: ficha nueva sobre un parche de abril de 2025, en la biblioteca que emite las facturas.",
+ "kpi": {
+  "explotadas": 10,
+  "criticas": 34,
+  "umbral": 69,
+  "plazos": 32,
+  "caidas": 5
+ },
+ "nota": "598 fichas revisadas del 18 y el 19 de diciembre. 69 pasan el umbral de 9,0. Trece ya las cogio el correo de ayer, asi que 56 son nuevas. De esas 56, entran 34 y se descartan 22 por no tener base instalada real aqui. Entran ademas 4 identificadores sin ninguna puntuacion publicada: dos de TCPDF y dos de Chrome. 10 entradas nuevas en el catalogo de explotadas, la cifra mas alta de la serie en un solo dia.",
+ "grupos": [
+  {
+   "t": "Puesto y perimetro",
+   "ic": "puesto",
+   "e": [
+    [
+     "navegador",
+     "Navegadores"
+    ],
+    [
+     "backup",
+     "Copias de seguridad"
+    ]
+   ]
+  },
+  {
+   "t": "Comunicaciones",
+   "ic": "correo",
+   "e": [
+    [
+     "uc",
+     "Telefonia y colaboracion"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "php",
+     "PHP"
+    ],
+    [
+     "java",
+     "Java"
+    ],
+    [
+     "ia",
+     "Componentes de IA"
+    ],
+    [
+     "embebido",
+     "Embebido y redes"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "idm",
+     "Gestion de identidad"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas",
+   "ic": "sistemas",
+   "e": [
+    [
+     "ilo",
+     "Gestion fuera de banda"
+    ],
+    [
+     "bbdd",
+     "Bases de datos"
+    ],
+    [
+     "virt",
+     "Virtualizacion"
+    ]
+   ]
+  },
+  {
+   "t": "Negocio y web",
+   "ic": "web",
+   "e": [
+    [
+     "erp",
+     "ERP / CRM"
+    ],
+    [
+     "cms",
+     "Gestores de contenidos"
+    ]
+   ]
+  },
+  {
+   "t": "Industrial",
+   "ic": "industrial",
+   "e": [
+    [
+     "ot",
+     "Acceso remoto industrial"
+    ],
+    [
+     "contadores",
+     "Contadores y DLMS"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Mitel MiCollab y MiVB SVI",
+   "ini": "MI",
+   "area": "Telefonia y colaboracion",
+   "ic": "correo",
+   "punt": "10,0",
+   "cves": "CVE-2026-146857, 146859, 146868, 146879, 146888, 155104, 155111, 155112, 155114, 155115, 155116, 155117, 155119, 155120, 155121 (15 CVE, 8 explotadas)",
+   "tags": [
+    "uc"
+   ],
+   "res": "<b>Subir a MiCollab 10.3 HF1 (10.3.0.105) o a MiVB SVI R2.1.0.9-6:</b> es la unica version que corrige las quince, e incluye ademas lo que ya se corrigio en MISA-2026-0012. <b>Si hoy no se puede actualizar:</b> Mitel da guion de endurecimiento y guia de configuracion en el articulo KB000129466, que restringe el acceso a los interfaces afectados desde redes no confiables. <b>Aviso importante sobre el apano:</b> el propio fabricante dice que ese endurecimiento degrada funcionalidad de MiCollab, asi que hay que valorar el impacto operativo antes de aplicarlo.",
+   "apl": "<b>Producto y version:</b> MiCollab 10.3 (10.3.0.18) y anteriores, y MiVoice Business Solution Virtual Instance R2.1.0.9-5 y anteriores. <b>El condicionante:</b> Mitel insiste en que la prioridad son los sistemas accesibles desde redes no confiables, y tanto NuPoint como el componente de conferencia web suelen estar publicados. <b>Base instalada aqui:</b> MiCollab es colaboracion y buzon de voz corporativo con parque real en pyme mediana, hoteleria, sanidad privada y administracion local espanola, muchas veces instalado y mantenido por un integrador de telefonia, no por el equipo de sistemas.",
+   "imp": "<b>Es el mejor ejemplo del ano de por que la puntuacion no manda:</b> las ocho que el catalogo da por explotadas puntuan entre 6,5 y 9,9, mientras que las tres de 10,0 y 9,8 del mismo aviso, las de ejecucion de ordenes sin autenticar en NuPoint, el fabricante dice expresamente que no estan confirmadas como explotadas. <b>Encadenamiento declarado por el fabricante:</b> el aviso dice literalmente que explotar estas vulnerabilidades en conjunto amplifica significativamente su impacto. <b>Historial que pesa:</b> Mitel acumula veinte entradas en el catalogo, cinco con campana de ransomware conocida, y dos de ellas son del propio MiCollab.",
+   "fu": [
+    [
+     "Aviso MISA-2026-0015 de Mitel",
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    [
+     "Catalogo de explotadas de CISA",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    ]
+   ],
+   "det": "<p><b>Las ocho que el catalogo da por explotadas, con su puntuacion:</b> CVE-2026-146868 (9,9, subida de fichero en MiCollab Client Service, tambien en MiVB SVI), CVE-2026-146888 (9,0, ejecucion de ordenes sin autenticar en el componente de conferencia, pero exige conocer el identificador de una conferencia activa), CVE-2026-155112 (8,8), CVE-2026-155111 (8,1, contenido preparado de antemano por configuracion insegura del servidor web), CVE-2026-155117 (7,8, local), CVE-2026-146857 (7,2, inyeccion SQL que acaba en ordenes del sistema), CVE-2026-146859 (7,2) y <b>CVE-2026-146879 (6,5)</b>, credenciales incrustadas en el componente de conferencia.</p><p><b>Las que NO estan confirmadas como explotadas, y son las que mas puntuan:</b> CVE-2026-155121 y CVE-2026-155120, las dos de 10,0, ejecucion de ordenes sin autenticar en la gestion de usuarios y buzones de NuPoint; y CVE-2026-155119, de 9,8, lo mismo en la busqueda de directorio. Mitel dice que salieron de sus propias pruebas internas o de investigadores, y que no ha confirmado explotacion activa de ninguna de ellas.</p><p><b>La trampa de fecha, y es de las gordas:</b> la ficha del registro nacional es de ayer y la entrada en el catalogo tambien, pero <b>el aviso MISA-2026-0015 se publico el 2 de diciembre</b> y va por la revision 3.0 del 17. Lo que cambio el 17 fueron las descripciones, las puntuaciones y los productos afectados, no la existencia del parche. Es decir: el parche lleva disponible diecisiete dias. El mensaje no es solo parchea ya, es tambien <b>revisa por que un aviso critico de tu centralita del 2 de diciembre no entro en el ciclo</b>.</p><p><b>Y hay una senal mas que conviene leer:</b> seis de las ocho entradas del catalogo llevan marcada la exigencia de triaje forense, que es la forma que tiene CISA de decir que da por probable que el sistema ya este comprometido, no solo expuesto. Mas: MiCollab ya metio otras cinco entradas en el catalogo el 25 de noviembre. Son trece entradas en cuatro semanas sobre el mismo producto.</p><p>Credito a Joshua Dillon, de la propia CISA, por una de las quince (CVE-2026-155104).</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Acronis Backup para cPanel y WHM",
+   "ini": "AC",
+   "area": "Copias de seguridad",
+   "ic": "puesto",
+   "punt": "8,8",
+   "cves": "CVE-2026-152070, CVE-2026-152079 (2 CVE, las dos explotadas)",
+   "tags": [
+    "backup"
+   ],
+   "res": "<b>Actualizar el complemento</b> por encima de la version 1.9.3.1039, que es el ultimo build afectado segun la ficha del propio fabricante. <b>Si el servidor lo gestiona un proveedor de alojamiento:</b> esto se pide por ticket hoy, porque el complemento vive en el WHM del proveedor y el cliente no suele poder tocarlo.",
+   "apl": "<b>Producto y version:</b> complemento Acronis Backup para cPanel y WHM, todas las versiones hasta 1.9.3.1039 incluida. <b>El condicionante:</b> las dos son escalada de privilegios local, asi que hacen falta credenciales previas en el servidor, lo que en alojamiento compartido es exactamente el escenario normal. <b>Base instalada aqui:</b> cPanel y WHM es el panel estandar del alojamiento compartido espanol, y el complemento de Acronis es la copia de seguridad que venden encima casi todos los proveedores.",
+   "imp": "<b>Las dos puntuan 8,8 y estan explotadas:</b> es el segundo caso del dia, despues de Mitel, de una vulnerabilidad por debajo de 9,0 que importa mas que varias de 10,0, y eso es precisamente el criterio de este correo. <b>Lo que lo hace util como argumento:</b> escalada local en un servidor de alojamiento compartido significa saltar del espacio de un cliente al de todos los demas. <b>Historial:</b> Acronis suma cinco entradas en el catalogo, tres de ellas de Acronis Backup y todas en los ultimos cuatro meses, aunque ninguna con campana de ransomware asociada.",
+   "fu": [
+    [
+     "Aviso SEC-12765 de Acronis",
+     "https://security-advisory.acronis.com/advisories/SEC-12765"
+    ],
+    [
+     "Aviso SEC-12778 de Acronis",
+     "https://security-advisory.acronis.com/advisories/SEC-12778"
+    ]
+   ],
+   "det": "<p><b>Que hace cada una:</b> CVE-2026-152070 es una autorizacion incorrecta en la recogida de registros del sistema (CWE-863) y CVE-2026-152079 es inyeccion de ordenes del sistema operativo (CWE-78). Las dos acaban en escalada de privilegios local.</p><p><b>Plazo del catalogo:</b> 1 de enero de 2027, que es el plazo mas largo de las diez entradas nuevas de hoy. Ninguna de las dos lleva marcada la exigencia de triaje forense.</p><p><b>Pendiente que sigue abierto:</b> CVE-2026-87887, tambien de Acronis Backup, entro en el catalogo el 3 de diciembre con plazo el 17 y sigue en la cola de vencidos. Un cliente con este complemento acumula hoy <b>un plazo vencido y dos abiertos</b> sobre el mismo componente.</p><p><b>Fuente no alcanzada:</b> el portal de avisos de Acronis devuelve 1.101 bytes de armazon JavaScript, sin contenido. Las versiones y las categorias de fallo salen de la ficha del CNA en cveawg.mitre.org, que es Acronis mismo. El enlace de la fuente apunta al aviso original, que desde un navegador normal abre bien.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "HPE Integrated Lights-Out 5, 6 y 7",
+   "ini": "HP",
+   "area": "Gestion fuera de banda",
+   "ic": "sistemas",
+   "punt": "9,2",
+   "cves": "CVE-2026-155706",
+   "tags": [
+    "ilo"
+   ],
+   "res": "<b>Firmware al que subir:</b> iLO 7 a 1.25.02, iLO 6 a 1.79 e iLO 5 a 3.22. <b>Mitigacion aplicable hoy sin tocar version, y es la buena:</b> desactivar IPMI sobre LAN en la configuracion de iLO, o dejarlo accesible solo desde la red de gestion. IPMI sobre LAN casi nunca se usa en un parque moderno, porque Redfish lo ha sustituido, asi que apagarlo suele no romper nada. <b>Comprobacion previa:</b> mirar si el interfaz de iLO esta en la misma VLAN que los servidores, que es el error de diseno que convierte esto en un problema serio.",
+   "apl": "<b>Producto y rangos exactos:</b> iLO 7 desde 1.19.00 y anterior a 1.25.02, iLO 6 desde 1.10 y anterior a 1.79, e iLO 5 desde 1.35 y anterior a 3.22. <b>El condicionante:</b> solo bajo ciertas condiciones y por IPMI sobre LAN, no por el interfaz web. <b>Base instalada aqui:</b> iLO viene de serie en cada servidor ProLiant, y el ProLiant es el servidor fisico mas comun en centro de datos propio de empresa espanola. Esto no es un producto que se compre: es un producto que ya esta, en todos.",
+   "imp": "<b>Por que corre prisa:</b> lo que se expone es informacion relacionada con la autenticacion, sin autenticar, en el controlador que puede encender, apagar, reinstalar y montar medios virtuales en el servidor. Quien controla iLO controla la maquina por debajo del sistema operativo, del antivirus y del cifrado de disco. <b>Lo que la frena:</b> complejidad de ataque alta en los dos baremos, y requiere que IPMI sobre LAN este habilitado y alcanzable, cosa que en un parque bien segmentado no ocurre. <b>Historial:</b> HPE suma cuatro entradas en el catalogo y ninguna con ransomware; la gestion fuera de banda no es el camino habitual del cifrado, es el del acceso persistente.",
+   "fu": [
+    [
+     "Ficha del CNA de HPE (CVE-2026-155706)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-155706"
+    ],
+    [
+     "Boletin hpesbhf05210en_us de HPE",
+     "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US"
+    ]
+   ],
+   "det": "<p><b>Los dos baremos, y aqui no hay contradiccion de fondo:</b> HPE publica <b>9,0 en CVSS 3.1</b> (AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H) y <b>9,2 en CVSS 4.0</b> (AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H). Las dos pasan el umbral de 9,0, asi que la diferencia es de matiz y no cambia la decision. Damos la mas alta en la tabla, como siempre.</p><p><b>El detalle tecnico:</b> IPMI sobre LAN es un protocolo de 1998 cuyo mecanismo de autenticacion RAKP ya permite por diseno recuperar el hash de la contrasena de un usuario valido antes de autenticarse. Un fallo que amplia esa fuga sobre un protocolo ya debil es peor de lo que sugiere la cifra, y es la razon por la que la recomendacion de base, con parche o sin el, es tener IPMI sobre LAN apagado.</p><p><b>Fuente no alcanzada:</b> el portal de soporte de HPE devuelve 4.148 bytes de armazon JavaScript con comprobacion de sesion, sin el contenido del boletin. Los rangos de version salen de la ficha del CNA, que es HPE mismo. Se anota como caida nueva de la serie.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Secomea GateManager",
+   "ini": "SE",
+   "area": "Acceso remoto industrial",
+   "ic": "industrial",
+   "punt": "10,0",
+   "cves": "CVE-2026-128897, CVE-2026-128899, CVE-2026-110515",
+   "tags": [
+    "ot"
+   ],
+   "res": "<b>No hay version corregida publicada en la ficha:</b> el CNA da como afectada la 11.9.626463021 sin indicar a que subir, asi que hoy el paso uno es abrir ticket con Secomea y pedir la version corregida por escrito. <b>Mitigacion aplicable hoy:</b> restringir en el cortafuegos perimetral quien puede alcanzar el GateManager y revisar la lista de cuentas y de agentes conectados, porque dos de las tres son fallos de control de acceso, no de memoria.",
+   "apl": "<b>Producto y version:</b> Secomea GateManager 11.9.626463021 para las dos de 10,0, y 11.9.626364010 para la de 9,9. <b>El condicionante:</b> ninguna de las tres pide autenticacion previa. <b>Base instalada aqui:</b> Secomea es acceso remoto seguro a maquinaria industrial, y el GateManager es el servidor central por el que pasan todas las conexiones. Fabricante danes con implantacion real en integradores de maquinaria y en industria manufacturera europea, incluida la espanola.",
+   "imp": "<b>Por que va arriba pese a no estar explotada:</b> el GateManager es el punto unico por el que un integrador entra en las maquinas de todos sus clientes, asi que comprometerlo no es comprometer una planta, es comprometer la cartera entera. Es el mismo patron de cadena de suministro que hizo graves a Kaseya y a ConnectWise. <b>Encadenamiento:</b> CVE-2026-128897 abre conexiones TCP arbitrarias desde el lado del GateManager y CVE-2026-110515 salta el control de acceso por clave controlada por el usuario; juntas convierten el servidor en un pivote hacia la red interna. <b>Historial:</b> Secomea no tiene ninguna entrada en el catalogo, lo que baja la urgencia relativa frente a Mitel pero no cambia lo que hay en juego.",
+   "fu": [
+    [
+     "Ficha del CNA (CVE-2026-128897)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-128897"
+    ],
+    [
+     "Avisos de ciberseguridad de Secomea",
+     "https://www.secomea.com/support/cybersecurity-advisory/"
+    ]
+   ],
+   "det": "<p><b>Las tres, por lo que hacen:</b> CVE-2026-128897 (10,0) es falsificacion de peticiones del lado del servidor que permite a un agente nativo abrir conexiones TCP sin restriccion desde el GateManager, con el titulo literal del CNA Native Peers Can Open Unrestricted GateManager-Side TCP Connections. CVE-2026-128899 (10,0) es control externo del nombre o la ruta de un fichero, es decir manipulacion de ficheros en el servidor. CVE-2026-110515 (9,9) es salto de autorizacion por clave controlada por el usuario, que da acceso a funcionalidad no restringida correctamente por las listas de control de acceso.</p><p><b>Aviso sobre las versiones:</b> los numeros que publica el CNA llevan un sufijo raro (;0) y no vienen acompanados de version corregida. No lo resolvemos por nuestra cuenta: hay que confirmarlo con el fabricante.</p><p><b>Fuente no alcanzada:</b> la pagina de avisos de Secomea responde 200 y 32.819 bytes pero no contiene el texto del aviso de estas tres, asi que el detalle sale de las fichas del CNA. Pendiente de reintentar manana.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "TCPDF (componente)",
+   "ini": "TC",
+   "area": "PHP, generacion de PDF",
+   "ic": "dev",
+   "punt": "sin nota",
+   "cves": "CVE-2026-153640, CVE-2026-153641",
+   "tags": [
+    "php"
+   ],
+   "res": "<b>El parche ya existe, y desde hace mucho:</b> 6.9.3 corrige la deserializacion y 6.9.1 el salto de directorio. Las dos se publicaron en <b>abril de 2025</b>. <b>Lo que de verdad hay que hacer:</b> la rama viva es la 7.x y la ultima version es 7.0.33, del 13 de diciembre de 2026, asi que el objetivo no es 6.9.3, es salir de la rama 6 entera. <b>Como comprobarlo:</b> composer show tecnickcom/tcpdf en cada proyecto PHP, y revisar tambien las copias incrustadas a mano, que en TCPDF son muy frecuentes.",
+   "apl": "<b>Producto y rangos:</b> TCPDF anterior a 6.9.3 para la deserializacion de datos no confiables y anterior a 6.9.1 para el salto de directorio. <b>Dentro de que productos viaja, que es lo que importa:</b> TCPDF es la biblioteca con la que medio PHP genera PDF, y va dentro de PrestaShop, Dolibarr, FacturaScripts, SuiteCRM, Moodle y de practicamente cualquier desarrollo a medida espanol que emita una factura, un albaran o un certificado. <b>El condicionante:</b> el riesgo real depende de si la aplicacion pasa datos del usuario a las rutas afectadas, cosa que hay que mirar proyecto a proyecto.",
+   "imp": "<b>Por que va arriba pese a no tener puntuacion:</b> es un componente, no un producto, y la regla de este correo es que una biblioteca que viaja dentro de decenas de productos pesa mas que una cifra alta en algo concreto. Es la familia de Log4j y de las dos criticas de PHP de octubre. <b>Y es una trampa de fecha de manual:</b> la ficha del registro es del 18 de diciembre de 2026 y el parche es del 3 y el 20 de abril de 2025. <b>Asi que el mensaje no es parchea ya:</b> es revisa por que una aplicacion que factura lleva veinte meses con una biblioteca sin actualizar, porque esa es la pregunta que va a hacer un auditor.",
+   "fu": [
+    [
+     "Ficha del CNA (CVE-2026-153640)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-153640"
+    ],
+    [
+     "Versiones publicadas de TCPDF en Packagist",
+     "https://repo.packagist.org/p2/tecnickcom/tcpdf.json"
+    ]
+   ],
+   "det": "<p><b>Las fechas, comprobadas una a una en el repositorio de paquetes:</b> 6.9.1 se publico el 3 de abril de 2025, 6.9.3 el 20 de abril de 2025, 6.9.4 el 13 de mayo de 2025, la 7.0.0 el 18 de junio de 2026 y la 7.0.33 el 13 de diciembre de 2026. Las dos fichas de ayer describen fallos corregidos hace veinte meses.</p><p><b>Ninguna de las dos tiene puntuacion publicada</b> por ningun baremo, ni 3.1 ni 4.0, ni del CNA ni del registro nacional. No las contamos como criticas por puntuacion, y lo decimos: entran por ser componente, no por cifra.</p><p><b>El otro componente PHP del dia va en su propia ficha</b> (phpxmlrpc). Y conviene mirarlos juntos: los dos son bibliotecas que entran por composer y que casi nadie tiene inventariadas.</p><p><b>Fuente no alcanzada:</b> la incidencia 801 del repositorio de TCPDF en GitHub devuelve 403, igual que la API de GitHub para las versiones publicadas. Las fechas salen de repo.packagist.org, que si responde y es la fuente que usa composer.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "phpxmlrpc (componente)",
+   "ini": "PH",
+   "area": "PHP, cliente XML-RPC",
+   "ic": "dev",
+   "punt": "9,2",
+   "cves": "CVE-2026-155645",
+   "tags": [
+    "php"
+   ],
+   "res": "<b>Version a la que subir:</b> phpxmlrpc 4.11.7. <b>Mitigacion aplicable hoy sin tocar version:</b> dejar de usar la clase Wrapper contra servidores que no controles, porque el fallo solo se dispara al envolver automaticamente los metodos que anuncia el servidor remoto. <b>Donde mirar:</b> composer show gggeek/phpxmlrpc, y cualquier integracion que llame a system.listMethods.",
+   "apl": "<b>Producto y rango:</b> phpxmlrpc anterior a 4.11.7, desde la version 0. <b>El condicionante, que es el que lo salva:</b> hace falta que el cliente envuelva metodos de un servidor XML-RPC malicioso o interceptado, asi que no vale con tener la biblioteca instalada. <b>Base instalada aqui:</b> es el cliente XML-RPC clasico de PHP y sigue viajando dentro de integraciones con WordPress, con pasarelas de pago antiguas y con servicios heredados de la Administracion que no han migrado a REST.",
+   "imp": "<b>Por que entra, y conviene decirlo:</b> entra <b>solo porque el barrido mira CVSS 4.0</b>. El mismo CNA publica 9,2 en CVSS 4.0 y <b>8,1 en CVSS 3.1</b>, asi que con el filtro de severidad del registro nacional esta ficha no habria aparecido hoy. <b>El riesgo real:</b> inyeccion de codigo PHP a partir de un nombre de metodo sin escapar, que es ejecucion de codigo en el cliente, no en el servidor. <b>Lo que lo frena:</b> complejidad alta y condiciones de ataque presentes en el vector 4.0, es decir que no es trivial de disparar.",
+   "fu": [
+    [
+     "Ficha del CNA (CVE-2026-155645)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-155645"
+    ],
+    [
+     "Version 4.11.7 publicada",
+     "https://github.com/gggeek/phpxmlrpc/releases/tag/4.11.7"
+    ]
+   ],
+   "det": "<p><b>El mecanismo:</b> Wrapper::buildWrapMethodSource genera codigo PHP a partir del nombre del metodo remoto. Un servidor malicioso que devuelva en system.listMethods un nombre con una comilla simple consigue que ese codigo generado ejecute lo que quiera en el proceso del cliente. El CNA enlaza directamente las lineas 1023 y 1145 a 1218 de src/Wrapper.php en la 4.11.6, lo que permite comprobar el camino sin descargar nada.</p><p><b>Discrepancia de baremos, recogida abajo sin arbitrar:</b> 9,2 en CVSS 4.0 contra 8,1 en CVSS 3.1, las dos del mismo emisor y el mismo documento.</p><p><b>Fuente no alcanzada:</b> el aviso GHSA-6mvh-rhx6-3rpp de GitHub devuelve 403, como todos los dias. Los rangos y el vector salen de la ficha del CNA.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "GuruxDLMS.c (componente)",
+   "ini": "GU",
+   "area": "Contadores y DLMS",
+   "ic": "industrial",
+   "punt": "9,1",
+   "cves": "CVE-2026-155632, CVE-2026-155634, CVE-2026-155680",
+   "tags": [
+    "contadores",
+    "embebido"
+   ],
+   "res": "<b>Version a la que subir:</b> GuruxDLMS.c 9.0.2608.1701. <b>Si el codigo esta dentro de un equipo que no actualizas tu:</b> no hay apano local, hay que reclamar firmware al fabricante del equipo, y mientras tanto comprobar que el puerto DLMS no es alcanzable desde fuera de la red de telegestion. <b>Lo primero de todo:</b> averiguar si el firmware de tus concentradores o contadores lleva esta pila, que es la pregunta que el fabricante tiene que contestar por escrito.",
+   "apl": "<b>Producto y rango:</b> GuruxDLMS.c anterior a 9.0.2608.1701, todas las versiones desde la 0. <b>Dentro de que viaja:</b> es la implementacion en C del protocolo DLMS/COSEM, el estandar europeo de lectura de contadores de energia. Va embebida en firmware de contadores, concentradores y pasarelas de telegestion, y no aparece en ningun inventario de software. <b>El condicionante:</b> las tres son explotables sin autenticar por quien pueda hablar DLMS con el equipo.",
+   "imp": "<b>Por que importa aqui en concreto:</b> la telegestion electrica espanola esta desplegada de punta a punta desde 2018 y habla DLMS, asi que esto toca a distribuidoras, a comercializadoras con equipo propio y a cualquier cliente industrial con submedida. Son ademas sujetos de NIS2 por el anexo de energia. <b>El riesgo tecnico:</b> escritura fuera de limites en apdu_parsePDU a partir de una peticion AARQ sin cifrar, es decir antes de asociarse, lo que desborda un campo de 8 bytes. Las otras dos son desbordamiento de monton al copiar direcciones IPv6 y titulos de sistema sin comprobar la longitud. <b>Lo que lo matiza:</b> no hay explotacion observada ni entrada en el catalogo, y Gurux no tiene historial en el.",
+   "fu": [
+    [
+     "Ficha del CNA (CVE-2026-155632)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-155632"
+    ],
+    [
+     "Version 9.0.2608.1701 de Gurux",
+     "https://www.gurux.fi/release/guruxdlmsc-9026081701"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de baremos en sentido inverso al habitual, y por eso se recoge abajo:</b> el CNA publica <b>9,1 en CVSS 3.1 y 8,8 en CVSS 4.0</b>. Es decir, estas tres entran en el correo <b>por el baremo viejo</b>, al reves que phpxmlrpc, que entra por el nuevo. Los dos casos en el mismo dia son el mejor argumento posible contra cribar por una sola metrica.</p><p><b>Las tres, por funcion afectada:</b> CVE-2026-155680 en apdu_parsePDU (AARQ sin cifrar, desborda sourceSystemTitle de 8 bytes), CVE-2026-155632 en cosem_setPushSetup (atributo 10 de Push Setup con titulo de sistema de longitud no comprobada) y CVE-2026-155634 en cosem_copyIP6Address (direcciones IPv6 sobredimensionadas en los atributos de IPv6 Setup).</p><p><b>El escenario que hay que entender:</b> un atacante que consigue hablar con el concentrador, sea desde la red de comunicaciones o desde un contador manipulado en una vivienda, llega a memoria sin autenticarse. Es el camino clasico del equipo de campo hacia el centro de control.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Canonical LXD",
+   "ini": "LX",
+   "area": "Virtualizacion y contenedores",
+   "ic": "contenedor",
+   "punt": "9,9",
+   "cves": "CVE-2026-127164, 153033, 153034, 153047, 153050, 153051, 153053, 153054, 153056 (9 criticas de un lote de 31)",
+   "tags": [
+    "virt"
+   ],
+   "res": "<b>Version a la que subir, con una salvedad importante:</b> la 6.10.4 existe pero <b>solo en el canal 6/candidate</b>, no en 6/stable, y las de las ramas de soporte largo (4.0.18, 5.0.14 y 5.21.12) <b>todavia no estan publicadas</b>: Canonical dice que actualizara el aviso cuando lo esten. <b>Lo que se puede hacer hoy:</b> en 6.10, snap refresh lxd --channel=6/candidate, que es lo que el propio aviso pide expresamente. <b>En las ramas de soporte largo no hay parche:</b> el apano es dejar de dar permiso de creacion de instancias y de edicion de perfiles a quien no deba tener raiz en el anfitrion.",
+   "apl": "<b>Producto y rangos:</b> LXD 4.0.0 a 4.0.17, 5.0.0 a 5.0.13, 5.21.0 a 5.21.11 y 6.10.0 a 6.10.3. Tambien MicroCloud, que arrastra la version de LXD. <b>El condicionante, que es el que decide:</b> las nueve exigen ser usuario autenticado del propio LXD con permiso de crear instancias o editar perfiles, es decir que esto solo es grave en un LXD multiinquilino. <b>Base instalada aqui:</b> LXD es la virtualizacion por contenedores de Ubuntu, y en Espana aparece sobre todo en alojamiento, en universidades y en laboratorios internos mas que en produccion corporativa.",
+   "imp": "<b>Por que entra aunque sea de nicho:</b> no es una vulnerabilidad, son <b>treinta y una</b>, de las cuales nueve criticas y catorce altas, y todas van en la misma direccion: romper el aislamiento entre proyectos y llegar a raiz en el anfitrion. Cuando un producto saca treinta y uno de golpe, lo que falla es el modelo, no el fallo. <b>El dato de contexto que lo explica:</b> el propio aviso dice que los reportes vienen en gran volumen del proyecto Incus, que es la bifurcacion de LXD, y de investigadores independientes. Es una auditoria cruzada entre dos proyectos hermanos. <b>Lo que lo frena:</b> sin multiinquilino, el impacto practico es bajo, y no hay explotacion observada ni entrada en el catalogo.",
+   "fu": [
+    [
+     "Aviso de seguridad de Canonical en Ubuntu Discourse",
+     "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    ],
+    [
+     "Ficha del CNA (CVE-2026-153033)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-153033"
+    ]
+   ],
+   "det": "<p><b>Las dos peores, por lo que consiguen:</b> CVE-2026-153054 (9,9) explota nombres, rutas y tipos de fichero que pone el cliente en importaciones de copia, migraciones y refrescos, incluidos enlaces simbolicos, carreras y subvolumenes Btrfs anidados, para leer y escribir cualquier fichero del anfitrion como raiz. CVE-2026-153033 (9,9) aprovecha que el receptor rsync de migracion corre como raiz con --devices y no revisa el arbol recibido: permite plantar nodos de dispositivo en el sistema de ficheros de una instancia nueva y leer o escribir discos del anfitrion desde un contenedor sin privilegios.</p><p><b>El resto del lote critico:</b> CVE-2026-153034 (inyeccion de ordenes al desmontar reglas de xtables, por metacaracteres en el nombre del interfaz), CVE-2026-153047 y 153050 (secuestro de direcciones IP y de interfaces del anfitrion via OVN y configuracion de NIC), CVE-2026-153051 (lectura y escritura de ficheros del anfitrion y mapeo a UID 0 por configuracion de disco y de rangos de identificador), CVE-2026-153053 (salto de aislamiento de proyecto y acceso a secretos del cluster por certificados manipulados), CVE-2026-153056 (opciones prohibidas como raw.lxc por carreras en la validacion) y CVE-2026-127164 (ordenes como raiz a traves de la propagacion de un perfil editado a todas sus instancias).</p><p><b>El detalle de la version candidata importa:</b> publicar solo en 6/candidate significa que un parque que sigue 6/stable <b>no recibe el parche automaticamente</b> y seguira vulnerable sin que nadie haga nada. Esto es lo contrario del caso Node.js de ayer, donde el parche llego sin etiqueta de seguridad: aqui la etiqueta esta, pero el parche no llega solo.</p><p><b>Fuente no alcanzada:</b> los avisos GHSA del repositorio de LXD en GitHub devuelven 403 y la pagina de versiones publicadas tambien. El detalle completo sale del aviso de Canonical en Ubuntu Discourse, que si abre con 41.209 bytes.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "ZITADEL",
+   "ini": "ZI",
+   "area": "Gestion de identidad",
+   "ic": "identidad",
+   "punt": "9,9",
+   "cves": "CVE-2026-155592, CVE-2026-155594, CVE-2026-155597",
+   "tags": [
+    "idm"
+   ],
+   "res": "<b>Version a la que subir:</b> 4.22.1, que cubre las tres. Para quien no pueda llegar a la 4.22.1, la 4.20.8 cierra dos de ellas pero <b>no</b> CVE-2026-155592. <b>Mitigacion aplicable hoy sin tocar version:</b> retirar el rol ORG_PROJECT_CREATOR y la propiedad de organizacion a quien no lo necesite, y revisar el registro de auditoria en busca de proyectos creados con identificadores que ya existian.",
+   "apl": "<b>Producto y rangos exactos:</b> CVE-2026-155592 afecta de 4.15.2 a 4.22.1; CVE-2026-155594 de 4.2.0 a 4.20.8; CVE-2026-155597 de 4.15.2 a 4.20.8. <b>El condicionante:</b> las tres exigen ser administrador de alguna organizacion, asi que el escenario es el de un ZITADEL compartido entre varias organizaciones o varios clientes. <b>Base instalada aqui:</b> ZITADEL es la alternativa libre a Auth0 y a Keycloak, y aparece en producto digital espanol reciente y en servicios SaaS que venden multicliente.",
+   "imp": "<b>Por que importa mas de lo que parece:</b> las tres rompen la frontera entre organizaciones, que es justo lo unico que un gestor de identidad multicliente tiene que garantizar. Un administrador de una organizacion se apodera de proyectos de otra (155592), se asigna a si mismo IAM_OWNER, que es el rol maximo de toda la instancia (155594), o suplanta a usuarios de otra organizacion creando usuarios de servicio con un identificador existente (155597). <b>El patron del dia en identidad:</b> es el tercer dia seguido con un fallo de confiar en un identificador que manda el cliente, despues de PingAM y Wren:IDM de ayer. <b>Lo que lo frena:</b> no hay explotacion observada ni entrada en el catalogo, y hace falta ser ya administrador de algo.",
+   "fu": [
+    [
+     "Ficha del CNA (CVE-2026-155592)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-155592"
+    ],
+    [
+     "Aviso de VulnCheck",
+     "https://www.vulncheck.com/advisories/zitadel-4.15.2-before-4.22.1-cross-organization-project-takeover-via-project-api"
+    ]
+   ],
+   "det": "<p><b>El mecanismo de las tres es el mismo y conviene nombrarlo:</b> el servidor acepta del cliente un identificador (de proyecto o de usuario) que deberia generar el, y no comprueba que pertenezca a su organizacion. En CVE-2026-155592 basta con crear un proyecto con un identificador de proyecto ya existente a traves de la API de proyectos v2 o v2beta. En CVE-2026-155594, el endpoint POST /management/v1/projects no valida que los valores de admins[].roles sean roles de ambito de proyecto, lo que permite asignarse IAM_OWNER. En CVE-2026-155597 se crea un usuario de servicio con el userId de la victima.</p><p><b>Discrepancia de baremos, recogida abajo:</b> CVE-2026-155592 lleva 9,9 en CVSS 3.1 y 9,4 en CVSS 4.0, las dos del mismo CNA. Las dos pasan el umbral, asi que no cambia la decision, pero se anota.</p><p><b>Conexion con lo de ayer, que es lo que hace util esto:</b> ayer fueron Ping Identity PingAM (explotada) y Wren:IDM, los dos por confiar en datos que el usuario anonimo manda en el alta. Hoy es ZITADEL por confiar en el identificador que manda el administrador. Tres productos de identidad sin relacion de codigo, el mismo error de diseno en tres dias. <b>Si manana aparece un cuarto, esto deja de ser casualidad y hay que avisar a los clientes con cualquier gestor de identidad propio.</b></p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "IBM Netezza Appliance",
+   "ini": "IBM",
+   "area": "Bases de datos analiticas",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-128891",
+   "tags": [
+    "bbdd"
+   ],
+   "res": "<b>Versiones a las que subir:</b> CallHome por encima de 1.0.2.7, NPS y Cyclops a 11.3.1.5 Interim Fix 002, y Platform a 1.0.2.0 SP04. <b>Mitigacion aplicable hoy:</b> si el componente CallHome no se usa, desactivarlo, porque es el que llama a casa y por tanto el que habla con el exterior.",
+   "apl": "<b>Producto y rangos:</b> Netezza Appliance CallHome 1.0.0.0 a 1.0.2.7, NPS y Cyclops 11.3.0.2-IF2 a 11.3.1.5, y Platform 1.0.0.0 a 1.0.2.0 SP04. <b>Base instalada aqui:</b> Netezza es el appliance analitico de IBM, y donde aparece en Espana es en banca, seguros y utilities grandes, casi siempre como almacen historico. Pocos clientes, pero los que lo tienen lo tienen en el nucleo del dato.",
+   "imp": "<b>Por que va en comprueba y no arriba:</b> base instalada estrecha y maquina que no suele estar publicada a internet, asi que lo primero es saber si se tiene. <b>Si se tiene, la cifra manda:</b> 9,8 por cadena de formato con un %s sin acotar que permite ejecucion remota de codigo. Es un fallo de los anos noventa en un appliance de 2026. <b>Historial:</b> IBM suma nueve entradas en el catalogo, dos con ransomware, entre ellas CVE-2022-47986 de Aspera Faspex.",
+   "fu": [
+    [
+     "Aviso de IBM (nodo 7301484)",
+     "https://www.ibm.com/support/pages/node/7301484"
+    ],
+    [
+     "Ficha del CNA (CVE-2026-128891)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-128891"
+    ]
+   ],
+   "det": "<p><b>El dato util para priorizar:</b> el componente afectado por el que llega el ataque es CallHome, el servicio de telemetria y soporte, no el motor de base de datos. Eso significa que la pregunta operativa es sencilla: esta CallHome habilitado y con salida a internet. Si la respuesta es no, esto baja mucho de prioridad sin necesidad de ventana de parada.</p><p>Sin explotacion declarada por nadie y sin entrada en el catalogo.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Perfex CRM y XWiki Blog",
+   "ini": "PE",
+   "area": "ERP, CRM y gestores de contenidos",
+   "ic": "web",
+   "punt": "10,0",
+   "cves": "CVE-2026-132058, CVE-2026-155698",
+   "tags": [
+    "erp",
+    "cms"
+   ],
+   "res": "<b>Perfex CRM:</b> corregido en 3.4.1, pero el fabricante recomienda ir a la 3.4.2, que trae ademas otras correcciones. <b>XWiki Blog:</b> subir la extension a 9.15.10. <b>Mitigacion aplicable hoy en Perfex sin tocar version:</b> desactivar la funcion de recordarme, que es la que crea la cookie vulnerable. <b>En XWiki:</b> si la extension Blog no se usa, desinstalarla, porque no viene de serie en XWiki Standard.",
+   "apl": "<b>Perfex CRM:</b> todas las versiones hasta la 3.4.1, sin condicionante: el fallo esta en /admin/authentication/ y se dispara sin autenticar. <b>XWiki Blog:</b> de la 9.4 a la 9.15.10, y solo en instancias donde la extension se instalo a mano. <b>Base instalada aqui:</b> Perfex es un CRM de licencia unica muy vendido a pyme y a despachos profesionales espanoles, normalmente publicado a internet y sin nadie que lo mantenga. XWiki aparece en documentacion tecnica interna y en intranets.",
+   "imp": "<b>Perfex es el que corre prisa de los dos:</b> 10,0 en CVSS 4.0 por deserializacion insegura, la cookie de autologin pasa a unserialize() de PHP <b>antes</b> de autenticar, asi que basta una cookie preparada para ejecutar codigo. Es el patron exacto de las deserializaciones que acaban en ransomware. <b>El sello de calidad:</b> lo coordino y publico CERT Polska, que es el equipo nacional polaco, y eso da una confianza en el dato que no da un aviso de fabricante suelto. <b>XWiki:</b> 9,3, ejecucion de codigo con privilegios elevados por un invitado con permiso de lectura, a traves de macros en la maquetacion de una entrada de blog. <b>Ninguna de las dos esta explotada que se sepa.</b>",
+   "fu": [
+    [
+     "Aviso de CERT Polska (CVE-2026-132058)",
+     "https://cert.pl/posts/2026/12/CVE-2026-132058"
+    ],
+    [
+     "Aviso GHSA-4pqv-xrv8-ccpf de XWiki",
+     "https://github.com/xwiki-contrib/application-blog/security/advisories/GHSA-4pqv-xrv8-ccpf"
+    ]
+   ],
+   "det": "<p><b>Por que Perfex va en comprueba y no en actua hoy, pese al 10,0:</b> no porque sea menos grave, sino porque el patron de instalacion es el de la licencia comprada una vez y olvidada. La accion util no es parchear, es <b>averiguar si algun cliente lo tiene</b>, que casi nunca aparece en el inventario de aplicaciones. Si aparece, sube a actua hoy sin discusion.</p><p><b>XWiki cierra una vigilancia abierta ayer:</b> el registro de ayer dejo CVE-2026-154961 de XWiki Platform en vigilancia. La de hoy es de otra extension (application-blog) y confirma que XWiki esta en una racha; conviene revisar las extensiones instaladas a mano, no solo el nucleo.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "llama.cpp, Deep Java Library y FreeRTOS-Plus-TCP (componentes)",
+   "ini": "LL",
+   "area": "Componentes de IA y embebido",
+   "ic": "contenedor",
+   "punt": "9,8",
+   "cves": "CVE-2026-155920, CVE-2026-155221, CVE-2026-144287",
+   "tags": [
+    "ia",
+    "embebido",
+    "java"
+   ],
+   "res": "<b>llama.cpp:</b> subir por encima de la compilacion b13467. <b>Deep Java Library:</b> subir a 0.37.0. <b>FreeRTOS-Plus-TCP:</b> subir a V4.4.3. <b>Mitigacion que vale para los tres y se puede aplicar hoy:</b> en llama.cpp, no exponer ggml-rpc-server fuera de localhost, que es el error de despliegue que convierte esto en remoto; en Deep Java Library, no cargar paquetes de modelo de origen no verificado.",
+   "apl": "<b>Rangos exactos:</b> llama.cpp de la compilacion b12658 a la b13467; Amazon Deep Java Library anterior a 0.37.0; Amazon FreeRTOS-Plus-TCP de V4.2.0 a V4.4.2. <b>Dentro de que viajan:</b> llama.cpp es el motor con el que corre practicamente cualquier modelo de lenguaje en servidor propio, y va dentro de Ollama, LM Studio y de media docena de productos mas; FreeRTOS-Plus-TCP es la pila de red de FreeRTOS y va dentro de firmware de equipo industrial y de internet de las cosas.",
+   "imp": "<b>Por que estan aqui y no arriba:</b> las tres son componentes de verdad, que es lo que este correo mira primero, pero las tres tienen un condicionante de despliegue claro que las frena: ggml-rpc-server no deberia estar publicado nunca, el paquete de modelo tiene que ser malicioso, y FreeRTOS-Plus-TCP exige que el monton del dispositivo este ya agotado. <b>La que mas vigilancia merece:</b> llama.cpp, 9,8, lectura y escritura fuera de limites en deserialize_tensor() saltandose las comprobaciones de limites con tensores cuantizados de paso cero. Si un cliente tiene inferencia propia, esto es su perimetro nuevo y casi nadie lo tiene inventariado.",
+   "fu": [
+    [
+     "Ficha del CNA (CVE-2026-155920, llama.cpp)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-155920"
+    ],
+    [
+     "Boletin 2026-233 de AWS",
+     "https://aws.amazon.com/security/security-bulletins/2026-233-aws/"
+    ]
+   ],
+   "det": "<p><b>Deep Java Library, CVE-2026-155221, 9,8:</b> quien controle un paquete de modelo ejecuta codigo en el proceso que lo carga, porque la biblioteca compila ficheros fuente Java incluidos en el paquete. Es el mismo problema de fondo que los pickles de Python, trasladado a Java: <b>cargar un modelo es ejecutar codigo</b>, y conviene decirselo asi a cualquier cliente que este bajando modelos de un repositorio publico.</p><p><b>FreeRTOS-Plus-TCP, CVE-2026-144287, 9,2:</b> uso despues de liberar en el manejador de escucha TCP, disparable sin autenticar por una peticion de conexion que llega cuando el monton del dispositivo esta agotado. Cuelga el equipo o corrompe memoria. El condicionante del monton agotado es fuerte, pero en equipo embebido con poca memoria no es raro.</p><p><b>Lo que hay que apuntar del dia en componentes:</b> entre estas tres, TCPDF, phpxmlrpc y GuruxDLMS.c, hoy salen <b>ocho identificadores en seis bibliotecas distintas</b>. Ninguna aparece como producto en ningun inventario, y todas viajan dentro de otra cosa.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Google Chrome y Vertex AI",
+   "ini": "CH",
+   "area": "Navegadores y nube",
+   "ic": "puesto",
+   "punt": "9,4",
+   "cves": "CVE-2026-155412, CVE-2026-155413, CVE-2026-137925",
+   "tags": [
+    "navegador",
+    "ia"
+   ],
+   "res": "<b>Chrome:</b> no hay nada que hacer hoy si el parque esta al dia. Las dos fichas hablan de versiones <b>anteriores a 154.0.8037.57 y a 156.0.8078.47</b>, y la version estable actual es la 159, que ya se cubrio en el correo de ayer. <b>Vertex AI:</b> tampoco hay nada que instalar: Google corrigio el servicio por su cuenta antes del 9 de noviembre de 2026. <b>Lo que si conviene hacer en Vertex AI:</b> revisar quien tiene permiso para crear trabajos de entrenamiento personalizados.",
+   "apl": "<b>Chrome:</b> versiones anteriores a 154.0.8037.57 y a 156.0.8078.47, las dos en el compilador Maglev de V8. <b>Vertex AI:</b> trabajos de entrenamiento personalizados en Google Cloud anteriores al 9 de noviembre de 2026. <b>El condicionante de Vertex AI:</b> hace falta ser un usuario autenticado del proyecto con permiso para crear trabajos personalizados.",
+   "imp": "<b>Esta ficha esta aqui para que no se cuente dos veces, que es un error de metodo que cuesta credibilidad:</b> las dos de Chrome son fichas nuevas del registro sobre versiones que llevan semanas corregidas, no vulnerabilidades nuevas. Se dicen y se cierran. <b>Vertex AI, 9,4:</b> ejecucion con privilegios innecesarios que deja a un atacante autenticado obtener las credenciales del agente de servicio de Vertex AI del proyecto y actuar con sus permisos elevados. <b>Lo relevante para el cliente:</b> no es un parche, es una revision de permisos, y de las que conviene dejar por escrito.",
+   "fu": [
+    [
+     "Ficha del registro nacional (CVE-2026-155412)",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-155412"
+    ],
+    [
+     "Ficha del CNA (CVE-2026-137925, Vertex AI)",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-137925"
+    ]
+   ],
+   "det": "<p><b>Las dos de Chrome no tienen puntuacion publicada</b> por ningun baremo; Google las etiqueta como High y Medium en su propia escala. No se cuentan como criticas por puntuacion.</p><p><b>Vertex AI es el tipo de ficha que casi nadie lee bien:</b> la vulnerabilidad es del servicio gestionado, ya esta corregida, y lo que queda del lado del cliente es solo la higiene de permisos. Lo decimos para que nadie pierda tiempo buscando un parche que no existe, que es exactamente lo que paso con Azure API Management a principios de mes.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "HOY 19/12",
+   "urgente": true,
+   "prod": "Dieciocho entradas, entre ellas Microsoft Windows, Cisco Secure Firewall ASA, Fortinet FortiWeb, SAP NetWeaver, Veeam Service Provider Console (dos), F5 BIG-IP, Liferay (dos), Vercel Next.js, Apache Tomcat, Apache HTTP Server, Argo CD, ADOdb, Claris FileMaker Server, Zyxel y Apple (dos)",
+   "cve": "CVE-2026-145705 y otras diecisiete",
+   "nota": "Vencen hoy, sabado. El catalogo no publica fines de semana, asi que lo que no este cerrado esta tarde pasa el lunes a la cola de vencidos"
+  },
+  {
+   "vence": "Manana 20/12",
+   "urgente": true,
+   "prod": "Barracuda Email Security Gateway, Drupal Core y Ping Identity PingAM",
+   "cve": "CVE-2026-151754, CVE-2026-154269, CVE-2026-133146",
+   "nota": "Las tres son de los correos del 17 y el 18. Vencen en domingo, lo que en la practica significa que hay que cerrarlas hoy"
+  },
+  {
+   "vence": "21/12",
+   "urgente": true,
+   "prod": "Mitel MiCollab y MiVB SVI (ocho entradas)",
+   "cve": "CVE-2026-146857, 146859, 146868, 146879, 146888, 155111, 155112, 155117",
+   "nota": "Son las ocho de la primera ficha de hoy. Seis llevan marcada la exigencia de triaje forense. Tres dias de plazo contando el fin de semana"
+  },
+  {
+   "vence": "23/12",
+   "urgente": false,
+   "prod": "Meta WhatsApp y F5 AI Guardrails and Red Team",
+   "cve": "CVE-2026-23871, CVE-2026-144435",
+   "nota": "Las dos del correo del 16"
+  },
+  {
+   "vence": "24/12",
+   "urgente": false,
+   "prod": "Palo Alto Networks PAN-OS",
+   "cve": "CVE-2026-0342",
+   "nota": "Nochebuena. Conviene cerrarla antes del puente, porque el equipo que la tiene que tocar no va a estar"
+  },
+  {
+   "vence": "1/1/2027",
+   "urgente": false,
+   "prod": "Acronis Backup para cPanel y WHM (dos entradas)",
+   "cve": "CVE-2026-152070, CVE-2026-152079",
+   "nota": "Las dos nuevas de hoy. Es el plazo mas largo de las diez entradas de la jornada"
+  },
+  {
+   "vence": "Vencidos",
+   "urgente": false,
+   "prod": "Cola de vencidos: trece entradas de diciembre sin cerrar, de Microsoft (cuatro), F5, Cisco, Fortinet, JetBrains, Linux, Vite, Acronis, ONLYOFFICE y VMware vCenter",
+   "cve": "CVE-2026-139934 y otras doce",
+   "nota": "Si las dieciocho de hoy no se cierran, el lunes la cola salta de trece a treinta y una. Seria el mayor salto de la serie"
+  }
+ ],
+ "plazos_pie": "Los plazos del catalogo de vulnerabilidades explotadas obligan juridicamente solo a las agencias federales estadounidenses, por la directiva BOD 26-04. Para una empresa espanola son <b>referencia de priorizacion, no obligacion legal</b>. Dicho eso, el articulo 21 de NIS2 y el Reglamento DORA si exigen gestion de vulnerabilidades basada en riesgo, y cumplir estos plazos es la forma mas barata de acreditar diligencia ante un supervisor o ante la aseguradora de ciber cuando toque justificar por que algo se parcheo cuando se parcheo.",
+ "discrepancias": {
+  "entrada": "Cuatro discrepancias abiertas, y las de hoy son de los tres tipos a la vez. La mas importante no es de cifras: es que el fabricante y el catalogo coinciden en <b>cuales</b> estan explotadas, y resulta que no son las que mas puntuan. Las damos todas sin arbitrar.",
+  "filas": [
+   [
+    "CVE-2026-155121, 155120 y 155119 (Mitel)",
+    "10,0 / 10,0 / 9,8",
+    "No explotadas",
+    "Mitel dice expresamente que no ha confirmado explotacion activa de estas tres, las de mas puntuacion del aviso. Las ocho que si estan en el catalogo puntuan de 6,5 a 9,9"
+   ],
+   [
+    "CVE-2026-145705 (Windows HTTP.sys)",
+    "Catalogo: explotada",
+    "Microsoft: exploited = No",
+    "Tercer dia. La API de Microsoft sigue devolviendo exploited No y severidad Important, con ultima revision del 16/12. Y el plazo del catalogo vence HOY"
+   ],
+   [
+    "CVE-2026-155645 (phpxmlrpc)",
+    "9,2 (CVSS 4.0)",
+    "8,1 (CVSS 3.1)",
+    "Mismo CNA, mismo documento. Entra en este correo solo por el baremo 4.0"
+   ],
+   [
+    "CVE-2026-155632, 155634 y 155680 (GuruxDLMS.c)",
+    "9,1 (CVSS 3.1)",
+    "8,8 (CVSS 4.0)",
+    "Al reves que phpxmlrpc: entran solo por el baremo viejo. Los dos casos el mismo dia"
+   ],
+   [
+    "CVE-2026-155706 (HPE iLO)",
+    "9,2 (CVSS 4.0)",
+    "9,0 (CVSS 3.1)",
+    "Mismo emisor. Las dos pasan el umbral, asi que no cambia la decision, pero se anota"
+   ],
+   [
+    "CVE-2026-155592 (ZITADEL)",
+    "9,9 (CVSS 3.1)",
+    "9,4 (CVSS 4.0)",
+    "Mismo CNA. Las dos pasan el umbral"
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada: el <b>portal de soporte de HPE</b> devolvio 4.148 bytes de armazon JavaScript con comprobacion de sesion en lugar del boletin, y es una caida nueva de la serie. El <b>portal de avisos de Acronis</b> devolvio 1.101 bytes del mismo tipo. La <b>pagina de avisos de Secomea</b> respondio 200 con 32.819 bytes pero sin el texto de las tres vulnerabilidades de hoy. Y, como todos los dias, devolvieron 403 los <b>avisos de seguridad de GitHub</b> (los de phpxmlrpc, XWiki y LXD), la <b>API de GitHub</b>, la incidencia 801 del repositorio de <b>TCPDF</b> y <b>cisa.gov en HTML</b>, del que solo responde el JSON del catalogo. En todos los casos el dato se cubrio por la ficha oficial del CNA en cveawg.mitre.org, que no ha fallado ni un dia, salvo las fechas de version de TCPDF, que salieron del repositorio de paquetes de composer. Los enlaces de Fuente de cada ficha apuntan al aviso original aunque a nosotros nos lo bloqueara: desde un navegador normal abren bien.",
+ "fuentes_pie": "Explotacion activa: catalogo de vulnerabilidades explotadas conocidas de CISA, version 2026.12.18, 1.861 entradas, publicado el 18/12 a las 19:46:52 GMT y comprobado por la cabecera last-modified de la respuesta. Criticas por puntuacion: API del registro nacional estadounidense de vulnerabilidades, barrido del 18/12 completo y del 19/12 hasta las 07:40, sin filtro de severidad y cribando en local sobre CVSS 4.0, 3.1 y 3.0. Verificacion producto a producto contra el aviso del fabricante o la ficha del CNA, abiertos uno a uno."
+}
