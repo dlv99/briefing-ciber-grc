@@ -1,0 +1,175 @@
+{
+  "iso": "2026-12-20",
+  "fecha": "domingo 20 de diciembre de 2026",
+  "cierre": "07:30 CET",
+  "titular": "El catalogo de explotadas no ha publicado: cero explotadas nuevas, y el fin de semana deja ocho fichas en todo el registro. HPE iLO 7 suma cuatro CVE mas del mismo aviso de ayer, con la misma version y nada nuevo que instalar. LXD lleva catorce dias con el parche sin llegar a ningun canal estable. Y la cola de plazos vencidos pasa de trece a treinta y una, el mayor salto de la serie.",
+  "kpi": {
+    "explotadas": "0",
+    "criticas": "2",
+    "umbral": "2",
+    "plazos": "14",
+    "caidas": "3"
+  },
+  "nota": "8 fichas revisadas del 19 y el 20 de diciembre. Solo 2 pasan el umbral de 9,0. 1 ya la cogio el correo de ayer. Las 2 que pasan el umbral entran en ficha, ninguna se descarta por filtro. Se descarta 1 sola ficha nueva. El catalogo de explotadas no ha publicado desde el viernes.",
+  "grupos": [
+    {
+      "t": "Sistemas",
+      "ic": "sistemas",
+      "e": [
+        ["ilo", "Gestion fuera de banda"],
+        ["virt", "Virtualizacion"]
+      ]
+    },
+    {
+      "t": "Desarrollo y componentes",
+      "ic": "dev",
+      "e": [
+        ["python", "Python y web"]
+      ]
+    },
+    {
+      "t": "Negocio y web",
+      "ic": "web",
+      "e": [
+        ["lowcode", "Plataformas low-code"]
+      ]
+    }
+  ],
+  "items": [
+    {
+      "p": "hoy",
+      "prod": "HPE Integrated Lights-Out 7 (iLO 7)",
+      "ini": "HP",
+      "area": "Gestion fuera de banda",
+      "ic": "sistemas",
+      "punt": "9,1",
+      "cves": "CVE-2026-155716, 155715, 155714, 155713",
+      "tags": ["ilo"],
+      "res": "<b>Subir a iLO 7 firmware 1.25.02:</b> es la misma version que ya corregia la de ayer, asi que quien parcheo el viernes no tiene nada nuevo que instalar. <b>Si no se puede parchear hoy:</b> sacar la interfaz de gestion de la red de usuarios y dejarla solo en la red de administracion, que es donde deberia estar. <b>Como comprobar la version:</b> en la pestana de firmware de la propia iLO, o con ilorest contra cada equipo.",
+      "apl": "<b>Producto y version:</b> iLO 7 desde la 1.11.00 hasta la 1.25.02 segun el CVE; la de 9,1 afecta de la 1.19.00 a la 1.25.02. <b>Condicionante:</b> las cuatro exigen usuario ya autenticado, y tres de ellas privilegio alto. <b>Base instalada aqui:</b> iLO 7 es la controladora de gestion de los ProLiant Gen12, asi que esta en los servidores comprados en los dos ultimos anos en practicamente cualquier centro de datos espanol.",
+      "imp": "<b>No es un lote nuevo, es el aviso de ayer llegando a plazos:</b> los cuatro CVE de hoy y el de 9,2 de ayer salen del mismo boletin hpesbhf05210 y se arreglan con la misma 1.25.02. <b>Por que sigue arriba:</b> la accion es exactamente la de ayer y nadie la ha hecho en fin de semana. <b>Matiz de urgencia, y conviene darlo:</b> HPE tiene 4 entradas en el catalogo de explotadas y ninguna con campana de ransomware asociada; el perfil es de acceso persistente, no de cifrado.",
+      "fu": [
+        ["Boletin hpesbhf05210 de HPE", "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US"],
+        ["Ficha del CNA de HPE para CVE-2026-155716", "https://cveawg.mitre.org/api/cve/CVE-2026-155716"]
+      ],
+      "det": "<p><b>Los cuatro identificadores del boletin, con sus dos baremos:</b> CVE-2026-155716 (9,1 en CVSS 3.1 y 8,6 en 4.0, corrupcion de memoria en el gestor de actualizacion de firmware a partir de un paquete manipulado, afecta de 1.19.00 a 1.25.02), CVE-2026-155715 (8,8 en 3.1 y 8,5 en 4.0, gestion de privilegios del servidor web, de 1.19.00 a 1.25.02), CVE-2026-155714 (8,8 en 3.1 y 8,5 en 4.0, controles de acceso de la configuracion SSH, de 1.24.00 a 1.25.02) y CVE-2026-155713 (6,2 en 3.1 y 6,9 en 4.0, acceso no autorizado al contenido del firmware, de 1.11.00 a 1.25.02).</p><p><b>Por que solo una entra como critica:</b> de las cuatro, unicamente CVE-2026-155716 llega a 9,0, y lo hace solo por el baremo antiguo: 9,1 en CVSS 3.1 frente a 8,6 en CVSS 4.0. Las otras tres se quedan por debajo en los dos baremos y van en esta misma ficha porque comparten aviso y version corregida, no porque pasen el umbral.</p><p><b>El dato de fecha, comprobado:</b> las cuatro fichas del CNA se publicaron el 18 de diciembre entre las 21:17 y las 21:28 UTC, y la de ayer (CVE-2026-155706) a las 20:25 del mismo dia. No hay trampa de fecha: el aviso es de anteayer y el parche tambien. Lo unico que ha pasado es que el registro ha ido soltando los identificadores del mismo boletin a lo largo de dos dias.</p><p><b>Diferencia con la ficha de ayer:</b> la de ayer, CVE-2026-155706, afectaba a iLO 5 (1.35 a 3.22), iLO 6 (1.10 a 1.79) e iLO 7 (1.19.00 a 1.25.02) y citaba dos boletines, hpesbhf05210 y hpesbhf05205. Las cuatro de hoy son solo de iLO 7 y solo del 05210. Un parque con Gen10 o Gen11 sigue necesitando lo de ayer; uno solo con Gen12 se cierra con la 1.25.02.</p>"
+    },
+    {
+      "p": "semana",
+      "prod": "Starlette, dentro de FastAPI",
+      "ini": "ST",
+      "area": "Python y web",
+      "ic": "dev",
+      "punt": "4,8",
+      "cves": "CVE-2026-155940",
+      "tags": ["python"],
+      "res": "<b>Subir Starlette a 1.11.1 o posterior:</b> la 1.11.1 se publico en PyPI el 18 de diciembre a las 21:18 y la 1.11.2 el 19 a las 14:19. <b>Mitigacion aplicable hoy sin tocar version:</b> que el proxy inverso, la pasarela de API o el ingress normalicen o rechacen los saltos de linea codificados (%0A) en la ruta antes de reenviar la peticion. <b>Donde mirar de verdad:</b> pip show starlette dentro del contenedor que esta corriendo, no el fichero de requisitos del repositorio.",
+      "apl": "<b>Producto y version:</b> Starlette desde la 0.1.3 hasta la 1.11.0 incluida. <b>Dentro de que viaja, que es lo que importa:</b> FastAPI depende de Starlette y declara starlette>=1.6.0 sin tope superior, asi que una instalacion nueva se lleva ya la corregida, pero cualquier despliegue con el fichero de bloqueo fijado sigue vulnerable y FastAPI no va a forzar la subida. <b>Condicionante que acota mucho:</b> solo importa si hay una capa por delante que aplique reglas de acceso por ruta; si el control de acceso vive dentro de la aplicacion, esto no te toca.",
+      "imp": "<b>Esta aqui a pesar de su 4,8, y hay que decirlo con esas palabras:</b> no llega al umbral de 9,0, no cuenta como critica y ninguna fuente la da por explotada. <b>Entra por alcance de componente:</b> una peticion a /admin%0A casaba con la ruta /admin, asi que una regla de acceso por ruta aplicada en la capa de delante se saltaba, y Starlette esta debajo de practicamente toda la API en Python que se escribe hoy. <b>Lo que de verdad pesa:</b> el fallo no esta en tu codigo ni en tu proxy, esta en la pieza que los une, y por eso no aparece en la revision de ninguno de los dos.",
+      "fu": [
+        ["Ficha del CNA para CVE-2026-155940", "https://cveawg.mitre.org/api/cve/CVE-2026-155940"],
+        ["Versiones y fechas de Starlette en PyPI", "https://pypi.org/pypi/starlette/json"]
+      ],
+      "det": "<p><b>El mecanismo, en una linea:</b> el enrutador de Starlette aceptaba rutas de peticion terminadas en un salto de linea codificado, de modo que /admin%0A se resolvia contra la ruta /admin. Esta clasificado como CWE-436, interpretacion discrepante entre capas.</p><p><b>Por que es un salto de control de acceso y no solo una rareza:</b> el patron habitual es poner las reglas de autorizacion por ruta en el proxy inverso, la pasarela de API o el ingress, y dejar que la aplicacion sirva. Si la capa de delante ve /admin%0A y no lo reconoce como /admin, no le aplica la regla, y Starlette por detras si lo enruta a /admin. El control existe, esta bien escrito y no se aplica.</p><p><b>Las fechas, comprobadas en PyPI:</b> 1.11.0 el 18 de diciembre a las 15:14, 1.11.1 el mismo 18 a las 21:18 y 1.11.2 el 19 a las 14:19. El aviso del CNA se publico el 18 a las 21:20, es decir dos minutos despues de que estuviera la version corregida. No hay trampa de fecha de ningun tipo: es el caso limpio, parche disponible antes de que se publique el fallo.</p><p><b>Nota de metodo:</b> pypi.org/pypi/&lt;paquete&gt;/json responde y trae todas las versiones con su fecha de subida. Era el ultimo de los tres repositorios de paquetes que quedaba por probar, despues de repo.packagist.org para PHP.</p>"
+    },
+    {
+      "p": "semana",
+      "prod": "Canonical LXD, seguimiento",
+      "ini": "LX",
+      "area": "Virtualizacion",
+      "ic": "contenedor",
+      "punt": "9,9",
+      "cves": "CVE-2026-127164, 153033, 153034, 153047, 153050, 153051, 153053, 153054, 153056",
+      "tags": ["virt"],
+      "res": "<b>Hoy todavia no hay nada que instalar, y ese es justamente el problema:</b> la version corregida 6.10.4 sigue solo en el canal 6/candidate, publicado el 18 de diciembre. <b>El canal estable sigue sin ella:</b> 6/stable esta en 6.10.3 desde el 6 de diciembre, catorce dias despues del aviso. <b>Mitigacion mientras tanto:</b> no exponer la API de LXD mas alla de los administradores del anfitrion y revisar que certificados de cliente estan confiados y quien los tiene.",
+      "apl": "<b>Producto y version:</b> LXD 6.10.0 a 6.10.4, 5.21.0 a 5.21.12 y 5.0.0 a 5.0.14, segun la ficha del CNA. <b>Lo que no existe todavia, comprobado en la tienda de snaps:</b> de las tres versiones corregidas, 6.10.4 esta solo en candidato y 5.21.12 y 5.0.14 no estan publicadas en ningun canal; 5.21/stable sigue en 5.21.11 y 5.0/stable en 5.0.13, los dos desde el 6 de diciembre. <b>Base instalada aqui:</b> LXD es el contenedor de sistema por defecto en parques Ubuntu, habitual en alojamiento y en entornos de laboratorio y preproduccion de cliente.",
+      "imp": "<b>Es el caso que conviene seguir hasta el final:</b> catorce dias despues del aviso el parche existe, esta etiquetado, esta anunciado y no ha llegado a ningun canal estable. <b>Por que importa mas que la puntuacion:</b> un parque que sigue el canal estable, que es lo correcto y lo que recomienda el propio fabricante, va a seguir vulnerable sin que nadie haya hecho nada mal. <b>Nombre del patron, para poder nombrarlo ante un cliente:</b> parche publicado pero no distribuido, el inverso exacto del parche sin etiqueta de seguridad.",
+      "fu": [
+        ["Aviso de seguridad de LXD en Ubuntu Discourse", "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"],
+        ["Estado de los canales en la tienda de snaps", "https://api.snapcraft.io/v2/snaps/info/lxd"]
+      ],
+      "det": "<p><b>Estado exacto de los canales a dia de hoy, leido de la API de la tienda de snaps:</b> 6/stable en 6.10.3 (publicado el 6 de diciembre), 6/candidate en 6.10.4 (18 de diciembre), 6/edge en git-bac8a57 (19 de diciembre); 5.21/stable y 5.21/candidate los dos en 5.21.11; 5.0/stable y 5.0/candidate los dos en 5.0.13; 4.0/stable y 4.0/candidate los dos en 4.0.17.</p><p><b>Lo que esto significa en la practica:</b> quien tenga el snap en el canal 6 recibira 6.10.4 cuando Canonical la promueva de candidato a estable, y no hay fecha publicada. Quien este en una rama de soporte largo, que es lo que se recomienda en produccion, no tiene version corregida disponible en absoluto: 5.21.12 y 5.0.14 se citan como corregidas en la ficha del CNA pero no estan publicadas.</p><p><b>Por que se mantiene en la lista:</b> no es una vulnerabilidad nueva de hoy, es el seguimiento de las nueve criticas del lote de 31 que se publico el 18. Se mantiene porque el estado ha cambiado a peor por simple paso del tiempo, y porque un cliente que pregunto el viernes si podia parchear sigue sin poder.</p><p><b>La peor del lote:</b> CVE-2026-127164, compromiso del anfitrion desde un proyecto restringido mediante actualizaciones de perfil que esquivan los controles del proyecto. Es la que da el 9,9.</p>"
+    },
+    {
+      "p": "comprueba",
+      "prod": "Budibase",
+      "ini": "BU",
+      "area": "Plataformas low-code",
+      "ic": "web",
+      "punt": "9,4",
+      "cves": "CVE-2026-152009",
+      "tags": ["lowcode"],
+      "res": "<b>Subir a Budibase 4.0.0:</b> es la version que corrige el cargador de complementos de origen de datos. <b>Mitigacion sin tocar version:</b> retirar el rol de constructor a quien no lo necesite y bloquear la subida de complementos de origen de datos desde la interfaz. <b>Y lo que de verdad reduce el impacto:</b> no correr el contenedor como root, que es precisamente lo que convierte este fallo en un 9,4 en lugar de en un 7.",
+      "apl": "<b>Producto y version:</b> Budibase anterior a la 4.0.0. <b>Condicionante importante:</b> hace falta un usuario ya autenticado y con rol de constructor, no vale un usuario de aplicacion ni un anonimo. <b>Base instalada aqui:</b> plataforma de aplicaciones internas con presencia modesta pero real en equipos de negocio europeos que se montan sus propios formularios y paneles. Entra justa en el filtro de base instalada y conviene decirlo.",
+      "imp": "<b>Es correccion incompleta de un aviso anterior, y eso pesa mas que la cifra:</b> el titulo del propio CNA dice que arregla de verdad lo que GHSA-gwr2-pgg3-p7xp habia dejado a medias. Un cliente que ya parcheo aquello cree que esto esta cerrado. <b>Por que un 9,4 pese a exigir autenticacion:</b> el complemento se carga con require() de Node.js en el proceso principal del servidor, que en el contenedor por defecto corre como root, asi que el alcance sale del ambito de la aplicacion. <b>Por que esta en comprobar y no arriba:</b> exige rol de constructor, Budibase no tiene ninguna entrada en el catalogo de explotadas y no hay explotacion observada.",
+      "fu": [
+        ["Ficha del CNA para CVE-2026-152009", "https://cveawg.mitre.org/api/cve/CVE-2026-152009"],
+        ["Confirmacion del cambio en el repositorio", "https://github.com/Budibase/budibase/commit/7eafecf33c44297283c72e5c32cc73aa1de0f239"]
+      ],
+      "det": "<p><b>El mecanismo:</b> el cargador de complementos de origen de datos en packages/server/src/utilities/fileSystem/plugin.ts usa require() de Node.js para cargar el complemento en el proceso principal del servidor despues de subirlo. No hay aislamiento, asi que el codigo del complemento corre con los privilegios del proceso.</p><p><b>El baremo, y es una discrepancia por ausencia:</b> 9,4 en CVSS 4.0 con vector AV:N/AC:L/AT:N/PR:H/UI:N y alcance alterado en los tres ejes. No hay ninguna puntuacion CVSS 3.1 publicada. Es decir, esta entrada existe como critica unicamente porque se miro el baremo nuevo: con el filtro clasico de severidad critica del registro no habria aparecido.</p><p><b>El caso contrario del dia:</b> CVE-2026-155716 de HPE entra solo por el baremo viejo (9,1 en 3.1 frente a 8,6 en 4.0) y esta entra solo por el nuevo. Las dos criticas del dia se cuelan cada una por un baremo distinto, que es el mejor argumento posible contra cribar por uno solo.</p>"
+    }
+  ],
+  "plazos": [
+    {
+      "vence": "HOY 20/12",
+      "urgente": true,
+      "prod": "Barracuda Email Security Gateway, Drupal Core y Ping Identity PingAM",
+      "cve": "CVE-2026-151754, CVE-2026-154269, CVE-2026-133146",
+      "nota": "Llevan tres dias en el catalogo y vencen hoy, domingo. Barracuda y PingAM exigen ademas triaje forense, que es lo que CISA pide solo cuando considera que el activo puede estar ya comprometido y no solo expuesto"
+    },
+    {
+      "vence": "Manana 21/12",
+      "urgente": true,
+      "prod": "Mitel MiCollab y MiVoice, ocho entradas del mismo aviso",
+      "cve": "CVE-2026-146857, 146859, 146868, 146879, 146888, 155111, 155112, 155117",
+      "nota": "Siete de las ocho con triaje forense exigido. Correccion del correo de ayer, que dijo seis: el recuento entrada a entrada sobre el catalogo da siete con Yes y solo una con No, CVE-2026-146879"
+    },
+    {
+      "vence": "23/12",
+      "urgente": false,
+      "prod": "Meta Platforms WhatsApp y F5 AI Guardrails and Red Team",
+      "cve": "CVE-2026-23871, CVE-2026-144435",
+      "nota": "Las dos entraron el 9 de diciembre. Ninguna exige triaje forense"
+    },
+    {
+      "vence": "24/12",
+      "urgente": false,
+      "prod": "Palo Alto Networks PAN-OS",
+      "cve": "CVE-2026-0342",
+      "nota": "Entro el 10 de diciembre. Cae en Nochebuena, asi que en la practica hay que cerrarla el 23"
+    },
+    {
+      "vence": "YA VENCIDAS",
+      "urgente": true,
+      "prod": "Treinta y una entradas de diciembre con el plazo ya pasado, entre ellas Microsoft Windows, Cisco Secure Firewall ASA y FTD, Fortinet FortiWeb, SAP NetWeaver, Veeam Service Provider Console, F5 BIG-IP, Apache Tomcat y HTTP Server, Liferay, Vercel Next.js y Argo CD",
+      "cve": "CVE-2026-145705, CVE-2026-131524, CVE-2026-142383, CVE-2026-120017 y otras veintisiete",
+      "nota": "La cola pasa hoy de trece a treinta y una, el mayor salto de la serie: las dieciocho que vencian ayer no se han cerrado y el catalogo no publica en fin de semana. Contadas entrada a entrada sobre el catalogo de hoy"
+    }
+  ],
+  "plazos_pie": "Los plazos del catalogo de vulnerabilidades explotadas obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola son referencia de priorizacion y no obligacion legal, pero el articulo 21 de NIS2 y DORA si exigen gestion de vulnerabilidades basada en riesgo, y cumplir estos plazos sirve como prueba de diligencia ante un supervisor o ante la aseguradora de ciber. El triaje forense que marca el catalogo en algunas entradas es un dato de prioridad que no aparece en ninguna puntuacion: cuando esta marcado, la conversacion con el cliente no es una ventana de mantenimiento, es una posible respuesta a incidente.",
+  "discrepancias": {
+    "entrada": "Tres discrepancias abiertas, y en un dia de dos criticas las dos se cuelan cada una por un baremo distinto. La mas vieja de la serie cumple hoy su cuarto dia y ademas se le ha pasado el plazo. Se recogen tal cual y no se arbitran.",
+    "filas": [
+      [
+        "CVE-2026-145705 (Microsoft Windows)",
+        "Explotada, plazo vencido el 19/12",
+        "exploited = No, Important",
+        "Cuarto dia consecutivo. El catalogo la mantiene como explotada y el plazo ya se le ha pasado sin que CISA retire la entrada, mientras la API de Microsoft sigue devolviendo exploited = No, severidad Important y ultima revision del 16 de diciembre, sin divulgacion publica. Es la discrepancia mas longeva de la serie"
+      ],
+      [
+        "CVE-2026-155716 (HPE iLO 7)",
+        "9,1 en CVSS 3.1",
+        "8,6 en CVSS 4.0",
+        "Mismo CNA y mismo documento. Entra como critica unicamente por el baremo antiguo. Las otras tres del mismo boletin se quedan por debajo de 9,0 en los dos baremos"
+      ],
+      [
+        "CVE-2026-152009 (Budibase)",
+        "9,4 en CVSS 4.0",
+        "Sin puntuacion 3.1 publicada",
+        "Discrepancia por ausencia, no por cifras. Entra como critica unicamente por el baremo nuevo, asi que con el filtro clasico de severidad critica del registro no habria aparecido. Es el caso inverso del de HPE, el mismo dia"
+      ]
+    ]
+  },
+  "caidas": "Para que quede claro que no es lo mismo que no hay nada: el <b>portal de soporte de HPE</b> devolvio 200 con solo 9.418 bytes de armazon de JavaScript en lugar del boletin hpesbhf05210, tercer dia seguido cayendo, asi que los rangos de version de iLO 7 salen de la ficha del CNA y no de la pagina del fabricante. <b>El aviso de ciberseguridad de Secomea</b> respondio 200 con 286.729 bytes, nueve veces mas que ayer, pero sin una sola mencion a los CVE ni al GateManager: segundo dia en que la pagina contesta y no trae el contenido que hace falta, asi que la critica de 10,0 del GateManager <b>sigue sin version corregida publicada que se pueda citar</b>. <b>Los avisos GHSA de GitHub</b> de Starlette y de Budibase devolvieron 403, como todos los dias, y se resolvieron por el CNA y por PyPI.",
+  "fuentes_pie": "Explotacion activa: catalogo de vulnerabilidades explotadas conocidas de CISA, version 2026.12.18, 1.861 entradas, cabecera last-modified del 18 de diciembre a las 19:46:52 GMT. Esa cabecera es identica a la que leyo el correo de ayer, asi que el catalogo no ha publicado nada nuevo y no se trata de una copia en cache: cero explotadas nuevas hoy. Criticas por puntuacion: API del registro nacional estadounidense de vulnerabilidades, barrido del 19 de diciembre completo y del 20 hasta las 07:30, sin filtro de severidad, cribando en local sobre CVSS 4.0, 3.1 y 3.0 y quedandose con la mas alta de las metricas que existan. Verificacion por producto: cveawg.mitre.org para seis identificadores, api.msrc.microsoft.com para la discrepancia de Windows, pypi.org para las fechas de Starlette y api.snapcraft.io para el estado de los canales de LXD."
+}

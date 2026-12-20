@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-20",
+  "fecha": "domingo 20 de diciembre de 2026",
+  "titular": "El catalogo de explotadas no ha publicado: cero explotadas nuevas, y el fin de semana deja ocho fichas en todo el registro. HPE iLO 7 suma cuatro CVE mas del mismo aviso de ayer, con la misma version y nada nuevo que instalar. LXD lleva catorce dias con el parche sin llegar a ningun canal estable. Y la cola de plazos vencidos pasa de trece a treinta y una, el mayor salto de la serie.",
+  "explotadas": "0",
+  "criticas": "2",
+  "umbral": "2",
+  "plazos": "14",
+  "incluidas": 4
+ },
+ {
   "iso": "2026-12-19",
   "fecha": "sabado 19 de diciembre de 2026",
   "titular": "Mitel MiCollab: ocho fallos explotados entran de golpe en el catalogo con plazo el domingo, y los tres de 10,0 del mismo aviso no son los que se estan explotando. HPE iLO 5, 6 y 7: acceso sin autenticar a informacion de autenticacion por IPMI, en cada ProLiant del parque. TCPDF: ficha nueva sobre un parche de abril de 2025, en la biblioteca que emite las facturas.",
