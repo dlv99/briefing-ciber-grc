@@ -10,11 +10,14 @@ por frase y frases de unas cuarenta palabras como mucho.
 
 AVISO PARA QUIEN VENGA: la decisión dice que «en el móvil la web convierte cada
 frase en un punto con su título encima y el detalle debajo». Comprobado otra vez
-hoy: `web.py` SIGUE SIN TENER ese troceado. No existe ninguna función que parta
-por `<b>...</b>:`. El formato se ha escrito como manda la decisión, de modo que
-sale como prosa encabezada en negrita, que ya se lee mucho mejor que el texto
-corrido, pero la conversión en puntos hay que implementarla en `web.py` y un
-lunes no toca maqueta. Sigue en las decisiones que necesita David.
+hoy: `web.py` SIGUE SIN TENER ese troceado. Sale como prosa encabezada en
+negrita, que ya se lee mucho mejor que el texto corrido, pero la conversión en
+puntos hay que implementarla en `web.py` y un lunes no toca maqueta.
+
+FORMATO DEL TITULAR DE PORTADA (decisión de David del 14/12/2026): `TITULAR` es
+una lista de tuplas (titular_corto, seccion, titular_completo), construida con
+`_ancla()`, que ABORTA si el titular de portada no apunta a un asunto real.
+`TITULAR` va DESPUÉS de todos los bloques `ITEMS += [...]`.
 """
 from contador import (CER, NIS2, NIS2_OTROS, dias, tanto_alzado, eur,
                       millones, resumen)
@@ -68,191 +71,246 @@ HOT = "#C62828"
 HOTBG = "#FDECEA"
 
 # ══════════ CABECERA DE LA EDICIÓN ══════════
-NUM        = 17
-FECHA_ISO  = "2026-12-14"
-FECHA_TXT  = "14 de diciembre de 2026"
-PERIODO    = "del 8 al 13 de diciembre de 2026"
+NUM        = 18
+FECHA_ISO  = "2026-12-21"
+FECHA_TXT  = "21 de diciembre de 2026"
+PERIODO    = "del 14 al 20 de diciembre de 2026"
 
-ENTRADA = ("<b>El dato que este boletín llevaba cinco ediciones esperando ya está confirmado:</b> Suecia notificó a "
-           "la Comisión seis medidas de entidades críticas el <b>9 de diciembre de 2026</b>, dos semanas después de "
-           "aprobar su ley. "
-           "<b>Consecuencia para España:</b> en entidades críticas <b>ya se puede decir que se ha quedado sola con "
-           "Bulgaria</b>, y hasta esta semana no se podía decir. "
-           "<b>Pero el matiz importa y es favorable al cliente:</b> Suecia notifica con su asunto C-529/26 todavía "
-           "abierto, igual que hicieron Francia y Países Bajos en julio, de modo que <b>notificar no hace "
-           "desaparecer el asunto de forma automática</b>. "
-           "<b>El segundo hallazgo es europeo y es de calendario:</b> el hito del artículo 35.2 del Reglamento de "
-           "Ciberresiliencia venció el <b>11 de diciembre</b> con <b>cero organismos notificados</b> en toda la "
-           "Unión. "
-           "<b>Y la Comisión lo documentó sin decirlo:</b> ese mismo día publicó unas preguntas frecuentes cuya "
-           "pregunta 23 solo tiene sentido si el hito no se ha cumplido, y la responde cerrando la salida. "
-           "<b>El tercero es una corrección nuestra, y es gorda:</b> hace siete días publicamos que el asunto "
-           "C-1089/26 contra Francia <b>no existía</b>. "
-           "<b>Existe, y lo hemos leído entero:</b> recurso interpuesto el 1 de octubre de 2026 por no transponer "
-           "NIS2, con 62.546,40 euros diarios pedidos a tanto alzado. "
-           "<b>Y lo que más escuece:</b> el dato correcto estaba desde el 23 de noviembre dentro de nuestro propio "
-           "módulo de cálculo, que es la fuente que el boletín usa para no escribir cifras a mano. "
-           "<b>Y el cuarto es español y llevaba seis meses publicado sin que nadie lo contara:</b> <b>MAGERIT v4</b>, "
-           "que sustituye a la versión de 2012 y mete por primera vez inteligencia artificial, criptografía "
-           "postcuántica y cadena de suministro en la metodología de análisis de riesgos del sector público.")
+ENTRADA = ("<b>La campaña que este boletín sigue desde la edición 009 ya tiene autor oficial:</b> el 14 de diciembre "
+           "el Consejo sancionó a una unidad de la Guardia Revolucionaria iraní y escribió en el anexo que sus "
+           "ataques dejaron sin frío a <b>700 supermercados franceses</b> y provocaron <b>al menos quince "
+           "incendios</b>. "
+           "<b>Lo que eso cambia en el registro:</b> la causa de ese caso pasa de publicada en prensa a confirmada "
+           "oficialmente, que es el salto que llevaba cuatro meses sin poder darse. "
+           "<b>En España la semana ha sido de notificaciones, no de normas:</b> cero disposiciones de "
+           "ciberseguridad en seis días de boletín oficial y, a la vez, la mayor tanda de avisos de brecha del año. "
+           "<b>El caso que de verdad obliga es el de la pasarela de pagos:</b> el Banco de España ha escrito a las "
+           "entidades emisoras de tarjetas que <b>no haber detectado fraude no basta</b> para ahorrarse el aviso al "
+           "titular. "
+           "<b>Y el aviso de fondo lo firman tres a la vez:</b> la agencia europea de ciberseguridad, la red de "
+           "equipos de respuesta y la oficina europea de policía dicen por escrito que los marcos ofensivos con "
+           "inteligencia artificial <b>ya se han usado en la Unión</b> y que varios Estados han tenido que "
+           "responder a incidentes asociados. "
+           "<b>Lo que no se ha movido, y hay que decirlo igual:</b> la transposición española sigue clavada, el "
+           "plazo de organismos notificados del Reglamento de Ciberresiliencia venció sin un solo organismo, y el "
+           "paquete de infracción de diciembre no trae ni un expediente de ciberseguridad.")
 
-CLAVE_1 = ("<b>España se ha quedado sola con Bulgaria, y ha hecho falta que lo haga Suecia.</b> "
-           "<b>Qué ha pasado exactamente:</b> Suecia notificó el <b>9 de diciembre de 2026</b> seis medidas "
-           "nacionales de entidades críticas, tres leyes y tres reglamentos, todas publicadas en su boletín oficial. "
-           "<b>El recuento verificado hoy:</b> <b>227 medidas de entidades críticas de 25 Estados</b>, con Bulgaria "
-           "y España como únicos ausentes, y <b>305 medidas de NIS2 de 25 Estados</b>, con España e Irlanda como "
-           "únicos ausentes. "
-           "<b>Por qué no se podía decir antes:</b> la semana pasada este boletín avisó de que hasta que Suecia "
-           "notificase no se podía afirmar que España estuviera sola, y esa cautela era correcta. "
-           "<b>El contraargumento que hay que tener preparado:</b> Suecia notifica con su asunto C-529/26 abierto, y "
-           "los de Francia y Países Bajos de julio <b>siguen sin archivo visible</b> en el Diario Oficial. "
-           "<b>Lo que eso significa para un consejo:</b> notificar no tumba el asunto ni mañana ni "
-           "automáticamente, pero es lo único que detiene el contador del tanto alzado. "
-           "<b>Y la aritmética española a día de hoy:</b> {dias} días de incumplimiento y <b>{eur} euros</b> pedidos "
-           "entre los dos asuntos, {diario} euros más cada día.").format(
-               dias=CER_DIAS, eur=DOS_EUR, diario=DOS_DIARIO)
+CLAVE_1 = ("<b>Un acto jurídico de la Unión ha hecho lo que ninguna cadena de supermercados quiso hacer: poner "
+           "nombre al sabotaje del frío.</b> "
+           "<b>Qué se publicó:</b> la Decisión (PESC) 2026/2747 y el Reglamento de Ejecución (UE) 2026/2748, los "
+           "dos del <b>14 de diciembre de 2026</b> y en vigor el día de su publicación. "
+           "<b>A quién señalan:</b> a la unidad <b>Shahid Kaveh</b> del mando ciberelectrónico de la Guardia "
+           "Revolucionaria iraní y a tres personas que la dirigen y la supervisan. "
+           "<b>Con qué palabras, que son las que importan:</b> el anexo dice que la unidad «opera detrás de "
+           "hacktivistas» y que en Francia sus actividades «conllevaron la interrupción de los sistemas de "
+           "refrigeración en 700 supermercados y ataques contra pequeñas instalaciones hidroeléctricas, lo que "
+           "provocó importantes pérdidas de existencias, daños económicos y al menos quince incendios». "
+           "<b>Por qué esto vale más que cien titulares:</b> durante cuatro meses este caso se sostuvo con avisos "
+           "de equipos de respuesta, un boletín de fabricante y una sola cifra monetaria verificada, 15.000 euros "
+           "de carne en una carnicería belga. "
+           "<b>Las dos cautelas, que no desaparecen por haber ganado:</b> la cifra de 700 supermercados la publica "
+           "el Consejo en su motivación y <b>nadie ha establecido quién la produjo</b> ni la ha validado de forma "
+           "independiente, y <b>ninguna de las cadenas afectadas ha reaccionado</b> a la atribución. "
+           "<b>El dato operativo lo da la agencia francesa:</b> dice haber conseguido la desconexión del <b>90 por "
+           "ciento</b> de las unidades de refrigeración conectadas a internet en Francia en los dos últimos meses. "
+           "<b>Y la lección técnica no ha cambiado en cuatro meses:</b> lo que funcionó fue <b>sacar el equipo de "
+           "internet</b>, no parchearlo, porque la alerta francesa nunca citó un solo identificador de "
+           "vulnerabilidad. "
+           "<b>Comprobado y dicho para que nadie lo estire:</b> en el texto íntegro de los dos actos <b>no aparece "
+           "España</b>, ni ninguna entidad española, ni ningún fabricante de controladores.")
 
-CLAVE_2 = ("<b>La segunda clave es la corrección a lo que este boletín publicó hace siete días, y van cuatro "
-           "ediciones seguidas con corrección.</b> "
-           "<b>Lo que publicamos:</b> que el asunto «C-1089/26, Francia» <b>no existe</b>, que barrimos uno a uno "
-           "los avisos de recurso del tramo 1060 a 1099 y que el número no correspondía a nada. "
-           "<b>Lo que es verdad:</b> el C-1089/26 existe, es <b>Comisión Europea contra República Francesa</b>, "
-           "recurso interpuesto el <b>1 de octubre de 2026</b> por no adoptar las disposiciones necesarias para "
-           "cumplir la Directiva 2022/2555, y está publicado en el Diario Oficial serie C del 16 de noviembre. "
-           "<b>Cómo se ha verificado:</b> abriendo el texto íntegro del aviso en el repositorio europeo, donde "
-           "constan la petición de <b>{fr_diario} euros diarios</b> a tanto alzado con mínimo de {fr_minimo} y "
-           "<b>{fr_coerc} euros diarios</b> de multa coercitiva. "
-           "<b>Y aquí está la lección de método, que es peor que el error:</b> el dato correcto llevaba desde el 23 "
-           "de noviembre escrito en <b>nuestro propio módulo de contadores</b>, con el número de asunto, la "
-           "referencia del Diario Oficial y las tres cuantías. "
-           "<b>Qué falló:</b> un barrido por tramos de numeración dio un falso negativo y <b>no se contrastó contra "
-           "la fuente que el propio boletín ya tenía fichada</b>. "
-           "<b>La regla que queda:</b> antes de publicar que algo no existe, hay que mirar si el propio generador ya "
-           "dice lo contrario, porque una corrección mal hecha destruye más confianza que el error que pretendía "
-           "arreglar. "
-           "<b>Lo que no cambia:</b> la lectura de fondo de aquella clave sigue en pie con el número corregido, "
-           "porque la Comisión decidió el 8 de julio demandar a cuatro Estados y <b>solo constan tres avisos "
-           "publicados</b>, el español, el irlandés y el francés; el neerlandés sigue sin aparecer.").format(
-               fr_diario=FR_DIARIO, fr_minimo=FR_MINIMO, fr_coerc=FR_COERC)
+CLAVE_2 = ("<b>La segunda clave es la corrección a lo que este boletín publicó hace siete días, y van cinco "
+           "ediciones seguidas haciéndola.</b> "
+           "<b>Lo primero, con el mismo rigor con el que se corrige:</b> el pase adversarial de esta semana sometió "
+           "la edición 017 a verificación en fuente primaria afirmación por afirmación y <b>el grueso aguanta</b>, "
+           "incluidos el cuadro sancionador entero de los centros de datos, las tres cuantías del asunto francés, "
+           "los contadores de transposición y los doce datos de la nueva metodología de análisis de riesgos, "
+           "errata del documento oficial incluida. "
+           "<b>La corrección que de verdad cambia lo que un cliente hace, y conviene porque le ahorra trabajo:</b> "
+           "la edición 017 escribió que la cascada contractual del régimen de soberanía digital obliga a "
+           "«cualquier proveedor que aloje sistemas de categoría alta del sector público» a ver contratos "
+           "modificados. "
+           "<b>El literal dice menos:</b> el deber es trasladar las obligaciones «a los contratos con los clientes, "
+           "proveedores y subcontratistas directos <b>que intervengan en la prestación</b>». "
+           "<b>Qué significa la diferencia:</b> queda fuera la subcontratación de segundo nivel y quedan fuera los "
+           "proveedores que no intervienen en el servicio alojado, de modo que son menos contratos que abrir, no "
+           "más. "
+           "<b>Segunda corrección, de atribución:</b> la cifra de que casi la mitad va corta en DORA se publicó "
+           "como referida a «las entidades significativas», y la fuente dice «los bancos», sin calificar. "
+           "<b>El 40 por ciento de incidentes graves que vienen de terceros sí dice entidades significativas</b>, y "
+           "esa atribución era correcta. "
+           "<b>Tercera, de verbo:</b> se escribió que la nueva metodología de análisis de riesgos «sustituye» a la "
+           "versión de 2012, y ni el documento ni la ficha oficial declaran sustitución ni derogación. "
+           "<b>Dice «actualiza», y los tres libros de la versión anterior siguen publicados y descargables</b>, de "
+           "modo que a un cliente que pregunte si la versión 3 está derogada hay que decirle que no. "
+           "<b>Cuarta, de fecha:</b> los dos asuntos de Francia y Países Bajos sobre entidades críticas se "
+           "interpusieron en <b>mayo</b> de 2026 y se publicaron en julio; se publicó «en julio», que es la "
+           "publicación y no el recurso. "
+           "<b>Y la quinta es de método, es nuestra y es la que más podía costar:</b> la receta de consulta que "
+           "este boletín documenta para reproducir los recuentos de transposición <b>devuelve cero</b>, porque "
+           "filtra el identificador europeo sobre una dirección interna del repositorio que nunca lo contiene. "
+           "<b>Por qué importa tanto una receta:</b> cualquiera que la siguiera obtendría cero medidas y podría "
+           "concluir que el registro europeo está vacío, que es exactamente el falso negativo contra el que este "
+           "boletín lleva meses avisando. "
+           "<b>La forma que sí reproduce las cifras:</b> resolver primero la directiva por su identificador "
+           "tipado y después unir las medidas nacionales, nunca filtrar por el objeto del predicado. "
+           "<b>Las cifras publicadas eran correctas; lo que estaba mal era el camino para comprobarlas.</b>")
 
-# ══════════ PLAZOS ══════════
-# (fecha, vivo, que vence, a quien le toca)
 PLAZOS = [
- ("14 dic 2026", True,
-  "<b>Hoy</b> lee la <b>Asamblea Nacional francesa</b> las conclusiones de la comisión mixta paritaria sobre el "
-  "proyecto de resiliencia de las infraestructuras críticas y refuerzo de la ciberseguridad",
-  "Cualquier grupo con filial en Francia. Si sale adelante hoy y mañana en el Senado, Francia cierra la "
-  "transposición de las dos directivas y <b>sus dos asuntos ante el Tribunal de Justicia pierden objeto "
-  "material</b>, dejando a España más expuesta en la comparación"),
- ("14 dic 2026", True,
-  "Vence el plazo del catálogo estadounidense de vulnerabilidades explotadas para <b>CVE-2026-140097</b> en "
-  "<b>Vite</b>, dado de alta el 11 de diciembre con tres días",
-  "Quien tenga canalizaciones de construcción de interfaz con Vite. Plazo de tres días, no de catorce, por el "
-  "régimen de la directiva operativa vinculante estadounidense"),
- ("15 dic 2026", True,
-  "<b>Mañana</b> lee el <b>Senado francés</b> las mismas conclusiones, en procedimiento acelerado, de modo que tras "
-  "esta votación el texto queda adoptado definitivamente",
-  "Lo mismo, y con una tarea concreta: <b>la ventanilla única de notificación ha caído del texto</b> y hay que "
-  "corregir cualquier manual que la diera por buena"),
+ ("22 dic 2026", True,
+  "<b>Mañana</b> se reúne la <b>Diputación Permanente del Congreso</b>, sesión número 13, para convalidar o "
+  "derogar <b>cinco reales decretos-leyes</b>",
+  "Nadie en concreto por su contenido, porque <b>ninguno de los cinco es de ciberseguridad</b>. Es la última "
+  "actuación de la Cámara disuelta y se publica para dejar constancia de que <b>el vehículo normativo siguió "
+  "existiendo y no se usó para transponer</b>"),
  ("23 dic 2026", True,
-  "Vence el plazo del catálogo de explotadas para <b>CVE-2026-23871</b> en <b>WhatsApp</b> y <b>CVE-2026-144435</b> "
-  "en <b>F5 AI Guardrails</b>, los dos con plazo al día 23",
-  "Flotas con mensajería corporativa y quien haya desplegado barandillas de IA de ese fabricante. El segundo es el "
-  "primer producto de protección de modelos que entra en el catálogo"),
+  "<b>Pasado mañana, a las diez horas</b>, se reúnen en sesión constitutiva el <b>Congreso y el Senado</b> "
+  "surgidos de las elecciones del 29 de noviembre, primera sesión de la XVI Legislatura",
+  "Cualquiera que espere la transposición española. <b>No es un plazo material, es el hito que devuelve al "
+  "Gobierno la posibilidad de presentar proyectos de ley</b>. Detrás vienen cinco días para constituir grupos "
+  "parlamentarios, y sin grupos constituidos no hay ni enmiendas"),
  ("23 dic 2026", True,
-  "Se constituyen las <b>Cortes Generales</b>, tras la disolución del 6 de octubre de 2026",
-  "Cualquiera que espere la transposición española. No es un plazo material, es <b>el hito que devuelve al Gobierno "
-  "la posibilidad de presentar proyectos de ley</b>. Hasta entonces el real decreto-ley es el único vehículo "
-  "posible, y a 14 de diciembre no hay sesión de la Diputación Permanente convocada"),
+  "Vence el plazo del catálogo estadounidense de vulnerabilidades explotadas para <b>CVE-2026-23871</b> en "
+  "<b>WhatsApp</b> y <b>CVE-2026-144435</b> en <b>F5 AI Guardrails and Red Team</b>",
+  "Flotas con mensajería corporativa y quien haya desplegado barandillas de IA de ese fabricante. <b>Los dos "
+  "siguen vivos a hoy</b>, reverificados en el catálogo"),
  ("24 dic 2026", True,
   "Vence el plazo del catálogo de explotadas para <b>CVE-2026-0342</b> en <b>PAN-OS</b>, elusión de firma en el "
-  "ensamblado SAML",
-  "Quien tenga cortafuegos de ese fabricante con federación de identidad. Es elusión de autenticación en el "
-  "perímetro, que es el patrón de la semana"),
+  "ensamblado de federación de identidad",
+  "Quien tenga cortafuegos de ese fabricante con federación de identidad. <b>Elusión de autenticación en el "
+  "perímetro, que es el patrón repetido de diciembre</b>"),
  ("26 dic 2026", True,
   "Vence el plazo que un grupo extorsionador ha fijado públicamente para <b>publicar los datos de Nestlé</b>",
-  "Nadie en concreto, y por eso va con esta advertencia: <b>es un plazo de atacante, no una obligación</b>. Se "
-  "publica porque es la fecha en que se sabrá si las cifras reclamadas eran reales, no porque obligue a nada"),
+  "Nadie en concreto, y por eso va con la misma advertencia que hace siete días: <b>es un plazo de atacante, no "
+  "una obligación</b>. Se publica porque es el día en que se sabrá si las dos reclamaciones casi idénticas de "
+  "unos 987.900 registros eran reales"),
+ ("30 dic 2026", True,
+  "Vence el plazo del catálogo de explotadas para cuatro altas del 16 de diciembre: <b>Chromium</b>, <b>Adobe "
+  "Experience Manager</b>, <b>Grafana</b> y <b>Liferay</b>",
+  "Navegador corporativo, gestor de contenidos, observabilidad y portal. Son las cuatro altas de la tanda a las "
+  "que el catálogo dio <b>catorce días en lugar de tres</b>"),
+ ("1 ene 2027", True,
+  "Vence el plazo del catálogo de explotadas para <b>CVE-2026-152070</b> y <b>CVE-2026-152079</b> en el "
+  "complemento de copias de seguridad de <b>Acronis</b> para paneles de hospedaje",
+  "Hospedaje y copias gestionadas. <b>Y es una de las cinco discrepancias de la semana</b>: el fabricante las "
+  "publica como elevación de privilegios <b>de vector local</b> y no declara explotación en ninguna parte"),
  ("8 ene 2027", True,
   "Cierra a las <b>22.00</b> la consulta pública de la Comisión sobre el proyecto de directrices de las dos "
   "prácticas prohibidas que el Omnibus de IA añadió al artículo 5 del Reglamento de IA",
-  "Proveedores y desplegadores de sistemas de IA generativos. Es <b>la única consulta digital abierta</b> de la "
-  "Comisión, y es la primera vez que somete a consulta la interpretación de una prohibición del artículo 5"),
+  "Proveedores y desplegadores de sistemas de IA generativos. Sigue siendo <b>la única consulta digital abierta "
+  "de la Comisión</b>, y se abrió el 2 de diciembre"),
  ("8 ene 2027", True,
   "Cierra la audiencia pública de la <b>Comisión Nacional del Mercado de Valores</b> sobre el proyecto de circular "
   "que modifica el modelo de notificación de acciones propias",
   "Cotizadas españolas. <b>No es un asunto de ciberseguridad</b> y se publica diciéndolo, porque es la única "
-  "producción normativa del supervisor español de mercados en la ventana"),
+  "producción normativa viva del supervisor español de mercados"),
+ ("19 ene 2027", True,
+  "Cierra a las <b>23.59</b> la audiencia pública del <b>Ministerio para la Transformación Digital</b> sobre la "
+  "propuesta europea de reglamento del ecosistema cuántico",
+  "Quien dependa de criptografía, módulos de seguridad, infraestructura de clave pública o componentes con "
+  "dependencia externa. <b>Es la ventana real de incidencia</b> sobre un texto que la Comisión presentó el 25 de "
+  "noviembre y que incluye apoyo a la criptografía poscuántica y <b>un mecanismo de seguimiento de dependencias "
+  "basado en el riesgo</b>"),
+ ("19 ene 2027", True,
+  "Siguiente <b>actualización crítica de parches de Oracle</b>, declarada en el cuerpo de la de diciembre",
+  "Toda base instalada de ese fabricante. La de diciembre trajo <b>305 parches</b> y entre ellos el que obligó al "
+  "único aviso del equipo nacional de respuesta en toda la ventana"),
+ ("21 ene 2027", True,
+  "Cierra la consulta pública de la <b>agencia europea de ciberseguridad</b> sobre su advertencia técnica de "
+  "defensa frente a amenazas potenciadas por inteligencia artificial",
+  "Cualquiera que vaya a tener que explicar a su consejo qué hace frente a los marcos ofensivos con IA. <b>Es el "
+  "documento al que remite la declaración conjunta del 18 de diciembre</b>, y está en consulta, no cerrado"),
  ("29 ene 2027", True,
   "Cierran los comentarios al borrador de la <b>revisión 1 de la SP 800-38A</b> del instituto estadounidense de "
   "normas, sobre modos de operación de cifrado por bloques",
-  "Quien mida criptografía contra referencias de ese instituto. Lo sustantivo: <b>la aprobación del modo ECB queda "
-  "limitada</b> a los casos que otras normas suyas permitan expresamente, lo que da munición para marcarlo como no "
-  "conforme salvo excepción justificada"),
+  "Quien mida criptografía contra referencias de ese instituto. Lo sustantivo: <b>la aprobación del modo ECB "
+  "queda limitada</b> a los casos que otras normas suyas permitan expresamente"),
+ ("1 feb 2027", True,
+  "Cierra la retroalimentación de la industria sobre el <b>paquete técnico de la fase 2 de la versión 4.4</b> de "
+  "la Autoridad Bancaria Europea",
+  "Entidades sujetas a remisión de información supervisora. Va con el paquete final que la autoridad cerró el 18 "
+  "de diciembre, con una <b>reducción neta del 53 por ciento</b> de puntos de datos"),
  ("12 feb 2027", True,
   "Cierran los comentarios a los borradores <b>IR 8605 e IR 8605A</b> del instituto estadounidense de normas, "
   "superposiciones de control para sistemas de inteligencia avanzada",
-  "Quien ya use el catálogo de controles SP 800-53 o el Esquema Nacional de Seguridad por correspondencia. <b>Aviso "
-  "de terminología que hay que dar o se cita mal:</b> donde pone «SI systems» el propio instituto aclara que SI es "
+  "Quien use el catálogo de controles SP 800-53 o el Esquema Nacional de Seguridad por correspondencia. <b>Aviso "
+  "de terminología que hay que repetir:</b> donde pone «SI systems» el propio instituto aclara que es "
   "superinteligencia, <b>no</b> es una errata por IA"),
  ("12 feb 2027", True,
-  "Cierra la convocatoria de aportaciones de la <b>Autoridad Europea de Valores y Mercados</b> sobre la eficacia del "
-  "requisito de cuenta activa",
+  "Cierra la convocatoria de aportaciones de la <b>Autoridad Europea de Valores y Mercados</b> sobre la eficacia "
+  "del requisito de cuenta activa",
   "Entidades con compensación en contrapartidas centrales de terceros países. <b>Tampoco es DORA</b>, y conviene "
-  "decirlo: es concentración de compensación, aunque el vocabulario de dependencia y sustituibilidad sea el mismo"),
+  "decirlo: es concentración de compensación, aunque el vocabulario de dependencia sea el mismo"),
+ ("12 feb 2027", True,
+  "Cierra la consulta de la misma autoridad sobre las directrices de <b>gestión de incumplimientos de "
+  "participantes en depositarios centrales de valores</b>",
+  "Infraestructuras de poscontratación. Es resiliencia operativa de infraestructura, <b>no ciberseguridad de "
+  "TIC</b>, y se publica con esa distinción hecha"),
+ ("16 feb 2027", True,
+  "Siguiente <b>actualización crítica de seguridad</b> de Oracle, la mensual, distinta de la trimestral",
+  "Ídem. Se publica porque la de diciembre, la del 15, fue de este tipo y no de las trimestrales, y confundirlas "
+  "lleva a esperar el parche en el mes equivocado"),
  ("1T 2027", True,
   "El <b>Banco Central Europeo</b> celebrará un segundo taller con todas las entidades significativas y publicará "
   "observaciones de alto nivel sobre los planes de acción frente a amenazas habilitadas por IA",
-  "Entidades significativas, que entregaron esos planes a <b>finales de octubre de 2026</b> y cuyo contenido está "
-  "siendo comparado ahora entidad por entidad y de forma horizontal. <b>Es una fecha de exposición, no de "
-  "cumplimiento</b>, y el trimestre no está acotado a un día concreto"),
+  "Entidades significativas, que entregaron esos planes a <b>finales de octubre de 2026</b>. <b>Es una fecha de "
+  "exposición, no de cumplimiento</b>, y el trimestre no está acotado a un día concreto"),
  ("4 mar 2027", False,
   "Cierran los comentarios al <b>segundo borrador del IR 8546</b>, perfil del marco de ciberseguridad para "
   "fabricación de semiconductores",
-  "Cadena de suministro de microelectrónica. Conviene saber que en esta revisión el propio instituto ha aclarado que "
-  "el perfil es <b>voluntario y no regulatorio</b> y ha retirado las tablas de criticidad"),
+  "Cadena de suministro de microelectrónica. En esta revisión el propio instituto ha aclarado que el perfil es "
+  "<b>voluntario y no regulatorio</b> y ha retirado las tablas de criticidad"),
  ("8 mar 2027", False,
-  "Sesión plenaria indicativa del expediente <b>2026/0012(COD)</b>, que modifica NIS2 con medidas de simplificación "
-  "y la alineación con el Reglamento de Ciberseguridad",
-  "Todo sujeto de NIS2. <b>Y es el dato que cierra la conversación con un cliente que quiera esperar:</b> la fase "
-  "sigue en espera de decisión de comisión, el último documento es del 16 de noviembre, y el trílogo no empezaría "
-  "antes de marzo de 2027"),
+  "Sesión plenaria indicativa del expediente <b>2026/0012(COD)</b>, que modifica NIS2 con medidas de "
+  "simplificación y la alineación con el Reglamento de Ciberseguridad",
+  "Todo sujeto de NIS2. <b>Y sigue siendo el dato que cierra la conversación con quien quiera esperar:</b> la "
+  "fase continúa en espera de decisión de comisión y el último documento sigue siendo el del 16 de noviembre, "
+  "sin una sola entrada nueva en la ventana"),
+ ("15 mar 2027", False,
+  "Cierra la consulta de la Autoridad Bancaria Europea sobre las normas técnicas de los requisitos de capital en "
+  "el requerimiento mínimo de fondos propios y pasivos admisibles",
+  "Entidades de crédito. <b>No es ciberseguridad</b> y se publica para dejar hecho el deslinde con el resto de "
+  "producción de la autoridad en la ventana"),
  ("may 2027", False,
-  "Vence el plazo de seis meses que la autoridad francesa de protección de datos ha dado a la <b>hacienda "
+  "Vence el plazo de seis meses que la autoridad francesa de protección de datos dio a la <b>hacienda "
   "francesa</b> para ponerse en conformidad, contado desde el requerimiento del 26 de noviembre de 2026",
   "Nadie fuera de Francia, pero es el plazo que convierte el requerimiento en algo más que un comunicado: <b>la "
   "autoridad ha anunciado que verificará el cumplimiento</b> al vencer"),
  ("2 dic 2027", False,
-  "Se aplican las obligaciones de alto riesgo de los casos de uso del <b>anexo III</b> del Reglamento de IA, tras la "
-  "ampliación acordada en el Omnibus de IA",
+  "Se aplican las obligaciones de alto riesgo de los casos de uso del <b>anexo III</b> del Reglamento de IA, tras "
+  "la ampliación acordada en el Omnibus de IA",
   "Quien tenga sistemas de los ocho ámbitos del anexo III. Es la fecha que de verdad manda ahora, por encima del "
   "2 de agosto de 2026 de aplicación general"),
  ("11 dic 2027", False,
   "Aplicación general del <b>Reglamento de Ciberresiliencia</b>",
-  "Fabricantes de productos con elementos digitales. <b>Y el aviso de esta semana la hace más dura:</b> la Comisión "
-  "acaba de poner por escrito que <b>no habrá pasarela</b> si no hay organismo notificado con el alcance necesario"),
+  "Fabricantes de productos con elementos digitales. <b>Y a doce meses vista el panorama es el del asunto de esta "
+  "semana:</b> cero organismos notificados en toda la Unión y las preguntas frecuentes de la Comisión diciendo "
+  "por escrito que la ausencia de organismo <b>no crea exención</b>"),
  ("2 ago 2028", False,
-  "Se aplican las obligaciones de alto riesgo del <b>anexo I</b> del Reglamento de IA, productos con evaluación de "
-  "conformidad sectorial",
-  "Fabricantes de producto regulado que incorporen IA. Transición ampliada y confirmada en la página oficial de la "
-  "Comisión"),
+  "Se aplican las obligaciones de alto riesgo del <b>anexo I</b> del Reglamento de IA, productos con evaluación "
+  "de conformidad sectorial",
+  "Fabricantes de producto regulado que incorporen IA. Transición ampliada y confirmada en la página oficial de "
+  "la Comisión"),
 ]
 
-# Una línea por sección, corta y concreta (decisión de David del 14/12/2026:
-# los titulares, más concisos y claros).
+# Una línea por sección, corta y concreta.
 TITS = {
- "es":  "MAGERIT se actualiza después de catorce años, el cuadro sancionador de los centros de datos llega a cinco "
-        "millones, y el Centro Criptológico publica seis guías en tres días",
- "eu":  "Suecia notifica y España se queda sola con Bulgaria, el plazo de organismos notificados del Reglamento de "
-        "Ciberresiliencia vence sin un solo organismo, y Francia tumba la ventanilla única",
- "fin": "Casi la mitad de la banca significativa va corta en DORA, según el supervisor, mientras la lista de "
-        "proveedores críticos cumple 391 días sin tocar",
- "std": "Arranca la norma que dirá cómo se documenta un ejercicio de equipo rojo sobre IA, y una norma de máquinas "
-        "se convierte en el puente con el marcado CE",
- "ai":  "La autoridad francesa publica los seis fallos encadenados del ataque a su propia hacienda, y España sigue "
-        "sin poder imponer las multas del Reglamento de IA",
- "thr": "Tres vulnerabilidades de Microsoft explotadas a la vez, elusión de autenticación en la consola de Fortinet, "
-        "y dos discrepancias entre el catálogo y el fabricante",
+ "es":  "El Centro Criptológico reescribe la criptografía del Esquema Nacional y crea el sello Quantum-Resistant, "
+        "abre dos catálogos nuevos para sanidad conectada e industria, y la Agencia de Protección de Datos "
+        "publica que las brechas notificadas se han multiplicado por casi tres",
+ "eu":  "La Unión sanciona a la unidad iraní que dejó sin frío a 700 supermercados franceses, el plazo de "
+        "organismos notificados del Reglamento de Ciberresiliencia vence con cero, y el paquete de infracción de "
+        "diciembre no trae ni un expediente de ciberseguridad",
+ "fin": "El Banco de España escribe a las emisoras de tarjetas que la ausencia de fraude no basta para no avisar "
+        "al titular, y las tres autoridades europeas designan 19 proveedores críticos citando un artículo que su "
+        "propia web cita mal",
+ "std": "La norma que dirá cómo se documenta un ejercicio de equipo rojo sobre IA entra en consulta de comité, y "
+        "la de privacidad en inteligencia artificial cierra votación y pasa a publicación el mismo día",
+ "ai":  "El grupo científico del Reglamento de IA pide por escrito herramientas para pausar el crecimiento de "
+        "capacidades, y España sigue sin poder imponer las multas de ese mismo reglamento",
+ "thr": "Tres instituciones europeas firman que los marcos ofensivos con IA ya se han usado en la Unión, el "
+        "catálogo de explotadas discrepa del fabricante en cinco de treinta y siete altas, y ocho "
+        "vulnerabilidades de Mitel vencen hoy",
 }
 
 # (seccion, marcas, prioritario, titular, que_cambia, por_que, que_leer, aviso)
@@ -261,1264 +319,1051 @@ ITEMS = []
 ITEMS += [
 
 ("es", f"Seguimiento del incumplimiento · a {FECHA_TXT}", True,
- f"España pasa a ser, en entidades críticas, <b>uno de los dos únicos Estados ausentes</b> de la lista de "
- f"transposición, y sus dos asuntos de Luxemburgo acumulan ya {DOS_EUR} euros pedidos, {DOS_DIARIO} euros más cada "
- f"día",
+ f"España cierra el año como <b>uno de los dos únicos Estados ausentes</b> de la lista de transposición de "
+ f"entidades críticas, y sus dos asuntos de Luxemburgo acumulan ya {DOS_EUR} euros pedidos, {DOS_DIARIO} euros "
+ f"más cada día",
  f"<b>Este bloque va todas las semanas:</b> se haya movido algo o no, porque la cifra sube sola y es el mejor "
  f"argumento disponible para explicar por qué un real decreto-ley es probable. "
- f"<b>A día de hoy, {CER_DIAS} días:</b> desde que venció el 17 de octubre de 2024 el plazo de transposición de las "
- f"dos directivas. "
+ f"<b>A día de hoy, {CER_DIAS} días:</b> desde que venció el 17 de octubre de 2024 el plazo de transposición de "
+ f"las dos directivas. "
  f"<b>Eso da {CER_EUR} euros en el C-616/26</b> de entidades críticas y <b>{NIS2_EUR} euros en el "
  f"{NIS2_ASUNTO}</b> de NIS2, para un total de <b>{DOS_EUR} euros</b>. "
  f"<b>El delta de la semana son {DOS_SEMANA} euros</b> que ya no se recuperan transponiendo después. "
- f"<b>El movimiento de la ventana es sueco y son seis medidas:</b> tres leyes y tres reglamentos de entidades "
- f"críticas notificados el <b>9 de diciembre de 2026</b>, todos con su referencia en el boletín oficial sueco. "
- f"<b>Recuento verificado hoy:</b> <b>305 medidas de NIS2 de 25 Estados</b>, faltando España e Irlanda, y <b>227 de "
- f"entidades críticas de 25</b>, faltando ya solo Bulgaria y España. "
- f"<b>Cero notificaciones nuevas de NIS2</b> en la ventana: el recuento se queda clavado en 305. "
- f"<b>Prueba de control superada</b> sobre la primera directiva de seguridad de las redes, que devuelve 225 medidas "
- f"de 28 Estados <b>e incluye a España con una</b>, de modo que la consulta ve a España cuando España está.",
- f"<b>Porque es el argumento que se lleva a un consejo</b> para explicar por qué la vía rápida es probable, y esta "
- f"semana el argumento cambia de forma. "
- f"<b>Lo que cambia:</b> hasta el viernes pasado España compartía ausencia con Bulgaria y Suecia; desde el 9 de "
- f"diciembre <b>la comparten solo dos Estados</b>, y uno de ellos es España. "
- f"<b>El matiz que hay que llevar preparado, porque juega a favor:</b> Suecia notificó con su asunto C-529/26 "
- f"abierto, y los asuntos de Francia y Países Bajos de julio <b>siguen sin archivo visible</b>. "
- f"<b>Qué se deduce de eso:</b> notificar no tumba el asunto de forma automática ni inmediata, pero es lo único que "
- f"detiene el contador del tanto alzado. "
+ f"<b>Cero movimiento en la ventana, y está verificado por camino propio:</b> <b>305 medidas de NIS2 de 25 "
+ f"Estados</b>, faltando España e Irlanda, y <b>227 de entidades críticas de 25</b>, faltando ya solo Bulgaria y "
+ f"España. "
+ f"<b>Ninguna notificación nueva entre el 14 y el 20 de diciembre</b>, con filtro explícito sobre la fecha "
+ f"tipada y desglose por fecha, nunca con el agregado que produce falsos positivos. "
+ f"<b>Prueba de control superada</b> sobre la primera directiva de seguridad de las redes, que devuelve 225 "
+ f"medidas de 28 Estados <b>e incluye a España con una</b>, de modo que la consulta ve a España cuando España "
+ f"está. "
+ f"<b>Las seis medidas suecas se reprocesaron dentro de la ventana</b>, el 18 de diciembre, sin que el recuento "
+ f"cambiara: ya estaban cargadas el 11. "
+ f"<b>Y la norma cabecera sueca tiene nombre y número:</b> la ley 2026:2139 de resiliencia de las entidades "
+ f"críticas, publicada en su boletín oficial el 4 de diciembre y notificada el 9.",
+ f"<b>Porque es el argumento que se lleva a un consejo</b> y esta semana el calendario español por fin da una "
+ f"fecha con la que contar. "
+ f"<b>El 23 de diciembre se constituyen las Cortes</b>, y hasta entonces no hay Cámara: solo Diputación "
+ f"Permanente, que se reúne mañana para convalidar cinco reales decretos-leyes y <b>ninguno es de "
+ f"ciberseguridad</b>. "
+ f"<b>Lo que eso significa para un plan de adecuación:</b> tras la sesión constitutiva vienen cinco días para "
+ f"constituir grupos parlamentarios, y sin grupos no hay ni enmiendas, de modo que <b>nada puede tramitarse "
+ f"antes de 2027</b>. "
+ f"<b>El expediente de entidades críticas está muerto y documentado:</b> el 121/000088 figura «Concluido "
+ f"(Caducado)» desde el 6 de octubre de 2026, con su caducidad publicada en el boletín de las Cortes del 4 de "
+ f"noviembre. "
+ f"<b>Y de NIS2 no hay ni ha habido nunca proyecto de ley en esta legislatura</b>, comprobado esta semana por "
+ f"tercera vez y con prueba de control: la misma consulta que devuelve cero para ciberseguridad devuelve el "
+ f"expediente de entidades críticas cuando se le pide. "
+ f"<b>Lo que sí existe es un anteproyecto</b>, el de la Ley de Coordinación y Gobernanza de la Ciberseguridad, "
+ f"aprobado en Consejo de Ministros el 14 de enero de 2025, <b>y un anteproyecto no entra en las Cortes</b>. "
+ f"<b>Francia se queda a un paso, y el paso importa:</b> la Asamblea Nacional adoptó el <b>14 de diciembre</b> el "
+ f"texto de la comisión mixta paritaria sobre resiliencia de las infraestructuras críticas, y del Senado consta "
+ f"sesión del <b>15 de diciembre</b>. "
+ f"<b>Pero su ficha legislativa no declara adopción definitiva, ni promulgación, ni publicación en el diario "
+ f"oficial francés</b>, revisada hoy. "
+ f"<b>Y aunque la declarase, la lección sueca de hace tres semanas sigue valiendo:</b> aprobar no es notificar, y "
+ f"el contador solo se detiene con la notificación a la Comisión. "
  f"<b>Las dos cautelas de siempre:</b> es <b>lo pedido por la Comisión, no lo impuesto</b>, y el tanto alzado es "
  f"<b>el importe más elevado de los dos</b>, nunca la suma del diario y del mínimo. "
- f"<b>Primera comprobación obligatoria, hecha:</b> sigue sin haber sentencia, conclusiones ni auto en ninguno de los "
- f"dos asuntos, con prueba de control sobre siete asuntos de 2021 a 2023 que sí devuelven sentencias, conclusiones y "
- f"autos. "
- f"<b>Segunda comprobación, también hecha:</b> cero avisos judiciales publicados en el Diario Oficial en toda la "
- f"ventana, con la indexación verificada día a día. "
- f"<b>La comparación europea sitúa la cifra española:</b> Irlanda {IE_DIARIO} diarios con mínimo de {IE_MINIMO}, "
- f"España {NIS2_DIARIO} con {NIS2_MINIMO}, Francia {FR_DIARIO} con {FR_MINIMO}. "
- f"<b>Y el dato que sigue siendo el más fuerte:</b> cero asuntos que invoquen DORA en toda la serie histórica, con "
- f"el predicado vivo porque devuelve nueve asuntos para las dos directivas.",
+ f"<b>Primera comprobación obligatoria, hecha:</b> sigue sin haber sentencia, conclusiones ni auto en ninguno de "
+ f"los dos asuntos, verificado por identificador directo y con prueba de control sobre asuntos antiguos que sí "
+ f"devuelven sentencia. "
+ f"<b>Segunda comprobación, también hecha:</b> 41 avisos judiciales publicados en el Diario Oficial en la "
+ f"ventana, todos el 14 de diciembre, <b>y ninguno cita NIS2, entidades críticas ni DORA</b>, leídos los 41 "
+ f"documentos completos. "
+ f"<b>La comparación europea sitúa la cifra española:</b> Irlanda {IE_DIARIO} diarios con mínimo de "
+ f"{IE_MINIMO}, España {NIS2_DIARIO} con {NIS2_MINIMO}, Francia {FR_DIARIO} con {FR_MINIMO}. "
+ f"<b>Y el dato que sigue siendo el más fuerte:</b> cero asuntos que invoquen DORA en toda la serie histórica, "
+ f"con el predicado vivo porque devuelve nueve asuntos para las dos directivas, tres de NIS2 y seis de entidades "
+ f"críticas.",
  'El aviso del <a href="http://data.europa.eu/eli/C/2026/5893/oj" @L>asunto C-1080/26, Diario Oficial serie C, '
  'C/2026/5893 de 16 de noviembre de 2026</a>, y el del '
  '<a href="http://data.europa.eu/eli/C/2026/3986/oj" @L>C-616/26, C/2026/3986 de 3 de agosto</a>. '
- 'El aviso francés que corregimos hoy: '
- '<a href="https://publications.europa.eu/resource/celex/62026CN1089" @L>C-1089/26, Comisión contra República '
- 'Francesa, CELEX 62026CN1089</a>. '
- 'Y el paralelo irlandés: '
- '<a href="http://data.europa.eu/eli/C/2026/5892/oj" @L>C-1076/26, Comisión contra Irlanda</a>.',
- "<b>Tres correcciones, y las tres afectan a cifras que este boletín publicó.</b> "
- "<b>La primera es la de la clave segunda y es la grave:</b> el asunto C-1089/26 contra Francia <b>existe</b>, "
- "contra lo que publicamos hace siete días. "
- "<b>La segunda es de recuento:</b> la edición pasada dio <b>302 medidas de NIS2 y 220 de entidades críticas</b>, y "
- "los números correctos de aquella semana eran <b>305 y 221</b>. "
- "<b>Cómo se comprueba sin histórico:</b> 221 más las 6 suecas del 9 de diciembre dan exactamente las 227 de hoy, y "
- "NIS2 sigue en 305 sin ninguna notificación nueva. "
- "<b>Qué era entonces aquella bajada:</b> un artefacto transitorio de indexación, no un reajuste permanente, y "
- "tampoco una reindexación declarada, porque <b>el registro europeo sigue sin publicar su histórico</b>. "
- "<b>La tercera es una trampa de consulta nueva que casi publica una oleada falsa:</b> usar un máximo agregado sobre "
- "la fecha de notificación con una cláusula opcional devuelve <b>falsos positivos masivos</b>, y llegó a dar el 9 de "
- "diciembre como última notificación para una docena de Estados en las tres directivas a la vez. "
- "<b>La forma fiable:</b> filtro explícito sobre la fecha tipada, nunca el agregado con cláusula opcional. "
- "<b>Y una laguna de alcance que se mantiene:</b> el buscador de jurisprudencia del Tribunal no es consultable de "
- "forma automatizada y su calendario judicial responde con denegación, de modo que <b>una vista o una sentencia "
- "señaladas y no publicadas no se verían desde aquí</b>."),
+ 'El francés, con la referencia del Diario Oficial que la edición pasada no llegó a imprimir: '
+ '<a href="http://data.europa.eu/eli/C/2026/5894/oj" @L>C-1089/26, Comisión contra República Francesa, '
+ 'C/2026/5894 de 16 de noviembre de 2026</a>. '
+ 'El paralelo irlandés: <a href="http://data.europa.eu/eli/C/2026/5892/oj" @L>C-1076/26, Comisión contra '
+ 'Irlanda</a>. '
+ 'El real decreto de disolución y su artículo 5, que fija la sesión constitutiva: '
+ '<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742" @L>Real Decreto 806/2026, de 5 de '
+ 'octubre</a>. '
+ 'Y la ficha del expediente caducado: '
+ '<a href="https://www.congreso.es/es/proyectos-de-ley" @L>Proyecto de Ley de protección y resiliencia de las '
+ 'entidades críticas, 121/000088, XV Legislatura</a>.',
+ "<b>Dos cuantías que faltaban y que hoy se imprimen, porque un cliente las va a pedir.</b> "
+ "<b>La multa coercitiva diaria</b>, que es la que empieza a correr el día de la sentencia y que es distinta del "
+ "tanto alzado: <b>204.201,60 euros</b> en el asunto de NIS2 y <b>183.781,44 euros</b> en el de entidades "
+ "críticas. "
+ "<b>Las dos estaban en los avisos desde el primer día</b> y este boletín había publicado solo el importe diario "
+ "y el mínimo. "
+ "<b>Y una laguna de alcance que se mantiene y que conviene repetir cada vez:</b> el buscador de jurisprudencia "
+ "del Tribunal no es consultable de forma automatizada y su calendario judicial responde con denegación. "
+ "<b>Qué se deduce de eso, con precisión:</b> el repositorio europeo es <b>concluyente para lo publicado</b>, de "
+ "modo que puede afirmarse que no hay sentencia, conclusiones ni auto publicados, pero <b>una vista o un "
+ "señalamiento acordado y no publicado no se verían desde aquí</b>."),
 ]
 
 ITEMS += [
 
-("es", "Soberanía digital · Centros de datos · Régimen sancionador", True,
- "Leído entero el cuadro sancionador de la soberanía digital de los centros de datos: <b>hasta 5.000.000 de "
- "euros</b>, multas coercitivas reiterables de hasta 100.000, <b>cascada contractual a clientes, proveedores y "
- "subcontratistas directos</b>, y una grieta de metadatos que todo hiperescalador va a invocar",
- "<b>Pendiente número uno cerrado, y esta vez con el articulado delante:</b> la disposición final quinta del Real "
- "Decreto-ley 41/2026 añadió al Real Decreto-ley 7/2026 una disposición adicional primera bis con el régimen "
- "completo. "
- "<b>Quién responde:</b> el titular del centro de procesamiento de datos, y <b>solo dentro de su ámbito de control "
- "directo o contractual</b>, no de los sistemas o decisiones de sus clientes sobre los que no tenga acceso ni "
- "control, salvo que conociera el incumplimiento y no actuara. "
- "<b>Qué queda fuera del todo:</b> los sistemas que tratan información clasificada. "
- "<b>Los seis deberes esenciales:</b> medios personales y materiales en la Unión o el Espacio Económico Europeo; "
- "tratamiento, almacenamiento y transferencia exclusivamente en ese ámbito de los datos de los sistemas de categoría "
- "<b>alta</b>; condiciones reglamentarias para el soporte desde terceros países con trazabilidad; medidas frente a "
- "solicitudes de acceso de autoridades de terceros Estados contrarias al Derecho de la Unión; <b>cascada contractual "
- "a clientes, proveedores y subcontratistas directos</b>; y presentación de declaraciones responsables. "
- "<b>Las medidas, antes de la multa:</b> orden de corrección en plazo, <b>limitación del alojamiento de nuevos "
- "sistemas de categoría alta</b> mientras persista el incumplimiento, y migración ordenada de los afectados, previa "
- "audiencia del titular y del responsable de cada sistema. "
- "<b>Las cuantías:</b> hasta <b>5.000.000</b> las muy graves, hasta <b>1.000.000</b> las graves y hasta "
- "<b>100.000</b> las leves, graduadas por volumen de negocios, número y naturaleza de los sistemas, duración y "
- "medidas correctoras. "
- "<b>Y dos definiciones que evitan discusiones:</b> reiterado son dos o más episodios distintos en doce meses, sin "
- "que las operaciones técnicas de una misma transferencia cuenten por separado, y persistente es no cesar en el "
- "plazo del requerimiento.",
- "<b>Porque ya se puede citar cuantía delante de un cliente</b>, que es lo que cambia la conversación comercial. "
- "<b>Quién recibe cláusulas nuevas:</b> el obligado es el titular del centro de datos, pero la cascada del apartado "
- "2.e) llega a clientes, proveedores y subcontratistas directos, de modo que <b>cualquier proveedor que aloje "
- "sistemas de categoría alta del sector público va a ver contratos modificados</b>. "
- "<b>La grieta que hay que anticipar:</b> quedan fuera los <b>metadatos y la telemetría que no incluyan "
- "contenido</b>, y esa es exactamente la línea por la que va a discutirse todo. "
- "<b>La tarea que no es del proveedor sino del cliente:</b> el deber del apartado 2.b) corre <b>desde que se "
- "comunica la categoría</b> al centro, así que sin esa comunicación no nace la obligación. Es una tarea del "
- "responsable del sistema, no del hiperescalador. "
- "<b>Y la declaración responsable ya es exigible aunque no haya modelo:</b> la disposición final sexta dice "
- "expresamente que la falta de aprobación de los modelos <b>no afecta a la exigibilidad</b>, y que hasta entonces se "
- "presentan por medios electrónicos con el contenido del artículo 5. "
- "<b>No se puede esperar al modelo oficial.</b> "
- "<b>Lo que cierra la duda de fondo:</b> el real decreto-ley <b>está convalidado</b>, de modo que el régimen no "
- "puede decaer. "
- "<b>Y el no bis in idem está escrito:</b> el apartado 10 lo declara expresamente frente a la normativa de "
- "ciberseguridad y de protección de datos cuando haya identidad de sujeto, hecho y fundamento.",
- 'El <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24438" @L>Real Decreto-ley 41/2026, de 20 de '
- 'noviembre</a>, cuya disposición final quinta introduce el régimen, en vigor desde el 22 de noviembre. '
- 'El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-24439" @L>Real Decreto 1032/2026</a>, texto '
- 'consolidado, que sigue declarando como única actualización la del 21 de noviembre. '
- 'Y el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25024" @L>acuerdo de convalidación de la '
- 'Diputación Permanente, de 26 de noviembre de 2026</a>.',
- "<b>Dos matices que corrigen lo que este boletín dio por bueno hace siete días, y el segundo es de precisión.</b> "
- "<b>El primero, sobre el corchete:</b> dijimos que había un corchete de redacción <b>sin cerrar</b>. "
- "<b>Está abierto y cerrado:</b> el apartado 9 dice literalmente que corresponderá a la persona titular de "
- "«[la Secretaría de Estado competente del Ministerio para la Transformación Digital y de la Función Pública]» "
- "dictar las órdenes, incoar los procedimientos y resolverlos. "
- "<b>Por qué el matiz importa:</b> no es una errata tipográfica de apertura, es un <b>marcador de redacción "
- "completo publicado dentro de una norma con rango de ley</b>, y eso es más grave, no menos. "
- "<b>El segundo, y es el estado a día de hoy:</b> comprobado el bloque de referencias posteriores del propio real "
- "decreto-ley, <b>la única es la convalidación</b> y <b>no hay corrección de erratas</b>. "
- "<b>Consecuencia práctica:</b> el marcador ha quedado consolidado en el ordenamiento y <b>sigue sin saberse con "
- "certeza qué órgano sanciona</b>, a la espera de una corrección de errores o de la normativa de estructura del "
- "departamento. "
- "<b>Y lo que tampoco ha salido:</b> cero órdenes de desarrollo de los modelos de declaración responsable en los "
- "cinco diarios oficiales de la ventana."),
+("es", "CCN-STIC 221 y 807 · Criptografía del ENS · Sello Quantum-Resistant", True,
+ "El Centro Criptológico actualiza de golpe sus <b>dos guías de criptografía</b> y crea dentro del Esquema "
+ "Nacional de Seguridad un distintivo <b>Quantum-Resistant</b> para identificar lo que está preparado para la "
+ "transición poscuántica",
+ "<b>Qué se publicó y cuándo:</b> el 14 de diciembre de 2026, en el portal del propio Centro Criptológico, la "
+ "actualización simultánea de la <b>CCN-STIC 221</b> de mecanismos criptográficos autorizados, en versión 3.0, y "
+ "de la <b>CCN-STIC 807</b> de criptología de empleo en el Esquema Nacional de Seguridad. "
+ "<b>Qué es el sello, con el literal de la guía:</b> «Obtendrán este sello aquellos productos o servicios que "
+ "permitan una configuración en la que toda la criptografía que emplean pueda proporcionarse haciendo uso "
+ "únicamente de mecanismos criptográficos categorizados como Recomendados (R) en la presente guía». "
+ "<b>De dónde viene:</b> el propio Centro lo encuadra tras la publicación en noviembre de la hoja de ruta de "
+ "transición a criptografía poscuántica en España. "
+ "<b>Y lo que no es, dicho antes de que alguien lo venda mal:</b> es un <b>distintivo de identificación "
+ "voluntario</b> y la palabra obligatorio no aparece ni una vez en todo el anuncio.",
+ "<b>Porque cambia el criterio de admisibilidad criptográfica de cualquier sistema en ámbito del Esquema "
+ "Nacional</b>, y eso incluye a la empresa privada que sea proveedora del sector público. "
+ "<b>Dónde se nota primero:</b> en renovaciones de certificación, donde la categorización de mecanismos pasa a "
+ "ser verificable contra una guía recién actualizada. "
+ "<b>Dónde se nota después, y es lo que hay que anticipar:</b> en los pliegos, porque un distintivo que el "
+ "Centro crea para «facilitar la identificación» termina citado como requisito de solvencia técnica. "
+ "<b>Qué revisar ya:</b> canales cifrados, redes privadas y módulos de seguridad heredados, porque la 807 "
+ "regula expresamente la autorización temporal de mecanismos heredados. "
+ "<b>Y el arco de la semana se cierra solo:</b> el mismo Ministerio abrió el 17 de diciembre audiencia pública "
+ "sobre el reglamento europeo del ecosistema cuántico, de modo que en siete días España ha creado un sello "
+ "poscuántico y ha pedido opinión sobre el marco europeo que lo rodea.",
+ '<a href="https://www.ccn.cni.es/es/actualidad-ccn/1424-el-ccn-actualiza-sus-guias-de-criptografia-y-lanza-el-sello-quantum-resistant-para-facilitar-la-transicion-a-la-criptografia-postcuantica" @L>El CCN actualiza sus guías de criptografía y lanza el sello Quantum-Resistant</a>, 14 de diciembre de 2026. '
+ 'Y la audiencia pública del ecosistema cuántico: '
+ '<a href="https://digital.gob.es/ministerio/participacion-proyectos-normativos/participacion_publica_propuestas_legislativas_europeas/2026-12-17" @L>participación pública sobre la propuesta de reglamento, hasta el 19 de enero de 2027</a>.',
+ "<b>Laguna declarada, y es la de siempre con este organismo.</b> El portal del equipo de respuesta y el del "
+ "catálogo de productos <b>siguen denegando el acceso automatizado</b>, tres y dos intentos, de modo que "
+ "<b>las guías en sí no se han podido abrir</b>. "
+ "<b>Qué está verificado y qué no:</b> están verificados los identificadores de guía, las versiones y los "
+ "literales del anuncio del Centro, que es fuente primaria suya; <b>no está verificado el contenido de las "
+ "guías</b>, porque el fichero no es alcanzable desde aquí."),
 
-("es", "Centro Criptológico Nacional · Seis guías en tres días", False,
- "El Centro Criptológico publica <b>cuatro guías de desarrollo seguro con anexos por lenguaje</b>, una de binarios "
- "de GNU/Linux, una de pruebas de fuzzing y ejecución simbólica, y una guía de plataforma de nube privada con "
- "<b>modelo de responsabilidad compartida escrito</b>",
- "<b>9 de diciembre, serie 400:</b> la CCN-STIC 481 de buenas prácticas de codificación segura, con <b>anexos "
- "independientes para C, C++, JavaScript, Rust y Ada</b>; la 482 de ciclo de vida de desarrollo de software seguro; "
- "la 483 de seguridad en binarios de GNU/Linux; y la 484 de buenas prácticas de fuzzing y ejecución simbólica. "
- "<b>11 de diciembre:</b> la CCN-STIC 441, hecha con el centro de sistemas del Ministerio de Defensa, con las "
- "medidas técnicas de seguridad de una plataforma de nube privada en su versión 9.1 para alinearla con el Real "
- "Decreto 311/2022. "
- "<b>Lo que trae la 441 y es lo valioso:</b> identifica controles por componente, define el <b>modelo de "
- "responsabilidad compartida entre fabricante, operador de la infraestructura y organismo titular</b>, detalla "
- "mecanismos de verificación y generación de evidencias por dominios del Esquema Nacional de Seguridad, y añade un "
- "apartado de requisitos adicionales para sistemas que manejan información clasificada como Difusión Limitada. "
- "<b>Y una cautela que el propio documento pone:</b> la guía <b>no define la acreditación</b> de un sistema "
- "completo.",
- "<b>Porque por fin hay referencia nacional citable para desarrollo seguro</b>, y hasta ahora había que apoyarse en "
- "marcos de terceros. "
- "<b>Dónde encaja:</b> en las medidas de explotación y de desarrollo de software del Anexo II del Esquema Nacional "
- "de Seguridad, y en la exigencia de desarrollo seguro que un cliente de NIS2 o de DORA tiene que acreditar en su "
- "cadena de suministro. "
- "<b>Por qué pesa más que una guía cualquiera:</b> es doctrina del organismo que <b>luego audita</b>. "
- "<b>El uso comercial de la 441, que es el mejor:</b> el modelo de responsabilidad compartida escrito por el Centro "
- "Criptológico es exactamente el reparto que hay que trasladar al contrato con el integrador o con el proveedor de "
- "nube privada. "
- "<b>Y encaja con lo anterior:</b> junto al régimen de soberanía digital de los centros de datos, el par guía "
- "técnica más norma sancionadora empieza a dar la pareja que faltaba para una conversación completa. "
- "<b>Lo que no se puede hacer todavía:</b> citar el contenido literal de las guías, porque solo se ha leído la nota "
- "del propio organismo.",
- 'La nota de las <a href="https://www.ccn.cni.es/es/actualidad-ccn/1420-nuevas-guias-sobre-codificacion-y-desarrollo-'
- 'de-software-seguro" @L>cuatro guías de codificación y desarrollo seguro, 9 de diciembre de 2026</a>. '
- 'Y la de la <a href="https://www.ccn.cni.es/es/actualidad-ccn/1422-nueva-guia-ccn-stic-sobre-las-medidas-tecnicas-'
- 'aplicables-en-la-plataforma-vmware-cloud-para-el-manejo-de-informacion-oclasificada" @L>CCN-STIC 441, 11 de '
- 'diciembre de 2026</a>.',
- "<b>Ruta nueva que resuelve seis ediciones de laguna, y conviene fijarla.</b> "
- "<b>Lo que fallaba:</b> el portal del equipo de respuesta lleva seis ediciones denegando el acceso automatizado a "
- "su canal de noticias, y eso ya es patrón y no incidencia. "
- "<b>Lo que funciona:</b> el <b>portal institucional del Centro Criptológico</b> sí se alcanza y publica tanto los "
- "avisos del equipo de respuesta como los anuncios de guías, con la fecha declarada en el cuerpo de cada nota. "
- "<b>Laguna que se estrecha pero no desaparece:</b> el repositorio de los documentos sigue en la parte privada, de "
- "modo que las guías <b>quedan confirmadas por la nota y no leídas en el documento</b>. Cuatro intentos al "
- "repositorio, denegados. "
- "<b>Y una laguna nueva que hay que declarar:</b> el registro de entidades certificadas del Esquema Nacional de "
- "Seguridad no se ha alcanzado en seis intentos, entre reto anti robot y rutas denegadas, de modo que <b>esta "
- "edición no trae total ni tendencia de certificaciones</b>."),
+("es", "CCN-STIC 140 · Taxonomía del CPSTIC · Cuatro familias nuevas", False,
+ "La taxonomía de productos cualificados se reordena <b>según las medidas del Esquema Nacional</b> y publica por "
+ "primera vez requisitos para <b>autenticación multifactor</b> y para <b>infraestructura de clave pública</b>",
+ "<b>Qué se publicó:</b> el 16 de diciembre de 2026, nueva versión de la <b>CCN-STIC 140</b>, la taxonomía de "
+ "referencia para productos y servicios de seguridad de las tecnologías de la información. "
+ "<b>Los cuatro anexos nuevos, con sus familias:</b> «A.7 Autenticación multifactor (MFA), L.3 Infraestructura "
+ "de clave pública (PKI), L.4 Dispositivos para gestión de claves criptográficas y O.1 Estaciones de carga de "
+ "vehículos eléctricos». "
+ "<b>El volumen:</b> cuatro anexos nuevos y <b>50 actualizados</b>, y por primera vez los <b>54</b> se publican "
+ "también en inglés. "
+ "<b>El cambio estructural:</b> las familias se relacionan con las medidas del Esquema Nacional y la taxonomía "
+ "se ordena según los tres listados del catálogo, productos y servicios cualificados, productos aprobados, y "
+ "conformidad y gobernanza.",
+ "<b>Porque el catálogo es de uso obligado en adquisiciones de categoría ALTA</b>, y la aparición por primera "
+ "vez de requisitos para doble factor y clave pública cambia qué productos de identidad pueden cualificarse. "
+ "<b>El beneficio inmediato y poco glamuroso:</b> que la taxonomía se ordene por medidas del anexo II del Real "
+ "Decreto 311/2022 <b>permite trazar la Declaración de Aplicabilidad contra el catálogo</b> sin tabla de "
+ "equivalencias propia. "
+ "<b>Dónde aparece la fricción:</b> en productos de identidad ya desplegados que nunca pasaron por una familia "
+ "con requisitos publicados, porque ahora la hay. "
+ "<b>Y la de recarga de vehículo eléctrico no es anecdótica:</b> es infraestructura conectada que entra en "
+ "pliegos municipales y autonómicos sin que nadie le hubiera puesto requisitos de seguridad.",
+ '<a href="https://www.ccn.cni.es/es/actualidad-ccn/1426-actualizada-la-taxonomia-de-referencia-para-productos-y-servicios-de-seguridad-tic" @L>Actualizada la taxonomía de referencia para productos y servicios de seguridad TIC</a>, 16 de diciembre de 2026.',
+ "<b>Errata del original que no hay que arreglar al citarlo.</b> El propio Centro escribe «Requisitos "
+ "<b>Fundamentales</b> de Seguridad» en dos de sus anuncios de esta semana y «Requisitos <b>Funcionales</b> de "
+ "Seguridad» en un tercero. <b>Se cita como lo escribe la fuente</b>, y se avisa de que hay dos formas."),
 
-("es", "Cortes Generales · Corrección a la ficha del expediente", False,
- "Corrección de arrastre: el expediente <b>121/000088 no es la transposición de NIS2</b>, es la de entidades "
- "críticas, y <b>de NIS2 no hay ni ha habido nunca proyecto de ley</b> en esta legislatura",
- "<b>Lo que dice la ficha oficial, literalmente:</b> «Proyecto de Ley de protección y resiliencia de las entidades "
- "críticas», comisión competente Interior, competencia legislativa plena, presentado el 18 de marzo de 2026 y "
- "calificado el 24. "
- "<b>Su tramitación completa:</b> publicación del 24 al 27 de marzo, enmiendas del 27 de marzo al 6 de octubre, y "
- "<b>concluido y caducado desde el 6 de octubre de 2026</b>, con la caducidad publicada en el boletín de las Cortes "
- "de 4 de noviembre. "
- "<b>La fotografía del conjunto no se ha movido:</b> siguen siendo <b>115 proyectos de ley</b> en la XV "
- "Legislatura, el más reciente presentado el 23 de septiembre de 2026, y los visibles con resultado de caducado. "
- "<b>Por qué no puede haber ninguno nuevo:</b> desde el 6 de octubre de 2026, por la disolución de las Cámaras, "
- "ejerce funciones la Diputación Permanente, y <b>a 14 de diciembre no hay sesión convocada</b>. "
- "<b>El cuadro de plazos de enmiendas está congelado</b> con fecha de actualización del 2 de octubre de 2026 y no "
- "contiene ni una aparición de la palabra ciber.",
- "<b>Porque cambia qué se le puede enseñar a un cliente que pregunte por el texto español.</b> "
- "<b>En entidades críticas hay de dónde partir:</b> existe texto publicado, el informe de la ponencia de 27 de marzo "
- "de 2026, y un cliente puede leer qué le iba a caer. "
- "<b>En NIS2 no hay nada que reintroducir:</b> no existe borrador parlamentario, de modo que cualquier predicción "
- "sobre el contenido de la futura ley española de NIS2 <b>es especulación, no lectura de un texto</b>. "
- "<b>Y la consecuencia de calendario:</b> nada se moverá antes del 23 de diciembre, y después hará falta que el "
- "Gobierno vuelva a presentar el proyecto desde cero. "
- "<b>Lo que sí sigue siendo cierto:</b> la obligación de NIS2 y de entidades críticas <b>no depende de la "
- "transposición española</b>, porque llega por contrato desde matrices y clientes de los veinticinco Estados que sí "
- "la tienen notificada.",
- 'La ficha oficial del expediente en el <a href="https://www.congreso.es/es/proyectos-de-ley" @L>listado de '
- 'proyectos de ley de la XV Legislatura</a>, y el estado de la '
- '<a href="https://www.congreso.es/es/sesiones-de-la-diputacion-permanente" @L>Diputación Permanente</a>.',
- "<b>La trampa de legislatura sigue viva y conviene repetirla, porque produce un falso negativo perfecto.</b> "
- "<b>La legislatura en curso es la XV</b>, y el valor de formulario del propio Congreso es 15. "
- "<b>Qué pasa si se pide la XVI:</b> devuelve <b>la cáscara de la página sin datos y con código de respuesta "
- "correcto</b>, de modo que parece que el expediente no existe. "
- "<b>Y dos lagunas declaradas de esta ventana:</b> el boletín de las Cortes devuelve denegación en dos intentos "
- "directos y también su versión en documento, de modo que la referencia a la caducidad <b>consta en la ficha de la "
- "iniciativa pero el boletín no se ha abierto</b>; y el Senado devuelve denegación en un intento, de modo que "
- "<b>nada se puede afirmar sobre su actividad en la ventana</b>."),
+("es", "CPSMED y CPSOT · Sanidad conectada y entorno industrial", False,
+ "El Centro Criptológico da los primeros pasos de <b>dos catálogos nuevos</b>, uno para producto médico conectado "
+ "y otro para producto de seguridad industrial, y publica sus guías base con requisitos públicos",
+ "<b>Qué se publicó, y en dos días seguidos:</b> el 17 de diciembre de 2026 las guías del <b>CPSMED</b>, catálogo "
+ "de productos y servicios médicos conectados, y el 18 las del <b>CPSOT</b>, catálogo para entornos de tecnología "
+ "operativa. "
+ "<b>Los identificadores:</b> CCN-STIC 142 de taxonomía de producto médico conectado y CCN-STIC 163 de "
+ "procedimiento de inclusión; y CCN-STIC 143 de taxonomía de producto de seguridad industrial, con sus tres "
+ "primeros anexos. "
+ "<b>Las tres categorías industriales de esta primera edición:</b> «Control de campo (PLC) / Supervisión y "
+ "Operación (SCADA) / Gestión de datos industriales (Historian)». "
+ "<b>El criterio sanitario, que es el dato de gobierno:</b> la guía «asigna a cada familia un nivel de "
+ "criticidad en función del impacto que tendría un compromiso de su seguridad <b>sobre el paciente y la "
+ "continuidad de la asistencia</b>». "
+ "<b>La doble condición de entrada:</b> el producto debe contar con una certificación de ciberseguridad "
+ "reconocida y además cumplir los requisitos de su familia.",
+ "<b>Porque por primera vez hay una vía española de cualificación de producto con requisitos públicos para "
+ "sanidad y para industria</b>, y eso termina en los pliegos. "
+ "<b>A quién le llega primero:</b> a servicios de salud y a grupos hospitalarios, que compran equipo conectado "
+ "sin criterio de seguridad homologado, y a operadores con tecnología operativa. "
+ "<b>Por qué llega justo ahora en industria:</b> la misma semana en que la Unión sanciona a una unidad por "
+ "sabotear sistemas de refrigeración, el Centro abre un catálogo de producto industrial. "
+ "<b>Y el precedente que conviene anotar:</b> es previsible que lo que hoy son requisitos de catálogo aparezcan "
+ "mañana en el marco español de NIS2, cuando se retome.",
+ '<a href="https://www.ccn.cni.es/es/actualidad-ccn/1428-cpsmed-nuevo-catalogo-de-productos-y-servicios-medicos-conectados-del-centro-criptologico-nacional" @L>CPSMED, nuevo catálogo de productos y servicios médicos conectados</a>, 17 de diciembre de 2026, y '
+ '<a href="https://www.ccn.cni.es/es/actualidad-ccn/1430-cpsot-nuevo-catalogo-de-productos-de-seguridad-para-entornos-ot" @L>CPSOT, nuevo catálogo de productos de seguridad para entornos OT</a>, 18 de diciembre de 2026.',
+ "<b>Precisión que el propio Centro obliga a hacer, y que su titular no hace.</b> Los anuncios se titulan «nuevo "
+ "Catálogo», pero el cuerpo dice otra cosa: en el sanitario, «<b>como paso previo a la publicación del "
+ "Catálogo</b>, el CCN presenta dos nuevas guías»; en el industrial, «el nuevo Catálogo <b>que está "
+ "desarrollándose</b>». "
+ "<b>Lo publicado son las guías y los anexos, no los catálogos.</b> Decir que ya hay catálogo es adelantarse al "
+ "propio organismo."),
+
+("es", "Agencia Española de Protección de Datos · Brechas notificadas", True,
+ "La Agencia publica que ha recibido <b>más de 7.500 notificaciones de brecha en doce meses</b> frente a 2.765 "
+ "en todo 2025, y confirma haber recibido las de los dos casos grandes de diciembre",
+ "<b>Qué se publicó:</b> nota propia del 15 de diciembre de 2026, con la cifra y con el acuse de recibo de los "
+ "incidentes de la semana. "
+ "<b>El literal de la cifra, sin mejorarlo:</b> «En los últimos 12 meses la AEPD ha recibido más de 7.500 "
+ "notificaciones de brechas de datos personales, frente a las 2.765 recibidas en 2025. Solo en el mes de octubre "
+ "de 2026 se recibieron 1.576 notificaciones, más de cinco veces las registradas en el mismo mes del año "
+ "anterior». "
+ "<b>Lo que dice sobre los casos de la semana:</b> que «ha recibido la notificación de estos incidentes por "
+ "parte de los responsables del tratamiento» en el ámbito sanitario y en el de las tarjetas de pago, y que los "
+ "ha trasladado a la Subdirección General de Inspección de Datos «para su análisis». "
+ "<b>A quién nombra: a nadie.</b> Comprobado sobre el texto de la nota, no aparece ninguna entidad. "
+ "<b>Y la atribución a la inteligencia artificial, con su alcance exacto:</b> la Agencia la vincula al aumento "
+ "de «capacidad, velocidad y sofisticación de los ciberataques», no directamente al número de notificaciones.",
+ "<b>Porque multiplicar por 2,7 el volumen de notificaciones multiplica la probabilidad de inspección</b>, y la "
+ "Agencia publica la cifra a la vez que anuncia traslado a inspección. "
+ "<b>Lo que recuerda, y es obligación vigente:</b> comunicar al interesado sin dilación indebida cuando sea "
+ "probable que la brecha entrañe un alto riesgo. "
+ "<b>Pero la cifra hay que leerla con cuidado, y esto es lo que aporta el boletín:</b> los «más de 7.500» son de "
+ "<b>doce meses móviles</b>, no del año 2026, y se comparan con un <b>año natural</b>. "
+ "<b>Por qué importa la diferencia:</b> son ventanas de la misma longitud pero de distinta naturaleza y con "
+ "solape sobre diciembre de 2025, de modo que quien escriba «7.500 en 2026 frente a 2.765 en 2025» está "
+ "mejorando a la Agencia. "
+ "<b>El contraste que lo confirma:</b> la serie mensual de la propia Agencia da <b>7.090 notificaciones de enero "
+ "a octubre de 2026</b>, que es una cifra distinta de un periodo distinto y no debe fundirse con la otra. "
+ "<b>Y la advertencia que vale para cualquier recuento de la semana:</b> más notificaciones no significan más "
+ "intrusiones en la misma proporción, porque <b>cuando falla un proveedor cada organización afectada presenta la "
+ "suya</b>.",
+ '<a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-recuerda-necesidad-reforzar-medidas-seguridad-ante-incremento-brechas-datos-personales" @L>La AEPD recuerda la necesidad de reforzar las medidas de seguridad ante el incremento de brechas</a>, 15 de diciembre de 2026.',
+ "<b>Laguna declarada sobre las resoluciones, y es nueva.</b> El canal de resoluciones de la Agencia responde "
+ "con sus cien últimas entradas, pero <b>todas llegan con la fecha de publicación vacía</b>, y el listado en "
+ "pantalla solo trae identificador de expediente y tamaño de fichero, <b>sin ninguna fecha</b>. "
+ "<b>Consecuencia dicha con precisión:</b> no se puede afirmar qué resoluciones se publicaron dentro de la "
+ "ventana, ni confirmar ni negar que haya sanciones con importe. <b>No es un cero, es una laguna</b>, y aquí la "
+ "reserva no es de caché sino de ausencia de fecha en la propia fuente."),
 ]
 
 ITEMS += [
 
-("es", "MAGERIT v4 · Análisis de riesgos · Metodología", True,
- "<b>MAGERIT v4 existe, sustituye a una versión de 2012 y casi nadie se ha enterado:</b> la edición electrónica "
- "declara <b>junio de 2026</b>, el fichero accesible se subió el <b>4 de diciembre</b> y la prensa sectorial lo "
- "descubrió el <b>10</b>",
- "<b>Qué es:</b> la <b>versión 4.0</b> de la metodología de análisis y gestión de riesgos de los sistemas de "
- "información, <b>92 páginas</b>, elaborada y coordinada por la <b>Agencia Estatal de Administración Digital</b> y "
- "editada por el Ministerio para la Transformación Digital y de la Función Pública, con NIPO 230-26-008-4 y también "
- "en inglés. "
- "<b>A qué sustituye:</b> a la versión 3 de <b>octubre de 2012</b>. Son <b>catorce años</b>, y la v3 es anterior al "
- "Esquema Nacional de Seguridad vigente, a NIS2, a DORA, al Reglamento de Ciberresiliencia y al Reglamento de IA. "
- "<b>Cambio de forma:</b> pasa de <b>tres libros a un solo documento con anexos</b>, con los criterios de "
- "valoración, la declaración de aplicabilidad, los grafos de ataque y los consejos prácticos como anexos A a D. "
- "<b>Cambio de fondo, y es el que importa:</b> la <b>vulnerabilidad pasa a ser elemento central</b> del análisis, "
- "con factores de riesgo, escenarios de riesgo e indicadores separados de <b>riesgo inherente y riesgo "
- "residual</b>. "
- "<b>Tres productos de salida:</b> el Análisis del Riesgo, el <b>Plan de Tratamiento del Riesgo</b> y la "
- "<b>Declaración de Aplicabilidad</b>. "
- "<b>Y cinco tareas operativas, T0 a T4</b>, que explican paso a paso cómo identificar vulnerabilidades relevantes, "
- "elaborar escenarios, valorar el riesgo inherente y el residual y seleccionar medidas proporcionadas. "
- "<b>Ámbitos nuevos que la v3 no tenía:</b> sistemas de <b>inteligencia artificial</b>, <b>criptografía "
- "postcuántica</b> y <b>vulnerabilidades de la cadena de suministro</b> con dependencias de terceros. "
- "<b>Licencia:</b> Creative Commons de reconocimiento, no comercial y compartir igual.",
- "<b>Porque es la metodología que el Esquema Nacional de Seguridad da por supuesta</b> cuando exige análisis de "
- "riesgos, y llevaba catorce años congelada. "
- "<b>Lo que cambia en un proyecto de adecuación:</b> que la <b>Declaración de Aplicabilidad deja de ser una pieza "
- "prestada de la norma 27001</b> y pasa a ser un producto propio de la metodología, lo que alinea por fin los dos "
- "mundos en los que trabaja un cliente del sector público. "
- "<b>Lo que cambia en la conversación comercial:</b> que un análisis de riesgos hecho con la v3 ya no cubre lo que "
- "un cliente tiene encima, porque <b>la v3 no habla de IA, ni de poscuántica, ni de cadena de suministro</b>, que "
- "son exactamente los tres frentes del año. "
- "<b>La tarea concreta de enero:</b> revisar si los análisis de riesgos entregados en 2026 siguen la v3 y decidir "
- "si se rehacen, porque la diferencia no es cosmética: el modelo de vulnerabilidades y escenarios <b>no es el "
- "mismo</b>. "
- "<b>Y la pregunta que va a hacer todo cliente, que hay que saber responder con honestidad:</b> si la herramienta "
- "del Centro Criptológico que implementa MAGERIT ya soporta la versión 4. <b>No está verificado y no se afirma.</b>",
- 'La ficha oficial en el <a href="https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/'
- 'pae_Metodolog/pae_Magerit.html" @L>Portal de Administración Electrónica</a>, y el documento completo, '
- '<a href="https://administracionelectronica.gob.es/content/dam/pae/pae-home/documentos/documentacion/'
- 'metodologias-y-guias/mageritv4/20260706_MAGERIT_v4_ES_03r_acc_corregido.pdf" @L>MAGERIT versión 4.0, 92 páginas, '
- 'NIPO 230-26-008-4</a>. '
- 'Para comparar, la <a href="https://administracionelectronica.gob.es/content/dam/pae/pae-home/documentos/'
- 'documentacion/metodologias-y-guias/mageritv3/2012_Magerit_v3_libro1_metodo_es_NIPO_630-12-171-8.pdf" @L>versión 3, '
- 'libro I, de octubre de 2012</a>.',
- "<b>Cuatro fechas distintas para el mismo documento, y es la mejor trampa de datación del trimestre.</b> "
- "<b>Una:</b> el cuerpo del documento declara <b>edición electrónica de junio de 2026</b>. "
- "<b>Dos:</b> los metadatos del fichero dan creación el <b>7 de julio de 2026</b>, que es además la fecha que lleva "
- "el nombre del fichero. "
- "<b>Tres:</b> esos mismos metadatos dan última modificación el <b>19 de octubre de 2026</b>. "
- "<b>Cuatro:</b> la cabecera del servidor dice que el fichero se subió el <b>4 de diciembre de 2026</b>, y el "
- "nombre lleva el sufijo de corregido, de modo que lo del 4 de diciembre es <b>una reposición accesible del mismo "
- "documento</b>. "
- "<b>Y cinco, si se cuenta a la prensa:</b> la cobertura sectorial es del <b>10 de diciembre</b>. "
- "<b>Cuál vale:</b> la del cuerpo, junio de 2026, según la regla de este boletín. "
- "<b>Por tanto, y hay que decirlo así:</b> esto <b>no es una novedad de la ventana</b>, es un hallazgo tardío de un "
- "documento de junio, y entra porque el boletín no lo había recogido y porque la reposición del fichero y la "
- "cobertura caen a cuatro días y dentro de la ventana. "
- "<b>Una errata en el propio documento oficial, de paso:</b> el campo de título y los metadatos dicen «Metodología "
- "de Análisis y Gestión <b>del</b> Riesgos», mientras la portada dice «de Riesgos». "
- "<b>Y una laguna declarada:</b> la ficha del portal <b>no publica fecha</b>, de modo que no se puede saber cuándo "
- "se enlazó por primera vez. El archivo histórico de internet está bloqueado en este entorno y no se ha podido "
- "datar de forma independiente."),
+("eu", "Medidas restrictivas · Ciberataques · IRGC-CEC", True,
+ "La Unión sanciona a la unidad <b>Shahid Kaveh</b> y a tres personas que la dirigen, y pone por escrito que en "
+ "Francia sus ataques interrumpieron <b>la refrigeración de 700 supermercados</b> y provocaron al menos quince "
+ "incendios",
+ "<b>Qué se publicó y cuándo:</b> la Decisión (PESC) 2026/2747 y el Reglamento de Ejecución (UE) 2026/2748, los "
+ "dos de <b>14 de diciembre de 2026</b>, publicados ese mismo día en la serie L del Diario Oficial y <b>en vigor "
+ "el día de su publicación</b>. "
+ "<b>A quién añaden a la lista:</b> tres personas físicas, con los números de orden 28, 29 y 30, y una entidad, "
+ "con el número 13, que es la unidad. "
+ "<b>Qué dice el anexo de la unidad:</b> que es «una unidad de operaciones cibernéticas ofensivas del Mando "
+ "Ciberelectrónico del Cuerpo de los Guardianes de la Revolución Islámica» y que «opera detrás de hacktivistas». "
+ "<b>Y la frase entera, que es la que hay que citar completa:</b> «En Francia, estas actividades informáticas "
+ "malintencionadas conllevaron la interrupción de los sistemas de refrigeración en 700 supermercados y ataques "
+ "contra pequeñas instalaciones hidroeléctricas, lo que provocó importantes pérdidas de existencias, daños "
+ "económicos y al menos quince incendios». "
+ "<b>El fundamento jurídico que cierra el círculo:</b> el anexo concluye que, «al identificar como objetivos "
+ "servicios necesarios para el mantenimiento de actividades sociales o económicas esenciales», la unidad es "
+ "responsable de ciberataques con efecto significativo que constituyen una amenaza externa para la Unión.",
+ "<b>Porque es el único acto normativo de ciberseguridad que el Diario Oficial publicó en toda la semana</b>, de "
+ "128 actos en la serie L. "
+ "<b>Qué obliga, y obliga desde ya:</b> congelación de fondos y prohibición de ponerlos a disposición, "
+ "directamente aplicable en todos los Estados miembros desde el 14 de diciembre. "
+ "<b>A quién le toca hacer algo mañana:</b> a cualquier entidad financiera y a cualquier operador con relación "
+ "económica con los designados, por deber de cribado de sanciones. "
+ "<b>Y para el resto, que es casi todo el mundo, el valor es otro:</b> convierte una campaña que se seguía con "
+ "avisos técnicos en <b>un hecho con autor declarado por la Unión</b>, que es lo que hace falta para llevar un "
+ "riesgo de tecnología operativa a un consejo. "
+ "<b>El matiz que impide sobrevenderlo:</b> la atribución la sostienen el Consejo y, antes, Francia; <b>no la "
+ "confirma ninguna de las entidades afectadas</b>, y el acto no declara ningún vector. "
+ "<b>Y un aviso de perímetro que conviene tener:</b> la declaración conjunta europea de noviembre sobre estos "
+ "mismos incidentes hablaba de «varios Estados miembros», de modo que 700 supermercados franceses <b>no es el "
+ "perímetro total del caso</b>.",
+ 'La <a href="https://publications.europa.eu/resource/celex/32026D2747" @L>Decisión (PESC) 2026/2747 del Consejo, de 14 de diciembre de 2026</a> y el '
+ '<a href="https://publications.europa.eu/resource/celex/32026R2748" @L>Reglamento de Ejecución (UE) 2026/2748</a>, los dos con su anexo. '
+ 'Y los dos anuncios a los designados, publicados el 15 de diciembre: '
+ '<a href="https://publications.europa.eu/resource/celex/52026XG06588" @L>C/2026/6588</a>, que abre el plazo de '
+ 'solicitud de reexamen ante el Consejo.',
+ "<b>Inconsistencia de traducción del propio Diario Oficial, para que nadie la tome por errata ajena.</b> La "
+ "entrada de la unidad traduce las siglas del mando como «Mando Ciberelectrónico» y las entradas de las tres "
+ "personas las traducen como «Centro Electrónico y Cibernético». <b>Es del original, no de la cita.</b> "
+ "<b>Y una comprobación hecha expresamente, porque alguien la va a preguntar:</b> en el texto íntegro de los dos "
+ "actos <b>no aparece España</b>, ni ninguna entidad española, ni ningún fabricante de controladores de "
+ "refrigeración."),
+
+("eu", "Reglamento de Ciberresiliencia · Artículo 35.2 · Censo de organismos", True,
+ "El plazo para que haya «un número suficiente de organismos notificados en la Unión» <b>venció el 11 de "
+ "diciembre con cero organismos acreditados</b>, y España no figura ni siquiera entre los quince Estados con "
+ "autoridad notificante registrada",
+ "<b>Qué dice el artículo, literal y en español:</b> «Los Estados se esforzarán por garantizar, a más tardar el "
+ "11 de diciembre de 2026, que haya un número suficiente de organismos notificados en la Unión para llevar a "
+ "cabo evaluaciones de la conformidad, con objeto de evitar cuellos de botella y obstáculos para el acceso al "
+ "mercado». "
+ "<b>Qué clase de obligación es, y conviene no exagerarla:</b> es <b>obligación de medios</b>, porque dice «se "
+ "esforzarán»; el umbral es <b>agregado en la Unión</b>, no un cupo por Estado; y no hay reparto nacional, de "
+ "modo que un Estado sin organismo propio no incumple por ese solo hecho. "
+ "<b>Qué hay en el censo a día de hoy, verificado con prueba de control:</b> <b>cero organismos notificados</b> "
+ "bajo este reglamento, frente a los 310 que la misma consulta devuelve para la legislación de ascensores y los "
+ "61 para el esquema europeo de certificación. "
+ "<b>Quién sí tiene autoridad notificante:</b> quince Estados, con nombre, y la lista es Alemania, Croacia, "
+ "Chipre, Eslovaquia, Eslovenia, Estonia, Finlandia, Francia, Hungría, Irlanda, Lituania, Malta, Países Bajos, "
+ "Polonia y Suecia. "
+ "<b>España no está entre ellos</b>, comprobado sobre los 642 registros de autoridades descargados y filtrados.",
+ "<b>Porque a doce meses de la aplicación general, el 11 de diciembre de 2027, no hay por dónde certificar.</b> "
+ "<b>Y la Comisión ya ha escrito qué pasa entonces</b>, en unas preguntas frecuentes del 11 de diciembre: «la "
+ "ausencia de un organismo notificado con el alcance o la capacidad requeridos <b>no crea una exención</b> de "
+ "ese requisito». "
+ "<b>Y cierra la salida de emergencia:</b> cuando la evaluación por tercero es obligatoria y no puede "
+ "completarse, «el Reglamento <b>no prevé un retorno al control interno</b> solo porque no haya capacidad de "
+ "organismo notificado». "
+ "<b>Lo único que ofrece:</b> que el fabricante «puede poner el asunto en conocimiento de la autoridad "
+ "notificante nacional y de la Comisión», que no es una solución sino un buzón. "
+ "<b>Qué significa para un fabricante español:</b> que su autoridad notificante <b>no existe todavía</b>, y la "
+ "designación de esa autoridad es condición para iniciar formalmente el procedimiento de notificación. "
+ "<b>Qué hacer con esto, en concreto:</b> si su producto cae en las categorías importantes o críticas del anexo "
+ "III, el camino realista hoy pasa por un organismo de otro Estado, y la cola se está formando ahora.",
+ 'El <a href="https://publications.europa.eu/resource/celex/32024R2847" @L>Reglamento (UE) 2024/2847, artículo 35, apartado 2</a>. '
+ 'Y las preguntas frecuentes de la Comisión sobre el régimen de evaluación de la conformidad: '
+ '<a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act" @L>Frequently asked questions on the implementation of the conformity assessment regime under the CRA</a>, 11 de diciembre de 2026, 18 páginas y 28 preguntas.',
+ "<b>Aviso de cita, y hay que ponerlo o parece que copiamos mal.</b> El apartado 2 dice en español «Los "
+ "<b>Estados</b> se esforzarán», sin «miembros», mientras el apartado 1 del mismo artículo sí dice «Los Estados "
+ "miembros» y la versión inglesa dice «Member States shall strive to ensure». "
+ "<b>Es una omisión de la versión española del Diario Oficial</b>, no de este boletín, y por eso la cita va con "
+ "un «sic» implícito: corregirla entre comillas sería una cita falsa. "
+ "<b>Y una laguna de interfaz que se repite cada vez:</b> el frontal público del censo devuelve siempre el mismo "
+ "esqueleto de aplicación con código correcto, también para rutas inventadas, de modo que <b>un código 200 de "
+ "ese sitio no distingue «no hay datos» de «ruta inexistente»</b>. El cero se ha obtenido por la interfaz de "
+ "búsqueda real y con control sobre otra legislación."),
+
+("eu", "Paquete de infracción · Diciembre de 2026 · Sin ciberseguridad", False,
+ "La Comisión decidió el <b>16 de diciembre</b> su paquete de infracción y <b>no contiene ni un solo expediente "
+ "de ciberseguridad</b>, ni contra España ni contra nadie",
+ "<b>Qué es y cuándo:</b> el paquete INF/26/2491, «December infringements package: key decisions», con fecha de "
+ "decisión del 16 de diciembre de 2026 y comunicado el 18, los dos dentro de la ventana. "
+ "<b>Qué no hay, contado sobre el cuerpo completo del documento:</b> <b>cero</b> apariciones de ciber, cero de "
+ "la directiva NIS2, cero de la de entidades críticas, cero de «critical entities» y cero de «network and "
+ "information». "
+ "<b>Y la trampa de recuento que se ha evitado:</b> las 21 coincidencias aparentes de las siglas NIS son todas "
+ "subcadenas de palabras inglesas corrientes, de «administrative» a «harmonised». "
+ "<b>Las áreas que sí tiene:</b> medio ambiente, mercado interior, migración, justicia, energía y clima, "
+ "fiscalidad, transporte, estabilidad financiera, asuntos económicos y empleo. "
+ "<b>Y una corrección de calendario al propio método de este boletín:</b> los paquetes de 2026 son <b>ocho, no "
+ "siete</b>, y el de diciembre llegó a cuatro semanas del anterior, no a las seis u ocho que la ficha de método "
+ "daba por cadencia.",
+ "<b>Porque el silencio también es información, y aquí lo es de la buena para España.</b> "
+ "<b>Qué significa:</b> que en diciembre no hubo ni carta de emplazamiento, ni dictamen motivado, ni remisión "
+ "nueva al Tribunal por las dos directivas que España no ha transpuesto. "
+ "<b>Lo que NO significa:</b> que el reloj se haya parado, porque los dos asuntos ya están interpuestos y el "
+ "tanto alzado sigue corriendo día a día. "
+ "<b>Y por qué es coherente con el resto de la edición:</b> encaja con que no haya ningún asunto nuevo ante el "
+ "Tribunal en la ventana y con que los 41 avisos judiciales publicados no citen ninguna de las dos directivas. "
+ "<b>Qué conviene decirle a un cliente que pregunte si esto le da margen:</b> que la Comisión ya hizo su "
+ "trabajo en junio y en octubre, y que lo que viene ahora no es otro expediente sino una sentencia.",
+ 'El paquete completo, por la interfaz de documentos del servicio de prensa de la Comisión: '
+ '<a href="https://ec.europa.eu/commission/presscorner/api/documents?reference=INF/26/2491&amp;language=en" @L>INF/26/2491, December infringements package: key decisions</a>, decidido el 16 de diciembre y comunicado el 18.',
+ "<b>Aviso de método que se ha verificado en vivo esta semana y que ahorra una pasada entera.</b> El sondeo de "
+ "referencias por tramos de numeración <b>falló once de once</b> mientras el paquete real existía con un número "
+ "intermedio. "
+ "<b>La ruta que lo encuentra es la búsqueda por texto</b>, no la numeración. "
+ "<b>Y la huella de error que lo hace peligroso:</b> una referencia mal formada devuelve <b>cuerpo vacío con "
+ "código correcto</b>, que es exactamente la misma señal que una referencia inexistente."),
+
+("eu", "Agencia europea de ciberseguridad · Programación 2027-2029", False,
+ "La agencia aprueba su documento único de programación y queda consolidada como <b>operadora de la plataforma "
+ "única de notificación</b> del Reglamento de Ciberresiliencia, con 15 millones de euros asignados",
+ "<b>Qué se publicó:</b> el documento único de programación 2027-2029, aprobado por su consejo de "
+ "administración mediante la Decisión MB/2026/18. "
+ "<b>Qué asigna, y es lo que importa para cumplimiento:</b> el desarrollo y mantenimiento de la plataforma única "
+ "de notificación del Reglamento de Ciberresiliencia, con financiación declarada de <b>15 millones de euros</b>. "
+ "<b>Y una obligación que la propia agencia se autoimpone:</b> gestionar los riesgos de seguridad de la "
+ "plataforma y notificar sin dilación indebida cualquier incidente de seguridad que la afecte. "
+ "<b>Dónde se sitúa la agencia:</b> dice ofrecer servicios de vulnerabilidad y haberse convertido "
+ "recientemente en raíz de primer nivel del programa de identificadores de vulnerabilidad.",
+ "<b>Porque la plataforma de notificación no es un proyecto futuro: lleva en marcha desde el 11 de septiembre de "
+ "2026</b> y es por donde los fabricantes tienen que notificar incidentes graves y vulnerabilidades activamente "
+ "explotadas. "
+ "<b>Qué significa que la agencia la opere y a la vez se obligue a notificar sus propios incidentes:</b> que el "
+ "punto único de notificación de toda la Unión es también un punto único de fallo, y su operadora lo reconoce "
+ "por escrito. "
+ "<b>Qué hacer con esto si fabrica producto con elementos digitales:</b> comprobar que el procedimiento interno "
+ "de notificación apunta a esa plataforma y no al equipo de respuesta nacional, que es el error de encaminamiento "
+ "más probable.",
+ '<a href="https://www.enisa.europa.eu/publications/enisa-single-programming-document-2027-2029" @L>ENISA Single Programming Document 2027-2029</a>, aprobado por la Decisión MB/2026/18.',
+ "<b>Los tres marcadores temporales no coinciden a nivel de día, y así se publica.</b> La fecha de listado es el "
+ "18 de diciembre, <b>la portada del documento declara solo «diciembre de 2026»</b>, sin día, y la decisión del "
+ "consejo de administración <b>no lleva fecha declarada</b> en el propio documento. "
+ "<b>Vale la del cuerpo</b>, que es la regla de siempre, de modo que la publicación se sitúa en la ventana pero "
+ "sin precisar el día, y la fecha de la decisión <b>no consta</b>. "
+ "<b>Y un dato que no hay que confundir:</b> el lanzamiento de la plataforma única de notificación es del <b>11 "
+ "de septiembre de 2026</b>, aunque el informe de la Comisión del 14 de diciembre lo liste entre los hitos "
+ "recientes. <b>No es una noticia de diciembre.</b>"),
+
+("eu", "Simplificación de NIS2 · Expediente 2026/0012(COD)", False,
+ "El expediente que modifica NIS2 y lo alinea con el Reglamento de Ciberseguridad <b>no ha movido una sola "
+ "entrada</b> en la ventana y sigue en espera de decisión de comisión",
+ "<b>Qué es:</b> el expediente 2026/0012(COD), «Amending the NIS 2 Directive as regards simplification measures "
+ "and alignment with the Cybersecurity Act», sobre la propuesta de la Comisión de 14 de enero de 2026. "
+ "<b>En qué fase está, con el literal del observatorio legislativo:</b> «Awaiting committee decision». "
+ "<b>Cuál es el último documento:</b> la opinión de la comisión de mercado interior, PE797.654, de <b>16 de "
+ "noviembre de 2026</b>, que sigue siendo el último a 21 de diciembre. "
+ "<b>Qué se espera y cuándo:</b> sesión plenaria indicativa en primera lectura el <b>8 de marzo de 2027</b>. "
+ "<b>Y el recordatorio que evita buscar donde no hay nada:</b> la revisión del Reglamento de Ciberseguridad "
+ "<b>no es expediente propio</b>, va dentro de este.",
+ "<b>Porque es el argumento que un cliente va a usar para no hacer nada, y hay que desmontarlo con fechas.</b> "
+ "<b>Qué dice quien quiere esperar:</b> que NIS2 se va a simplificar, así que para qué adelantar trabajo. "
+ "<b>Qué dicen las fechas:</b> que la plenaria indicativa es de marzo de 2027, que después vendría el trílogo, y "
+ "que una directiva modificada tendría a su vez su propio plazo de transposición. "
+ "<b>Cuánto margen da eso de verdad:</b> ninguno sobre las obligaciones que ya están vigentes en los 25 Estados "
+ "que sí han transpuesto. "
+ "<b>Y para un grupo con filiales, que es el caso que importa:</b> la simplificación futura no cambia que hoy "
+ "haya que cumplir veinticinco leyes nacionales distintas.",
+ '<a href="https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0012(COD)" @L>Observatorio legislativo del Parlamento Europeo, expediente 2026/0012(COD)</a>, con su fase y su último documento.',
+ "<b>Cero comprobado, no laguna.</b> El observatorio responde y se ha leído entero: entre el 14 y el 20 de "
+ "diciembre <b>no hay ninguna entrada nueva</b> ni en eventos ni en la pasarela documental."),
 ]
 
 ITEMS += [
 
-("eu", "Transposición · Entidades críticas · Suecia notifica", True,
- "Suecia notifica <b>seis medidas de entidades críticas el 9 de diciembre</b> y España se queda sola con Bulgaria, "
- "pero lo hace <b>con su propio asunto ante el Tribunal de Justicia todavía abierto</b>",
- "<b>Las seis medidas, todas del mismo día:</b> tres leyes y tres reglamentos, con sus referencias en el boletín "
- "oficial sueco, notificadas a la Comisión el <b>9 de diciembre de 2026</b>. "
- "<b>Cuándo se aprobó la ley:</b> el 25 de noviembre, por aclamación, de modo que entre aprobar y notificar han "
- "pasado dos semanas. "
- "<b>El recuento queda así:</b> <b>227 medidas de entidades críticas de 25 Estados</b>, con <b>Bulgaria y España</b> "
- "como únicos ausentes. "
- "<b>En NIS2 no se ha movido nada:</b> 305 medidas de 25 Estados, con España e Irlanda ausentes y cero "
- "notificaciones nuevas en la ventana. "
- "<b>Y el dato que impide la lectura fácil:</b> Suecia notifica con el asunto C-529/26 abierto, igual que hicieron "
- "Francia con el C-481/26 y Países Bajos con el C-509/26 en julio de 2026, y <b>los dos siguen sin archivo "
- "visible</b> en el Diario Oficial.",
- "<b>Porque es la frase que un cliente va a oír mal contada y conviene tenerla exacta.</b> "
- "<b>Lo que se puede decir desde esta semana:</b> que España es, en entidades críticas, <b>uno de los dos únicos "
- "Estados</b> sin medidas notificadas. "
- "<b>Lo que no se puede decir:</b> que esté sola, porque Bulgaria sigue ahí, ni que notificar sea inútil. "
- "<b>El contraargumento doble, y sirve en las dos direcciones:</b> a quien diga que notificar ya no sirve de nada se "
- "le responde que es lo único que detiene el tanto alzado; a quien diga que notificando mañana el asunto se cae "
- "mañana se le responde que hay tres Estados que notificaron y siguen demandados. "
- "<b>Y lo que no cambia para el cliente:</b> la obligación material le llega igual por contrato desde las matrices y "
- "los clientes de los Estados que sí han transpuesto, con independencia de lo que haga el legislador español.",
- 'El registro de medidas nacionales de ejecución se consulta en el '
- '<a href="https://publications.europa.eu/webapi/rdf/sparql" @L>punto de acceso de datos enlazados del repositorio '
- 'europeo</a>, con el predicado de ejecución y la fecha de notificación tipada. '
- 'El aviso del asunto sueco: '
- '<a href="https://publications.europa.eu/resource/celex/62026CN0529" @L>C-529/26, Comisión contra Suecia</a>.',
- "<b>Tres trampas de consulta, y la tercera es nueva y casi publica una oleada que no existe.</b> "
- "<b>Una, el predicado:</b> hay que usar el de ejecución, porque el de transposición <b>devuelve cero</b>. "
- "<b>Dos, el identificador tipado:</b> poner el CELEX como literal llano devuelve cero <b>también para la norma de "
- "control</b>; la forma que funciona es el filtro por contenido sobre la variable. "
- "<b>Tres, y es el hallazgo de la semana:</b> un máximo agregado sobre la fecha de notificación combinado con una "
- "cláusula opcional devuelve <b>falsos positivos masivos</b>, y llegó a dar el 9 de diciembre como última "
- "notificación de una docena de Estados en las tres directivas a la vez. "
- "<b>Cómo se detectó:</b> cruzando dos consultas y comprobando un Estado concreto, que devolvió sus dos fechas "
- "reales de 2024. "
- "<b>La forma fiable:</b> filtro explícito sobre la fecha tipada, nunca el agregado con cláusula opcional. "
- "<b>Y una laguna de alcance que hay que declarar:</b> las designaciones nacionales de entidades críticas y las "
- "estrategias nacionales <b>no pasan por el Diario Oficial</b> y exigirían veintisiete diarios oficiales, de modo "
- "que no se barren y <b>no se afirma ningún cero sobre ellas</b>."),
+("fin", "Redsys · Orientaciones del Banco de España · DORA", True,
+ "El Banco de España escribe a las entidades emisoras de tarjetas que <b>no haber detectado fraude no basta</b> "
+ "para ahorrarse el aviso individual al titular, y ancla la respuesta en los artículos 18, 19.1 y 19.3 de DORA",
+ "<b>Qué se publicó y cuándo:</b> la nota presbe2026-120, fechada en Madrid el <b>16 de diciembre de 2026</b>, "
+ "con orientaciones de conducta ante un ciberincidente concreto en curso. "
+ "<b>Cómo describe el supervisor el hecho:</b> «el incidente de seguridad que ha afectado a Redsys y <b>la "
+ "posible</b> exposición de datos de tarjetas de pago», y advierte de que orienta <b>sin prejuzgar</b> la "
+ "naturaleza, el alcance ni los incumplimientos. "
+ "<b>Qué pide, artículo por artículo:</b> «Se espera que clasifique el incidente conforme al artículo 18 de "
+ "DORA»; «Si no lo han hecho ya, las entidades deberán notificar los incidentes graves a la autoridad competente "
+ "conforme al artículo 19.1»; y «Si el incidente se clasifica como grave y concurren las condiciones del "
+ "artículo 19.3 de DORA, la entidad deberá informar a los clientes afectados». "
+ "<b>La frase que de verdad manda, citada entera porque parafrasearla la suaviza:</b> «Se espera que las "
+ "entidades prioricen la comunicación individual si la exposición de datos puede suponer un riesgo financiero "
+ "significativo. <b>No haber detectado fraude no basta para descartarla</b>». "
+ "<b>Y una línea sobre reparto de la carga que conviene enmarcar:</b> «Las medidas de seguridad no deberán "
+ "trasladar indebidamente a los clientes la carga de prevenir el fraude ni de asumir sus consecuencias "
+ "económicas».",
+ "<b>Porque es lo más parecido a una instrucción operativa que un supervisor español ha escrito sobre un "
+ "incidente concreto</b>, y se puede llevar tal cual a un comité de crisis. "
+ "<b>Qué cambia en la práctica:</b> el «no hemos visto fraude» deja de ser un argumento para no avisar, porque "
+ "lo que la frase descarta es <b>la comunicación individual</b>, no el riesgo. "
+ "<b>Qué más pide, y cuesta dinero:</b> bloqueo o sustitución de tarjetas de forma proporcionada, con "
+ "<b>reemplazo gratuito y sencillo como buena práctica</b> si el riesgo persiste, verificando antes la dirección "
+ "postal. "
+ "<b>Y lo que convierte la orientación en expediente:</b> el propio Banco de España dice que «podrá solicitar "
+ "esa información y las cifras de titulares informados, tarjetas sustituidas, fraudes detectados y reclamaciones "
+ "recibidas». "
+ "<b>Para una entidad significativa hay un paso más:</b> la autoridad nacional competente remite de inmediato la "
+ "notificación al Banco Central Europeo. "
+ "<b>Y la pieza de protección de datos que queda abierta:</b> el procesador sostiene haberse acogido al artículo "
+ "34.3.b del Reglamento General de Protección de Datos para no avisar a los titulares, y <b>el artículo 34.4 "
+ "permite a la autoridad exigir la comunicación de todos modos</b>.",
+ 'La <a href="https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-120.pdf" @L>nota de prensa presbe2026-120 del Banco de España, 16 de diciembre de 2026</a>, tres páginas. '
+ 'Y el acuse de la autoridad de protección de datos, que dice haber recibido la notificación «en el ámbito '
+ 'sanitario y en el de las tarjetas de pago» y haberla trasladado a inspección: '
+ '<a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-recuerda-necesidad-reforzar-medidas-seguridad-ante-incremento-brechas-datos-personales" @L>nota de la AEPD de 15 de diciembre de 2026</a>.',
+ "<b>Dos comprobaciones hechas expresamente sobre el texto, porque cambian cómo se cuenta el caso.</b> "
+ "<b>La primera:</b> en toda la nota del supervisor <b>no aparece ni una vez</b> la palabra ataque, ciberataque "
+ "ni atacante. Habla de incidente de seguridad y de ciberincidentes. <b>La calificación de ciberataque es de la "
+ "prensa</b>, y el registro de incidentes de esta edición la etiqueta como tal. "
+ "<b>La segunda:</b> ni el Banco de España ni la autoridad de protección de datos <b>dan una sola cifra</b> del "
+ "caso, y la autoridad no nombra a ninguna entidad. "
+ "<b>Y una advertencia sobre las cifras que circulan, porque son tres y no son la misma:</b> el procesador "
+ "mantiene unas 500.000 tarjetas; un diario económico publica «hasta tres millones» a partir de dos entidades "
+ "afectadas; y una firma de seguimiento cifra 119.904 tarjetas <b>emitidas en España</b> entre 737.793 validadas "
+ "de <b>tres procesadores distintos</b>, <b>sin nombrar a Redsys en ningún punto de su informe</b>. "
+ "<b>No miden lo mismo y no deben sumarse ni intercambiarse.</b>"),
 
-("eu", "Reglamento de Ciberresiliencia · Artículo 35.2 · Hito vencido", True,
- "El hito que obligaba a los Estados a tener un número suficiente de organismos notificados <b>venció el 11 de "
- "diciembre con cero organismos acreditados</b>, y la Comisión publicó ese mismo día unas preguntas frecuentes que "
- "responden que la ausencia de organismo <b>no crea ninguna exención</b>",
- "<b>Qué venció:</b> el artículo 35.2 del Reglamento (UE) 2024/2847 fijaba el 11 de diciembre de 2026 como la fecha "
- "en que los Estados <b>se esforzarán por garantizar</b> que haya organismos notificados suficientes en la Unión. "
- "<b>Qué hay:</b> cero. La página de evaluación de la conformidad del propio Reglamento <b>se actualizó el 11 de "
- "diciembre</b> y en esa versión sigue diciendo, en futuro, que el censo listará los organismos notificados del "
- "Reglamento <b>una vez estén disponibles</b>, y que el enlace al grupo de trabajo de esos organismos <b>estará "
- "disponible pronto</b>. "
- "<b>Y la novedad documental, publicada el mismo día del hito:</b> dieciocho páginas y veintiocho preguntas sobre el "
- "régimen de evaluación de la conformidad. "
- "<b>La pregunta 23 es la noticia:</b> qué debe hacer un fabricante si no hay organismo notificado disponible para "
- "la categoría, el procedimiento o el alcance técnico que necesita. "
- "<b>Y la respuesta cierra la salida:</b> la ausencia de organismo notificado con el alcance o la capacidad "
- "requeridos <b>no crea una exención de ese requisito</b>, y el Reglamento <b>no prevé una vuelta al control interno "
- "solo porque no haya capacidad</b> de organismos notificados. Lo único que le queda al fabricante es poner el "
- "problema en conocimiento de su autoridad notificante nacional y de la Comisión. "
- "<b>La pregunta 8 apunta a España:</b> cómo proceder si la autoridad notificante <b>todavía no está designada</b>, "
- "cuando el capítulo IV, incluido el artículo 36, se aplica desde el 11 de junio de 2026.",
- "<b>Porque convierte una fecha de calendario en una decisión de negocio para cualquier fabricante.</b> "
- "<b>Quién está obligado a tercera parte:</b> los productos críticos del anexo IV en todo caso, y los productos "
- "importantes cuando no se apliquen normas armonizadas. "
- "<b>Qué pasa si no hay organismo con el alcance necesario:</b> que a partir de la fecha de aplicación general el "
- "producto <b>no se puede poner legalmente en el mercado</b>, y la Comisión acaba de poner por escrito que no habrá "
- "pasarela. "
- "<b>La tarea concreta de esta semana:</b> reservar ya la ruta de conformidad, porque la escasez de capacidad no "
- "excusa y la cola la van a formar todos a la vez. "
- "<b>Un matiz operativo que la pregunta 9 confirma y que casi nadie tiene en cuenta:</b> la autoridad notificante "
- "<b>no está obligada a habilitar notificación para toda categoría de producto o módulo</b>, y es el organismo quien "
- "define el alcance que solicita. <b>Que exista un organismo notificado no garantiza que exista uno con el alcance "
- "que tu producto necesita.</b> "
- "<b>Y la corrección de la edición 015 sigue vigente:</b> para el anexo IV la autoevaluación está excluida, pero el "
- "organismo notificado <b>no es la única vía</b>, porque existe la certificación europea, hoy también inoperativa y "
- "pendiente de acto delegado.",
- 'Las <a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-'
- 'assessment-regime-under-cyber-resilience-act" @L>preguntas frecuentes sobre el régimen de evaluación de la '
- 'conformidad del Reglamento de Ciberresiliencia, 11 de diciembre de 2026</a>, y la '
- '<a href="https://digital-strategy.ec.europa.eu/en/policies/cra-conformity-assessment" @L>página de evaluación de '
- 'la conformidad</a>, actualizada el mismo día del hito.',
- "<b>El cero de organismos notificados va como inferencia sólida de fuente primaria, no como recuento directo, y hay "
- "que decirlo así.</b> "
- "<b>En qué se apoya:</b> en dos documentos de la propia Comisión fechados <b>el día exacto del vencimiento</b>, uno "
- "de los cuales sigue redactando el censo en futuro. "
- "<b>Por qué es más fuerte que la semana pasada:</b> entonces la inferencia se apoyaba en una página del 23 de "
- "noviembre; ahora, en una que la Comisión tocó el 11 de diciembre. "
- "<b>Laguna declarada, y es la de siempre:</b> el recuento directo en el censo europeo <b>no se ha podido hacer</b>. "
- "Cinco intentos: el punto de acceso de búsqueda exige una clave que no se tiene, los dos frontales sirven la "
- "cáscara de la aplicación, y el intento de leer el paquete de la aplicación pública <b>quedó bloqueado por la "
- "política de seguridad del entorno y no se eludió</b>. "
- "<b>Consecuencia honesta:</b> tampoco se ejecutó la prueba de control obligatoria, porque la interfaz rechaza toda "
- "llamada antes de evaluar la legislación. "
- "<b>Y la decisión que sigue sobre la mesa de David desde la edición 012:</b> autorizar el acceso al censo, o "
- "aceptar que este dato se publique siempre como inferencia. "
- "<b>Dato que sí queda fijado:</b> la página matriz del Reglamento <b>no se ha tocado tras el hito</b> y sigue con "
- "fecha de 23 de noviembre."),
+("fin", "DORA · Proveedores terceros críticos · Artículo 31(9)", True,
+ "Las tres autoridades europeas designan <b>19 proveedores críticos</b> en su segunda designación anual, y lo "
+ "hacen citando un artículo que <b>su propia página de vigilancia cita mal</b>",
+ "<b>Qué se publicó:</b> el <b>16 de diciembre de 2026</b>, la lista anual de proveedores terceros críticos de "
+ "servicios de tecnologías de la información, con 19 entidades y la Autoridad Bancaria Europea como supervisora "
+ "principal. "
+ "<b>Qué cambia respecto de 2025, y es poco pero con efecto:</b> se mantienen 19, con <b>dos sustituciones "
+ "intragrupo que surten efecto desde 2027</b>, una del grupo de bases de datos y otra del grupo de centros de "
+ "datos. "
+ "<b>Qué dice el documento:</b> «In accordance with Article 31(9) of the Digital Operational Resilience Act, the "
+ "list of designated critical ICT third-party service providers at Union level...». "
+ "<b>Qué dice la página de vigilancia de las mismas autoridades:</b> «According to Article 31(8) of DORA, the "
+ "ESAs publish and update the list of CTPPs across the EU on an annual basis». "
+ "<b>Y quién tiene razón, que no es una discrepancia simétrica:</b> el artículo 31(9) es el que ordena "
+ "«establecer, publicar y actualizar anualmente la lista», mientras <b>el 31(8) es el apartado de exclusiones</b> "
+ "de la designación. <b>El documento cita bien y la página cita mal.</b>",
+ "<b>Porque la racha se acabó y conviene medirla:</b> la lista llevaba <b>393 días</b> sin tocarse desde el 18 "
+ "de noviembre de 2025, y este boletín la venía contando semana a semana. "
+ "<b>Qué significa para una entidad financiera:</b> que los 19 siguen bajo vigilancia conjunta con interacción a "
+ "lo largo de 2027, y que las dos sustituciones obligan a revisar en qué entidad jurídica del grupo está firmado "
+ "el contrato. "
+ "<b>Por qué eso no es un trámite:</b> el registro de información del artículo 28 identifica al proveedor por "
+ "entidad jurídica, de modo que una sustitución intragrupo <b>cambia el dato que hay que remitir</b> aunque no "
+ "cambie el servicio. "
+ "<b>Y el consejo práctico sobre la cita:</b> si va a citar el artículo en un informe, cite el 31(9) y no el "
+ "31(8), porque el 31(8) dice lo contrario de lo que se quiere decir.",
+ 'La nota conjunta: <a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation" @L>EBA, EIOPA and ESMA designate 19 ICT third-party providers as critical</a>, 16 de diciembre de 2026. '
+ 'Y la lista oficial: <a href="https://www.eba.europa.eu/sites/default/files/2026-12/06450422-44da-4ea2-893a-2326c9797c89/List%20of%20CTPPs.pdf" @L>List of CTPPs</a>, una página.',
+ "<b>Precisión de cita que conviene respetar.</b> En el párrafo de la sustitución la nota escribe el nombre del "
+ "grupo de centros de datos <b>sin su forma societaria</b>, que solo aparece en la lista. Si se entrecomilla la "
+ "sustitución, se respeta esa forma."),
 
-("eu", "Francia · Comisión mixta paritaria · Acuerdo y votación", True,
- "Hubo acuerdo el <b>10 de diciembre</b>, se vota <b>hoy y mañana</b>, y el texto final <b>deja caer la ventanilla "
- "única de notificación</b>: avisar a la agencia nacional francesa <b>no cuenta</b> como avisar a la autoridad de "
- "protección de datos",
- "<b>Qué pasó:</b> la comisión mixta paritaria sobre el proyecto de resiliencia de las infraestructuras críticas y "
- "refuerzo de la ciberseguridad se reunió en la Asamblea Nacional el <b>jueves 10 de diciembre de 2026</b> y alcanzó "
- "acuerdo. "
- "<b>Calendario de votación:</b> Asamblea Nacional <b>hoy, 14 de diciembre</b>, y Senado <b>mañana, 15</b>. Con el "
- "procedimiento acelerado activado desde el origen, tras esas dos lecturas el texto queda adoptado definitivamente, "
- "a reserva del Consejo Constitucional. "
- "<b>Lo que cae, y es lo accionable:</b> verificado sobre el texto definitivo y no sobre la tabla comparativa, la "
- "expresión «ventanilla única» <b>aparece cero veces</b>. Lo que queda en el artículo 17 es una obligación de "
- "<b>información entre autoridades</b>, no de ventanilla. "
- "<b>Han desaparecido</b> tanto la cláusula de notificación reputada como la de plazos reputados satisfechos. "
- "<b>Lo que sobrevive de soberanía:</b> la estrategia nacional pasa a ser de ciberseguridad <b>y de soberanía "
- "digital</b>, con promoción del software libre y de los estándares abiertos, exigencias en la contratación pública, "
- "un fondo de apoyo a entidades locales, e informe bienal al Parlamento. "
- "<b>Y el artículo 14 queda en facultativo:</b> las entidades <b>podrán</b> tener en cuenta el riesgo ligado al "
- "origen de los productos cuando el fabricante esté controlada directa o indirectamente por una autoridad pública de "
- "un Estado no miembro. "
- "<b>Lo que cae por sobretransposición o por contravenir el Derecho de la Unión:</b> el almacenamiento soberano con "
- "criterio de nacionalidad, la extensión de la formación de los órganos de dirección a la soberanía digital, el "
- "análisis de riesgos obligatorio para elegir software de código no accesible, y la transparencia y auditabilidad "
- "con reexamen anual.",
- "<b>Porque hay que corregir manuales esta semana, antes de que la ley se promulgue.</b> "
- "<b>La consecuencia operativa exacta:</b> una filial francesa de un cliente sigue teniendo <b>dos notificaciones y "
- "dos relojes</b>. "
- "<b>El reloj de ciberseguridad:</b> 24 horas de alerta inicial, 72 horas de notificación intermedia con evaluación "
- "de gravedad e indicadores cuando los haya, informe final al mes o informe de avance si el incidente sigue abierto, "
- "y <b>24 horas en vez de 72</b> para los prestadores cualificados de servicios de confianza. "
- "<b>El reloj de protección de datos, en paralelo:</b> las 72 horas del artículo 33 del Reglamento General de "
- "Protección de Datos ante la autoridad francesa. "
- "<b>Cualquier manual que diera por buena la ventanilla única francesa hay que corregirlo.</b> "
- "<b>Y el régimen de entidades locales se ha endurecido:</b> la comisión mixta se quedó con la redacción de la "
- "Asamblea, de modo que <b>todas las comunidades de aglomeración son entidades esenciales sin condición de "
- "umbral</b>, frente al umbral de 30.000 habitantes que sí se mantiene para municipios. Entran además los centros de "
- "gestión de la función pública territorial y los servicios departamentales de bomberos.",
- 'El <a href="https://www.senat.fr/rap/l26-266/l26-266.html" @L>informe de la comisión mixta paritaria, número 266 '
- '(2026-2027) del Senado y 3611 de la Asamblea, depositado el 10 de diciembre de 2026</a>, y el '
- '<a href="https://www.senat.fr/leg/pjl26-267.html" @L>texto definitivo, número 267</a>. '
- 'El expediente completo, en el <a href="https://www.senat.fr/dossier-legislatif/pjl24-033.html" @L>Senado</a>.',
- "<b>Trampa de fecha detectada en una fuente nacional, y es el mismo cruce de marcadores de siempre.</b> "
- "<b>Qué rotula el expediente de la Asamblea:</b> la etapa de comisión mixta paritaria como «martes 24 de noviembre "
- "de 2026, acuerdo». "
- "<b>Qué es el 24 de noviembre en realidad:</b> la <b>convocatoria</b> de la comisión y el depósito en el Senado del "
- "texto modificado. "
- "<b>Cuál es la fecha del acuerdo:</b> el <b>10 de diciembre</b>, como declara el cuerpo del informe. "
- "<b>Y dos cosas más del expediente que conviene saber.</b> "
- "<b>El artículo 16 bis está suprimido</b>, el de acceso a comunicaciones cifradas, y un vicepresidente dejó "
- "constancia en acta de que los servicios del Primer Ministro advirtieron de que <b>el Gobierno podría no someter el "
- "texto a las cámaras si se restablecía</b>. El compromiso de salida es que el informe bienal incluya las medidas "
- "para proteger el cifrado. "
- "<b>Y el comité de seguimiento desapareció</b>, con buena parte de los parámetros remitidos a decreto en Consejo de "
- "Estado, algo que el mismo vicepresidente criticó en acta. "
- "<b>Laguna menor:</b> el orden del día del Senado devuelve denegación en un intento, de modo que la fecha del 15 se "
- "toma del expediente legislativo, que es fuente primaria equivalente y está actualizado a hoy."),
+("fin", "Banco de España y Banco de Portugal · IBERQ · Criptografía poscuántica", False,
+ "Los dos bancos centrales lanzan un <b>portal común de recursos</b> para la migración poscuántica del sector "
+ "financiero ibérico, primer resultado tangible de un memorando firmado en octubre",
+ "<b>Qué se publicó:</b> el <b>16 de diciembre de 2026</b>, la nota presbe2026-119, que presenta el portal "
+ "QReadyFinance como primer resultado del programa ibérico de resiliencia cuántica. "
+ "<b>De dónde viene:</b> «IBERQ se enmarca en el memorándum de entendimiento suscrito por ambos bancos centrales "
+ "el pasado mes de octubre». "
+ "<b>Cómo se estructura, en tres capas:</b> intercambio de información y metodologías comunes, que es la capa de "
+ "la que sale el portal; análisis de dependencias compartidas y prioridades de migración; y pruebas, "
+ "evaluaciones de interoperabilidad y tecnologías emergentes. "
+ "<b>Qué no es:</b> no impone ninguna obligación. Es un recurso voluntario, y el propio texto pide implicación "
+ "del sector mediante grupos de trabajo específicos.",
+ "<b>Porque la segunda capa es la que va a doler, y conviene verla venir:</b> «análisis de dependencias "
+ "compartidas» significa que dos bancos centrales se proponen mirar <b>de qué proveedores criptográficos "
+ "dependen a la vez todas las entidades de dos países</b>. "
+ "<b>Dónde encaja eso:</b> justo en el vocabulario de concentración y sustituibilidad que DORA ya usa para "
+ "proveedores de tecnología. "
+ "<b>Y por qué la semana tiene sentido leída entera:</b> en siete días el Centro Criptológico ha creado un sello "
+ "poscuántico en el Esquema Nacional, el Ministerio ha abierto audiencia sobre el reglamento europeo del "
+ "ecosistema cuántico, y los dos bancos centrales ibéricos han montado el portal sectorial. "
+ "<b>Qué hacer si es entidad financiera:</b> el inventario criptográfico deja de ser un proyecto técnico y pasa "
+ "a ser el dato que su supervisor le va a pedir, porque ya ha dicho que va a mirar dependencias compartidas.",
+ 'La <a href="https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-119.pdf" @L>nota de prensa presbe2026-119 del Banco de España, 16 de diciembre de 2026</a>, y el portal '
+ '<a href="https://qreadyfinance.org/" @L>QReadyFinance</a>, disponible en español e inglés.',
+ ""),
 
-("eu", "Diario Oficial · Infracciones · Expedientes en curso", False,
- "Diciembre sale vacío: <b>104 actos publicados en la ventana y cero de ciberseguridad</b>, cero avisos judiciales, "
- "y <b>ningún paquete de infracción</b> en lo que va de mes",
- "<b>Barrido íntegro de las series L y C del 8 al 13 de diciembre:</b> 104 actos únicos, los 104 identificados, "
- "incluidos quince sin traducir al español que se resolvieron uno a uno y once correcciones de errores identificadas "
- "por su acto base. "
- "<b>Resultado:</b> cero actos sobre NIS2, entidades críticas, Reglamento de Ciberresiliencia, DORA, Reglamento de "
- "Ciberseguridad o la agencia europea. Los quince sin traducir son aditivos de piensos, contaminantes alimentarios, "
- "cuotas pesqueras y laboratorios de referencia. "
- "<b>Paquetes de infracción: ninguno en diciembre.</b> El último es el de <b>19 de noviembre de 2026</b>, y la "
- "cadencia verificada de 2026 son <b>siete paquetes</b>, el 30 de enero, el 11 de marzo, el 29 de abril, el 4 de "
- "junio, el 8 de julio, el 1 de octubre y el 19 de noviembre. "
- "<b>Dos actos que rozan el ámbito sin serlo, y conviene tenerlos fichados:</b> la recomendación del Consejo de 4 de "
- "diciembre sobre principios comunes en materia de espacios controlados de pruebas, publicada el 11; y el "
- "nombramiento de cuatro jueces del Tribunal de Justicia, de 9 de diciembre, que afecta a la capacidad del tribunal "
- "donde están los asuntos españoles.",
- "<b>Porque un cero con barrido detrás vale como resultado y ahorra una conversación.</b> "
- "<b>Qué significa para un cliente:</b> esta semana no hay nada nuevo que incorporar a un plan de adecuación por la "
- "vía del Diario Oficial. "
- "<b>Y el expediente español de DORA sigue sin escalar:</b> la carta de emplazamiento de 8 de julio de 2026 por el "
- "capítulo VII y el artículo 53 <b>sigue sin dictamen motivado</b>, y el paquete de noviembre, leído entero, no "
- "contiene ninguna mención de DORA. "
- "<b>Son algo más de cinco meses</b>, y la ventana natural de escalada es el paquete de diciembre o el de enero. "
- "<b>Contexto que impide cerrar el mes:</b> en 2025 sí hubo paquete de diciembre, el día 11, de modo que no haberlo "
- "a 14 de diciembre de 2026 <b>no cierra diciembre</b>. "
- "<b>Y la modificación de NIS2 no se ha movido:</b> fase en espera de decisión de comisión, último documento del 16 "
- "de noviembre, y plenaria indicativa en marzo de 2027.",
- 'El <a href="https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2026%%2F0012(COD)" @L>'
- 'expediente 2026/0012(COD) de modificación de NIS2 y alineación con el Reglamento de Ciberseguridad</a>. '
- 'Y el <a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/inf_26_2269/INF_26_2269_EN.pdf"'
- ' @L>paquete de infracción de 19 de noviembre de 2026, INF/26/2269</a>.',
- "<b>Tres avisos de método, dos de ellos correcciones a lo que este boletín tenía fichado.</b> "
- "<b>Uno, la lista de paquetes estaba incompleta:</b> teníamos seis y son <b>siete</b>; faltaba el del 19 de "
- "noviembre, que la edición 014 ya había recogido pero que no llegó a la ficha de método. "
- "<b>Dos, el formato de la consulta a la sala de prensa importa y produce falsos negativos:</b> la referencia va "
- "<b>con barras y con el parámetro de idioma</b>; con guiones bajos o sin idioma devuelve <b>cuerpo vacío, que es la "
- "misma señal que una referencia inexistente</b>. Un formato mal puesto se lee como ausencia. "
- "<b>Tres, la revisión del Reglamento de Ciberseguridad no es expediente propio:</b> va dentro del 2026/0012(COD). "
- "<b>Y dos lagunas declaradas:</b> el estado procedimental exacto del Omnibus Digital no se ha podido fijar en tres "
- "intentos, de modo que <b>no hay indicio de movimiento pero tampoco está comprobado</b>; y dieciséis de los "
- "veintiún avisos de asunto nuevo publicados <b>hoy mismo</b>, fuera ya de la ventana, no se han abierto uno a uno. "
- "<b>Los cinco que sí se abrieron son peticiones prejudiciales</b>, y es ahí donde aparecería un recurso de DORA o "
- "el cuarto de NIS2. Pendiente concreto para la próxima edición."),
+("fin", "Autoridades europeas · Producción de la ventana · Deslinde", False,
+ "Las tres autoridades europeas publicaron quince piezas en la semana y <b>solo una es de ciberseguridad</b>, la "
+ "designación de proveedores críticos; el resto se publica para dejar el deslinde hecho",
+ "<b>Autoridad Bancaria Europea, ocho notas:</b> la designación conjunta, el paquete final de simplificación de "
+ "información supervisora con una <b>reducción neta del 53 por ciento</b> de puntos de datos, mapeos de "
+ "calificaciones, remuneraciones, factores ambientales y sociales en riesgo de crédito, cooperación entre "
+ "autoridades, una consulta sobre normas técnicas y validación de márgenes. "
+ "<b>Autoridad de Valores y Mercados, siete:</b> la designación conjunta, una consulta sobre gestión de "
+ "incumplimientos de participantes en depositarios centrales, preguntas y respuestas que <b>no incluyen ninguna "
+ "de DORA</b>, un memorando de entendimiento, supervisión basada en riesgo, una autorización y un aviso a "
+ "inversores. "
+ "<b>Autoridad de Seguros y Pensiones, dos:</b> la designación conjunta y una recomendación a un supervisor "
+ "nacional de pensiones. "
+ "<b>Banco Central Europeo:</b> estadísticas supervisoras del tercer trimestre y la prórroga hasta el 31 de "
+ "diciembre de 2027 del régimen transitorio de calificaciones con apoyo público implícito. <b>Ninguna de las dos "
+ "es de ciberseguridad.</b>",
+ "<b>Porque el deslinde es lo que evita que un cliente confunda resiliencia operativa con ciberseguridad.</b> "
+ "<b>El caso más claro de la semana:</b> la consulta sobre gestión de incumplimientos de participantes en "
+ "depositarios centrales es resiliencia operativa de infraestructura de poscontratación, <b>no seguridad de "
+ "TIC</b>, aunque el vocabulario se parezca. "
+ "<b>Lo que sí es accionable del resto:</b> el paquete de simplificación de información, porque una reducción "
+ "del 53 por ciento de puntos de datos cambia procesos de remisión que hoy están automatizados, con plazo de "
+ "retroalimentación hasta el 1 de febrero de 2027. "
+ "<b>Y lo que no se ha movido, con la fuente respondiendo:</b> cero actos delegados o de ejecución nuevos de "
+ "DORA, cero publicaciones de marco o estadísticas de pruebas de penetración basadas en amenazas, y cero "
+ "novedades sobre los planes frente a amenazas habilitadas por IA que las entidades significativas entregaron a "
+ "finales de octubre.",
+ '<a href="https://www.eba.europa.eu/publications-and-media/press-releases" @L>Notas de prensa de la Autoridad Bancaria Europea</a> y '
+ '<a href="https://www.esma.europa.eu/press-news/esma-news" @L>novedades de la Autoridad Europea de Valores y Mercados</a>, las dos barridas en la ventana.',
+ "<b>Dos trampas de fuente medidas esta semana y que conviene fichar.</b> "
+ "<b>La primera, de menú:</b> en las páginas del Banco Central Europeo el menú lateral inyecta fechas recientes "
+ "de otras secciones, de modo que <b>una fecha tomada del menú no es la fecha de la publicación</b>. Las "
+ "apariciones de resiliencia cibernética y de pruebas basadas en amenazas en esas páginas eran navegación, no "
+ "contenido. "
+ "<b>La segunda, de índice:</b> el índice sin su sufijo de inclusión devuelve el armazón sin resultados, que es "
+ "un <b>falso cero</b> perfecto. "
+ "<b>Y una laguna declarada:</b> la Dirección General de Seguros no se ha podido alcanzar en cuatro intentos, "
+ "con la conexión cerrada a mitad de intercambio y un código 503 por vía no cifrada. <b>No se afirma que no "
+ "publicara nada.</b>"),
 ]
 
 ITEMS += [
 
-("fin", "Banco Central Europeo · Supervisión · DORA", True,
- "El vicepresidente del Consejo de Supervisión dice que <b>casi la mitad de las entidades significativas ha "
- "progresado de forma insuficiente en DORA</b>, justo en dependencia de terceros y continuidad operativa, y que "
- "<b>alrededor del 40 por ciento de los incidentes graves notificados tienen origen en proveedores terceros</b>",
- "<b>Dos documentos y una semana:</b> un discurso del 9 de diciembre y una entrevista publicada el 10, realizada el "
- "2. Conviene citar las dos fechas de la entrevista. "
- "<b>La cifra dura de la entrevista:</b> casi la mitad de las entidades con progreso insuficiente en la implantación "
- "de DORA, <b>en particular en dependencia de proveedores terceros y en continuidad operativa</b>. "
- "<b>Y la segunda:</b> el riesgo operacional y de tecnologías de la información es la <b>segunda categoría más "
- "relevante</b> del proceso de revisión supervisora tras el riesgo de crédito, y <b>el número de medidas pendientes "
- "ha aumentado</b>. "
- "<b>Lo concreto del discurso, que es la hoja de ruta de 2027.</b> "
- "<b>Cartas a los consejeros delegados:</b> en julio de 2026 se pidieron planes de acción sobre amenazas habilitadas "
- "por IA, con entrega a <b>finales de octubre</b>, y se están analizando ahora <b>entidad por entidad y de forma "
- "horizontal</b>. "
- "<b>Terceros:</b> alrededor del 40 por ciento de los incidentes graves notificados bajo DORA tiene origen en "
- "proveedores terceros, y algunos afectan a varias entidades a la vez; cita nominalmente una interrupción de nube en "
- "octubre y una caída de otro hiperescalador en noviembre. "
- "<b>Criptografía:</b> introduce la <b>agilidad criptográfica</b> como objetivo supervisor, no solo la migración "
- "poscuántica, y declara que <b>ya se ha empezado a interactuar con las entidades</b> para entender su grado de "
- "preparación. "
- "<b>Crédito:</b> en 2027 habrá inmersiones específicas e inspecciones in situ sobre <b>financiación de centros de "
- "datos</b>, con foco en exposiciones a hiperescaladores.",
- "<b>Porque es la primera cuantificación pública del incumplimiento de DORA en la banca significativa, y la pone en "
- "boca del vicepresidente del Consejo de Supervisión.</b> "
- "<b>Para qué sirve esa frase:</b> es citable literalmente ante un consejo para justificar el refuerzo de gestión de "
- "terceros y de continuidad, que son las dos áreas señaladas y las dos más caras de arreglar. "
- "<b>Lo que un director de seguridad de entidad significativa ya sabe:</b> que su plan de octubre está siendo "
- "comparado con el del resto del sector, que en el primer trimestre de 2027 se publicarán las debilidades comunes, y "
- "que la preparación poscuántica <b>ha pasado de recomendación a objeto de interacción supervisora activa</b>. "
- "<b>El dato del 40 por ciento es el argumento presupuestario</b> para gestión de riesgo de terceros, y viene del "
- "propio supervisor, no de un informe de mercado. "
- "<b>Y lo que se espera de las entidades, dicho por él:</b> presupuestos plurianuales creíbles con indicadores de "
- "seguimiento, estrategias de contingencia y de salida creíbles incluida la dependencia de subcontratistas, y "
- "hojas de ruta concretas de transición criptográfica.",
- 'El <a href="https://www.bankingsupervision.europa.eu/press/speeches/date/2026/html/ssm.sp261209~f9285d8a10.en.html"'
- ' @L>discurso de 9 de diciembre de 2026</a> y la '
- '<a href="https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261209~4b3031feee.en.html"'
- ' @L>entrevista publicada el 10 de diciembre</a>. '
- 'Las <a href="https://www.bankingsupervision.europa.eu/framework/supervisory-policy/html/'
- 'ssm.supervisory_priorities202611.en.html" @L>prioridades supervisoras 2027-2029</a>, de 19 de noviembre de 2026.',
- "<b>Un aviso de datación y un cero con prueba de control, que es lo que distingue un barrido de una impresión.</b> "
- "<b>Las prioridades supervisoras 2027-2029 ya estaban publicadas:</b> son del <b>19 de noviembre</b>, anteriores a "
- "la ventana, y dentro del 8 al 13 de diciembre <b>no hay ninguna actualización</b> de prioridades ni del ciclo de "
- "revisión supervisora. Se citan como contexto del discurso, no como novedad. "
- "<b>El cero que sí tiene prueba detrás:</b> cero preguntas y respuestas de las autoridades europeas de supervisión, "
- "incluidas las de DORA, entre el 1 y el 13 de diciembre, con dos controles que devuelven once resultados en "
- "noviembre y once en octubre. <b>El filtro funciona y el cero es real.</b> "
- "<b>Y más ceros con la fuente respondiendo:</b> ninguna nota de prensa del mecanismo único de supervisión en la "
- "ventana, ninguna sanción nueva, ningún boletín de supervisión porque es trimestral y el último es del 11 de "
- "noviembre, y nada de la junta europea de riesgo sistémico. "
- "<b>Laguna declarada:</b> el sitio de la dirección general de seguros y fondos de pensiones <b>no se ha alcanzado "
- "en cinco intentos</b>, con conexión reiniciada y errores de pasarela. No reconfirmado en fuente primaria esta "
- "semana. Mitigación parcial: el boletín oficial de los cinco días hábiles se revisó íntegro y no contiene ninguna "
- "circular suya, de modo que <b>una norma habría salido, pero una nota publicada solo en su web no se puede "
- "descartar</b>."),
+("std", "ISO/IEC 42119-7 y 42119-8 · Ensayo y evaluación de IA", True,
+ "La norma que dirá <b>cómo se documenta un ejercicio de equipo rojo sobre inteligencia artificial</b> entró en "
+ "consulta de comité el 14 de diciembre, y tres días después entró la de medición por indicaciones",
+ "<b>Qué se movió y cuándo, con la fecha del ciclo de vida de cada ficha:</b> la <b>ISO/IEC CD TS 42119-7</b>, "
+ "«Artificial intelligence, Testing and evaluation, Part 7: Red teaming», registró borrador de comité el 11 de "
+ "diciembre y <b>abrió consulta el 14</b>. "
+ "<b>Y no viene sola:</b> la <b>42119-8</b>, de medición por indicaciones de texto a texto sobre modelos y "
+ "sistemas de IA, registró borrador el 16 y abrió consulta el 17. "
+ "<b>Qué clase de documento es, para no venderlo de más:</b> es una <b>especificación técnica</b>, no una norma "
+ "certificable, y está en comité, de modo que <b>no hay texto público</b>. "
+ "<b>Dónde encaja:</b> la serie ya tiene publicadas la parte 2, de visión general del ensayo de sistemas de IA, "
+ "y la parte 3, de verificación y validación, esta última en etapa de publicación desde el 2 de diciembre.",
+ "<b>Porque es la primera vez que la serie de ensayo y evaluación de IA mueve dos partes nuevas en la misma "
+ "semana</b>, y porque el equipo rojo sobre IA es hoy una obligación sin método. "
+ "<b>Quién tiene esa obligación ya:</b> los proveedores de modelos de uso general con riesgo sistémico, por el "
+ "artículo 55 del Reglamento de IA y por el código de buenas prácticas. "
+ "<b>Cuál es el problema práctico de hoy:</b> que la obligación existe y <b>no hay norma que diga qué cuenta "
+ "como ejercicio suficiente ni cómo se documenta</b>, de modo que cada proveedor lo justifica a su manera. "
+ "<b>Qué hacer mientras tanto, que es lo accionable:</b> documentar los ejercicios con la estructura que la "
+ "serie ya tiene publicada en sus partes 2 y 3, porque es la que previsiblemente heredará la parte 7. "
+ "<b>Y para quien venda servicios de equipo rojo:</b> conviene seguir la consulta, porque cuando haya "
+ "especificación los pliegos la citarán.",
+ '<a href="https://committee.iso.org/standard/91240.html" @L>ISO/IEC CD TS 42119-7, Artificial intelligence, Testing and evaluation, Part 7: Red teaming</a>, etapa 30.20 desde el 14 de diciembre de 2026, y '
+ '<a href="https://committee.iso.org/standard/91609.html" @L>ISO/IEC CD TS 42119-8</a>, etapa 30.20 desde el 17 de diciembre.',
+ "<b>Precisión sobre lo que este boletín publicó hace siete días.</b> La edición 017 dijo que «arranca la norma "
+ "que dirá cómo se documenta un ejercicio de equipo rojo sobre IA». "
+ "<b>Lo que arrancó entonces fue el registro del borrador, el 11 de diciembre; la consulta es de esta "
+ "ventana</b>, el 14. Son dos etapas distintas del mismo documento, y ahora están las dos fechadas."),
 
-("fin", "DORA · Proveedores terceros críticos · 391 días", True,
- "La lista anual de proveedores terceros críticos de tecnologías de la información cumple <b>391 días sin "
- "actualizar</b>, con los mismos 19 proveedores designados, y la propia página de las autoridades europeas <b>cita "
- "mal su propio artículo</b>",
- "<b>Qué hay:</b> un único fichero de lista enlazado en la página de vigilancia, con <b>19 proveedores "
- "designados</b> y cero altas y cero bajas. "
- "<b>La fecha, y aquí hay que ser preciso porque el documento no la declara:</b> el cuerpo del fichero es una página "
- "con un párrafo y una lista alfabética, <b>sin fecha y sin número de referencia</b>. "
- "<b>Los dos únicos atributos datables del propio documento</b> son la cabecera de última modificación del servidor y "
- "los metadatos internos del fichero, los dos del <b>18 de noviembre de 2025</b>. "
- "<b>Y la triangulación independiente que cierra el asunto:</b> la nota de prensa de las autoridades europeas que "
- "publicó la lista <b>declara esa misma fecha en su cuerpo</b>. "
- "<b>Resultado:</b> <b>391 días</b> a 14 de diciembre de 2026, y 390 al cierre de la ventana. "
- "<b>Qué dice DORA:</b> que la lista se publique y se actualice <b>anualmente</b>, de modo que el ciclo anual está "
- "vencido de hecho.",
- "<b>Porque la lista es el disparador del régimen de vigilancia y de la tasa de vigilancia</b>, y si no se mueve, no "
- "se mueve el perímetro. "
- "<b>Qué significa para un director de seguridad:</b> que el registro de información y el mapa de dependencias se "
- "siguen calibrando contra una foto de noviembre de 2025, y que <b>cualquier proveedor que haya ganado peso "
- "sistémico durante 2026 sigue fuera de la vigilancia directa</b>. "
- "<b>Qué significa para cumplimiento:</b> que no hay designación nueva que obligue a revisar contratos del artículo "
- "30 este trimestre, lo que es una buena noticia de carga de trabajo y una mala de cobertura de riesgo. "
- "<b>Y el contraste con el apartado anterior es el titular del bloque:</b> el supervisor dice el 10 de diciembre que "
- "casi la mitad de la banca va corta justo en terceros, mientras <b>la lista que delimita ese riesgo lleva más de un "
- "año quieta</b>. "
- "<b>Nada nuevo en el nivel 2:</b> la tabla de requisitos de DORA del supervisor de valores no incorpora ningún acto "
- "nuevo, y la tasa fija de adhesión voluntaria sigue en 50.000 euros.",
- 'La <a href="https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf" @L>lista de '
- 'proveedores terceros críticos designados</a> y la '
- '<a href="https://www.esma.europa.eu/dora-oversight" @L>página de vigilancia de DORA</a>. '
- 'La <a href="https://www.eba.europa.eu/publications-and-media/press-releases/european-supervisory-authorities-'
- 'designate-critical-ict-third-party-providers-under-digital" @L>nota de designación de 18 de noviembre de 2025</a>, '
- 'que es la que fija la fecha en su cuerpo.',
- "<b>Una corrección propia y un defecto de cita que está en la fuente oficial, no en el boletín.</b> "
- "<b>La corrección:</b> la edición pasada dio «unos 384 días», que equivale a anclar en el 25 de noviembre de 2025. "
- "<b>El ancla buena es el 18 de noviembre</b>, triangulada por tres vías, de modo que la cuenta iba <b>siete días "
- "corta</b>. "
- "<b>El defecto de cita, y es de las autoridades europeas:</b> la página de vigilancia atribuye al <b>artículo "
- "31(8)</b> el deber de publicar y actualizar anualmente la lista, mientras <b>el propio fichero de la lista invoca "
- "correctamente el 31(9)</b>. La fuente oficial se contradice consigo misma. "
- "<b>Cómo se cita:</b> el <b>31(9)</b> del documento, nunca el 31(8) de la página, porque el 31(8) es la lista de "
- "exclusiones de la designación y <b>dice lo contrario de lo que se quiere decir</b>. "
- "<b>Y hay un segundo defecto de cita fichado:</b> la página de DORA de la autoridad bancaria abre llamando al "
- "Reglamento «2023/2554» cuando el número correcto es <b>2022/2554</b>. "
- "<b>Laguna menor y honesta:</b> se sondearon diez rutas posibles por si existiera una versión más reciente no "
- "enlazada, y <b>ocho devolvieron limitación de peticiones</b>, de modo que el sondeo es inconcluyente. No invalida "
- "el hallazgo: la página oficial enlaza un solo fichero y es el de noviembre de 2025."),
+("std", "ISO/IEC 27091 · Privacidad en inteligencia artificial", False,
+ "La norma puente entre protección de datos e inteligencia artificial <b>cierra votación y pasa a publicación el "
+ "mismo día</b>, lo que la sitúa a semanas de estar disponible",
+ "<b>Qué se movió:</b> la <b>ISO/IEC 27091</b>, «Cybersecurity and Privacy, Artificial Intelligence, Privacy "
+ "protection», registró cierre de votación con prueba devuelta por secretaría y entró en etapa de publicación, "
+ "<b>las dos el 15 de diciembre de 2026</b>. "
+ "<b>Qué significa esa etapa:</b> que el texto está cerrado y en producción editorial, de modo que la "
+ "publicación es cuestión de semanas y no de revisiones. "
+ "<b>Dónde se sitúa en el mapa de normas:</b> entre el Reglamento General de Protección de Datos y la familia "
+ "de gestión de información de privacidad, aplicada a sistemas de inteligencia artificial.",
+ "<b>Porque es la pieza que faltaba para responder a la pregunta que ya hacen los clientes:</b> cómo se "
+ "demuestra que un sistema de IA que trata datos personales cumple, sin inventarse el marco. "
+ "<b>Por qué es oportuna justo ahora en España:</b> la propia autoridad de protección de datos ha dicho esta "
+ "semana, por boca de su presidente, que «la normativa de protección de datos constituye el marco jurídico "
+ "central aplicable a los sistemas de IA que tratan información personal». "
+ "<b>Qué anticipa eso:</b> que la inspección española de IA va a llegar por la vía de protección de datos antes "
+ "que por la del Reglamento de IA, sobre todo mientras España no pueda imponer las multas de ese reglamento. "
+ "<b>Qué hacer ahora:</b> si tiene un sistema de gestión de privacidad certificado, prepare el encaje, porque "
+ "esta norma es por donde va a pasar la ampliación de alcance a IA.",
+ '<a href="https://committee.iso.org/standard/56582.html" @L>ISO/IEC 27091, Cybersecurity and Privacy, Artificial Intelligence, Privacy protection</a>, etapa 60.00 desde el 15 de diciembre de 2026.',
+ ""),
 
-("fin", "TIBER-ES · Pruebas basadas en amenazas · Estado de situación", False,
- "La guía española de pruebas de penetración basadas en amenazas sigue declarando <b>enero de 2022</b> en su "
- "portada y describiendo las pruebas como <b>voluntarias</b>, y en todo el sitio del Banco de España <b>no hay una "
- "sola ruta ni fichero con DORA o con pruebas de penetración dirigidas</b>",
- "<b>Qué dice la página oficial del marco español:</b> que cualquier institución financiera o infraestructura de "
- "mercado que opere en España puede someterse a una prueba <b>de manera voluntaria</b>. "
- "<b>Qué no dice:</b> no menciona DORA, ni el artículo 26, ni el Reglamento Delegado (UE) 2025/1190, ni la "
- "designación obligatoria de entidades. "
- "<b>Qué declara la guía de implementación en vigor:</b> «Enero, 2022» en portada, y sus metadatos internos dan "
- "creación el 11 de enero de 2022. Es decir, <b>la guía operativa española es anterior a la aplicación de DORA</b>. "
- "<b>Cómo se ha comprobado el negativo, que es lo que le da valor:</b> búsqueda estructural sobre los mapas del "
- "sitio del Banco de España, el de páginas en español, el de inglés y el de ficheros, con <b>cero rutas y cero "
- "ficheros</b> que contengan DORA o pruebas dirigidas como segmento. "
- "<b>Aviso de método imprescindible:</b> la búsqueda textual ingenua devuelve decenas de <b>falsos positivos</b>, "
- "porque la cadena casa dentro de palabras como subgobernadora, acreditadoras y píldora. Con límite de segmento de "
- "ruta, cero. "
- "<b>Y no hay publicación alguna</b> de designación de entidades obligadas a estas pruebas.",
- "<b>Porque una entidad española designada no tiene hoy guía nacional actualizada a la que agarrarse.</b> "
- "<b>Con qué tiene que trabajar:</b> con el Reglamento Delegado 2025/1190 y con las guías del Banco Central Europeo "
- "directamente, mientras la guía española en vigor sigue describiendo un esquema voluntario de 2022. "
- "<b>La tarea concreta para cumplimiento:</b> recoger esa laguna documental <b>por escrito en el expediente de la "
- "prueba</b>, porque es la clase de desajuste que un supervisor pregunta y nadie tiene documentado. "
- "<b>Por qué importa ahora y no dentro de un año:</b> porque las prioridades supervisoras comprometen expresamente "
- "la continuación de la campaña de inspecciones sobre gestión de ciberseguridad <b>y pruebas de penetración basadas "
- "en amenazas conforme a los requisitos de DORA</b>. "
- "<b>Y la iniciativa poscuántica ibérica sigue sin grupo de trabajo:</b> el memorando con el Banco de Portugal es "
- "del 23 de octubre de 2026 y prevé constituir un grupo con la industria para sus fases segunda y tercera, pero "
- "<b>en la ventana no hay noticia de que se haya constituido</b>.",
- 'La <a href="https://www.bde.es/wbe/es/entidades-profesionales/supervisadas/normativa-guias-recomendaciones/tiber-es/"'
- ' @L>página de TIBER-ES del Banco de España</a> y su '
- '<a href="https://www.bde.es/f/webbde/INF/MenuHorizontal/Servicios/TIBER-ES/Guia_implantacion_Tiber.pdf" @L>guía de '
- 'implantación, enero de 2022</a>. '
- 'El <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=OJ:L_202501190" @L>Reglamento Delegado (UE) '
- '2025/1190, de 13 de febrero de 2025</a>, normas técnicas de pruebas de penetración dirigidas.',
- "<b>Dos avisos de alcance, y el segundo es una errata en un documento oficial.</b> "
- "<b>El alcance de lo que se afirma:</b> la frase «no existe página de DORA o de pruebas dirigidas en el Banco de "
- "España» es <b>una conclusión de búsqueda estructural exhaustiva sobre los tres mapas oficiales del sitio</b>, que "
- "es lo más fuerte que se puede sostener sin un índice interno. No es un cero de buscador. "
- "<b>Cobertura por numeración, que es la prueba que más vale:</b> se recorrió la serie completa de notas "
- "informativas del Banco de España por numeración, que existe hasta la 116 del 3 de diciembre, con la 117 y la 118 "
- "devolviendo ausencia. <b>No hay ninguna nota informativa entre el 8 y el 13 de diciembre.</b> "
- "<b>Y la errata encontrada de paso:</b> una de esas notas, el comunicado de la Comisión Ejecutiva, declara en su "
- "cuerpo «Madrid, 27 de noviembre de <b>2027</b>». Es un error de año en el propio documento oficial. "
- "<b>Laguna de la ventana:</b> la serie L del Diario Oficial no se ha podido enumerar día a día, seis intentos, "
- "porque el frontal devuelve un reto de cortafuegos y la vista diaria ignora el parámetro de fecha. El número del 11 "
- "de diciembre sí se leyó entero y no contiene nada de DORA. <b>La conclusión de que no hay actos nuevos de nivel 2 "
- "es muy probable pero no está cerrada en el Diario Oficial.</b>"),
+("std", "ISO/IEC · Cifrado homomórfico, cuántica y medición de datos personales", False,
+ "Otras cinco normas movieron etapa en la ventana, y dos de ellas tocan directamente la agenda poscuántica y la "
+ "de anonimización",
+ "<b>Publicada el 14 de diciembre:</b> la <b>ISO/IEC 28033-4:2026</b>, cuarta parte de cifrado totalmente "
+ "homomórfico, sobre mecanismos aritméticos basados en evaluación de tablas de consulta. "
+ "<b>A publicación el 17 de diciembre:</b> el informe técnico <b>ISO/IEC TR 25544</b>, sobre el efecto de medios "
+ "de transmisión específicos en la evaluación de seguridad de la distribución cuántica de claves. "
+ "<b>Texto final recibido el 18 de diciembre:</b> la <b>ISO/IEC FDIS 10267</b>, «Methods to quantify the amount "
+ "of personal information in a dataset». "
+ "<b>Y dos más en comité:</b> la 25880, sobre implantación organizativa de equipos de persona y máquina, inició "
+ "estudio de borrador el 17; y la 27115-1, de arquitectura de seguridad de sistemas de sistemas, <b>volvió al "
+ "grupo de trabajo y reabrió consulta</b> el 16 y el 17, en segunda vuelta.",
+ "<b>Porque la de medición de información personal es la que más lejos llega, y casi nadie la está mirando.</b> "
+ "<b>Qué resuelve:</b> pone método a «cuánta información personal hay en este conjunto de datos», que es la "
+ "pregunta sobre la que se decide si algo está anonimizado o solo seudonimizado. "
+ "<b>Por qué eso vale dinero:</b> porque de esa distinción depende que un tratamiento esté dentro o fuera del "
+ "Reglamento General de Protección de Datos. "
+ "<b>Y la de cifrado homomórfico tiene un uso concreto en banca y sanidad:</b> permite calcular sobre datos "
+ "cifrados sin descifrarlos, que es la vía para compartir datos sin compartirlos. "
+ "<b>Lo que hay que saber de la segunda vuelta de la 27115-1:</b> un borrador devuelto al grupo de trabajo "
+ "significa que la arquitectura de seguridad de sistemas de sistemas sigue sin consenso, y es justo el marco que "
+ "haría falta para entornos industriales conectados.",
+ '<a href="https://committee.iso.org/standard/87641.html" @L>ISO/IEC 28033-4:2026</a>, publicada el 14 de diciembre; '
+ '<a href="https://committee.iso.org/standard/90711.html" @L>ISO/IEC TR 25544</a>, etapa 60.00 el 17 de diciembre; y '
+ '<a href="https://committee.iso.org/standard/89607.html" @L>ISO/IEC FDIS 10267</a>, etapa 50.00 el 18 de diciembre.',
+ "<b>Ruta nueva verificada, y resuelve un hueco del catálogo que venía de lejos.</b> Además de la ficha por "
+ "número, funciona el <b>atajo por referencia</b> de la norma, siguiendo la redirección y con cabeceras de "
+ "navegador. "
+ "<b>Por qué hacía falta:</b> el catálogo por comité <b>omite tres normas de gestión de IA</b> de la lista de su "
+ "propio subcomité, incluida la certificable, y solo se recuperan por ese atajo. "
+ "<b>Y el aviso que lo acompaña:</b> si el catálogo omite tres, puede omitir más, de modo que un cero sobre "
+ "movimiento de etapa obtenido solo del catálogo por comité <b>no es concluyente</b>."),
 
-("fin", "EIOPA y supervisor de valores · IA de frontera y ciberseguro", False,
- "La autoridad europea de seguros dedica uno de los cuatro focos de su informe de estabilidad financiera a <b>los "
- "modelos de IA de frontera y el riesgo cíber</b>, y avisa de la <b>acumulación de siniestros de ciberseguro por "
- "proveedor común</b>",
- "<b>Qué se publica:</b> el informe de estabilidad financiera de diciembre, con fecha declarada de <b>9 de diciembre "
- "de 2026</b>. "
- "<b>Qué analiza el capítulo:</b> cómo los modelos de IA de frontera aumentan velocidad, escala y sofisticación de "
- "las amenazas, y a la vez ayudan a detectar y responder. "
- "<b>El punto que importa al sector asegurador:</b> la dependencia compartida de proveedores de software y "
- "tecnología <b>puede exponer a varias entidades a la misma interrupción y generar reclamaciones de ciberseguro "
- "simultáneas</b>. "
- "<b>Y qué examina además:</b> las implicaciones para las operaciones de las aseguradoras, para la <b>suscripción "
- "de ciberriesgo</b>, y si los marcos de gestión de riesgos actuales aguantan. "
- "<b>Del supervisor de valores, lo único de la ventana con plazo:</b> una convocatoria de aportaciones de <b>11 de "
- "diciembre</b> sobre la eficacia del requisito de cuenta activa, con el objetivo declarado de reducir la dependencia "
- "excesiva de contrapartidas centrales de terceros países.",
- "<b>Porque es la pieza de la semana para el lado asegurador, que suele quedarse fuera del briefing.</b> "
- "<b>El cruce que hay que entender:</b> el punto de acumulación de siniestros de ciberseguro por proveedor común es "
- "exactamente el riesgo que DORA mira desde el lado de la entidad y que la aseguradora mira desde el lado del "
- "balance. "
- "<b>Dicho en corto:</b> si tu cliente tiene póliza de ciberriesgo, <b>su propio proveedor crítico puede ser el que "
- "active el siniestro agregado de su asegurador</b>, y entonces la capacidad de la póliza deja de estar disponible "
- "justo cuando hace falta. "
- "<b>Lo que eso cambia en una renovación:</b> conviene preguntar por sublímites y por tratamiento de eventos "
- "sistémicos de proveedor, no solo por límite y franquicia. "
- "<b>Y sobre la convocatoria del supervisor de valores, una advertencia para no inflar:</b> <b>no es un asunto de "
- "DORA</b>, es concentración de compensación, aunque el vocabulario de concentración, sustituibilidad y dependencia "
- "de un proveedor no europeo sea idéntico y el lector lo vaya a cruzar.",
- 'La nota del <a href="https://www.eiopa.europa.eu/european-insurers-are-well-positioned-face-future-challenges-'
- 'market-and-liquidity-risks-cross-border-2026-12-09_en" @L>informe de estabilidad financiera de la autoridad '
- 'europea de seguros, 9 de diciembre de 2026</a>. '
- 'Y la <a href="https://www.esma.europa.eu/press-news/esma-news/esma-seeks-market-input-assess-effectiveness-active-'
- 'account-requirement" @L>convocatoria de aportaciones sobre el requisito de cuenta activa, 11 de diciembre de '
- '2026</a>, con cierre el 12 de febrero de 2027.',
- "<b>Dos ceros españoles con la paginación agotada, que es la forma honesta de darlos.</b> "
- "<b>Otra información relevante:</b> barrida la ventana completa, <b>las ocho páginas</b>, confirmando página 8 de 8, "
- "con <b>78 registros únicos</b>, dos el 8 de diciembre, dieciocho el 9, cuarenta y tres el 10 y quince el 11. "
- "<b>Cero coincidencias</b> con el filtro de palabra sobre ciberseguridad, incidente, rescate, brecha, filtración, "
- "indisponibilidad, interrupción del servicio, acceso no autorizado y datos personales. "
- "<b>Información privilegiada:</b> una sola página, cuatro registros, todos del 10 de diciembre, <b>y ningún "
- "incidente de ciberseguridad de emisor español</b>. "
- "<b>Y el falso positivo recurrente queda confirmado otra vez:</b> la cadena «dora» casa dentro de «DISTRIBUIDORA», "
- "y esa compañía aparece en la ventana con una comunicación sobre refinanciación de deuda. <b>El límite de palabra "
- "la descarta correctamente.</b> "
- "<b>Laguna declarada:</b> el fichero del informe de estabilidad financiera no se ha descargado, porque la nota no "
- "expone enlace directo; la reseña del capítulo procede del cuerpo de la nota y no del informe. Un intento."),
+("std", "Reglamento de IA · Normas armonizadas · Cero en el Diario Oficial", False,
+ "Ninguna norma armonizada del Reglamento de IA ha llegado todavía al Diario Oficial, y la propia organización "
+ "europea de normalización lo dice en futuro",
+ "<b>Qué se ha barrido:</b> los cinco números de la serie L de la ventana, acto por acto. <b>El 19 de diciembre "
+ "no hubo número.</b> "
+ "<b>Qué normas armonizadas sí se tocaron, y ninguna es de IA:</b> juguetes el 14 de diciembre, embarcaciones de "
+ "recreo el 15, <b>equipos radioeléctricos el 17</b> mediante la Decisión de Ejecución (UE) 2026/2770, y una "
+ "corrección de errores sobre normas ferroviarias el 18. "
+ "<b>Qué dice la organización europea de normalización sobre las suyas de IA:</b> «Once published in the "
+ "Official Journal of the European Union, these standards will provide companies with a legal presumption of "
+ "conformity». <b>En futuro, es decir, sin publicar.</b> "
+ "<b>Y la respuesta directa a la pregunta de si alguna norma de máquinas se ha convertido en puente con el "
+ "marcado CE:</b> no. El puente entre máquinas e IA está en el <b>Reglamento (UE) 2026/1744</b>, el Omnibus "
+ "digital de IA de 8 de julio de 2026, que modifica a la vez el Reglamento de IA, el de aviación y <b>el "
+ "Reglamento de Máquinas</b>.",
+ "<b>Porque sin normas armonizadas publicadas no hay presunción de conformidad, y sin presunción de conformidad "
+ "cada fabricante demuestra el cumplimiento a su manera.</b> "
+ "<b>Qué significa para quien vende producto con IA:</b> que a día de hoy no puede apoyarse en una norma para "
+ "justificar conformidad con el Reglamento de IA, y tiene que construir el expediente técnico desde los "
+ "requisitos. "
+ "<b>Dónde está el trabajo real, y es la buena noticia:</b> el comité técnico europeo declara más de 300 "
+ "expertos de más de veinte países y cinco grupos de trabajo, uno de ellos específico de <b>ciberseguridad para "
+ "sistemas de IA</b>. "
+ "<b>Y el dato que conviene tener a mano para el 2 de diciembre de 2027:</b> esa es la fecha en que se aplican "
+ "las obligaciones de alto riesgo del anexo III, de modo que el margen para que lleguen normas armonizadas se "
+ "está estrechando.",
+ 'La <a href="http://data.europa.eu/eli/dec_impl/2026/2770/oj" @L>Decisión de Ejecución (UE) 2026/2770, de 16 de diciembre de 2026</a>, sobre normas armonizadas de equipos radioeléctricos, que es el acto de normalización de la ventana. '
+ 'Y el <a href="https://publications.europa.eu/resource/celex/32026R1744" @L>Reglamento (UE) 2026/1744, Omnibus digital sobre IA</a>, que modifica tres reglamentos y no solo el de IA.',
+ "<b>Laguna declarada, y lleva dos meses abierta.</b> El programa de trabajo y las normas publicadas del comité "
+ "técnico europeo de IA <b>no se han podido alcanzar</b>: la ficha general del comité carga, pero sus dos "
+ "pestañas de programa y de normas publicadas devuelven error de servidor con un cuerpo de 75 bytes, con la "
+ "sesión extraída de la propia página y en tres intentos. "
+ "<b>Es el mismo fallo registrado en la edición 010</b>, de modo que la etapa de cada entregable del comité "
+ "lleva dos meses sin poder reverificarse. <b>No es ausencia de entregables: es fuente inalcanzable.</b> "
+ "<b>Y el estado del mandato de normalización tampoco:</b> la plataforma que lo publica sirve solo el armazón de "
+ "su aplicación, probadas tres rutas de interfaz."),
 ]
 
 ITEMS += [
 
-("std", "ISO/IEC · Dos cambios de etapa y una corrección", True,
- "Frenazo de calendario con <b>solo dos cambios de etapa en toda la ventana</b>, y arranca el borrador de comité de "
- "la norma que dirá <b>cómo se hace y cómo se documenta un ejercicio de equipo rojo sobre sistemas de IA</b>",
- "<b>El contraste, para que se vea que no es un fallo de búsqueda:</b> la semana del 1 al 5 de diciembre tuvo "
- "diecinueve cambios de etapa; del 8 al 13 hubo <b>dos</b>, los dos el viernes 11, y se han comprobado las "
- "<b>677 fichas</b> de los dos subcomités, una a una. "
- "<b>El cambio que importa:</b> la especificación técnica 42119-7, séptima parte de pruebas y evaluación de IA, "
- "dedicada a <b>equipo rojo</b>, registrada como borrador de comité el <b>11 de diciembre</b> y con la consulta "
- "iniciada el 14. "
- "<b>Qué va a cubrir, según su resumen oficial:</b> definiciones y terminología, identificación de riesgos, "
- "objetivos y vectores de ataque, metodologías de planificación y ejecución, <b>documentación y reporte de "
- "hallazgos</b>, e integración del ejercicio en el ciclo de vida del sistema de IA. "
- "<b>El otro cambio:</b> cierre de votación de la quinta parte de la 9798, sobre mecanismos de autenticación de "
- "entidad con técnicas de conocimiento cero. Relevancia baja para gobierno, alta para quien diseñe identidad "
- "digital. "
- "<b>Lo que NO se ha movido, comprobado ficha a ficha:</b> la 42001 y la 42006 siguen publicadas sin cambio, la guía "
- "de implantación de la 42001 sigue en etapa preparatoria, y la norma que dará formato a la <b>notificación de "
- "incidentes de IA sigue atascada</b> en cierre de comentarios sin avanzar.",
- "<b>Porque es la primera pieza normativa internacional que va a decir cómo se hace y cómo se documenta un "
- "ejercicio de equipo rojo de IA.</b> "
- "<b>A quién le sirve directamente:</b> a quien tenga que evidenciar el artículo 55 del Reglamento de IA, la "
- "evaluación adversarial de modelos de uso general con riesgo sistémico, y a quien esté montando controles bajo la "
- "norma de sistemas de gestión de IA. "
- "<b>Qué señala el calendario:</b> que el subcomité está cerrando la familia de pruebas de IA por partes, porque la "
- "parte 3 de verificación y validación ya se publicó el 2 de diciembre. "
- "<b>Qué no se puede hacer todavía:</b> dar fecha de cierre de comentarios. <b>El campo está vacío en la ficha</b>, "
- "y aunque el calendario habitual de un borrador de comité sean de ocho a doce semanas, <b>eso no está declarado y "
- "no se inventa</b>. "
- "<b>Y la guía de aplicación de la 27001 sigue en voto de doce semanas</b> desde el 2 de diciembre, con la fecha de "
- "cierre tampoco publicada en su ficha.",
- 'La ficha de la <a href="https://committee.iso.org/standard/91240.html" @L>ISO/IEC CD TS 42119-7, equipo rojo sobre '
- 'sistemas de IA</a>, y la de la '
- '<a href="https://committee.iso.org/standard/89516.html" @L>ISO/IEC DIS 9798-5</a>. '
- 'La <a href="https://committee.iso.org/standard/85919.html" @L>ISO/IEC DIS 27003</a>, en voto desde el 2 de '
- 'diciembre.',
- "<b>Corrección a un aviso que este boletín venía arrastrando desde la edición 010, y ahora se cierra al revés.</b> "
- "<b>Qué decíamos:</b> que la 27028 <b>no está publicada</b> y que está en etapa 60.00 desde el 20 de octubre de "
- "2026, con la instrucción de corregir a quien dijera lo contrario. "
- "<b>Qué dice hoy la ficha oficial:</b> <b>ISO/IEC 27028:2026</b>, orientación sobre el uso de los atributos de "
- "control de seguridad de la información, estado publicado, etapa 60.60. "
- "<b>Las fechas del ciclo de vida:</b> 60.00 el 20 de octubre y <b>60.60 el 11 de noviembre de 2026</b>. "
- "<b>Por qué importa el matiz:</b> deja de ser borrador en cola de publicación y pasa a ser <b>norma citable en una "
- "Declaración de Aplicabilidad</b> y en el diseño de taxonomías de control. "
- "<b>Y el aviso de método se invierte:</b> ya no hay que corregir a quien diga que está publicada, hay que corregir a "
- "quien siga diciendo que no lo está. "
- "<b>Ruta que funciona y conviene fijar:</b> el espejo de comités sirve el catálogo <b>con cabeceras de "
- "navegador</b>; sin ellas devuelve error, y el sitio principal deniega todo acceso automatizado. "
- "<b>Y la trampa de las fichas muy vendidas sigue sin reproducirse:</b> el enlace corto sirve hoy la ficha correcta. "
- "Se mantiene el aviso, pero marcado como no reproducible."),
+("ai", "Reglamento de IA · Grupo científico · Automejora recursiva", True,
+ "El grupo científico del Reglamento de IA pide por escrito <b>herramientas para limitar y, si hace falta, "
+ "pausar</b> el crecimiento de capacidades de los modelos de frontera, y visibilidad regulatoria de los "
+ "despliegues internos",
+ "<b>Qué se publicó y cuándo:</b> el dictamen del grupo científico de expertos independientes sobre "
+ "automatización de la investigación y desarrollo en IA y automejora recursiva, publicado el <b>17 de "
+ "diciembre</b> con <b>fecha de 16 de diciembre en la portada</b> del documento y adoptado por procedimiento "
+ "escrito el 22 de noviembre. "
+ "<b>De dónde sale su competencia:</b> es el grupo establecido por el Reglamento de Ejecución (UE) 2025/454 en "
+ "aplicación del artículo 68.1 del Reglamento de IA. "
+ "<b>Qué dice sobre plazos, que es lo que lo hace noticia:</b> que «algunos sostienen que lograr la automejora "
+ "recursiva en 2027 o 2028 es plausible» y que «la viabilidad de la automejora recursiva no puede descartarse en "
+ "el escenario de continuidad». "
+ "<b>Y lo que dice sobre el estado del arte en seguridad:</b> que las técnicas de alineamiento «no van camino de "
+ "ser fiables». "
+ "<b>Sus cuatro recomendaciones:</b> herramientas y disparadores para limitar y si hace falta pausar el "
+ "crecimiento de capacidades, con verificación por terceros de confianza; protocolos de deliberación y "
+ "aprobación multietapa con órganos de supervisión que incluyan partes externas; <b>visibilidad para los "
+ "reguladores</b> mediante notificación de despliegues internos significativos e indicadores periódicos; y "
+ "priorización del trabajo de alineamiento con defensa en profundidad.",
+ "<b>Porque es el primer pronunciamiento del órgano del artículo 68 sobre pérdida de control</b>, y marca el "
+ "terreno de lo que la Oficina Europea de IA puede pedir sin cambiar una coma del Reglamento. "
+ "<b>La cautela que el propio documento impone y que hay que reproducir:</b> «no constituye una alerta "
+ "cualificada en el sentido del artículo 90 del Reglamento de IA». <b>No obliga a la Comisión a nada.</b> "
+ "<b>Por qué aun así importa en una conversación de gobierno:</b> porque la recomendación de notificar "
+ "despliegues internos significativos y de informar de la cuota de cómputo dedicada a inferencia interna y a "
+ "investigación de seguridad <b>es un requisito de transparencia operativa</b>, no una reflexión. "
+ "<b>Qué hacer con esto si despliega modelos de terceros:</b> es el argumento para pedir a su proveedor qué "
+ "evaluaciones hace antes de subir capacidades y qué disparadores tiene para parar. "
+ "<b>Y un dato de composición útil para España:</b> tres de los miembros del grupo son españoles.",
+ 'El dictamen y su contexto: <a href="https://digital-strategy.ec.europa.eu/en/library/eu-ai-scientific-panel-publishes-opinion-ai-rd-automation-and-recursive-self-improvement" @L>EU AI Scientific Panel publishes opinion on AI R&amp;D Automation and Recursive Self-Improvement</a>, publicado el 17 de diciembre de 2026, documento de doce páginas fechado el 16.',
+ "<b>Dos fechas distintas y las dos son ciertas, que es el caso en que hay que dar las dos.</b> La página "
+ "declara publicación el 17 de diciembre y la portada del documento declara el 16, y además el propio descargo "
+ "dice que se adoptó por procedimiento escrito el <b>22 de noviembre</b> y que «tiene en cuenta información "
+ "públicamente disponible a 17 de noviembre de 2026». "
+ "<b>Vale la del cuerpo para fechar el documento</b>, y las otras dos se publican porque explican por qué su "
+ "contenido parece ir un mes por detrás."),
 
-("std", "NIST · Tres publicaciones y dos plazos vivos", False,
- "Se publica la versión final del <b>Marco de Privacidad 1.1</b>, arrancan los borradores de <b>superposiciones de "
- "control para sistemas de inteligencia avanzada</b> con comentarios hasta el 12 de febrero, y la revisión de los "
- "modos de cifrado por bloques <b>limita la aprobación del modo ECB</b>",
- "<b>8 de diciembre, versión final:</b> el Marco de Privacidad 1.1, con el día exacto confirmado en el historial del "
- "documento y no solo en el campo de mes, que para esta serie da únicamente el mes. "
- "<b>Qué trae:</b> alineación con el marco de ciberseguridad 2.0, un apéndice de prácticas de gestión de riesgo de "
- "privacidad, otro de definición de niveles, una guía de uso y una hoja de ruta. "
- "<b>11 de diciembre, dos borradores públicos iniciales:</b> el IR 8605 establece la metodología, con definición de "
- "alcance, evaluación nocional de riesgo, correspondencia de riesgo a control, adaptación y mantenimiento continuo; "
- "y el IR 8605A propone un conjunto inicial de controles del catálogo SP 800-53 <b>para sistemas predictivos</b>, "
- "con volúmenes futuros anunciados para generativos y agénticos. "
- "<b>9 de diciembre, borrador de la revisión 1 de la SP 800-38A:</b> <b>la aprobación del modo ECB queda limitada</b> "
- "a los casos que otras normas o guías del instituto permitan expresamente, se incorpora al cuerpo el apéndice de "
- "las tres variantes de robo de texto cifrado, se aclaran los requisitos de vectores de inicialización y bloques de "
- "contador, y se añade guía sobre la importancia de la autenticación.",
- "<b>Porque dos de las tres abren plazo y una cambia política criptográfica con consecuencias prácticas.</b> "
- "<b>El Marco de Privacidad 1.1, para qué sirve:</b> para quien ya tenga montado el marco de ciberseguridad 2.0, es "
- "la vía de menor fricción para construir el programa de privacidad con <b>la misma gramática de funciones, "
- "categorías y perfiles</b>, y para cruzarlo con el Reglamento General de Protección de Datos sin inventar un marco "
- "propio. Sirve además como referencia informativa en una 27701. "
- "<b>Las superposiciones de control, para qué sirven:</b> son lo más cercano que hay hoy a un <b>catálogo de "
- "controles accionable</b> para IA avanzada, con parámetros ajustados, explicación de qué riesgo cubre cada control "
- "y guía de aplicación por etapa del ciclo de vida, pensado para repartir responsabilidad a lo largo de la cadena de "
- "suministro. "
- "<b>La restricción del modo ECB, para qué sirve:</b> da munición para marcarlo como <b>no conforme salvo excepción "
- "justificada</b> en un inventario criptográfico, y toca a validaciones, a proveedores y a cualquier auditoría que "
- "mida criptografía contra estas referencias. "
- "<b>Y encaja con lo que pide el supervisor bancario</b>, que esta misma semana ha puesto la agilidad criptográfica "
- "como objetivo supervisor.",
- 'El <a href="https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final" @L>Marco de Privacidad 1.1, CSWP '
- '40, final, 8 de diciembre de 2026</a>. '
- 'Los borradores <a href="https://csrc.nist.gov/pubs/ir/8605/ipd" @L>IR 8605</a> e '
- '<a href="https://csrc.nist.gov/pubs/ir/8605/a/ipd" @L>IR 8605A</a>, con comentarios hasta el 12 de febrero de '
- '2027. '
- 'Y la <a href="https://csrc.nist.gov/pubs/sp/800/38/a/r1/ipd" @L>revisión 1 de la SP 800-38A</a>, con comentarios '
- 'hasta el 29 de enero de 2027.',
- "<b>Un aviso de terminología que, si se pasa por alto, hace citar mal el documento entero.</b> "
- "<b>Qué escribe el instituto:</b> «SI systems» y «Control Overlays for SI Systems». "
- "<b>Qué significa SI:</b> la propia sección de novedades del instituto lo aclara: es <b>superinteligencia</b>. "
- "<b>Lo que NO es:</b> una errata por IA. <b>No se traduce como sistemas de IA sin matizar</b>, porque cambia el "
- "alcance del documento. "
- "<b>Y una fecha localizada que cierra un pendiente:</b> el segundo borrador del perfil para fabricación de "
- "semiconductores declara comentarios hasta el <b>4 de marzo de 2027</b>, de modo que es plazo abierto pero "
- "<b>lejano</b>, no vivo. Su publicación fue el 2 de diciembre, no en esta ventana, y del webinario del 10 de "
- "diciembre <b>no se publicó material nuevo</b> en la ventana. "
- "<b>Cobertura del barrido, para que el cero valga:</b> revisadas las cien entradas más recientes de borradores y "
- "las veinticinco de publicaciones finales, ordenadas por fecha descendente. "
- "<b>Y un recordatorio de redacción que sigue vigente:</b> las dos organizaciones internacionales de acreditación "
- "cesaron el 1 de enero de 2026 y son ahora una sola, cuyo sitio <b>todavía no está en servicio</b> y sirve una "
- "página de próximo lanzamiento. Sus documentos siguen válidos por dos resoluciones de 2025. <b>No se escribe "
- "«documentos obligatorios» con el nombre antiguo.</b>"),
+("ai", "Comité Europeo de Protección de Datos · Cuatro dictámenes · Uno sobre España", False,
+ "El comité adopta cuatro dictámenes el 15 de diciembre, y <b>uno de ellos corrige a la autoridad española</b> "
+ "los requisitos de acreditación de un organismo de certificación",
+ "<b>Qué se adoptó y cuándo:</b> cuatro dictámenes, los cuatro con «Adopted on 15 December 2026» en su cuerpo, "
+ "numerados del 36 al 39 de 2026. "
+ "<b>El que afecta a España, el 36/2026:</b> sobre el proyecto de decisión de la autoridad española de "
+ "aprobación de los requisitos de acreditación de un organismo de certificación, por el artículo 43.3 del "
+ "Reglamento General de Protección de Datos. "
+ "<b>Qué concluye:</b> no se opone, pero exige una lista de enmiendas a la autoridad española, entre ellas "
+ "independencia y ausencia de conflicto de interés del personal, <b>reconocimiento de universidades del Espacio "
+ "Económico Europeo y no solo de la Unión</b>, inclusión de protocolos y garantías del objeto de evaluación, y "
+ "un plazo de <b>30 días naturales</b> para informar por escrito de una solicitud de terminación. "
+ "<b>El de más alcance doctrinal, el 38/2026:</b> sobre el ámbito del artículo 10, a petición de la autoridad "
+ "sueca, concluye que «el artículo 10 del RGPD se aplica únicamente al tratamiento de información relativa a una "
+ "persona que verse sobre procedimientos penales». "
+ "<b>Y añade el contrapeso:</b> que la competencia para determinar si una conducta puede ser delictiva "
+ "«corresponde a las autoridades competentes, no a los responsables o encargados».",
+ "<b>Porque el dictamen sobre el artículo 10 resuelve una duda que aparece en cualquier proyecto de "
+ "cumplimiento o de investigación de fraude interno.</b> "
+ "<b>Qué significa en la práctica:</b> que no todo dato que sugiera una conducta reprochable es «dato de "
+ "infracciones penales» del artículo 10, y que un responsable <b>no puede calificar por su cuenta</b> una "
+ "conducta como delictiva. "
+ "<b>Pero el comité cierra la puerta al alivio fácil:</b> esos datos «pueden seguir entrañando altos riesgos "
+ "para los interesados» y siguen exigiendo demostrar el resto de requisitos del Reglamento. "
+ "<b>Y el 36/2026 importa a quien venda o compre certificación en España:</b> fija requisitos de independencia "
+ "del personal evaluador y obliga a que la titulación admitida sea del Espacio Económico Europeo, que es un "
+ "detalle con efecto directo en la contratación de auditores.",
+ '<a href="https://www.edpb.europa.eu/our-work-tools/our-documents_en" @L>Registro de documentos del Comité Europeo de Protección de Datos</a>, con los dictámenes 36, 37, 38 y 39 de 2026, los cuatro adoptados el 15 de diciembre de 2026.',
+ "<b>Desfase de fecha declarado, y vale la del documento.</b> Los cuatro dictámenes dicen «Adopted on 15 "
+ "December 2026» y el registro los fecha el 15, pero <b>la nota de prensa está fechada el 16</b> y abre con "
+ "«Brussels, 16 December». <b>La fecha buena es el 15</b>, por la regla de siempre. "
+ "<b>Y un hueco de numeración que se anota sin interpretarlo:</b> en el registro <b>falta el 35/2026</b>. Están "
+ "el 36, el 37, el 38 y el 39. No se deduce nada de esa ausencia."),
 
-("std", "CEN-CENELEC · Seguridad de máquinas · El puente que faltaba", False,
- "Se publica la <b>EN 50742:2026</b>, protección frente a corrupción en seguridad de máquinas, y es <b>el puente "
- "concreto entre la ciberseguridad industrial y el marcado CE</b>",
- "<b>Qué es y cuándo:</b> norma publicada el <b>11 de diciembre de 2026</b>, desarrollada por el comité técnico "
- "correspondiente, que cubre hardware, software, datos e interfaces relevantes para la seguridad <b>a lo largo de "
- "todo el ciclo de vida de la máquina</b>, desde el desarrollo hasta el desmantelamiento. "
- "<b>Lo que dice el propio texto y es la clave:</b> que <b>se citará en el Diario Oficial como norma armonizada que "
- "da presunción de conformidad</b> con los requisitos esenciales del Reglamento de Máquinas (UE) 2023/1230, anexo "
- "III, apartados 1.1.9 y 1.2.1 letras a) y f). "
- "<b>Y la segunda publicación de la ventana, de gobernanza:</b> el 8 de diciembre los socios de la red europea de "
- "infraestructura de calidad firman un memorando de entendimiento revisado, que reúne normalización, acreditación, "
- "metrología, vigilancia de mercado y evaluación de la conformidad.",
- "<b>Porque traduce ciberseguridad industrial a una obligación que un fabricante ya entiende: el marcado CE.</b> "
- "<b>A quién le aplica:</b> a cualquier cliente industrial o de tecnología de operación que fabrique o integre "
- "maquinaria conectada, es decir robots industriales, líneas automatizadas, máquinas herramienta, mantenimiento "
- "remoto y actualizaciones de software. "
- "<b>Qué resuelve:</b> es la vía de conformidad para la parte de ciberseguridad <b>con impacto en seguridad "
- "física</b>, que es el hueco que quedaba entre las normas de seguridad industrial y las de ciberseguridad. "
- "<b>Dicho de otro modo:</b> es el enlace entre el mundo de la norma de ciberseguridad industrial y el expediente "
- "técnico del marcado CE, y eso convierte una recomendación en un requisito de puesta en el mercado. "
- "<b>El reloj que manda no es el de la norma:</b> es el del Reglamento de Máquinas. "
- "<b>Y el memorando de la red de calidad, por qué fijarse:</b> anticipa cómo se va a coordinar la cadena de norma, "
- "acreditación, certificación y vigilancia de mercado para los reglamentos nuevos, que es exactamente el cuello de "
- "botella que esta semana ha dejado al descubierto el hito de organismos notificados. <b>No cambia ningún requisito "
- "hoy.</b>",
- 'La nota de la <a href="https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-12-11-en-50742-2026/"'
- ' @L>EN 50742:2026, 11 de diciembre de 2026</a>, y la del '
- '<a href="https://www.cencenelec.eu/news-events/news/2026/press-releases/2026-12-08-eqin-cen-clc-mou/" @L>memorando '
- 'de la red europea de infraestructura de calidad, 8 de diciembre de 2026</a>.',
- "<b>Comprobado y sin novedad en el comité de normas armonizadas del Reglamento de IA, y el cero tiene método "
- "detrás.</b> "
- "<b>Cómo se ha comprobado:</b> por la interfaz de contenidos del propio sitio del comité, no por el listado visual. "
- "<b>Resultado:</b> la última entrada es del <b>24 de noviembre de 2026</b>, y en la ventana no hay borradores "
- "nuevos, ni consultas abiertas, ni actualización del calendario de entrega de normas armonizadas. "
- "<b>Contexto verificado fuera de ventana, por si hay que citarlo:</b> la <b>EN 18286</b> es la primera norma "
- "armonizada del Reglamento de IA, y la Comisión confirma su cita en el Diario Oficial con fecha de biblioteca del "
- "19 de octubre de 2026."),
+("ai", "AESIA · Expediente 121/000096 · Caducado", False,
+ "La ley orgánica que daba competencias formales a la agencia española de supervisión de la IA <b>sigue "
+ "caducada</b>, y por tanto ninguna autoridad española puede imponer las multas del Reglamento de IA",
+ "<b>Qué no ha cambiado, y se reverifica cada semana porque es la pregunta más repetida:</b> el expediente "
+ "121/000096, Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, figura en "
+ "la ficha oficial con «Resultado tramitación: Caducado». "
+ "<b>Las fechas exactas:</b> enmiendas desde el 12 de junio hasta el 6 de octubre de 2026, y «Concluido "
+ "(Caducado)» desde el <b>6 de octubre de 2026</b>, con la caducidad publicada en el boletín de las Cortes del 4 "
+ "de noviembre. "
+ "<b>Qué se cayó con él:</b> el régimen que habilitaba a imponer las sanciones de los artículos 99 y siguientes "
+ "del Reglamento de IA. "
+ "<b>Y la agencia, sin novedad propia:</b> su última publicación es del 3 de diciembre de 2026, anterior a la "
+ "ventana. <b>Cero publicaciones, nombramientos o competencias nuevas</b> entre el 14 y el 20.",
+ "<b>Porque es el hueco más incómodo de explicar a un cliente, y no se arregla solo.</b> "
+ "<b>Qué significa hoy:</b> que el Reglamento de IA es directamente aplicable, que sus prohibiciones del "
+ "artículo 5 obligan, y que <b>en España no hay quien ponga la multa</b>. "
+ "<b>Por qué no se arregla por la vía rápida:</b> el artículo 86.1 de la Constitución impide regular por real "
+ "decreto-ley lo que afecta a derechos fundamentales, de modo que <b>un decreto-ley no puede resucitar una ley "
+ "orgánica</b>. "
+ "<b>Qué cambia el 23 de diciembre:</b> que con las Cortes constituidas vuelve a existir la vía, pero el "
+ "expediente está caducado y tendría que presentarse de nuevo desde el principio. "
+ "<b>Y qué significa eso en la práctica para un desplegador español:</b> que el riesgo sancionador llega antes "
+ "por protección de datos que por el Reglamento de IA, que es exactamente lo que la autoridad española lleva "
+ "toda la semana diciendo.",
+ '<a href="https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-610.PDF" @L>Boletín Oficial de las Cortes Generales, Congreso, Serie D, número 610, de 4 de noviembre de 2026</a>, donde se publica la caducidad del expediente 121/000096.',
+ ""),
+
+("ai", "Agencia Española de Protección de Datos · Doctrina y cooperación", False,
+ "La autoridad española afirma que la normativa de protección de datos es <b>el marco jurídico central</b> "
+ "aplicable a los sistemas de IA, y publica un informe jurídico que exige evaluación de impacto a una captura "
+ "masiva de publicaciones",
+ "<b>Qué se publicó el 17 de diciembre:</b> la red iberoamericana de autoridades pasa a llamarse <b>red de "
+ "protección de datos e inteligencia artificial</b>, con un grupo de trabajo nuevo sobre experimentación "
+ "regulatoria y espacios controlados de pruebas que <b>colidera España con Brasil</b>. "
+ "<b>La frase del presidente de la autoridad española, que es la que fija doctrina:</b> «No siempre se tiene "
+ "suficientemente presente que la normativa de protección de datos constituye el marco jurídico central "
+ "aplicable a los sistemas de IA que tratan información personal». "
+ "<b>Qué se publicó el 18 de diciembre:</b> el informe jurídico 0051/2026, preceptivo, sobre el proyecto de real "
+ "decreto de depósito legal de las publicaciones. "
+ "<b>Qué dice sobre seguridad:</b> que «no es necesario que el Proyecto reproduzca exhaustivamente las "
+ "obligaciones directamente aplicables de los artículos 25 y 32 del RGPD ni que imponga soluciones tecnológicas "
+ "rígidas», y que los responsables deberán «aplicar el Esquema Nacional de Seguridad cuando resulte procedente». "
+ "<b>Y qué dice sobre evaluación de impacto:</b> que la aprobación «no determina por sí sola la obligación de "
+ "realizar una nueva evaluación», pero que la captura automatizada de un número elevado de recursos, la "
+ "conservación prolongada y la posible presencia de categorías especiales <b>exigen una valoración expresa</b> "
+ "conforme al artículo 35.",
+ "<b>Porque la frase sobre el marco jurídico central es una declaración de competencia, no una opinión.</b> "
+ "<b>Qué anticipa:</b> el criterio con el que la autoridad española va a inspeccionar despliegues de IA, al "
+ "margen de que el Reglamento de IA no tenga aquí autoridad sancionadora. "
+ "<b>Y el informe jurídico es más útil de lo que parece por su título:</b> da la posición oficial sobre qué "
+ "tiene que decir una norma reglamentaria y qué no, cuando las obligaciones de seguridad ya son directamente "
+ "aplicables. "
+ "<b>El criterio que se puede reutilizar:</b> no hace falta copiar los artículos 25 y 32 en un reglamento, pero "
+ "sí hace falta que el tratamiento masivo venga con su valoración expresa del artículo 35 y, si queda alto "
+ "riesgo residual, con consulta previa del 36. "
+ "<b>Y una exigencia de rango que conviene conocer:</b> el informe pide cobertura con rango de ley para la "
+ "comunicación obligatoria de nombres de dominio cuando identifiquen a personas físicas.",
+ 'El <a href="https://www.aepd.es/documento/2026-0051.pdf" @L>informe jurídico 0051/2026 de la AEPD</a>, catorce páginas, y la nota sobre la nueva denominación de la red iberoamericana: '
+ '<a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/ripd-incorpora-inteligencia-artificial-a-su-denominacion-y-abre-nueva-etapa-cooperacion-internacional" @L>la RIPD incorpora la inteligencia artificial a su denominación</a>, 17 de diciembre de 2026.',
+ "<b>Cero comprobado en el Comité Europeo de Protección de Datos, y por fin sin la trampa de siempre.</b> Su "
+ "página de consultas públicas declara ahora literalmente «There is currently no consultation open for "
+ "feedback», de modo que <b>el cero es del propio sitio y no una deducción</b> de un listado mal ordenado. "
+ "<b>Queda resuelta la trampa que costó dos ediciones:</b> el listado no ordenaba por fecha ni ponía las "
+ "abiertas primero, y había que ir a las fichas individuales para no concluir en falso."),
 ]
 
 ITEMS += [
 
-("ai", "Autoridad francesa · Requerimiento a su propia hacienda", True,
- "La autoridad francesa de protección de datos publica el requerimiento a la <b>administración tributaria "
- "francesa</b> con <b>los seis fallos encadenados del ataque</b>, y es el mejor material de concienciación y de "
- "justificación presupuestaria del trimestre",
- "<b>Qué es, y qué no es:</b> es un requerimiento formal de puesta en conformidad tras una intrusión. <b>No es una "
- "multa y no lleva importe.</b> Que no se confunda. "
- "<b>Las fechas, y la que cuenta no es la de prensa:</b> la decisión <b>MED-2026-199 es de 26 de noviembre de "
- "2026</b>; la deliberación <b>MEDP-2026-001, de 3 de diciembre</b>, es la que decide hacerlo público; y la "
- "publicación es del <b>10 de diciembre</b>. "
- "<b>Los seis fallos, todos declarados por la autoridad.</b> "
- "<b>Uno:</b> los agentes podían acceder a aplicaciones del ministerio desde <b>ordenadores personales</b>, y el "
- "atacante instaló programa espía en esos equipos. "
- "<b>Dos:</b> el espía capturó identificadores y contraseñas profesionales, y el atacante tomó el control de varias "
- "cuentas. "
- "<b>Tres:</b> el acceso remoto a dos portales carecía de protección adecuada <b>por ausencia de autenticación "
- "multifactor</b>. "
- "<b>Cuatro:</b> algunos agentes veían datos a los que no debían acceder, y el atacante llegó a ellos por las "
- "cuentas comprometidas. "
- "<b>Cinco:</b> la aplicación de contactos electrónicos <b>no separaba los servicios locales</b>, lo que permitió "
- "alcanzar datos a escala nacional. "
- "<b>Seis:</b> algunas consultas no quedaban trazadas y <b>ninguna alerta señaló actividad anómala</b>, de modo que "
- "el ataque pasó inadvertido. "
- "<b>Lo que la fuente no menciona:</b> phishing, vulnerabilidad sin parche y participación de terceros.",
- "<b>Porque es público, está escrito por un regulador y la cadena es exactamente la que todos tememos.</b> "
- "<b>Cuántos de los seis son controles básicos:</b> cinco. Equipo personal sin control, robo de credenciales, acceso "
- "remoto sin segundo factor, permisos de más y red plana son cosas que <b>cualquier auditoría de la norma 27001 o "
- "del Esquema Nacional de Seguridad mide</b>. "
- "<b>A qué cliente se le enseña primero:</b> al que tenga teletrabajo desde equipo propio o dispositivo personal "
- "tolerado, porque ese es el primer eslabón de la cadena y aquí está documentado por una autoridad. "
- "<b>Y fija doctrina que conviene conocer:</b> la autoridad ata el incumplimiento no solo al deber de seguridad del "
- "Reglamento General de Protección de Datos, sino <b>también a la política estatal francesa de seguridad de los "
- "sistemas de información</b>. Es decir, una norma interna de la administración se convierte en criterio de la "
- "autoridad de control. "
- "<b>Qué viene después:</b> seis meses para la puesta en conformidad y <b>verificación anunciada</b> al vencer el "
- "plazo, lo que lo distingue de un comunicado sin consecuencias.",
- 'El <a href="https://www.cnil.fr/fr/mise-en-demeure-dgfip" @L>requerimiento a la administración tributaria '
- 'francesa, decisión MED-2026-199 de 26 de noviembre de 2026, publicado el 10 de diciembre</a>.',
- "<b>Esto ha corregido un vector en el registro de incidentes, y conviene explicar por qué se corrige.</b> "
- "<b>Qué había:</b> la entrada de esta entidad vive en el registro desde la edición 003 con <b>vector sin "
- "determinar</b>, porque entonces nadie lo había publicado. "
- "<b>Qué pasa ahora:</b> pasa a <b>equipo de un empleado comprometido, credenciales y falta de autenticación de "
- "varios factores</b>, los tres declarados por el regulador con palabras propias. "
- "<b>La regla que lo gobierna:</b> el vector se corrige <b>cuando la fuente lo publica</b>, porque el filtro tiene "
- "que ser fiable, y la prosa antigua no se toca. "
- "<b>Y lo que no se ha tocado:</b> ni un hecho, ni una cifra, ni una fuente, ni una etiqueta de confirmación. Solo "
- "la casilla y su nota de corrección. "
- "<b>Dato que cierra un pendiente de la edición pasada:</b> la casilla de falta de doble factor se añadió el 7 de "
- "diciembre y se dejó <b>deliberadamente vacía</b>, porque la única atribución disponible entonces no estaba "
- "sostenida por la fuente principal. <b>Esta semana la llena un regulador, que es como debía llenarse.</b>"),
+("thr", "Declaración conjunta · Marcos ofensivos con IA · Tres firmantes", True,
+ "La agencia europea de ciberseguridad, la red de equipos de respuesta y la oficina europea de policía firman "
+ "que los <b>marcos ofensivos agénticos con IA ya se han usado en la Unión</b> y que varios Estados han "
+ "respondido a incidentes asociados",
+ "<b>Qué se publicó y cuándo:</b> el <b>18 de diciembre de 2026</b>, una declaración conjunta sobre el aumento "
+ "del nivel de actividad de ciberamenaza en la Unión, firmada por tres: la agencia, la red de equipos de "
+ "respuesta de los Estados miembros con el equipo de las instituciones europeas, y la oficina europea de "
+ "policía. "
+ "<b>La frase que lo hace noticia, literal:</b> «AI Agentic Offensive Frameworks have already been used in the "
+ "EU, with several EU Member States responding to associated incidents». "
+ "<b>Qué ha cambiado en el modo de uso, con sus palabras:</b> «el uso de la IA ha pasado de la IA principalmente "
+ "como asesor, ayudando con la investigación, la generación de código y la creación de contenido, a la IA "
+ "actuando cada vez más como <b>operador</b>, ejecutando tareas de varios pasos dentro del ciclo de vida de un "
+ "ataque con supervisión humana reducida». "
+ "<b>Y el dato que más duele a un equipo de parcheo:</b> «la IA se ha usado para el descubrimiento de "
+ "vulnerabilidades a escala, pero también para <b>generar exploits funcionales a partir de parches "
+ "publicados</b>». "
+ "<b>El ejemplo concreto que cita:</b> una campaña de brote que aprovecha una vulnerabilidad del marco .NET de "
+ "Microsoft sobre su servidor web, CVE-2026-142748, con su identificador europeo EUVD-2026-149816. "
+ "<b>Qué pide, y conviene no exagerarlo:</b> «aumentar la preparación, incluido el uso de marcos defensivos que "
+ "aprovechen la IA». <b>No decreta ningún nivel de alerta ni impone medidas nuevas.</b>",
+ "<b>Porque hasta esta semana lo de los marcos ofensivos con IA era una tesis de proveedor, y ahora lo firman "
+ "tres instituciones europeas.</b> "
+ "<b>Qué cambia en una conversación de consejo:</b> que ya no hay que discutir si pasa; hay que explicar qué se "
+ "hace, y el documento es la cita. "
+ "<b>Lo que de verdad reordena las prioridades técnicas:</b> si se generan exploits funcionales a partir del "
+ "parche publicado, <b>la ventana entre parche y explotación se mide en días</b> y el calendario mensual de "
+ "parcheo deja de ser suficiente para el perímetro. "
+ "<b>Qué dicen los propios equipos de respuesta sobre su capacidad:</b> el presidente de la red subraya «la "
+ "creciente presión operativa» sobre sus miembros y sobre los proveedores de servicios de gestión de "
+ "vulnerabilidades y respuesta, y la red reconoce que esto será «un aumento sostenido de las demandas "
+ "operativas» y no un repunte temporal. "
+ "<b>Y el recordatorio normativo que pasa desapercibido y es el más accionable:</b> «desde el 11 de septiembre "
+ "de 2026 los fabricantes de productos de hardware y software deben notificar incidentes graves y "
+ "vulnerabilidades activamente explotadas a través de la plataforma única de notificación del Reglamento de "
+ "Ciberresiliencia». "
+ "<b>Qué hacer con eso esta semana:</b> si fabrica producto, compruebe que su procedimiento de notificación "
+ "apunta a esa plataforma; si lo compra, pregúntele a su proveedor si ha notificado por ahí.",
+ '<a href="https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union" @L>Joint statement on the increased level of cyber threat activities across the Union</a>, 18 de diciembre de 2026. '
+ 'Remite al repositorio de avisos de los Estados miembros y a la advertencia técnica sobre defensa frente a '
+ 'amenazas potenciadas por IA, que está <b>en consulta pública hasta el 21 de enero de 2027</b>.',
+ "<b>Precisión de sigla, para quien vaya a citarlo en un informe.</b> El propio documento usa dos nombres para "
+ "lo mismo: define «AI-enabled offensive frameworks», con la sigla <b>AOF</b>, y en la frase que se cita escribe "
+ "«AI Agentic Offensive Frameworks». <b>La cita es literal; si se usa la sigla, la que el documento define es "
+ "AOF.</b> "
+ "<b>Y un detalle de formato que evita citarlo de más:</b> es una entrada de noticias, no una nota de prensa, y "
+ "sus dos únicos «deben» son recordatorios de obligaciones <b>ya vigentes</b>."),
 
-("ai", "Autoridad francesa · Dos herramientas de criterio", False,
- "La autoridad francesa publica, con el instituto de investigación, el regulador de plataformas y la agencia "
- "nacional de ciberseguridad, una <b>librería de código abierto para auditar si un modelo memoriza datos "
- "personales</b>, y unas preguntas frecuentes finales sobre cuándo se aplica el régimen de decisiones automatizadas",
- "<b>8 de diciembre, la herramienta:</b> primera versión de una librería normalizada y de código abierto para "
- "auditar el riesgo de que un modelo de IA <b>memorice y filtre datos personales</b>. Cubre cinco etapas de "
- "auditoría, desde la conexión al modelo hasta la generación del informe. "
- "<b>Quién la firma:</b> la autoridad de protección de datos junto al instituto nacional de investigación en "
- "informática, el regulador de plataformas digitales <b>y la agencia nacional de ciberseguridad</b>. "
- "<b>11 de diciembre, el criterio:</b> preguntas frecuentes publicadas <b>como guía final y no como borrador</b>, "
- "sobre cuándo un resultado algorítmico cuenta como decisión y cuándo una decisión exclusivamente automatizada queda "
- "restringida.",
- "<b>Porque un regulador te está dando el instrumento con el que él mismo podría medirte.</b> "
- "<b>Qué hacer con la librería:</b> si tu cliente entrena o ajusta modelos con datos personales, esto entra en la "
- "evaluación de impacto <b>como evidencia técnica</b>, y conviene pasarlo antes de que lo pase un inspector. "
- "<b>Por qué la firma conjunta importa:</b> es la primera herramienta avalada a la vez por una autoridad de "
- "protección de datos <b>y por una autoridad nacional de ciberseguridad</b>, lo que la hace difícil de descartar "
- "como criterio. "
- "<b>Qué resuelve la guía del artículo 22:</b> la pregunta que más veces aparece en un análisis de brecha de IA, que "
- "es si una puntuación de riesgo, un filtro de currículos o un motor de decisión caen dentro del régimen de "
- "decisiones automatizadas. "
- "<b>Y por qué es la bisagra:</b> el artículo 22 es la articulación entre el Reglamento General de Protección de "
- "Datos y el Reglamento de IA, y la guía llega <b>la misma semana</b> en que las autoridades neerlandesa y sueca "
- "publican material sobre lo mismo. <b>Hay convergencia de criterio europeo en marcha.</b>",
- 'La <a href="https://www.cnil.fr/fr/paname" @L>librería de auditoría de memorización, 8 de diciembre de 2026</a>, y '
- 'las <a href="https://www.cnil.fr/fr/decisions-automatisees-quelles-regles" @L>preguntas frecuentes sobre el ámbito '
- 'del artículo 22, 11 de diciembre de 2026</a>.',
- "<b>Lo que hicieron las demás autoridades en la ventana, porque el conjunto dibuja la convergencia.</b> "
- "<b>La autoridad sueca, cuatro publicaciones:</b> una serie de orientaciones sobre el papel del delegado de "
- "protección de datos, la confirmación judicial de una decisión del comité europeo, <b>un informe de orientación "
- "para el uso seguro de IA agnóstica de modelo</b> y la aprobación de normas corporativas vinculantes de un grupo. "
- "<b>Cuál de las cuatro es la útil:</b> la de IA agnóstica de modelo, porque aborda el patrón real de las empresas, "
- "que es <b>cambiar de proveedor de modelo sin rehacer el cumplimiento</b>, y ese es el punto ciego de casi todas "
- "las políticas de IA. "
- "<b>La autoridad neerlandesa, tres:</b> y la accionable es la del 10 de diciembre, que declara públicamente que "
- "administración y empresas <b>ignoran a quien pide acceso a sus datos</b>. Cuando una autoridad dice eso en "
- "público, lo siguiente suele ser una acción coordinada: conviene revisar tiempos de respuesta del canal de derechos "
- "antes de que los revisen. "
- "<b>Nivel de confirmación, dicho con honestidad:</b> para estas siete publicaciones la fecha procede del canal "
- "oficial de cada autoridad, pero <b>el cuerpo de cada documento no se ha abierto uno a uno</b>. Confirmación "
- "media."),
+("thr", "Catálogo de explotadas · 37 altas · Cinco discrepancias con el fabricante", True,
+ "El catálogo estadounidense sumó <b>37 vulnerabilidades explotadas</b> en la ventana, y en cinco de ellas el "
+ "fabricante <b>no declara explotación en ninguna parte</b>",
+ "<b>El recuento, con la versión del catálogo:</b> 37 altas entre el 15 y el 18 de diciembre, dos el 15, "
+ "veintidós el 16, tres el 17 y diez el 18, sobre un catálogo de 1.861 entradas. <b>Cero altas el 14, el 19 y el "
+ "20.</b> "
+ "<b>Un dato que contrasta con la semana pasada:</b> las 37 llevan el campo de uso en campaña de rescate en "
+ "«desconocido». <b>Ninguna alta nueva con uso en ransomware declarado.</b> "
+ "<b>La discrepancia más fuerte, la de un fabricante de copias de seguridad:</b> el catálogo da por explotadas "
+ "dos vulnerabilidades suyas con plazo de tres días y cita un documento del fabricante cuya cabecera dice "
+ "<b>publicado el 4 de agosto y modificado el 5</b>, sin tocarse en cuatro meses y medio, y que consigna el "
+ "origen como reporte por programa de recompensas. "
+ "<b>La segunda, la de un fabricante de virtualización:</b> alta el 15 de diciembre con plazo al 18, mientras su "
+ "aviso declara fecha de emisión del 24 de noviembre, dice que las vulnerabilidades «fueron reportadas de forma "
+ "privada» y <b>no ha sido revisado tras el alta</b>. "
+ "<b>La tercera, y es un fabricante de copias en panel de hospedaje:</b> su propia interfaz declara severidad "
+ "alta con <b>vector local</b> y sin un solo indicio de explotación. "
+ "<b>Y la cuarta es de clase y de mes:</b> el catálogo titula una vulnerabilidad de un fabricante de software "
+ "empresarial como verificación incorrecta de firma criptográfica, y el fabricante la titula como <b>falta de "
+ "autenticación</b> en su proveedor de servicio de federación, con puntuación 10.0, y <b>no está en su boletín "
+ "de diciembre sino en el de noviembre</b>.",
+ "<b>Porque el catálogo ha dejado de ser un espejo del fabricante, y priorizar solo por él produce a la vez "
+ "falsos plazos y falsos ceros.</b> "
+ "<b>El caso que mejor lo enseña, y es el de un fabricante de comunicaciones unificadas:</b> de sus quince "
+ "vulnerabilidades, el catálogo recoge las <b>ocho</b> cuya explotación el fabricante confirma, pero <b>deja "
+ "fuera las cuatro críticas de mayor puntuación</b>, dos de 10.0, una de 9.8 y una de 9.1. "
+ "<b>Qué significa eso para una lista de parcheo:</b> que quien priorice solo por catálogo deja sin tocar una "
+ "ejecución remota sin autenticar de puntuación máxima. "
+ "<b>Y el matiz inverso, que también cuenta:</b> en una de las ocho el catálogo omite la condición que el "
+ "fabricante sí pone, conocimiento previo de un identificador de conferencia activa, que es lo que la hace "
+ "difícil de explotar. "
+ "<b>La quinta discrepancia es de Microsoft y es interna:</b> su propio documento dice que «a 16 de diciembre de "
+ "2026 Microsoft tiene pruebas fiables de explotación» de una vulnerabilidad y, en el mismo documento, su índice "
+ "de explotabilidad sigue diciendo <b>explotación no detectada y menos probable</b>, con severidad importante y "
+ "no crítica. "
+ "<b>Qué hacer con esto, que es lo accionable:</b> no sustituya la lectura del aviso del fabricante por el "
+ "catálogo. Úselo como disparador y decida con el aviso.",
+ 'El catálogo completo, en su versión 2026.12.18: '
+ '<a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" @L>Known Exploited Vulnerabilities Catalog</a>, 1.861 entradas.',
+ "<b>Dos defectos internos del catálogo, anotados sin dramatizar.</b> Una de las 37 conserva la redacción de la "
+ "directiva antigua en su campo de acción requerida mientras las otras 36 citan la vigente, y su descripción "
+ "corta arranca con una comilla doble suelta. "
+ "<b>Y una de las altas no se respalda con un aviso de seguridad</b>, sino con una entrada de blog de producto "
+ "de noviembre de 2026."),
 
-("ai", "España y comité europeo · El vacío sancionador sigue", False,
- "Décima semana sin vehículo normativo: <b>cero disposiciones sobre inteligencia artificial en todo el boletín "
- "oficial de la ventana</b>, la agencia española de supervisión opera y contrata pero no resuelve, y el comité "
- "europeo declara por escrito que <b>no tiene ninguna consulta abierta</b>",
- "<b>El cero español, con barrido recursivo detrás:</b> revisados los sumarios del 8 al 12 de diciembre, <b>862 "
- "asuntos únicos</b>, con el domingo 13 sin edición. <b>Ni una sola disposición</b> sobre inteligencia artificial ni "
- "sobre la autoridad española de protección de datos. "
- "<b>Lo único de la agencia de supervisión de IA en el boletín</b> es un anuncio de formalización de contrato de "
- "servicios auxiliares de su sede, del 9 de diciembre. Opera y gasta, pero no resuelve ni sanciona. "
- "<b>Su canal propio:</b> última entrada del 3 de diciembre, y nada entre el 8 y el 13. "
- "<b>El contexto que sigue sin ser contradicho por ninguna fuente primaria:</b> la ley orgánica que le daba "
- "competencias formales <b>caducó el 6 de octubre de 2026</b>, lo que se llevó por delante los artículos que "
- "habilitaban el régimen sancionador, de modo que <b>hoy ninguna autoridad española puede imponer las multas de los "
- "artículos 99 y siguientes del Reglamento de IA</b>. "
- "<b>Y el obstáculo estructural:</b> el artículo 86.1 de la Constitución impide arreglarlo por real decreto-ley. "
- "<b>Del comité europeo de protección de datos:</b> su documento más reciente es del 2 de diciembre, su última "
- "noticia del 25 de noviembre, y su página de consultas <b>declara literalmente que no hay ninguna abierta</b>, con "
- "cuarenta y ocho cerradas.",
- "<b>Porque es el hueco más grande del cumplimiento español y lleva diez semanas sin moverse.</b> "
- "<b>Qué significa en la práctica:</b> que el Reglamento de IA es plenamente aplicable en España y que, sin embargo, "
- "<b>no hay autoridad nacional con potestad para sancionar</b> por sus artículos sancionadores. "
- "<b>Lo que eso NO significa:</b> que no haya obligación. La obligación existe, es europea y es exigible; lo que "
- "falta es el brazo sancionador nacional. <b>Un cliente que lea esto como vía libre lo está leyendo mal.</b> "
- "<b>Por qué no se arregla rápido:</b> porque el vehículo rápido está vedado por la Constitución y el ordinario "
- "exige unas Cámaras constituidas, cosa que no ocurrirá antes del 23 de diciembre. "
- "<b>Y lo que un consultor debe anticipar:</b> cuando el proyecto se reintroduzca, lo hará desde cero, de modo que "
- "<b>el periodo sin régimen sancionador va a ser largo y conviene documentarlo</b> en los informes de brecha, porque "
- "es exactamente la clase de detalle que un órgano de dirección pregunta.",
- 'El <a href="https://www.aesia.gob.es/es/actualidad" @L>canal de actualidad de la agencia española de supervisión '
- 'de la inteligencia artificial</a>. '
- 'Y las <a href="https://www.edpb.europa.eu/public-consultations_en" @L>consultas públicas del comité europeo de '
- 'protección de datos</a>, que declaran cero abiertas.',
- "<b>Tres avisos de método sobre fuentes de protección de datos, y uno es una ruta que estaba mal fichada.</b> "
- "<b>Uno, la autoridad española es alcanzable y el cero va con reserva de caché.</b> Sus tres canales funcionan; lo "
- "que falla es <b>cualquier cadena de consulta</b> en sus vistas, que devuelve denegación. Novedad útil: la vista de "
- "resoluciones <b>sirve las fechas en el cuerpo del listado si se accede sin ningún parámetro</b>, y las más "
- "recientes son del 1 y el 2 de diciembre, <b>todas de procedimientos de derechos y ninguna sancionadora</b>. "
- "<b>Dos, la ruta de consultas del comité europeo:</b> la que este boletín tenía fichada devuelve ausencia; la buena "
- "es la corta, sin prefijo. "
- "<b>Tres, el formato de fecha de la interfaz del boletín oficial:</b> va <b>sin guiones</b>; con guiones devuelve "
- "error. "
- "<b>Y dos lagunas declaradas, con intentos:</b> la autoridad británica no se ha reconfirmado, con todas sus rutas "
- "de canal devolviendo ausencia o error y sus vistas cargando por programa, de modo que <b>un indicio de que no hay "
- "actuación en diciembre no se da por confirmado</b>; y la autoridad polaca devolvió conexión cortada en cinco "
- "rutas, con solo su boletín alcanzable, que es mensual y no recoge todas las decisiones. "
- "<b>Las autoridades de los Länder alemanes no se han barrido</b> y no se afirma ningún cero sobre ellas."),
+("thr", "Mitel MiCollab · Explotación confirmada · Plazo que vence hoy", True,
+ "El fabricante confirma explotación activa de ocho vulnerabilidades en su plataforma de comunicaciones "
+ "unificadas, y <b>el plazo del catálogo para esas ocho vence hoy</b>",
+ "<b>Qué dice el fabricante, en su aviso MISA-2026-0015, revisión 3.0 de 17 de diciembre:</b> que «ha tenido "
+ "conocimiento de que hay vulnerabilidades que afectan a MiCollab y a MiVoice Business Solution Virtual Instance "
+ "que están siendo <b>explotadas activamente</b>». "
+ "<b>Cuántas confirma nominalmente:</b> ocho, y dice de las demás que se identificaron en pruebas internas o por "
+ "investigadores y que <b>no ha confirmado explotación activa</b> de ellas. "
+ "<b>El aviso de encadenamiento, que es lo que lo hace peligroso:</b> «explotar estas vulnerabilidades juntas "
+ "puede amplificar significativamente su impacto». "
+ "<b>Las puntuaciones del conjunto:</b> dos de 10.0, una de 9.9, una de 9.8, una de 9.1 y una de 9.0, con la "
+ "severidad global calificada de crítica. "
+ "<b>La corrección:</b> MiCollab 10.3 HF1, versión 10.3.0.105 o posterior, y la instancia virtual en "
+ "R2.1.0.9-6 o posterior. "
+ "<b>Y la advertencia operativa, textual y poco habitual:</b> «este endurecimiento afecta al servicio de la "
+ "funcionalidad de MiCollab. Los clientes deben evaluar el impacto operativo frente a su exposición al riesgo de "
+ "ciberseguridad».",
+ "<b>Porque es el plazo más corto de la edición y vence el día en que se publica esto.</b> "
+ "<b>Qué significa el plazo, con precisión:</b> obliga a las agencias federales estadounidenses por su directiva "
+ "operativa vinculante, <b>no a una empresa española</b>. "
+ "<b>Por qué sirve igual:</b> es el reloj de referencia sobre una plataforma de comunicaciones unificadas "
+ "expuesta a internet, y siete de las ocho llevan marcado el requisito de triaje forense. "
+ "<b>El dato que convierte esto en decisión y no en tarea:</b> la medida de endurecimiento <b>degrada "
+ "funcionalidad</b>, y el fabricante lo dice él mismo, de modo que no es un parche que se aplica y ya está. "
+ "<b>Qué hay que llevar a quien decide:</b> una comparación entre el impacto en el servicio de telefonía y la "
+ "exposición real del sistema a internet. "
+ "<b>Y una cautela de alcance:</b> el material de endurecimiento está en una base de conocimiento <b>reservada a "
+ "socios</b>, de modo que quien no tenga acceso tiene que pedirlo a su distribuidor autorizado.",
+ 'El aviso del fabricante, <a href="https://www.mitel.com/support/security-advisories" @L>MISA-2026-0015, con primera emisión de 2 de diciembre de 2026 y última actualización de 17 de diciembre, revisión 3.0</a>, con las quince vulnerabilidades y las ocho confirmadas como explotadas.',
+ ""),
 
-("ai", "Mercados digitales · Dos nubes designadas", False,
- "La Comisión designa <b>los servicios en la nube de Amazon y de Microsoft</b> bajo el Reglamento de Mercados "
- "Digitales, y es un dato de dependencia de proveedor que un cliente financiero va a tener que cruzar con DORA",
- "<b>Qué ha pasado y cuándo:</b> el <b>8 de diciembre de 2026</b> la Comisión designa los servicios en la nube de "
- "esas dos compañías bajo el Reglamento de Mercados Digitales. "
- "<b>Qué abre la designación:</b> el bloque de obligaciones de ese Reglamento, entre las que están las relativas a "
- "<b>portabilidad de datos y a condiciones de cambio de proveedor</b>. "
- "<b>Y una pieza de la misma semana que conviene tener fichada:</b> el 11 de diciembre hubo acuerdo político sobre "
- "las Carteras Empresariales Europeas. "
- "<b>Nivel de confirmación, dicho con precisión:</b> la fecha procede del listado oficial de noticias de la "
- "Comisión, y <b>el cuerpo del documento de designación no se ha abierto</b>. Confirmación media.",
- "<b>Porque es el primer apoyo regulatorio sólido para una conversación que hasta ahora era solo contractual.</b> "
- "<b>Qué se puede hacer con esto:</b> apoyar las cláusulas de salida y de portabilidad en un contrato de nube, que "
- "es justo lo que el supervisor bancario ha pedido esta misma semana al reclamar <b>estrategias de contingencia y de "
- "salida creíbles</b>. "
- "<b>El cruce exacto:</b> la designación bajo mercados digitales da palanca de portabilidad, y el artículo 28 de "
- "DORA exige estrategias de salida. <b>Son dos normas distintas apuntando al mismo problema</b>, y conviene citarlas "
- "juntas. "
- "<b>Lo que no cambia:</b> la designación <b>no reduce la concentración</b>, solo facilita salir. La dependencia "
- "sigue donde estaba. "
- "<b>Y por qué llega en buen momento:</b> porque el mismo supervisor acaba de decir que alrededor del 40 por ciento "
- "de los incidentes graves notificados tiene origen en proveedores terceros, y porque en 2027 habrá revisión "
- "específica de dependencias de proveedores de servicios en la nube.",
- 'La <a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-'
- 'services-under-digital-markets-act" @L>designación de los servicios en la nube de Amazon y Microsoft bajo el '
- 'Reglamento de Mercados Digitales, 8 de diciembre de 2026</a>.',
- "<b>Dos cosas más de la Comisión en la ventana, y una tiene dinero detrás.</b> "
- "<b>El desafío europeo de ciberseguridad con IA, del 11 de diciembre:</b> <b>15 millones de euros</b> del programa "
- "de trabajo de ciberseguridad para escalar soluciones europeas, orientado a <b>remediación de vulnerabilidades "
- "asistida por IA</b>, con un consorcio europeo y apoyo del centro de competencia, de la agencia europea y del "
- "centro común de investigación. "
- "<b>La cautela:</b> <b>no declara criterios de elegibilidad ni fecha límite</b>, y no tiene nota de prensa propia: "
- "aparece dentro del boletín diario de la Comisión. No se inventa plazo. "
- "<b>El informe de riesgos de manipulación de modelos, del 9 de diciembre:</b> define <b>diez escenarios de "
- "riesgo</b>, identifica los índices de referencia existentes para cada uno, añade evaluaciones nuevas y publica "
- "resultados para tres modelos comerciales. "
- "<b>Matiz honesto que hay que dar:</b> la ficha <b>no lo vincula formalmente a la Oficina Europea de IA</b> ni al "
- "código de buenas prácticas, de modo que no se le atribuye. "
- "<b>Y del taller de evaluaciones embebidas cuya expresión de interés cerraba el 9 de diciembre: no se ha publicado "
- "nada después.</b> Ni acta, ni lista de seleccionados, ni agenda, ni prórroga."),
-]
+("thr", "Perímetro e identidad · Cisco, Fortinet, SonicWall y Red Hat", True,
+ "Cuatro productos de acceso remoto e identidad concentran la explotación de la semana, y en uno de ellos el "
+ "parche existía desde septiembre",
+ "<b>La de puntuación máxima, en un cortafuegos:</b> CVE-2026-131524 en el servidor web de la red privada "
+ "virtual de Cisco Secure Firewall, aviso de 16 de diciembre, <b>puntuación 10.0</b> y <b>sin soluciones de "
+ "contorno</b>. El fabricante escribe que «en noviembre de 2026 su equipo de respuesta tuvo conocimiento de "
+ "explotación activa de esta vulnerabilidad». "
+ "<b>El dato que añade el equipo de respuesta sueco y que cambia la lectura:</b> que la actualización de "
+ "seguridad se publicó ya <b>en septiembre</b> y que hay indicios de explotación desde al menos noviembre. "
+ "<b>La de un cortafuegos de aplicación web:</b> CVE-2026-142383 en Fortinet FortiWeb, puntuación 9.8, con dos "
+ "movimientos dentro de la ventana y la línea «2026-12-18: Adding Known exploited» en su propia cronología. "
+ "Permite «eludir la autenticación y ejecutar cualquier petición como administrador», y el fabricante publica "
+ "<b>cinco direcciones como indicadores de compromiso</b>. "
+ "<b>La de un concentrador de acceso remoto:</b> CVE-2026-152654 en SonicWall SMA 1000, puntuación 9.8, "
+ "elusión de autenticación en la interfaz de gestión; el fabricante habla de «intentos sospechosos de "
+ "explotación» pero dice que la explotación en sistemas de clientes <b>sigue sin confirmarse</b>. "
+ "<b>Y la de identidad federada:</b> CVE-2026-127227 en Keycloak, puntuación 9.6, que permite «comprometer por "
+ "completo cuentas arbitrarias de reino, incluidos los usuarios administradores, sin necesidad de credenciales "
+ "de la víctima ni interacción», en despliegues con intermediación de identidad externa configurada. <b>Sin "
+ "mitigación disponible: solo parche.</b>",
+ "<b>Porque las cuatro son la misma historia contada cuatro veces: elusión de autenticación en lo que da acceso "
+ "al resto.</b> "
+ "<b>Qué hacer esta semana, por orden:</b> cortafuegos con red privada virtual o acceso remoto publicados a "
+ "internet, cortafuegos de aplicación web, concentradores de acceso remoto y, por último, servidores de "
+ "identidad con federación externa. "
+ "<b>El contorno disponible, cuando lo hay:</b> en el cortafuegos de aplicación web el propio fabricante indica "
+ "deshabilitar el protocolo web en las interfaces expuestas a internet. "
+ "<b>Y el dato que vale para una reunión de dirección:</b> en el caso del cortafuegos de puntuación máxima <b>el "
+ "parche llevaba tres meses disponible</b> cuando empezó la explotación conocida. "
+ "<b>Qué se deduce de eso:</b> el problema de ese caso no fue la ventana de parcheo del fabricante, fue la del "
+ "cliente. "
+ "<b>Y una ironía que conviene no pasar por alto, porque dice hacia dónde va esto:</b> el aviso del cortafuegos "
+ "de aplicación web acredita el hallazgo a un modelo de inteligencia artificial de frontera, y el de otro "
+ "fabricante de la semana a «análisis avanzado asistido por IA». <b>La misma tecnología que la declaración "
+ "conjunta señala del lado atacante está firmando los hallazgos del lado defensor.</b>",
+ 'El aviso de Cisco <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" @L>cisco-sa-asaftd-vpn-rce-r4rHZ4QV</a>, de 16 de diciembre de 2026; '
+ 'el de Fortinet <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-280" @L>FG-IR-26-280</a>, actualizado el 18; '
+ 'y el de SonicWall <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" @L>SNWLID-2026-0024</a>, de 17 de diciembre.',
+ "<b>Contradicción dentro del propio aviso de SonicWall, anotada para que nadie se quede en el párrafo "
+ "equivocado.</b> Su bloque de soluciones de contorno termina diciendo «instale el firmware corregido una vez "
+ "publicado», texto obsoleto, mientras el bloque de software corregido del mismo aviso <b>ya da la versión del "
+ "parche</b>. "
+ "<b>Y un deslinde de alcance que el fabricante sí hace bien:</b> no afecta a la línea SMA 100 ni al acceso "
+ "remoto de sus cortafuegos, y la vulnerabilidad <b>no está en el catálogo de explotadas</b>."),
 
-ITEMS += [
+("thr", "Microsoft · Cuarta explotada del ciclo · Escalada no reconocida", False,
+ "Una vulnerabilidad del servicio web de Windows pasa a explotada el 16 de diciembre, y un equipo de respuesta "
+ "nacional documenta una <b>escalada a ejecución de código</b> que Microsoft no recoge",
+ "<b>Qué cambió en la ventana:</b> la revisión 1.1 del 16 de diciembre de CVE-2026-145705, divulgación de "
+ "información en el servicio web de Windows, añade el texto «a 16 de diciembre de 2026 Microsoft tiene pruebas "
+ "fiables de explotación de esta vulnerabilidad». "
+ "<b>Cuántas van en el ciclo de diciembre:</b> con esta son <b>cuatro</b> las vulnerabilidades de Microsoft con "
+ "explotación declarada que se solapan, y la edición pasada contó tres. "
+ "<b>La escalada que añade el equipo de respuesta neerlandés:</b> que «investigadores han demostrado que en "
+ "circunstancias específicas pueden obtenerse claves criptográficas del fichero de configuración web, con las "
+ "que a continuación se puede ejecutar código arbitrario en el servidor». "
+ "<b>Lo que Microsoft mantiene:</b> la clasifica como divulgación de información y severidad importante, no "
+ "crítica. "
+ "<b>Y una ampliación de alcance que sí movió:</b> la revisión del 14 de diciembre de otra explotada del ciclo "
+ "añade cinco versiones del entorno de desarrollo del fabricante a la tabla de actualizaciones, «porque estos "
+ "productos también están afectados».",
+ "<b>Porque la escalada cambia la prioridad y la clasificación del fabricante no la refleja.</b> "
+ "<b>Qué significa en la práctica:</b> una vulnerabilidad catalogada como fuga de información en el perímetro "
+ "web se convierte, en condiciones concretas, en ejecución de código en el servidor. "
+ "<b>Qué hacer con eso:</b> si prioriza por severidad del fabricante, esta se le queda en la cola; si prioriza "
+ "por exposición, es de las primeras. "
+ "<b>La ampliación a puestos de desarrollo no es menor:</b> extiende una vulnerabilidad con explotación "
+ "detectada desde el servidor hasta las estaciones de los desarrolladores. "
+ "<b>Y el matiz tranquilizador sobre lo demás, que también hay que dar:</b> las nueve vulnerabilidades críticas "
+ "de servicios en nube que Microsoft publicó el 17 de diciembre llevan todas <b>acción requerida del cliente: "
+ "no</b>, con el texto «esta vulnerabilidad ya ha sido mitigada completamente por Microsoft». <b>Cero acción, "
+ "aunque una puntúe 9.8.</b>",
+ 'El documento mensual de vulnerabilidades del fabricante, <a href="https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec" @L>CVRF 2026-Dec</a>, con sus revisiones, y el aviso del equipo de respuesta neerlandés NCSC-2026-0550 en su versión 1.01 de 17 de diciembre.',
+ "<b>Las otras veintiuna revisiones de la ventana no son novedad, y lo dice el propio fabricante.</b> Están "
+ "marcadas como «cambio meramente informativo»: agradecimientos, preguntas frecuentes y correcciones de "
+ "puntuación. "
+ "<b>Se publica el recuento para que nadie confunda actividad con novedad</b>, que es el error que produce "
+ "informes de parcheo inflados."),
 
-("thr", "Microsoft · Tres identificadores con explotación activa", True,
- "El martes de parches trae <b>un racimo de tres identificadores en la canalización de ASP.NET y en el servidor "
- "web</b>, dos de ellos con explotación declarada por el fabricante, y <b>uno con uso conocido en campañas de "
- "rescate</b>",
- "<b>No es uno, son tres, y conviene separarlos.</b> "
- "<b>El primero, CVE-2026-142748:</b> inyección de código en la compilación en tiempo de ejecución de ASP.NET, "
- "<b>crítico, 9,8, sin autenticación y sin interacción</b>. Parche el 8 de diciembre y <b>explotación declarada el "
- "9</b>, con el literal del fabricante diciendo que a esa fecha tenía evidencia fiable de ataques observados. "
- "<b>Es la única de las once altas del catálogo estadounidense de la semana marcada con uso conocido en campañas de "
- "rescate.</b> Las versiones modernas de la plataforma <b>no están afectadas</b>, y el fabricante avisa de que las "
- "aplicaciones y marcos de terceros que usen esa canalización también lo están. "
- "<b>El segundo, CVE-2026-105519:</b> resolución incorrecta de rutas equivalentes en el servidor web, <b>crítico, "
- "8,1, publicado fuera de banda el 10 de diciembre</b> y revisado el 11 y el 12. Divulgado públicamente y explotado, "
- "con la condición de tener autenticación por formularios o autorización por URL. "
- "<b>El tercero, CVE-2026-145705:</b> revelación de información en la pila HTTP, importante, 7,5, del 8 de "
- "diciembre, <b>sin explotación</b>. "
- "<b>Las cifras del boletín, verificadas sobre el documento de 21,9 MB del propio fabricante:</b> <b>2.557 entradas "
- "totales</b>, <b>1.335 con valoración de explotabilidad</b> de las que 1.327 se publicaron el día 8, y <b>109 "
- "críticas</b>.",
- "<b>Porque la instrucción que hay que ejecutar no está en el parche, y casi nadie la tiene en su procedimiento.</b> "
- "<b>Cuál es:</b> <b>rotar las claves de máquina</b> de los servidores, además de parchear y reiniciar. "
- "<b>Por qué hace falta:</b> porque en incidentes anteriores sobre este servidor web los atacantes recuperaron el "
- "acceso con claves válidas <b>pese al parche</b>, de modo que parchear sin rotar deja la puerta abierta. "
- "<b>Y reiniciar es obligatorio</b> para que la rotación surta efecto. "
- "<b>Quién tiene que mirarlo:</b> todo el que tenga servidores con la funcionalidad vulnerable habilitada, "
- "aplicaciones propias que usen compilación en tiempo de ejecución, y <b>productos de terceros que la usen por "
- "debajo</b>, que es la parte difícil de inventariar. "
- "<b>Qué hacer esta semana:</b> parchear, reiniciar, rotar claves de máquina y después buscar indicios de acceso "
- "previo, en ese orden. "
- "<b>Y una medida complementaria que no sustituye al parche:</b> reglas de cortafuegos de aplicación, que el equipo "
- "de respuesta español recoge expresamente como complemento y no como alternativa.",
- 'El <a href="https://api.msrc.microsoft.com/cvrf/v3.0/document/2026-Dec" @L>documento de divulgación de '
- 'vulnerabilidades de diciembre de 2026 del fabricante</a>, leído íntegro. '
- 'Y el <a href="https://www.ccn.cni.es/es/actualidad-ccn/1421-ccn-cert-al-12-26-explotacion-activa-de-vulnerabilidad-'
- 'en-microsoft-net-framework-asp-net" @L>aviso AL 12/26 del equipo de respuesta español, 10 de diciembre de 2026, '
- 'nivel crítico</a>, que es la fuente de la instrucción de rotar claves de máquina.',
- "<b>Dos correcciones a cifras que circulan y una atribución mal puesta que conviene arreglar.</b> "
- "<b>La cifra que circula es «1.329 vulnerabilidades y 30 críticas».</b> "
- "<b>Las verificadas son 1.335 con valoración del fabricante y 109 críticas.</b> El número de críticas <b>no es 30, "
- "es 109</b>, y la diferencia no es menor cuando alguien prioriza con ella. "
- "<b>La atribución:</b> la instrucción de rotar las claves de máquina <b>no es de Microsoft</b>. Búsqueda por "
- "expresión regular sobre las 2.557 entradas: <b>cero menciones</b>. "
- "<b>Quién la pide, en realidad, y son tres fuentes distintas para tres identificadores distintos:</b> el equipo de "
- "respuesta español para el primero, el equipo francés para el segundo, y un fabricante industrial para el tercero, "
- "este último con una frase que vale para los tres: <b>instalar la actualización de seguridad no invalida las "
- "credenciales ni las claves criptográficas ya comprometidas</b>. "
- "<b>Y una precisión de fechas:</b> el parche del primero es del 8 y <b>la explotación se declaró el 9</b>, no el "
- "mismo día."),
-
-("thr", "Fuera de ciclo · Exchange y gestión de interfaces", True,
- "Dos avisos no esperaban al martes y los dos tienen explotación declarada: una <b>suplantación en el correo web de "
- "Exchange</b>, y una crítica en la <b>gestión de interfaces de programación en la nube para la que no hay parche "
- "que descargar</b>",
- "<b>El de Exchange, CVE-2026-145693:</b> suplantación por guion entre sitios en el correo en la web, <b>crítico, "
- "9,3</b>, publicado el 6 de diciembre y revisado el 10, ya dentro de la ventana. <b>Explotación detectada.</b> "
- "<b>Y la trampa de despliegue que hay que decir:</b> instalar la actualización acumulativa de la edición de "
- "suscripción <b>no protege</b>; hay que instalar después la actualización de diciembre. "
- "<b>El equipo francés abrió alerta propia el 7 de diciembre.</b> "
- "<b>El de gestión de interfaces en la nube, CVE-2026-139934:</b> <b>crítico, 9,8</b>, publicado el 3 de diciembre y "
- "marcado como explotado. "
- "<b>Y lo que lo hace distinto de todo lo demás:</b> <b>no hay parche descargable</b>, porque el fabricante remedió "
- "la plataforma por su cuenta el 19 de noviembre. "
- "<b>Lo que sí exige al cliente:</b> <b>rotar credenciales y secretos</b> del servicio y también los del almacén de "
- "claves referenciados por él, con notificación de estado de servicio del 24 de noviembre y número de seguimiento "
- "propio. Las modalidades más recientes y la de consumo <b>no están afectadas</b>.",
- "<b>Porque los dos rompen el supuesto de que parchear cierra el incidente.</b> "
- "<b>En el primero:</b> quien aplique solo la acumulativa se queda expuesto creyendo que está al día, y esa es "
- "exactamente la clase de error que no se detecta hasta que alguien audita versiones. "
- "<b>En el segundo, y es más incómodo:</b> el fabricante ya arregló su plataforma, de modo que <b>no hay nada que "
- "instalar y, sin embargo, hay trabajo que hacer</b>. Si el cliente no rota credenciales y secretos, el arreglo del "
- "proveedor no le sirve de nada. "
- "<b>La pregunta concreta para un director de seguridad:</b> cómo se entera su organización de un aviso que llega "
- "por el <b>canal de estado de servicio del proveedor</b> y no por el boletín mensual, porque ese canal casi nunca "
- "está integrado en el proceso de gestión de vulnerabilidades. "
- "<b>Y el patrón que se repite tres veces esta semana:</b> parchear no basta, hay que rotar. Vale para el racimo de "
- "ASP.NET, para este y para el servidor web.",
- 'El <a href="https://api.msrc.microsoft.com/cvrf/v3.0/document/2026-Dec" @L>documento de divulgación de diciembre '
- 'de 2026</a> recoge los tres identificadores del racimo; los dos de este apartado se publicaron fuera de ciclo, el '
- 'del correo el 6 de diciembre y el de la nube el 3.',
- "<b>Laguna declarada y por qué no es crítica.</b> "
- "<b>Qué no se ha podido leer:</b> la entrada del blog del centro de respuesta del fabricante sobre la actualización "
- "fuera de banda del servidor web, que devuelve denegación de cortafuegos y error por la vía alternativa. "
- "<b>Por qué no es grave:</b> porque el <b>registro estructurado de divulgación del propio fabricante es fuente "
- "primaria</b> y se ha leído entero, y porque el equipo francés resume ese blog en su alerta. "
- "<b>Y un aviso de datación menor sobre otra pieza de la semana:</b> una crítica de una herramienta de asistencia "
- "declara en la página del fabricante el <b>10 de diciembre</b> y no el 11 como figuraba en un listado, y además "
- "<b>requiere autenticación</b>, cosa que el titular de severidad no deja ver. No está en el catálogo de explotadas, "
- "pero ese producto ya ha entrado tres veces en 2026."),
-
-("thr", "Perímetro · Gestión, correo y acceso remoto", True,
- "Tres elusiones en el perímetro con explotación declarada: <b>la consola de gestión de Fortinet</b> encontrada "
- "explotada en entorno real, <b>ejecución como superusuario en la pasarela de correo de Cisco</b>, y una inyección "
- "en el portal de acceso remoto de F5",
- "<b>Fortinet, CVE-2026-147577:</b> elusión de autenticación en la interfaz de gestión de su consola central y de su "
- "analizador, <b>crítica, 9,6</b>, publicada el <b>9 de diciembre</b>. El fabricante declara explotación conocida y "
- "que <b>se encontró explotada en el entorno real</b> en la consola de gestión. "
- "<b>Qué versiones:</b> afectadas las ramas 8.0.1 a 8.0.2 y la 7.6.8; <b>las ramas 7.4 y 7.2 no están afectadas</b>; "
- "corregido en 8.0.3 y 7.6.9. "
- "<b>Cisco, CVE-2026-131530:</b> inyección de código en su pasarela de correo seguro, con correo manipulado que "
- "lleva código en las cabeceras, atacante no autenticado y <b>ejecución como superusuario</b>. "
- "<b>Y es el caso de manual de por qué el catálogo entra con independencia de la puntuación:</b> el fabricante lo "
- "puntúa <b>6,5</b> por fórmula y le asigna sin embargo una calificación de impacto <b>crítica</b>, diciendo "
- "expresamente que es crítica <b>y no media como indica la puntuación</b>. Corregido en la versión 3.13.3-118 del "
- "motor antispam. "
- "<b>F5, CVE-2026-145717:</b> inyección en el portal de acceso remoto cuando está aprovisionado y con perfil de "
- "escritorio virtual configurado. "
- "<b>Los tres entraron en el catálogo estadounidense</b> el 9 y el 10 de diciembre, con plazos del 12 y el 13, ya "
- "vencidos.",
- "<b>Porque los tres son el mismo patrón y el patrón es el que peor se vigila: la elusión de autenticación en el "
- "aparato que gobierna a los demás.</b> "
- "<b>Lo que hace peor al de Fortinet:</b> no es un cortafuegos, es <b>la consola que administra los cortafuegos</b>, "
- "de modo que comprometerla da acceso a la configuración de todo el parque. "
- "<b>Y el detalle de versiones es la trampa:</b> que las ramas 7.4 y 7.2 no estén afectadas significa que <b>el "
- "parque más antiguo está a salvo y el más moderno no</b>, que es lo contrario de lo que todo el mundo asume al "
- "priorizar. "
- "<b>Lo que hay que llevarse del de Cisco:</b> <b>no se prioriza por puntuación</b>. Si el propio fabricante dice "
- "que su fórmula se queda corta, la fórmula se queda corta. Un correo entrante que ejecuta como superusuario en la "
- "pasarela que filtra todo el correo es tan grave como suena. "
- "<b>La tarea concreta:</b> inventariar qué consolas de gestión están expuestas, con qué rama, y si su interfaz de "
- "administración es alcanzable desde fuera.",
- 'El aviso <a href="https://www.fortiguard.com/psirt/FG-IR-26-290" @L>FG-IR-26-290 de Fortinet, 9 de diciembre de '
- '2026</a> y el <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-'
- 'code-inj-8zUTerfW" @L>aviso de Cisco sobre su pasarela de correo seguro, 9 de diciembre de 2026</a>. '
- 'El catálogo completo, en el <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_'
- 'vulnerabilities.json" @L>fichero de vulnerabilidades explotadas conocidas, versión 2026.12.11</a>.',
- "<b>Dos precisiones de datación y una laguna de fabricante.</b> "
- "<b>Los avisos de Fortinet son del 9, no del 10:</b> nueve avisos publicados el 9 de diciembre, de los que "
- "<b>tres se actualizaron el 10</b>. Quien tome la fecha del listado se equivoca de día. "
- "<b>Y el que nadie mira de ese mismo ciclo:</b> una crítica de <b>9,8</b> con recorrido de rutas no autenticado y "
- "ejecución de órdenes en un componente de agrupación, que el fabricante marca <b>sin explotación conocida</b> y que "
- "por eso no sale en ningún titular. "
- "<b>La laguna:</b> el aviso propio de F5 <b>no se ha podido leer</b>, porque su portal se sirve vacío. Dos "
- "intentos. El identificador queda sostenido por el catálogo estadounidense y por el equipo francés, <b>no por el "
- "fabricante</b>, y así hay que citarlo. "
- "<b>Y tres fabricantes más de la ventana, solo con parche:</b> dos boletines de Citrix del 10 de diciembre más uno "
- "específico del racimo de ASP.NET, con diecisiete identificadores y <b>ninguna alta en el catálogo, cosa "
- "inhabitual</b>; catorce publicaciones de un fabricante industrial, con <b>dos revisadas el 10 para corregir el "
- "estado de corrección de una familia de autómatas</b>, de modo que quien planificó con la versión del día 8 tiene "
- "el estado equivocado; y tres avisos de otro fabricante industrial, uno de los cuales <b>comparte identificador con "
- "una nota de un fabricante de programas de gestión</b>, lo que significa que uno de los dos está mal. <b>Ese "
- "identificador no se publica hasta resolverlo.</b>"),
-
-("thr", "Dos discrepancias publicables · Catálogo contra fabricante", False,
- "El catálogo estadounidense da por explotada una vulnerabilidad de un servidor de integración continua <b>y el "
- "fabricante dice no tener constancia</b>, y en los controladores de refrigeración resulta que <b>la atribución de "
- "explotación nunca fue del fabricante</b>",
- "<b>La primera, el servidor de integración continua:</b> el catálogo lo da de alta el 10 de diciembre con plazo el "
- "13, y el aviso del fabricante dice que <b>en el momento de publicar el aviso no tiene constancia de explotación "
- "activa</b>. "
- "<b>Las dos cosas pueden ser ciertas a la vez</b>, porque la declaración del fabricante está acotada al momento de "
- "publicar. <b>Lo que no se puede escribir es que el fabricante confirme explotación.</b> "
- "<b>Qué permite el fallo:</b> que un atacante no autenticado suplante un agente de compilación, <b>acceda a los "
- "secretos de compilación</b> y manipule artefactos. Afecta a <b>todas</b> las versiones instaladas en local y se "
- "corrige en tres ramas. "
- "<b>La segunda es una corrección nuestra, en los controladores de refrigeración.</b> "
- "<b>Qué veníamos publicando:</b> que había discrepancia entre un identificador del que <b>el propio fabricante "
- "declaraba explotación activa</b> y su ausencia del catálogo. "
- "<b>Qué es verdad:</b> los dos registros que ese fabricante asigna como autoridad de numeración <b>no llevan "
- "declaración de explotación ni marca de madurez</b>, que consta como no definida. <b>La atribución de explotación "
- "es del catálogo estadounidense, no del fabricante.</b> "
- "<b>Lo que sí hay, verificado sobre el catálogo íntegro de 1.826 entradas:</b> tres identificadores de la serie "
- "nueva dados de alta el 25 de noviembre, con plazos del 28 de noviembre y del <b>9 de diciembre ya vencido</b>, y "
- "<b>el crítico sin parche no está en el catálogo</b>, con el aviso de la agencia estadounidense diciendo "
- "expresamente que no consta explotación pública conocida.",
- "<b>Porque sigue habiendo una historia publicable, pero es otra, y contarla bien es la diferencia entre un dato y "
- "un bulo propio.</b> "
- "<b>Cuál es la historia:</b> un fabricante lleva <b>veinticuatro días prometiendo en futuro</b> un parche para una "
- "vulnerabilidad crítica sin autenticación en controladores de supermercado, mientras tres vulnerabilidades suyas "
- "están en el catálogo de explotadas <b>con plazo federal ya vencido</b>. "
- "<b>Lo que sigue en futuro, con el registro actualizado el 1 de diciembre:</b> que la vulnerabilidad <b>se "
- "abordará</b> en la próxima versión y que <b>se retirará</b> la opción de desactivar el modo estricto. A 14 de "
- "diciembre, las dos siguen siendo promesas. "
- "<b>Y la regla de fondo sigue intacta:</b> <b>ninguna autoridad ha vinculado la campaña contra la distribución "
- "alimentaria con ningún identificador</b>. "
- "<b>Para un cliente con parque de frío, qué hacer:</b> comprobar versión, porque estar en una rama antigua no basta, "
- "y no esperar al parche prometido para segmentar y quitar de internet la interfaz de gestión.",
- 'El <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" @L>catálogo de '
- 'vulnerabilidades explotadas conocidas, versión 2026.12.11, 1.826 entradas</a>. '
- 'Y el registro del identificador crítico sin parche del fabricante de controladores, en la '
- '<a href="https://www.cve.org/CVERecord?id=CVE-2026-129713" @L>base del programa de numeración</a>, actualizado el '
- '1 de diciembre de 2026.',
- "<b>La alerta francesa de la campaña del frío está cerrada, y hay que leer bien su fórmula de cierre.</b> "
- "<b>Estado verificado:</b> cerrada el <b>1 de diciembre de 2026</b>, con cuatro revisiones, última versión "
- "declarada de esa misma fecha, <b>campo de identificadores todavía vacío</b> y riesgo sin especificar por el "
- "editor. <b>Trece días sin tocarse y nada en la ventana.</b> "
- "<b>La cautela que evita un error nuestro:</b> la fórmula de cierre es <b>de plantilla</b> y habla de «la "
- "vulnerabilidad correspondiente» en una alerta cuyo campo de identificadores está vacío. <b>Eso no se convierte en "
- "atribución.</b> "
- "<b>Dato de contexto:</b> el equipo francés cerró además cinco alertas el 7 de diciembre, incluidas dos que la "
- "edición 014 dio como abiertas. Hizo limpieza general. "
- "<b>Y un aviso de método que se confirma por tercera vez:</b> para un fabricante que es su propia autoridad de "
- "numeración, <b>el registro del identificador es la fuente fiable</b>, y esta vez ha sido la única, porque sus tres "
- "rutas de avisos propios siguen denegando el acceso. Cuatro intentos con dos captadores. "
- "<b>Laguna que hay que declarar y que afecta a un titular de la semana pasada:</b> el supuesto día cero de "
- "validación de certificados en una biblioteca criptográfica embebida <b>no está confirmado y no se publica</b>. El "
- "índice del proyecto responde y trae ciento ocho avisos de 2026, <b>ninguno de diciembre</b>, y el candidato más "
- "próximo por descripción es del lote de noviembre."),
-
-("thr", "Nube y soberanía · Once horas de almacenamiento caído", False,
- "Interrupción de <b>Azure Storage el domingo 13 de diciembre</b>, once horas largas, por un fallo del agente de "
- "host con indicios de corrupción de memoria, <b>con la causa cibernética expresamente descartada</b> y sin que el "
- "registro nombre una sola región",
- "<b>Qué pasó y cuándo:</b> entre aproximadamente las <b>17.20 UTC del 13 de diciembre y las 04.30 UTC del 14</b>, "
- "falló un subconjunto de infraestructura de almacenamiento en varias regiones, con operaciones fallidas, latencia y "
- "disponibilidad intermitente, <b>arrastrando además a máquinas virtuales y a servicios de base de datos</b>. "
- "<b>La causa declarada:</b> el agente de host terminaba o no arrancaba, <b>con indicios de corrupción de "
- "memoria</b>; el cambio concreto que lo provocó sigue bajo investigación. "
- "<b>El proveedor descarta expresamente la causa cibernética.</b> "
- "<b>La contención:</b> <b>pausar toda la actividad de despliegue</b> a las 19.20 UTC. "
- "<b>Y el detalle que más enseña:</b> la recuperación se retrasó por <b>dificultades iniciales con las herramientas "
- "y los permisos de recuperación</b>, de modo que a las 20.11 solo se había mitigado el <b>7 por ciento</b>, y el "
- "97,8 por ciento no llegó hasta las 00.28 del día siguiente. "
- "<b>Informe preliminar prometido</b> dentro de las 72 horas desde la mitigación completa, es decir hacia el 17 de "
- "diciembre.",
- "<b>Porque el fallo no fue de red ni de una región: fue del agente común a muchas regiones, propagado por la propia "
- "actividad de despliegue.</b> "
- "<b>Por qué eso es peor que una caída regional:</b> porque la arquitectura multirregión, que es la respuesta "
- "estándar a la concentración de proveedor, <b>no protege de un componente que es idéntico en todas las "
- "regiones</b>. "
- "<b>Para qué sirve este caso:</b> es material directo para la conversación de concentración de proveedor en DORA y "
- "para un ejercicio de continuidad, porque permite preguntar algo muy concreto: si su proveedor tarda cinco horas en "
- "pasar del 7 al 98 por ciento, <b>qué hace su negocio durante esas cinco horas</b>. "
- "<b>Y la lección de las herramientas de recuperación:</b> que el retraso venga de permisos y herramientas de "
- "recuperación, y no del fallo original, es exactamente lo que le pasa a cualquier organización que no ha probado su "
- "plan. <b>Si le pasa a un hiperescalador, le va a pasar a su cliente.</b> "
- "<b>Lo que NO se puede afirmar, y es importante:</b> el registro dice «varias regiones» y <b>no nombra ni una "
- "sola</b>. <b>No hay confirmación de impacto en regiones europeas ni en entidades financieras.</b> Contraste útil: "
- "el informe de otra caída de septiembre sí enumeraba treinta y tres regiones con once europeas entre ellas.",
- 'El historial de estado del servicio publica el incidente con identificador <b>YG6T-SK8</b>; el informe preliminar '
- 'estaba prometido para dentro de las 72 horas desde la mitigación completa, de modo que <b>hay que volver a '
- 'mirarlo hacia el 17 de diciembre</b>.',
- "<b>Dos ceros con la fuente respondiendo y un expediente europeo parado.</b> "
- "<b>Los otros dos hiperescaladores, comprobados y sin novedad:</b> el fichero de incidentes de uno responde y da "
- "<b>cero incidentes desde el 1 de diciembre</b>, confirmando además que el de octubre fue el <b>20 de octubre de "
- "2026, de 06.00 a 12.08 UTC, en una sola región europea y con severidad media</b>, sin continuación en noviembre ni "
- "diciembre. El canal del tercero responde y su entrada más reciente es del <b>15 de septiembre de 2026</b>. "
- "<b>El expediente de la ley europea de nube y de IA no se ha movido en la ventana:</b> el último hito es el informe "
- "de situación del Consejo de <b>26 de noviembre de 2026</b>, con textos de compromiso de la Presidencia sobre "
- "niveles de garantía de soberanía, criterios de orden público y extensión de las reglas de contratación a ciertas "
- "entidades privadas. <b>Es texto en negociación y no vinculante</b>, y la ficha del expediente no registra ningún "
- "paso entre el 8 y el 13 de diciembre. "
- "<b>Y las dos iniciativas de nube soberana europea:</b> nada en la ventana, con la precisión de que la declaración "
- "de una de ellas que circula está fechada en <b>junio de 2026</b> en su propio cuerpo. <b>No haber encontrado "
- "anuncio no equivale a afirmar que no exista.</b> "
- "<b>Laguna declarada:</b> la vista del historial de estado muestra diciembre y septiembre de 2026 y <b>ninguna "
- "entrada de noviembre</b>, de modo que <b>no se puede afirmar nada sobre la caída de noviembre</b> que el "
- "supervisor bancario cita en su discurso."),
+("thr", "CERT-FR · Cambio de política de publicación", False,
+ "El equipo francés de respuesta deja de publicar avisos salvo riesgo significativo, <b>suprime su boletín "
+ "semanal</b> y anuncia que borrará de su sitio lo anterior a tres años",
+ "<b>Qué anunció y cuándo:</b> el 17 de diciembre de 2026, un cambio de criterio editorial de sus "
+ "publicaciones. "
+ "<b>Qué pasa a publicar:</b> solo lo que supere un umbral de explotación, impacto y exposición, en lugar de la "
+ "cobertura sistemática de avisos de fabricante. "
+ "<b>Qué desaparece:</b> el boletín de actualidad semanal, que era una de las pocas fuentes europeas con "
+ "resumen periódico. "
+ "<b>Y qué se borra:</b> el contenido anterior a tres años dejará de estar en el sitio. "
+ "<b>Dato de contexto del mismo organismo:</b> su dominio ya había migrado, y los canales antiguos redirigen a "
+ "una página de error, de modo que cualquier proceso de vigilancia que los use lleva tiempo recibiendo vacío.",
+ "<b>Porque mucha gente tiene a este equipo como fuente de cobertura y no de alerta, y eso se acaba.</b> "
+ "<b>Qué romper y rehacer:</b> cualquier proceso de vigilancia que dependa de su boletín semanal para cerrar un "
+ "cero, porque a partir de ahora <b>la ausencia de aviso ya no significa ausencia de vulnerabilidad</b>. "
+ "<b>Qué hacer con las citas antiguas:</b> si su documentación interna cita avisos suyos de hace más de tres "
+ "años, esos enlaces van a morir. "
+ "<b>Y por qué esto encaja con lo demás de la sección:</b> leído junto a la declaración conjunta del 18 de "
+ "diciembre, el mensaje de las dos fuentes europeas coincide: <b>la ventana entre parche y explotación se ha "
+ "estrechado y la cobertura informativa se va a estrechar también</b>. "
+ "<b>Qué se lleva un responsable de vulnerabilidades:</b> que el filtro de relevancia lo va a tener que hacer "
+ "él, porque las fuentes públicas han dejado de hacérselo.",
+ 'El aviso de actualidad del equipo francés de respuesta, ACT-053, de 17 de diciembre de 2026, en '
+ '<a href="https://cert.cyber.gouv.fr/actualite/" @L>su canal de actualidad</a>, que es el dominio vigente.',
+ "<b>Cero comprobado sobre la alerta del frío, por si alguien espera movimiento ahí.</b> La alerta de "
+ "controladores de refrigeración de la distribución alimentaria <b>no se ha movido</b> y consta cerrada desde el "
+ "1 de diciembre. "
+ "<b>Y cero alertas con la marca de actualización</b> en toda la ventana: las dos alertas nuevas del periodo son "
+ "versión inicial."),
 ]
 
 # ══════════ BULOS (los que llegan al lector viven en incidentes.py) ══════════
@@ -1526,75 +1371,97 @@ BULOS = []
 
 # ══════════ COMPROBADO Y SIN NOVEDAD ══════════
 SILENCIO = [
- ("BOE", "Revisados íntegramente por la interfaz de datos abiertos, con recorrido recursivo del árbol, los sumarios "
-  "del 8 al 12 de diciembre: <b>862 asuntos únicos</b>. El <b>13 de diciembre no hubo edición</b>, domingo, "
-  "confirmado por la propia interfaz con cuerpo estructurado que dice que la información solicitada no existe. "
-  "<b>Cero asuntos</b> de ciberseguridad, Esquema Nacional de Seguridad, entidades críticas, NIS2, soberanía digital "
-  "o centros de datos. <b>Cero instrucciones técnicas de seguridad</b> y <b>cero órdenes de desarrollo</b> del Real "
-  "Decreto 1032/2026. Las únicas correcciones de errores de rango real decreto son de consumidores "
-  "electrointensivos y de subvenciones a fundaciones de partidos, <b>ninguna de las normas vigiladas</b>. "
-  "<b>Recordatorio de ruta:</b> el formato de fecha de la interfaz va sin guiones; con guiones devuelve error."),
- ("Consejo de Ministros", "Una sola reunión en la ventana, el <b>miércoles 9 de diciembre</b>, porque el martes 8 "
-  "fue festivo y no hubo. Barrida la referencia íntegra, <b>60.678 caracteres</b>: cero apariciones de ciber, cero "
-  "de NIS, cero de Esquema Nacional, <b>cero reales decretos-leyes nuevos y cero convalidaciones</b>. Lo más cercano "
-  "es contratación y no normativa: dos autorizaciones de Defensa, un campo de pruebas por 70.702.637,95 euros y un "
-  "centro de proceso de datos propio para su centro de inteligencia artificial por 50.000.000 a veinticuatro meses. "
-  "<b>Décima semana consecutiva sin vehículo normativo de ciberseguridad.</b> <b>Cautela que hay que mantener:</b> "
-  "la referencia publicada viene <b>truncada en origen</b>, de modo que el cero vale para lo publicado y no "
-  "necesariamente para lo acordado."),
- ("INCIBE-CERT", "Alcanzado tras reintentos y con <b>17 avisos</b> en la ventana, concentrados en tres días: dos el "
-  "11 de diciembre, cinco el 10 y diez el 9, con cero el 8, el 12 y el 13. El aviso anterior al bloque es del 4 de "
-  "diciembre. <b>Ninguno es normativo.</b> <b>Huella de error confirmada y actualizada:</b> de los intentos, uno "
-  "devolvió redirección, otro devolvió <b>71.225 bytes con código correcto</b>, que es la cáscara sin contenido, y "
-  "solo el de más de 300 KB trajo el listado. <b>Un fallo al primer intento no significa que no haya avisos.</b> "
-  "<b>Y el patrón ha empeorado en el segundo barrido de la semana:</b> once intentos, con <b>cuatro redirecciones "
-  "vacías de cero bytes</b> y tres agotamientos de tiempo, sin superar nunca los 250 KB. En ese pase concreto queda "
-  "como <b>no reconfirmado en fuente primaria esta semana</b>."),
- ("Consejo de Estado", "Base de dictámenes alcanzada. Declara en su propia cabecera que cubre dictámenes aprobados "
-  "<b>hasta el 23 de noviembre de 2026</b>, de modo que la ventana del 8 al 13 de diciembre <b>queda fuera de su "
-  "cobertura por construcción</b> y cualquier dictamen de esta semana sobre un proyecto de real decreto de "
-  "ciberseguridad sería invisible aquí. <b>El retraso real medido hoy es de 21 días</b>, no de un mes como decía la "
-  "ficha de método. <b>Su cero nunca es concluyente.</b>"),
- ("Agencia europea de ciberseguridad", "Alcanzado el índice de noticias, de modo que <b>esto es un cero y no una "
-  "laguna</b>. La entrada más reciente es del <b>7 de diciembre</b>, un día antes de la ventana, y la siguiente del "
-  "3. <b>Nada entre el 8 y el 13.</b> Lo único publicado en la ventana es un análisis de mercado de cortafuegos del "
-  "10 de diciembre, con <b>los tres marcadores temporales coincidentes</b>, que esta vez no se cruzan. Su hallazgo "
-  "aprovechable: los componentes certificados de alta seguridad, hoy considerados producto de nicho, <b>ganarán "
-  "importancia a medida que se implanten NIS2 y el Reglamento de Ciberresiliencia</b>, y exige gestionar la "
-  "vigilancia del borde de red <b>como unidad lógica</b> junto al resto de medidas, no como aparatos sueltos."),
- ("Oficina Europea de IA", "Página propia alcanzada, con última actualización declarada del <b>25 de noviembre de "
-  "2026</b>. <b>Sin novedad propia en la ventana:</b> lo único fechado dentro que aparece en ella son piezas de la "
-  "Comisión en general. <b>Y el cero más concreto:</b> del taller de evaluaciones embebidas de modelos de uso "
-  "general con riesgo sistémico, cuya expresión de interés cerraba el 9 de diciembre, <b>no se ha publicado nada "
-  "después</b>: ni acta, ni lista de seleccionados, ni agenda, ni prórroga. <b>Una sola consulta digital abierta</b> "
-  "en todo el listado oficial, de ocho, con las otras siete cerradas. <b>Y el código de buenas prácticas de IA de "
-  "uso general</b> declara última actualización del 7 de diciembre, un día antes de la ventana."),
- ("Autoridades de protección de datos", "<b>Cero sanciones con importe en toda la ventana</b>, en ninguna de las "
-  "autoridades alcanzadas. La única actuación de seguridad es el requerimiento francés, que <b>no lleva importe</b> "
-  "porque es un requerimiento y no una sanción. Las sanciones italianas con importe son del <b>1 y el 3 de "
-  "diciembre</b>, inmediatamente anteriores, y la multa irlandesa de once millones es del 13 de noviembre. "
-  "<b>Ninguna entra.</b> El agregador europeo de noticias nacionales, que es donde desembocan, <b>no tiene ni una "
-  "entrada de diciembre de 2026</b>: la más reciente es del 19 de noviembre. Alcanzados y sin novedad en la ventana: "
-  "la autoridad danesa, cuya última resolución es del 27 de noviembre, <b>incluida la de uso no intencionado de "
-  "datos personales en IA, que es de esa fecha y no de la ventana</b>; la irlandesa, cuya última publicación es del "
-  "4 de diciembre; el garante italiano, con una sola publicación que es una comparecencia y no una sanción; la "
-  "autoridad federal alemana, con una sola entrada que es un encuentro institucional; y la autoridad catalana, con "
-  "última noticia del 3 de diciembre <b>en su dominio nuevo</b>. <b>La autoridad letona no ha resuelto:</b> su "
-  "expediente sobre la posible fuga de una operadora de telecomunicaciones, abierto de oficio desde el 13 de "
-  "noviembre, <b>sigue sin decisión, sin multa y sin resultado publicado</b>."),
- ("SonicWall", "Método de la interfaz de su equipo de respuesta validado contra avisos existentes y barrido el "
-  "rango completo de identificadores del periodo. <b>El último publicado es de 27 de noviembre</b> y el de fecha más "
-  "reciente de 1 de diciembre; del siguiente en adelante devuelven registro vacío con la marca de no publicado. "
-  "<b>Nada en la ventana.</b>"),
- ("Fabricantes sin barrer", "<b>Hueco declarado, y no es un cero.</b> Tres fabricantes de los que la ficha de "
-  "método vigila no se han buscado en fuente primaria por tiempo: un gestor de red, un fabricante de servidores y un "
-  "fabricante de cortafuegos. <b>No figuran en los avisos del equipo francés de la ventana ni en las altas del "
-  "catálogo estadounidense</b>, lo que <b>no equivale a decir que no publicaran nada</b>. Queda abierto para la "
-  "próxima edición."),
- ("Siete avisos alemanes", "<b>Laguna declarada en siete entradas a la vez.</b> Los canales propios de siete "
-  "entidades alemanas y polacas dadas de alta esta semana <b>no se han abierto uno a uno</b>: todas constan por un "
-  "blog de fuente abierta que cita correos y avisos de las propias entidades. <b>No es un cero, es una laguna</b>, y "
-  "se dice porque siete entradas de la misma tanda comparten la misma debilidad de fuente."),
+ ("BOE", "Revisados íntegramente por la interfaz de datos abiertos, con recorrido recursivo del árbol, los "
+  "sumarios del 14 al 19 de diciembre: <b>1.459 asuntos únicos</b>. El <b>20 de diciembre no hubo edición</b>, "
+  "domingo, confirmado por la propia interfaz y además por la web, las dos con cuerpo de error explícito. "
+  "<b>Cero asuntos</b> de ciberseguridad, Esquema Nacional de Seguridad, entidades críticas, NIS2, soberanía "
+  "digital o centros de datos. <b>Cero instrucciones técnicas de seguridad</b> y <b>cero órdenes de "
+  "desarrollo</b> del Real Decreto 1032/2026, cuyo texto consolidado sigue declarando una sola actualización, la "
+  "del 21 de noviembre. <b>Quince disposiciones generales en la ventana y ninguna toca las materias "
+  "vigiladas</b>, enumeradas una a una. De las ocho correcciones de errores del periodo, <b>ninguna afecta a "
+  "norma vigilada</b>. <b>Y el único real decreto-ley es el de revalorización de pensiones</b>, sin una sola "
+  "coincidencia de ciber, Esquema Nacional, NIS o protección de datos en sus 48.719 caracteres."),
+ ("Consejo de Ministros", "Una sola reunión en la ventana, el <b>martes 15 de diciembre</b>, verificada contra "
+  "el índice oficial de referencias de 2026, que en diciembre solo lista cuatro fechas. Barrido el sumario "
+  "íntegro, <b>20.116 caracteres</b>: cero apariciones de ciber, cero de NIS, cero de Esquema Nacional y cero de "
+  "centros de datos. <b>Undécima semana consecutiva sin vehículo normativo de ciberseguridad.</b> <b>Precisión "
+  "sobre el truncado, que corrige lo que decía la ficha de método:</b> el <b>sumario</b> está completo y lista "
+  "todos los departamentos; lo truncado en origen es la ampliación de contenidos, de modo que <b>el cero se "
+  "apoya en la parte completa</b> y no en la cortada. Lo más cercano a la materia es un real decreto que crea un "
+  "registro central de información sobre violencia contra la infancia, <b>que a 19 de diciembre no estaba "
+  "publicado en el boletín oficial</b> y que creará un tratamiento masivo de categorías especiales de menores: "
+  "conviene vigilar su publicación y su encaje con el Esquema Nacional."),
+ ("INCIBE-CERT", "Alcanzado por navegador y con <b>29 avisos</b> en la ventana: seis el 14 de diciembre, dos el "
+  "15, siete el 16, cinco el 17, nueve el 18 y <b>cero el 19 y el 20</b>, porque no publica en fin de semana. "
+  "<b>Ninguno es normativo.</b> Dentro de la ventana hay además <b>una actualización, del 17 de diciembre</b>, de "
+  "un aviso de Fortinet publicado el 10. <b>Y la huella de error ha cambiado de forma otra vez, que es el dato "
+  "de método:</b> ya no alternan código correcto y redirección vacía, ahora <b>todo el dominio está bloqueado "
+  "por cortafuegos de aplicación</b>, que devuelve <b>732 bytes con código 200</b> y un cuerpo de error "
+  "genérico, también para la raíz. Catorce intentos por línea de órdenes y dos por recuperador, todos con la "
+  "misma huella. <b>El dato se obtuvo por navegador, de modo que no es una laguna: es un cero y un recuento "
+  "verificados.</b>"),
+ ("Consejo de Estado", "Base de dictámenes alcanzada. Declara en su propia cabecera que cubre dictámenes "
+  "aprobados <b>hasta el 23 de noviembre de 2026</b>, de modo que la ventana del 14 al 20 de diciembre <b>queda "
+  "fuera de su cobertura por construcción</b>. <b>Su cero ni siquiera es un cero:</b> la base no alcanza la "
+  "ventana, y cualquier dictamen de diciembre sobre un proyecto de real decreto de ciberseguridad sería "
+  "invisible aquí."),
+ ("Tribunal de Justicia de la Unión Europea", "<b>Cero asuntos nuevos de ciberseguridad en la ventana, y no se "
+  "afirma por barrido de numeración.</b> Consultado por fecha de publicación en el Diario Oficial, hay <b>79 "
+  "documentos de jurisprudencia publicados</b>, todos el 14 de diciembre, porque las notificaciones salen los "
+  "lunes. <b>Leídos los 79</b>, cero coincidencias con las directivas NIS2 y de entidades críticas, con DORA, "
+  "con ciberseguridad y con resiliencia. <b>Control de método superado:</b> la misma consulta del 1 de noviembre "
+  "al 20 de diciembre devuelve 393 documentos repartidos en siete lunes, de modo que el método no produce "
+  "vacíos silenciosos. <b>Y de los dos asuntos españoles:</b> ni sentencia, ni conclusiones, ni auto, "
+  "comprobado identificador por identificador sobre once descriptores de documento y con prueba de control sobre "
+  "asuntos antiguos que sí responden."),
+ ("Diario Oficial de la Unión Europea", "Barrida la serie L entera de la ventana: <b>128 actos</b> publicados "
+  "entre el 14 y el 20 de diciembre, de los que <b>solo dos son de ciberseguridad</b>, y son los dos de "
+  "sanciones de esta edición. <b>Cero reglamentos de ejecución, decisiones o dictámenes de ciberseguridad</b> "
+  "distintos de esos dos, y <b>cero actos de ejecución del Reglamento de IA</b>. Los 24 actos sin título en "
+  "inglés son todos correcciones de errores, y ninguna tiene por acto base NIS2, entidades críticas, el "
+  "Reglamento de Ciberresiliencia, DORA ni el Reglamento de Ciberseguridad. <b>Laguna declarada:</b> no se ha "
+  "barrido la serie C completa, de modo que si alguna comunicación de normas armonizadas salió por ahí, no está "
+  "cubierta."),
+ ("Agencia europea de ciberseguridad", "Alcanzados sus listados de noticias y de publicaciones, de modo que "
+  "<b>esto es un cero y no una laguna</b>. En la ventana solo dos entradas, las dos del 18 de diciembre: la "
+  "declaración conjunta y el documento de programación, las dos recogidas como asunto. <b>Cero publicaciones "
+  "sobre criptografía poscuántica o normalización de IA en la ventana</b>: su pieza sobre el impacto de la IA en "
+  "la criptografía poscuántica es del <b>7 de diciembre</b>, un día antes de la ventana anterior. <b>Y una "
+  "advertencia de calidad de fuente:</b> una de sus publicaciones muestra una fecha en la tarjeta resumen y otra "
+  "distinta en el bloque de detalle, de modo que su listado tampoco es fiable al día."),
+ ("Oficina Europea de IA", "<b>Cero publicaciones propias en la ventana</b>, con la página alcanzada. <b>Y el "
+  "cero más concreto, que es un seguimiento abierto desde hace dos ediciones:</b> del taller de evaluaciones "
+  "embebidas de modelos de uso general con riesgo sistémico, cuya expresión de interés cerraba el 9 de "
+  "diciembre, <b>sigue sin publicarse nada</b>: ni acta, ni lista de seleccionados, ni agenda, ni prórroga. Su "
+  "página mantiene la última actualización del <b>27 de noviembre</b> y sigue diciendo en futuro que la "
+  "selección de participantes está prevista para diciembre de 2026 y el taller para enero de 2027. <b>El código "
+  "de buenas prácticas de IA de uso general</b> declara última actualización del 7 de diciembre, anterior a la "
+  "ventana."),
+ ("Autoridades de protección de datos", "<b>Cero sanciones con importe verificadas en la ventana.</b> El comité "
+  "europeo adoptó cuatro dictámenes el 15 de diciembre, recogidos como asunto, y publicó el mensaje de fin de "
+  "año de su presidenta el 18. <b>La autoridad bávara no ha publicado nada</b> sobre el caso del grupo de "
+  "comunidades de compras, comprobados sus comunicados. <b>Y la española tampoco</b> sobre ese caso concreto, "
+  "comprobados sus dos canales. <b>Laguna declarada y es nueva:</b> el canal de resoluciones de la autoridad "
+  "española sirve sus cien últimas entradas <b>con la fecha de publicación vacía en todas</b>, y el listado en "
+  "pantalla no trae ninguna fecha, de modo que <b>no se puede adscribir ninguna resolución a la ventana</b>. No "
+  "es un cero: es una laguna, y aquí la reserva no es de caché sino de ausencia de fecha en origen."),
+ ("Fabricantes sin barrer", "<b>Hueco declarado, y no es un cero.</b> Un fabricante de servidores no se ha "
+  "podido barrer: su biblioteca de boletines devuelve 4.112 bytes de armazón de aplicación, su interfaz de "
+  "búsqueda 183 bytes y una tercera ruta no responde en absoluto. <b>Tampoco se ha leído el aviso de un "
+  "fabricante de identidad</b>, que consta por tres fuentes de terceros pero cuyo documento propio devuelve 585 "
+  "bytes de portal tras autenticación: <b>no se conoce su fecha declarada, ni versiones corregidas, ni si "
+  "declara explotación</b>. <b>Ni el de un fabricante de equilibradores de carga</b>, cuya página sirve un texto "
+  "de carga indefinida. <b>Y el índice completo del equipo de respuesta de producto de Fortinet no se ha "
+  "enumerado por fecha de revisión</b>, de modo que no se cierra un cero sobre el resto de sus avisos."),
+ ("Equipos de respuesta nacionales", "<b>Dos ceros y dos lagunas, y conviene distinguirlos.</b> <b>Cero del "
+  "británico</b>, con su canal respondiendo: su última entrada es del 9 de diciembre, anterior a la ventana. "
+  "<b>Cero movimiento del francés sobre la alerta del frío</b>, cerrada desde el 1 de diciembre. <b>Laguna del "
+  "estadounidense:</b> su catálogo de explotadas responde, pero sus canales de avisos y de alertas devuelven "
+  "denegación en cinco rutas distintas, de modo que <b>no se puede afirmar ni negar que haya habido avisos "
+  "conjuntos ni de sistemas de control industrial</b>. <b>Laguna del belga:</b> su página de avisos sirve solo "
+  "menú y armazón, y su canal devuelve no encontrado. <b>Es el patrón conocido y por eso no se cita con "
+  "fecha.</b> El neerlandés y el sueco sí se han barrido, y el alemán por su índice de documentos estructurados, "
+  "con <b>772 avisos nuevos o actualizados entre el 14 y el 17</b>, sin cobertura del 19 y el 20."),
 ]
 
 # Resumen de titulares de portada (decisión de David del 14/12/2026): cada uno
@@ -1608,18 +1475,18 @@ def _ancla(sec, fragmento):
     raise SystemExit("TITULAR: ningún asunto de la sección %r contiene %r" % (sec, fragmento))
 
 TITULAR = [
- ("Suecia notifica y España se queda sola con Bulgaria en entidades críticas",
-  *_ancla("eu", "Suecia notifica <b>seis medidas")),
- ("El plazo de organismos notificados del Reglamento de Ciberresiliencia vence sin un solo organismo",
+ ("La Unión atribuye a una unidad iraní el sabotaje del frío de 700 supermercados franceses",
+  *_ancla("eu", "La Unión sanciona a la unidad <b>Shahid Kaveh")),
+ ("El Banco de España escribe que no haber detectado fraude no basta para no avisar al titular",
+  *_ancla("fin", "no haber detectado fraude no basta")),
+ ("Tres instituciones europeas firman que los marcos ofensivos con IA ya se han usado en la Unión",
+  *_ancla("thr", "marcos ofensivos agénticos con IA ya se han usado en la Unión")),
+ ("El Centro Criptológico reescribe la criptografía del ENS y crea el sello Quantum-Resistant",
+  *_ancla("es", "crea dentro del Esquema")),
+ ("El plazo del Reglamento de Ciberresiliencia vence con cero organismos notificados",
   *_ancla("eu", "venció el 11 de diciembre con cero organismos acreditados")),
- ("Francia tumba la ventanilla única: avisar a la agencia nacional no cuenta como avisar a la autoridad de datos",
-  *_ancla("eu", "deja caer la ventanilla única")),
- ("El supervisor bancario dice que casi la mitad de la banca va corta en DORA",
-  *_ancla("fin", "casi la mitad de las entidades significativas ha progresado")),
- ("MAGERIT se actualiza después de catorce años, y casi nadie se ha enterado",
-  *_ancla("es", "MAGERIT v4")),
- ("Tres vulnerabilidades de Microsoft explotadas en la misma semana, una usada para pedir rescate",
-  *_ancla("thr", "racimo de tres identificadores")),
+ ("Ocho vulnerabilidades de Mitel explotadas, y su plazo vence hoy",
+  *_ancla("thr", "el plazo del catálogo para esas ocho vence hoy")),
 ]
 
 # El archivo histórico guarda una cadena, de modo que se calcula, no se escribe.

@@ -1,5 +1,15 @@
 [
  {
+  "n": 18,
+  "iso": "2026-12-21",
+  "fecha": "21 de diciembre de 2026",
+  "titular": "La Unión atribuye a una unidad iraní el sabotaje del frío de 700 supermercados franceses · El Banco de España escribe que no haber detectado fraude no basta para no avisar al titular · Tres instituciones europeas firman que los marcos ofensivos con IA ya se han usado en la Unión · El Centro Criptológico reescribe la criptografía del ENS y crea el sello Quantum-Resistant · El plazo del Reglamento de Ciberresiliencia vence con cero organismos notificados · Ocho vulnerabilidades de Mitel explotadas, y su plazo vence hoy",
+  "entrada": "<b>La campaña que este boletín sigue desde la edición 009 ya tiene autor oficial:</b> el 14 de diciembre el Consejo sancionó a una unidad de la Guardia Revolucionaria iraní y escribió en el anexo que sus ataques dejaron sin frío a <b>700 supermercados franceses</b> y provocaron <b>al menos quince incendios</b>. <b>Lo que eso cambia en el registro:</b> la causa de ese caso pasa de publicada en prensa a confirmada oficialmente, que es el salto que llevaba cuatro meses sin poder darse. <b>En España la semana ha sido de notificaciones, no de normas:</b> cero disposiciones de ciberseguridad en seis días de boletín oficial y, a la vez, la mayor tanda de avisos de brecha del año. <b>El caso que de verdad obliga es el de la pasarela de pagos:</b> el Banco de España ha escrito a las entidades emisoras de tarjetas que <b>no haber detectado fraude no basta</b> para ahorrarse el aviso al titular. <b>Y el aviso de fondo lo firman tres a la vez:</b> la agencia europea de ciberseguridad, la red de equipos de respuesta y la oficina europea de policía dicen por escrito que los marcos ofensivos con inteligencia artificial <b>ya se han usado en la Unión</b> y que varios Estados han tenido que responder a incidentes asociados. <b>Lo que no se ha movido, y hay que decirlo igual:</b> la transposición española sigue clavada, el plazo de organismos notificados del Reglamento de Ciberresiliencia venció sin un solo organismo, y el paquete de infracción de diciembre no trae ni un expediente de ciberseguridad.",
+  "periodo": "del 14 al 20 de diciembre de 2026",
+  "asuntos": 28,
+  "plazos": 19
+ },
+ {
   "n": 17,
   "iso": "2026-12-14",
   "fecha": "14 de diciembre de 2026",
