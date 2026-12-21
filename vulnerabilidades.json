@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-21",
+  "fecha": "lunes 21 de diciembre de 2026",
+  "titular": "Mitel MiCollab: el fabricante confirma por fin la explotacion activa de las ocho del catalogo, y el plazo vence hoy. Xen Orchestra: dos fallos que se encadenan dejan la consola de virtualizacion en manos de cualquiera sin autenticar. DrayTek Vigor2960: cuatro inyecciones de comandos con exploit publico y un firmware corregido que lleva un mes en el servidor del fabricante.",
+  "explotadas": "0",
+  "criticas": "40",
+  "umbral": "411",
+  "plazos": "11",
+  "incluidas": 10
+ },
+ {
   "iso": "2026-12-20",
   "fecha": "domingo 20 de diciembre de 2026",
   "titular": "El catalogo de explotadas no ha publicado: cero explotadas nuevas, y el fin de semana deja ocho fichas en todo el registro. HPE iLO 7 suma cuatro CVE mas del mismo aviso de ayer, con la misma version y nada nuevo que instalar. LXD lleva catorce dias con el parche sin llegar a ningun canal estable. Y la cola de plazos vencidos pasa de trece a treinta y una, el mayor salto de la serie.",

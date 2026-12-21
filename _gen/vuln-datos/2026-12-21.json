@@ -1,0 +1,425 @@
+{
+ "iso": "2026-12-21",
+ "fecha": "lunes 21 de diciembre de 2026",
+ "cierre": "07:00 CET",
+ "titular": "Mitel MiCollab: el fabricante confirma por fin la explotacion activa de las ocho del catalogo, y el plazo vence hoy. Xen Orchestra: dos fallos que se encadenan dejan la consola de virtualizacion en manos de cualquiera sin autenticar. DrayTek Vigor2960: cuatro inyecciones de comandos con exploit publico y un firmware corregido que lleva un mes en el servidor del fabricante.",
+ "kpi": {
+  "explotadas": "0",
+  "criticas": "40",
+  "umbral": "411",
+  "plazos": "11",
+  "caidas": "3"
+ },
+ "nota": "518 fichas revisadas del 20 de diciembre y ninguna todavia del 21. 4 rechazadas y 103 sin puntuacion publicada dejan 411 con metrica. 40 pasan el umbral de 9,0. 17 entran en ficha y 23 se descartan por no tener base instalada defendible aqui. Cero solape con el correo de ayer, que barrio este mismo dia y no vio ni una.",
+ "grupos": [
+  {
+   "t": "Sistemas y perimetro",
+   "ic": "sistemas",
+   "e": [
+    [
+     "xo",
+     "Xen Orchestra y XCP-ng"
+    ],
+    [
+     "r1soft",
+     "Copias R1Soft y Continuity"
+    ],
+    [
+     "draytek",
+     "DrayTek Vigor"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "krb5",
+     "Kerberos de MIT (krb5)"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo e infraestructura",
+   "ic": "dev",
+   "e": [
+    [
+     "opentofu",
+     "OpenTofu y Terraform"
+    ],
+    [
+     "opengrok",
+     "OpenGrok"
+    ]
+   ]
+  },
+  {
+   "t": "Contenedores",
+   "ic": "contenedor",
+   "e": [
+    [
+     "capz",
+     "Kubernetes sobre Azure"
+    ]
+   ]
+  },
+  {
+   "t": "Aplicaciones de empresa",
+   "ic": "web",
+   "e": [
+    [
+     "tririga",
+     "IBM TRIRIGA"
+    ],
+    [
+     "snipeit",
+     "Snipe-IT"
+    ],
+    [
+     "ftm",
+     "IBM Financial Transaction Manager"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Xen Orchestra y el appliance XOA",
+   "ini": "XO",
+   "area": "Virtualizacion",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-91974, CVE-2026-91976",
+   "tags": [
+    "xo"
+   ],
+   "res": "<b>Subir xoa-updater a 0.53.0:</b> es lo que cierra la ejecucion de codigo sin autenticar. <b>Y xo-server-auth-ldap a 0.10.14:</b> cierra el acceso con contrasena vacia. <b>Mitigacion aplicable hoy sin tocar version:</b> cortar el acceso al punto /api/updater desde fuera de la red de gestion, que es por donde entra el primero.",
+   "apl": "<b>Producto y versiones:</b> xoa-updater anterior a 0.53.0 y xo-server-auth-ldap anterior a 0.10.14, tanto en Xen Orchestra montado a mano como en el appliance XOA. <b>Condicionante:</b> el segundo solo cuenta si tienes LDAP o Active Directory como origen de identidad, que es lo normal en empresa. <b>Base instalada aqui:</b> Xen Orchestra es la consola de XCP-ng, y la salida de VMware tras los cambios de precio de Broadcom la ha metido en muchas salas tecnicas espanolas este ano.",
+   "imp": "<b>Se encadenan, y por eso van juntas:</b> la de LDAP te da la sesion de cualquier usuario conocido, administrador de XO incluido, sin mas que pasar una contrasena nula; la del actualizador ni siquiera pide eso y ejecuta codigo como root. <b>Lo que hay debajo:</b> quien controla Xen Orchestra controla todas las maquinas virtuales y sus copias de seguridad. <b>Historial:</b> Vates ya tiene una entrada en el catalogo de explotadas, CVE-2026-133469, sin campana de ransomware asociada.",
+   "det": "<p><b>Como entra la primera:</b> setUpProxies() de xo-server reenvia las subidas de conexion WebSocket sin comprobar la sesion del usuario, asi que /api/updater queda sin autenticacion. El atacante llama a update() con una URL que el controla, sirviendo un paquete npm malicioso y su propio resumen SHA-1, y el servicio lo instala y lo ejecuta como root.</p><p><b>Como entra la segunda:</b> session.signIn acepta un valor nulo como contrasena; ese nulo se salta la comprobacion de contrasena vacia y acaba convertido en un enlace simple sin autenticar contra el LDAP, que muchos directorios aceptan. Basta conocer un nombre de inicio de sesion.</p><p><b>Aviso de metodo, y conviene tenerlo claro:</b> la version corregida de xo-server-auth-ldap, la 0.10.14, <b>no existe en el npm publico</b>. El registro de npm responde bien y da las 16 versiones del paquete, pero la ultima publicada ahi es la 0.6.4 de noviembre de 2017. La correccion viaja en el repositorio de Xen Orchestra y en el actualizador del appliance, no en npm, asi que comprobar la version con npm da una respuesta enganosa.</p>",
+   "fu": [
+    [
+     "Aviso de VulnCheck para el actualizador",
+     "https://www.vulncheck.com/advisories/xen-orchestra-before-0.53.0-unauthenticated-rce-via-api-updater-websocket"
+    ],
+    [
+     "Aviso de VulnCheck para el LDAP",
+     "https://www.vulncheck.com/advisories/xen-orchestra-xo-server-auth-ldap-before-0.10.14-ldap-authentication-bypass-via-session-signin"
+    ],
+    [
+     "Ficha del CNA de CVE-2026-91974",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-91974"
+    ]
+   ]
+  },
+  {
+   "p": "hoy",
+   "prod": "ConnectWise R1Soft Server Backup y Continuity Backup",
+   "ini": "CW",
+   "area": "Copias de seguridad",
+   "ic": "ficheros",
+   "punt": "9,8",
+   "cves": "CVE-2026-155756",
+   "tags": [
+    "r1soft"
+   ],
+   "res": "<b>Subir el Server Backup Manager a 6.18.8.275:</b> y despues el agente en cada servidor protegido, 6.18.8.275 en Linux y 6.18.8.274 en Windows. <b>Mitigacion aplicable hoy sin tocar version:</b> restringir por cortafuegos la entrada al puerto TCP 1167 para que solo conecten los Backup Manager autorizados. <b>Si lo tuyo es Continuity Backup:</b> no hay nada que instalar, ConnectWise despliega el agente actualizado a los socios.",
+   "apl": "<b>Producto y versiones:</b> todas las anteriores a la 6.18.8 de R1Soft Server Backup y de Continuity Backup. <b>Condicionante:</b> hace falta alcanzar por red el servicio del agente, el 1167, asi que el riesgo se dispara en los clientes que lo tienen publicado a internet, y el propio fabricante lo dice con esas palabras. <b>Base instalada aqui:</b> R1Soft es el respaldo por defecto de buena parte del alojamiento compartido y de los proveedores de servicios gestionados que trabajan con pyme espanola.",
+   "imp": "<b>Es la infraestructura de copias, que es el primer objetivo del ransomware:</b> autenticarse como un Backup Manager de confianza permite ejecutar ordenes con los privilegios del agente, y el agente esta instalado en todos los servidores protegidos, no solo en el de copias. <b>Historial de ransomware del fabricante:</b> ConnectWise tiene 4 entradas en el catalogo de explotadas y 2 con campana de ransomware asociada, las dos de ScreenConnect de 2024, que acabaron en cifrados masivos a traves de proveedores. <b>Lo que no hay:</b> ninguna fuente oficial declara explotacion de esta.",
+   "det": "<p><b>El fallo:</b> CWE-337, semilla predecible en el generador de numeros pseudoaleatorios. El proceso de autenticacion del agente usa valores pseudoaleatorios predecibles, de modo que un tercero sin autenticar que alcance el servicio puede presentarse como un Backup Manager de confianza. El vector del fabricante es CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, 9,8.</p><p><b>Dos acciones distintas segun el producto, y conviene no mezclarlas:</b> en R1Soft Server Backup el socio actualiza el Manager y luego cada agente, uno por uno; en Continuity Backup la actualizacion del agente la empuja ConnectWise. El aviso es del 18 de diciembre.</p><p><b>Nota de fuentes:</b> connectwise.com devuelve 403 al acceso automatizado, pero el mismo aviso completo esta en el repositorio publico de divulgaciones del fabricante en GitHub, servido por raw.githubusercontent.com, que si responde.</p>",
+   "fu": [
+    [
+     "Divulgacion de ConnectWise para CVE-2026-155756",
+     "https://raw.githubusercontent.com/ConnectWise-Advisories/Disclosures/main/CVE-2026-155756/README.md"
+    ],
+    [
+     "Boletin del fabricante (403 al acceso automatizado)",
+     "https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin"
+    ]
+   ]
+  },
+  {
+   "p": "hoy",
+   "prod": "IBM TRIRIGA Application Platform",
+   "ini": "IBM",
+   "area": "Gestion de inmuebles e instalaciones",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-108370",
+   "tags": [
+    "tririga"
+   ],
+   "res": "<b>Subir a TRIRIGA Application Platform 5.0.11:</b> o a una version soportada posterior que lleve la correccion, desde Fix Central. <b>No hay mitigacion publicada:</b> IBM no ofrece ningun apano intermedio, asi que si no se puede subir hoy, lo unico que queda es limitar el acceso de red a la plataforma.",
+   "apl": "<b>Producto y versiones:</b> IBM TRIRIGA Application Platform de la 5.0.0 a la 5.0.10. <b>Sin condicionante:</b> el vector del propio IBM dice que no hacen falta credenciales ni interaccion del usuario. <b>Base instalada aqui:</b> TRIRIGA gestiona el inmovilizado, los espacios y el mantenimiento de grandes corporaciones y de administraciones publicas, y suele vivir en una red interna que se considera de confianza precisamente por eso.",
+   "imp": "<b>Deserializacion de Java sin autenticar es ejecucion de codigo directa:</b> es la familia de fallos de las de WebLogic y de los lectores de objetos de Java, y no pide nada mas que llegar al puerto. <b>Historial del fabricante:</b> IBM acumula 9 entradas en el catalogo de explotadas, 2 con campana de ransomware asociada. <b>Por que corre algo menos de lo que sugiere el 9,8:</b> ninguna fuente declara explotacion, y TRIRIGA rara vez esta publicado directamente a internet; el escenario realista es el atacante que ya esta dentro.",
+   "det": "<p><b>Clasificacion:</b> CWE-502, deserializacion de datos no confiables. Vector del boletin: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H.</p><p><b>Trampa de fecha, y es menor pero existe:</b> la ficha del CNA se publico el 18 de diciembre y el registro nacional la saco el 20. El boletin de IBM no da fecha de publicacion distinta, asi que aqui no hay desfase que reprochar: es un aviso de la semana pasada llegando al registro, no un parche viejo sin aplicar.</p>",
+   "fu": [
+    [
+     "Boletin de seguridad de IBM, nodo 7301287",
+     "https://www.ibm.com/support/pages/node/7301287"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-108370"
+    ]
+   ]
+  },
+  {
+   "p": "hoy",
+   "prod": "DrayTek Vigor2960",
+   "ini": "DT",
+   "area": "Perimetro de red",
+   "ic": "sistemas",
+   "punt": "9,9",
+   "cves": "CVE-2026-155969, 155968, 155967, 155966",
+   "tags": [
+    "draytek"
+   ],
+   "res": "<b>Subir el firmware a 1.5.1.7:</b> que corrige los cuatro. <b>Y revisa por que no entro en el ciclo:</b> ese firmware lleva publicado en el servidor de DrayTek desde el 19 de noviembre, un mes entero antes de que salieran estas fichas. <b>Si no se puede subir ya:</b> quitar la administracion del Vigor de cualquier interfaz expuesta a internet, que es el requisito practico de los cuatro.",
+   "apl": "<b>Producto y versiones:</b> DrayTek Vigor2960 hasta la 1.5.1.6 incluida; el propio CNA marca la 1.5.1.7 como no afectada. <b>Condicionante:</b> los cuatro atacan mainfunction.cgi, y el analisis del investigador describe al menos uno de ellos como autenticado, asi que el panel de gestion es la puerta. <b>Base instalada aqui:</b> el Vigor es el router y cortafuegos de cabecera de muchisima pyme espanola y de delegaciones pequenas, casi siempre con el panel accesible y casi siempre sin nadie mirando el firmware.",
+   "imp": "<b>La trampa de fecha es el titular, no el fallo:</b> las cuatro fichas son de anteayer, pero el firmware que las corrige esta disponible desde el 19 de noviembre. Esto no es un parchea ya, es un revisa por que un firmware de seguridad lleva un mes publicado sin instalar. <b>El exploit es publico para los cuatro:</b> publicado y con analisis tecnico detallado, no solo disponible. Aun asi, exploit publico no es explotacion observada, y ninguna fuente oficial la declara. <b>Historial:</b> DrayTek tiene 5 entradas en el catalogo de explotadas, ninguna con campana de ransomware, pero sus routers reaparecen ano tras ano.",
+   "det": "<p><b>Los cuatro, con sus dos baremos:</b> CVE-2026-155969 (9,9 en CVSS 3.1 y 8,6 en 4.0, inyeccion de ordenes en setSWMOption del modulo de gestion de conmutadores, por el argumento mac_addr), CVE-2026-155968 (9,1 y 8,5, delete_wlan_profile, por profile_number y previous_number), CVE-2026-155967 (9,1 y 8,5, delete_map_profile del gestor de mapas de puntos de acceso) y CVE-2026-155966 (9,1 y 8,5, set_ap_map_config). Los cuatro son inyeccion de ordenes del sistema sobre mainfunction.cgi.</p><p><b>Los cuatro entran por el baremo viejo:</b> ninguno llega a 9,0 en CVSS 4.0. Si se cribara solo por 4.0, hoy no habria DrayTek en el correo.</p><p><b>Comprobacion hecha hoy:</b> el directorio de firmware v1.5.1.7 en fw.draytek.com.tw responde 200 y su nota de version esta fechada el 19 de noviembre de 2026 a las 10:41.</p>",
+   "fu": [
+    [
+     "Directorio de firmware 1.5.1.7 de DrayTek",
+     "https://fw.draytek.com.tw/Vigor2960/Firmware/v1.5.1.7/"
+    ],
+    [
+     "Analisis tecnico de los casos",
+     "https://github.com/yikesoftware/DrayTek_Vigor2960_Security_Analysis/tree/main/cases/DRV2960-0035-authenticated-set-swm-option-command-injection"
+    ],
+    [
+     "Ficha del CNA de CVE-2026-155969",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-155969"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Kerberos de MIT (krb5)",
+   "ini": "KR",
+   "area": "Identidad y autenticacion",
+   "ic": "identidad",
+   "punt": "9,9",
+   "cves": "CVE-2026-155441",
+   "tags": [
+    "krb5"
+   ],
+   "res": "<b>Subir krb5 a 1.22.5:</b> publicada el 18 de diciembre, aunque en la mayoria de los parques eso significa esperar al paquete de la distribucion. <b>Comprueba primero si te afecta, porque es barato:</b> solo esta afectada la 1.22.4 exactamente, porque el fallo es una regresion introducida en esa version. <b>Mitigacion mientras tanto:</b> restringir quien llega a kadmind, el servicio de administracion, que no tiene por que estar abierto a toda la red interna.",
+   "apl": "<b>Producto y version:</b> MIT krb5 1.22.4, corregido en 1.22.5. <b>Condicionante:</b> hace falta estar autenticado y lanzar una peticion de cambio de contrasena contra kadmind. <b>Donde viaja, que es lo que importa:</b> krb5 no se instala, viene dentro. Es la implementacion de Kerberos de las distribuciones de Linux, de FreeIPA y del Identity Management de Red Hat, de la interoperabilidad con Active Directory, de NFS con seguridad y de buena parte del ecosistema Hadoop.",
+   "imp": "<b>Va arriba de su bloque por ser componente, no por la puntuacion:</b> un fallo en la pila de Kerberos toca la autenticacion de todo lo que haya detras, y por eso merece estar en la lista aunque hoy sea mas facil de descartar que de parchear. <b>Y es mucho mas estrecho de lo que dice su 9,9:</b> al ser una regresion solo de la 1.22.4, quien no subio a esa version concreta no tiene absolutamente nada que hacer. <b>Lo que hay que mirar hoy:</b> que version de krb5 sirve tu distribucion, no si usas Kerberos.",
+   "det": "<p><b>Que pasa:</b> un atacante autenticado puede provocar que kadmind libere un puntero invalido durante una peticion de cambio de contrasena. Las notas de version de MIT lo describen literalmente como la correccion de una regresion de kadmind introducida en la 1.22.4.</p><p><b>El caso inverso al de LXD, y por eso es util:</b> aqui el riesgo no esta en que el parche no llegue, esta en que el parche anterior fue el que trajo el fallo. Un parque muy al dia en la rama 1.22 es el unico expuesto; uno que fuera por detras, no.</p><p><b>Fecha limpia:</b> notas de version del 18 de diciembre, ficha del CNA del 19 y entrada en el registro nacional el 20. Sin desfase.</p>",
+   "fu": [
+    [
+     "Notas de version de krb5 1.22.5",
+     "https://web.mit.edu/kerberos/krb5-1.22/krb5-1.22.5.html"
+    ],
+    [
+     "Cambio que lo corrige",
+     "https://github.com/krb5/krb5/commit/7481bbaa80b6865b5af2bf6cae57bc06020826bd"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "OpenTofu",
+   "ini": "OT",
+   "area": "Infraestructura como codigo",
+   "ic": "dev",
+   "punt": "9,0",
+   "cves": "CVE-2026-156109",
+   "tags": [
+    "opentofu"
+   ],
+   "res": "<b>Subir a 1.12.13 o a 1.13.11:</b> segun la rama que uses. <b>Ojo, que es un cambio que rompe:</b> si usabas host_key con un bastion, al subir tienes que anadir bastion_host_key apuntando al mismo valor, o las conexiones de aprovisionamiento dejan de funcionar. <b>Mitigacion mientras tanto:</b> no usar aprovisionadores por SSH a traves de bastion hasta haber subido.",
+   "apl": "<b>Producto y versiones:</b> OpenTofu anterior a 1.12.13, y de la 1.13.0 a la 1.13.11. <b>Condicionante:</b> solo afecta si usas conexiones ssh de aprovisionamiento con bastion_host configurado, que no es la mayoria de los despliegues pero si el patron tipico de acceso a redes privadas. <b>Base instalada aqui:</b> OpenTofu es la bifurcacion libre de Terraform, y se ha llevado a buena parte de los equipos europeos que no quisieron la licencia nueva de HashiCorp.",
+   "imp": "<b>El bastion deja de verificar justo lo que tenia que verificar:</b> el cliente SSH se construye con la clave del destino en vez de con la del bastion, asi que quien pueda suplantar o redirigir el bastion presenta otra clave, el cliente la acepta y reenvia la conexion a un destino del atacante. <b>Lo que se le escapa:</b> las ordenes del aprovisionador, que es donde suelen ir los secretos de arranque de las maquinas. <b>Por que va en esta semana y no hoy:</b> hace falta estar ya en posicion de red privilegiada, y la propia correccion obliga a tocar configuracion, asi que empujarla a ciegas rompe despliegues.",
+   "det": "<p><b>Confirmado en el registro de cambios de las dos ramas:</b> la 1.12.13 y la 1.13.11 llevan la entrada en el apartado de avisos de seguridad que dice que la conexion ssh de los aprovisionadores ya usa bastion_host_key correctamente en vez de host_key. Las dos etiquetas existen y su registro de cambios se lee sin autenticacion.</p><p><b>Entra solo por el baremo nuevo:</b> 9,0 en CVSS 4.0 frente a 8,3 en CVSS 3.1. Con el filtro de criticidad del registro nacional, que el encargo prohibe usar, esta ficha no habria salido.</p>",
+   "fu": [
+    [
+     "Registro de cambios de OpenTofu 1.13.11",
+     "https://raw.githubusercontent.com/opentofu/opentofu/v1.13.11/CHANGELOG.md"
+    ],
+    [
+     "Aviso de VulnCheck",
+     "https://www.vulncheck.com/advisories/opentofu-before-1.12.13-and-1.13.0-before-1.13.11-ssh-bastion-host-key-verification-bypass"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Cluster API Provider Azure (CAPZ)",
+   "ini": "CA",
+   "area": "Contenedores y Kubernetes",
+   "ic": "contenedor",
+   "punt": "9,9",
+   "cves": "CVE-2026-153060, CVE-2026-150035, CVE-2026-153059",
+   "tags": [
+    "capz"
+   ],
+   "res": "<b>Subir CAPZ a 1.26.3, 1.27.2 o 1.28.2:</b> segun rama, o directamente a la 1.29.0. <b>Despues de subir cambia el comportamiento, y hay que contarlo antes:</b> el secreto de spec.clientSecret tiene que estar en el mismo espacio de nombres que la identidad, y spec.certPath queda desactivado por defecto. <b>Revisa antes de tocar nada:</b> los clusteres que referencien una identidad que no permita su espacio de nombres dejan de reconciliar en cuanto subes.",
+   "apl": "<b>Producto y versiones:</b> CAPZ anterior a 1.26.3, la rama 1.27 anterior a 1.27.2 y la 1.28 anterior a 1.28.2; la de certPath solo desde la 1.18.0. <b>Condicionante, y es el que decide si te afecta:</b> las tres solo importan si en tu cluster de gestion hay usuarios que no son administradores y que pueden crear o modificar objetos AzureClusterIdentity. <b>Base instalada aqui:</b> cualquiera que gestione flotas de Kubernetes sobre Azure con Cluster API, que es el patron de las plataformas internas de banca, seguros y telecos.",
+   "imp": "<b>Es fuga de credenciales de Azure entre inquilinos:</b> un inquilino referencia el secreto de un principal de servicio que vive en un espacio de nombres que el no puede leer, y es el propio controlador quien se lo copia. <b>Las tres se complementan y por eso van juntas:</b> una se salta el control de espacios permitidos fuera de los dos controladores donde si se aplicaba, otra lee un fichero arbitrario del contenedor del controlador y lo vuelca a un secreto, y la tercera cruza el secreto de cliente entre espacios. <b>Por que no es de hoy:</b> si en tu cluster de gestion solo los administradores crean esos objetos, el condicionante no se cumple y esto es mantenimiento ordinario.",
+   "det": "<p><b>Las tres, por si hay que buscarlas:</b> CVE-2026-153060 (9,9, spec.clientSecret permite leer y usar credenciales de Azure de otro espacio de nombres), CVE-2026-150035 (9,9, allowedNamespaces solo se aplicaba en los controladores de AzureCluster y AzureManagedControlPlane) y CVE-2026-153059 (9,6, spec.certPath permite leer ficheros arbitrarios del contenedor del controlador y el controlador de credenciales de ASO copia el contenido al secreto del cluster).</p><p><b>Si necesitas seguir usando certPath:</b> el aviso explica la via, montar los certificados en el controlador y configurar --identity-cert-path-allowed-dirs, o mover los certificados a un secreto referenciado.</p>",
+   "fu": [
+    [
+     "Ficha del CNA de CVE-2026-153060",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-153060"
+    ],
+    [
+     "Version 1.28.2 de CAPZ",
+     "https://github.com/kubernetes-sigs/cluster-api-provider-azure/releases/tag/v1.28.2"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "Snipe-IT",
+   "ini": "SN",
+   "area": "Gestion de activos",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-156125, CVE-2026-156144",
+   "tags": [
+    "snipeit"
+   ],
+   "res": "<b>Subir a Snipe-IT 8.8.1:</b> corrige las dos. <b>Mitigacion para la grave, si no puedes subir:</b> quitar login_remote_user_header_name o dejarlo con un valor que no empiece por HTTP_. <b>Y lo que hay que hacer igualmente:</b> que el proxy inverso de delante borre siempre esa cabecera cuando venga del cliente, que es la defensa que no depende de la version.",
+   "apl": "<b>Producto y versiones:</b> Snipe-IT anterior a 8.8.1. <b>Condicionante de la de 9,8, y es importante:</b> solo si tienes configurado login_remote_user_header_name con un valor con prefijo HTTP_, que no es la configuracion por defecto. <b>Base instalada aqui:</b> Snipe-IT es el inventario de activos gratuito mas extendido en departamentos de informatica de pyme y de sector publico pequeno, y suele estar publicado para que el personal consulte sus equipos.",
+   "imp": "<b>Si se cumple el condicionante, es suplantar a cualquiera sin contrasena:</b> basta mandar la cabecera en un GET /login para quedarse con una sesion de superusuario, sin segundo factor y sin dejar rastro en el registro de auditoria, que es lo que lo hace feo de investigar despues. <b>Lo que hay dentro:</b> el inventario de activos es el mapa de todo lo demas, con numeros de serie, licencias y a quien esta asignado cada equipo. <b>La segunda es menor pero encadena:</b> deja a un superusuario exfiltrar el testigo CSRF de otro caracter a caracter y tomarle la cuenta.",
+   "det": "<p><b>La de 9,8:</b> LoginController::loginViaRemoteUser confia en una cabecera HTTP que el cliente puede fijar. <b>La de 9,3:</b> show_custom_css() no sanea las funciones image-set() e image() de CSS, lo que permite cargar recursos externos y, combinando selectores de atributo con reglas de background-image, sacar el testigo CSRF letra a letra.</p><p><b>Fuentes:</b> los dos avisos originales son GHSA de GitHub y devuelven 403 al acceso automatizado, como todos los dias; los datos salen de la ficha del CNA y del enlace al cambio en el repositorio.</p>",
+   "fu": [
+    [
+     "Ficha del CNA de CVE-2026-156125",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-156125"
+    ],
+    [
+     "Cambio que corrige la suplantacion por cabecera",
+     "https://github.com/grokability/snipe-it/commit/a5927ca21e97b0568223f6ae4f65d097d392ad6b"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "Oracle OpenGrok",
+   "ini": "OG",
+   "area": "Herramientas de desarrollo",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-127465",
+   "tags": [
+    "opengrok"
+   ],
+   "res": "<b>No hay version corregida que se pueda citar:</b> el aviso de Oracle se limita a listar el identificador y la version afectada, sin decir a que hay que subir, y la pagina de versiones del proyecto en GitHub devuelve 403 al acceso automatizado. <b>Lo que si se puede hacer hoy:</b> sacar OpenGrok de cualquier acceso no autenticado y dejarlo detras del inicio de sesion corporativo. <b>Seguimiento:</b> queda pendiente para manana localizar la version corregida.",
+   "apl": "<b>Producto y version:</b> Oracle OpenGrok 1.15.0, segun la ficha del propio Oracle, que es la unica fuente que da version. <b>Sin condicionante:</b> Oracle lo describe como facilmente explotable por un atacante sin autenticar con acceso por HTTP, y el resultado es la toma completa de OpenGrok. <b>Base instalada aqui:</b> OpenGrok es el buscador de codigo fuente que montan internamente los equipos con repositorios grandes, y casi siempre sin autenticacion porque se da por hecho que es interno.",
+   "imp": "<b>Va en comprobar y no arriba por una razon concreta:</b> es la unica ficha del dia sin version corregida, asi que no hay accion de parcheo que dar, solo de exposicion. <b>Por que no se descarta pese a eso:</b> un 9,8 sin autenticar sobre la herramienta que indexa todo el codigo fuente de la casa apunta justo a donde estan las credenciales que se cuelan en los repositorios. <b>Historial del fabricante:</b> Oracle acumula 46 entradas en el catalogo de explotadas y 13 con campana de ransomware asociada, con diferencia el peor historial de los fabricantes de hoy.",
+   "det": "<p><b>Lo que falta y conviene decirlo:</b> el CNA de Oracle no publica apartado de solucion ni rango de versiones corregidas para esta ficha, y su unica referencia es la pagina que agrupa los CVE de Oracle que no caben en otros documentos. No se ha encontrado hoy una version corregida que citar, y no se da ninguna por buena sin fuente.</p>",
+   "fu": [
+    [
+     "Pagina de Oracle para CVE fuera de otros documentos",
+     "https://www.oracle.com/security-alerts/all-oracle-cves-outside-other-oracle-public-documents.html"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-127465"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "IBM Financial Transaction Manager",
+   "ini": "IBM",
+   "area": "Pagos y servicios financieros",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-18088",
+   "tags": [
+    "ftm"
+   ],
+   "res": "<b>Subir a FTM 4.0.11.3:</b> para el despliegue sobre Red Hat OpenShift, que es la via que da el boletin de IBM. <b>Sin mitigacion publicada:</b> IBM no ofrece apano intermedio.",
+   "apl": "<b>Producto y versiones:</b> de la 4.0.6.0 a la 4.0.6.0 iFix6, y las 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0 y de la 4.0.11.0 a la 4.0.11.2. <b>Base instalada aqui:</b> FTM mueve pagos y adeudos SEPA en entidades financieras, asi que cae de lleno dentro del perimetro de DORA y de los registros de informacion que hay que mantener.",
+   "imp": "<b>Entra por la puntuacion, no por la clase de fallo:</b> es un cruce de sitios, que normalmente no llega a 9,3, pero IBM lo puntua asi porque permite obtener informacion sensible y ejecutar acciones no autorizadas en nombre del usuario. <b>Por que esta en la lista aun asi:</b> en una plataforma de pagos, acciones no autorizadas en nombre de un operador es un problema de integridad de transacciones, y eso se lee distinto en una revision de DORA que en un portal cualquiera. <b>Historial del fabricante:</b> IBM, 9 entradas en el catalogo de explotadas y 2 con campana de ransomware.",
+   "det": "<p><b>Discrepancia por ausencia:</b> IBM publica 9,3 en CVSS 3.1 y no publica puntuacion en CVSS 4.0. No se arbitra: la cifra que hay es la suya.</p>",
+   "fu": [
+    [
+     "Boletin de seguridad de IBM, nodo 7300731",
+     "https://www.ibm.com/support/pages/node/7300731"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-18088"
+    ]
+   ]
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "HOY 21/12",
+   "urgente": true,
+   "prod": "Mitel MiCollab y MiVoice Business Solution Virtual Instance",
+   "cve": "CVE-2026-146888, 146879, 146868, 146859, 146857, 155117, 155111, 155112",
+   "nota": "Las ocho siguen abiertas y vencen hoy. <b>Novedad grande, y corrige lo que dijo el correo de ayer:</b> la revision 3.0 del aviso MISA-2026-0015 confirma que Mitel da por explotadas activamente exactamente esas ocho, asi que la discrepancia entre fabricante y catalogo queda cerrada y a favor del catalogo. El fabricante precisa ademas que las demas del aviso, incluidas las tres de 10,0 del NuPoint, salieron de pruebas internas y de investigadores, y de esas no consta explotacion. Siete de las ocho exigen triaje forense y una no, la 146879. Mitel acumula cinco entradas anteriores en el catalogo con campana de ransomware asociada."
+  },
+  {
+   "vence": "VENCIDOS",
+   "urgente": true,
+   "prod": "La cola de plazos incumplidos de diciembre",
+   "cve": "34 entradas dadas de alta desde el 1 de diciembre",
+   "nota": "Contadas entrada a entrada: <b>treinta y cuatro</b>, la cifra que el registro del dia 19 anticipaba para hoy y que ayer todavia eran treinta y una. Las tres que vencian ayer domingo, Barracuda Email Security Gateway, Drupal Core y PingAM, no se cerraron y se suman a la cola. Dentro hay Exchange, vCenter, FortiWeb, el cortafuegos de Cisco, SAP NetWeaver, Veeam y dos de Liferay."
+  },
+  {
+   "vence": "VENCIDO 19/12",
+   "urgente": false,
+   "prod": "Microsoft Windows, HTTP.sys",
+   "cve": "CVE-2026-145705",
+   "nota": "Quinto dia consecutivo de la discrepancia mas longeva de la serie, y el plazo lleva dos dias vencido sin que CISA retire la entrada. Consultada hoy la API de Microsoft: sigue diciendo explotada no, severidad importante, revision del 16 de diciembre y sin divulgacion publica."
+  },
+  {
+   "vence": "23/12",
+   "urgente": false,
+   "prod": "WhatsApp de Meta y F5 AI Guardrails and Red Team",
+   "cve": "CVE-2026-23871, CVE-2026-144435",
+   "nota": "Dos dias. La de WhatsApp afecta al parque de moviles corporativos, que casi nunca entra en el ciclo de parcheo de sistemas; la de F5 toca una pieza reciente y poco inventariada."
+  },
+  {
+   "vence": "24/12",
+   "urgente": false,
+   "prod": "Palo Alto Networks PAN-OS",
+   "cve": "CVE-2026-0342",
+   "nota": "Tres dias, y cae en Nochebuena. Si hay que tocar el cortafuegos perimetral, conviene moverlo hoy o manana y no dejarlo contra la ventana de cambios de Navidad."
+  }
+ ],
+ "plazos_pie": "Los plazos del catalogo de vulnerabilidades explotadas conocidas obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola no son una obligacion legal, sino la mejor referencia publica de priorizacion que existe, porque marcan lo que una agencia estatal ha verificado que se esta explotando. Dicho eso, el articulo 21 de NIS2 y el reglamento DORA si exigen gestion de vulnerabilidades basada en riesgo, con plazos propios documentados; cumplir estos sirve como prueba de diligencia ante un supervisor y ante la aseguradora de ciber cuando toque justificar por que se parcheo cuando se parcheo.",
+ "discrepancias": {
+  "entrada": "Cuatro discrepancias, y hoy una se cierra. La de Mitel se resuelve a favor del catalogo con el propio fabricante confirmando la explotacion, lo que obliga a corregir lo que dijo el correo de ayer. La de Windows cumple su quinto dia. Y las dos de baremo van hoy en sentidos opuestos sobre el mismo dia, que es el mejor argumento posible contra cribar por un solo estandar.",
+  "filas": [
+   [
+    "CVE-2026-145705 (Microsoft Windows)",
+    "Explotada, con el plazo vencido el 19 y sin retirar",
+    "Explotada no, severidad importante, revision del 16",
+    "Quinto dia. La mas longeva de la serie, y ya no es solo desacuerdo: es desacuerdo mas plazo incumplido."
+   ],
+   [
+    "Las ocho de Mitel MiCollab",
+    "Explotadas desde el 18 de diciembre, plazo hoy",
+    "Explotacion activa confirmada de esas ocho, revision 3.0",
+    "<b>CERRADA hoy, y a favor del catalogo.</b> El correo de ayer dijo que el fabricante las daba por no explotadas; comprobado hoy el aviso, dice lo contrario. Queda corregido."
+   ],
+   [
+    "CVE-2026-155969 (DrayTek Vigor2960)",
+    "9,9 en CVSS 3.1",
+    "8,6 en CVSS 4.0 del mismo CNA",
+    "Entra solo por el baremo viejo. Se dan las dos cifras y no se arbitra."
+   ],
+   [
+    "CVE-2026-91976 (Xen Orchestra LDAP)",
+    "8,1 en CVSS 3.1",
+    "9,2 en CVSS 4.0",
+    "Entra solo por el baremo nuevo, justo al reves que la de DrayTek. Mismo dia, sentidos opuestos."
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no haya nada: <b>connectwise.com</b> devolvio 403 al acceso automatizado, aunque el aviso completo se recupero del repositorio publico del fabricante en GitHub por raw.githubusercontent.com. <b>Los avisos GHSA de GitHub y github.com en HTML</b> devolvieron 403, como todos los dias, lo que hoy ha impedido ademas confirmar la version corregida de OpenGrok y las fechas de publicacion de OpenTofu desde su pagina de versiones; las etiquetas se confirmaron por raw.githubusercontent.com. Y <b>secomea.com</b> vuelve a responder 200 con 286.752 bytes y sin una sola aparicion de CVE ni de GateManager: tercer dia, y se deja de llamar fuente caida. Lo que hay es una critica de 10,0 del GateManager sin version corregida publicada ni aviso localizable, que es un hecho peor que una caida.",
+ "fuentes_pie": "Explotacion activa: catalogo de vulnerabilidades explotadas conocidas de CISA, version 2026.12.18, 1.861 entradas, cabecera last-modified del 18 de diciembre a las 19:46:52 GMT, identica a la que leyo el correo de ayer; no ha publicado desde el viernes, y eso esta comprobado, no supuesto. Criticas por puntuacion: API del registro nacional estadounidense, barrido completo del 20 de diciembre sin filtro de severidad, 518 fichas, mas el 21 hasta las 07:00, cero fichas. Verificacion por fabricante y por CNA en cveawg.mitre.org, web.mit.edu, ibm.com, fw.draytek.com.tw, raw.githubusercontent.com, api.msrc.microsoft.com, registry.npmjs.org, api.snapcraft.io y mitel.com."
+}
