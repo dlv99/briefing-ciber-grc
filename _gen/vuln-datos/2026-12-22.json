@@ -1,0 +1,488 @@
+{
+ "iso": "2026-12-22",
+ "fecha": "martes 22 de diciembre de 2026",
+ "cierre": "07:00 CET",
+ "titular": "Webmin: salto de autenticacion a root sin credenciales en la ultima version que se puede descargar, y la version que lo corrige todavia no existe. Hitachi Replication Manager: ocho criticas en la consola que gobierna la replicacion de las cabinas, con aviso de hoy mismo. El dia de los parches viejos: joserfc, Logfire y Apache Roller llevan entre tres y siete semanas corregidos y la ficha sale hoy.",
+ "kpi": {
+  "explotadas": 0,
+  "criticas": 79,
+  "umbral": 728,
+  "plazos": 3,
+  "caidas": 3
+ },
+ "nota": "735 fichas revisadas: 667 del 21 de diciembre y 68 de lo que lleva el 22. 1 rechazada y 6 sin puntuacion publicada dejan 728 con metrica. 79 pasan el umbral de 9,0. Entran 22 identificadores en 12 fichas y se descartan 57 por filtro de base instalada. Solape con el correo de ayer: cero fichas. El catalogo de explotadas lleva cuatro dias sin publicar, comprobado por cabecera.",
+ "grupos": [
+  {
+   "t": "Sistemas y perimetro",
+   "ic": "sistemas",
+   "e": [
+    [
+     "wm",
+     "Webmin"
+    ],
+    [
+     "hr",
+     "Hitachi Replication Manager"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y cadena de suministro",
+   "ic": "dev",
+   "e": [
+    [
+     "jo",
+     "Authlib joserfc"
+    ],
+    [
+     "lf",
+     "Pydantic Logfire"
+    ],
+    [
+     "nx",
+     "Sonatype Nexus"
+    ]
+   ]
+  },
+  {
+   "t": "Web y alojamiento",
+   "ic": "web",
+   "e": [
+    [
+     "sj",
+     "Sitejet para cPanel"
+    ],
+    [
+     "ar",
+     "Apache Roller"
+    ],
+    [
+     "wp",
+     "Complementos de WordPress"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "as",
+     "Apache Syncope"
+    ]
+   ]
+  },
+  {
+   "t": "Datos y nube",
+   "ic": "contenedor",
+   "e": [
+    [
+     "rc",
+     "Redis Commander"
+    ],
+    [
+     "dp",
+     "Google Cloud Dataproc"
+    ]
+   ]
+  },
+  {
+   "t": "Ficheros e imagen medica",
+   "ic": "ficheros",
+   "e": [
+    [
+     "dc",
+     "dcm4che"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Webmin",
+   "ini": "WM",
+   "area": "Administracion de servidores Linux",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-156569",
+   "tags": [
+    "wm"
+   ],
+   "res": "<b>No hay version instalable:</b> la ultima que sirve webmin.com es la 2.680, que es exactamente la vulnerable. <b>El arreglo esta solo en el codigo fuente:</b> el registro de cambios anuncia la 2.690 con fecha del 21 de diciembre y describe el fallo, pero no existe etiqueta 2.690 en el repositorio y el fichero de version de la rama principal dice 2.683. <b>Mitigacion para hoy:</b> desactivar el modo de conversacion PAM completo o los usuarios solo de PAM, que es la condicion que el fabricante pone al fallo, y sacar el puerto 10000 de internet.",
+   "apl": "<b>Producto y versiones:</b> Webmin desde el origen hasta la 2.680 incluida, que es la que hoy descarga cualquiera de la pagina oficial. <b>El condicionante importa y esta en disputa:</b> el fabricante acota el fallo a tener activados a la vez el modo de conversacion PAM y los usuarios solo de PAM; la ficha del CNA lo describe sin condicion previa. Mirar la configuracion de miniserv antes de descartarlo. <b>Gancho de base instalada:</b> Webmin y Virtualmin son el panel de administracion de miles de servidores de alojamiento y de servidores Linux de pyme en Espana, y casi siempre estan publicados en el 10000 sin VPN delante.",
+   "imp": "<b>Es el perfil que acaba en ransomware:</b> Webmin ya figura en el catalogo de explotadas de CISA y su entrada esta marcada como usada en campanas de ransomware. Es el unico fabricante de la lista de hoy con esa marca. <b>Da sesion de root sin credenciales:</b> basta con meter espacios y campos de mas en la cabecera Host o en el usuario para que un intento fallido de PAM se lea como correcto. <b>Y no hay nada que instalar:</b> una critica de 9,8 sin version corregida descargable pesa mas que una de 9,9 con el parche listo.",
+   "det": "<p><b>Donde esta el fallo:</b> en miniserv, el servidor web propio de Webmin, dentro del inicio de sesion por conversacion PAM completa. El dialogo con PAM se serializa en lineas de texto con campos separados por espacios, y ni la cabecera Host ni el nombre de usuario se saneaban antes de entrar en esa linea. Quien mete espacios y campos extra consigue que la respuesta de un intento fallido se lea como la de uno correcto.</p><p><b>Como se ha comprobado la version:</b> la etiqueta 2.680 responde en raw.githubusercontent.com y su fichero version dice 2.680. Las etiquetas de la 2.681 a la 2.691 devuelven todas 404. El fichero version de la rama principal dice 2.683. La pagina de descarga oficial solo ofrece paquetes 2.680 en deb, rpm, tar.gz, pkg.gz y zip. El arreglo existe como tres commits en la rama principal, que son los que cita el CNA.</p><p><b>Tipo de trampa, y es nueva en la serie:</b> no es parche viejo con ficha nueva ni parche publicado sin distribuir. Es registro de cambios que anuncia una version que todavia no se ha publicado, con fecha y con el fallo descrito. Quien lea solo el registro de cambios concluira que basta con actualizar, y no hay a que actualizar.</p>",
+   "fu": [
+    [
+     "Ficha del CNA en VulnCheck",
+     "https://www.vulncheck.com/advisories/webmin-through-2.680-authentication-bypass-via-pam-conversation-login-field-injection"
+    ],
+    [
+     "Registro de cambios de Webmin",
+     "https://raw.githubusercontent.com/webmin/webmin/master/CHANGELOG.md"
+    ],
+    [
+     "Pagina oficial de descarga",
+     "https://webmin.com/download/"
+    ]
+   ]
+  },
+  {
+   "p": "hoy",
+   "prod": "Hitachi Replication Manager",
+   "ini": "HR",
+   "area": "Almacenamiento y continuidad",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-140450 a CVE-2026-140457",
+   "tags": [
+    "hr"
+   ],
+   "res": "<b>Subir a 9.0.3-00:</b> el aviso la lista como version corregida disponible, no como prevista, y solo para Windows. <b>Mitigacion para hoy:</b> sacar la consola de Replication Manager de cualquier red que no sea la de gestion, porque dos de las ocho no piden autenticacion ninguna. <b>Para el detalle de paquetes:</b> el propio aviso remite al representante de soporte de Hitachi, que es quien da el binario.",
+   "apl": "<b>Producto y versiones:</b> Hitachi Replication Manager Software, todas las anteriores a 9.0.3-00, lo que incluye las ramas 07-31 a 08-88 y las 9.0.0-00, 9.0.1-00 y 9.0.2-00. <b>Es la consola, no la cabina:</b> afecta al software que orquesta la replicacion, no al firmware de los discos. <b>Gancho de base instalada:</b> las cabinas Hitachi Vantara con replicacion sincrona son habituales en banca, seguros y grandes utilities en Espana, justo donde la replicacion es el control que sostiene el RPO declarado en el plan de continuidad.",
+   "imp": "<b>Ocho criticas de golpe y el aviso es de hoy:</b> Hitachi lo ha publicado el 22 de diciembre, asi que aqui no hay retraso que reprochar a nadie; lo que hay es poco margen. <b>Dos no piden credenciales:</b> CVE-2026-140457 es falta de autenticacion en una funcion critica y CVE-2026-140454 es inyeccion de comandos del sistema, las dos de 9,8. <b>Y toca el control de continuidad:</b> quien manda en la replicacion manda en la copia secundaria, que es lo primero que busca un ataque de cifrado antes de cifrar nada.",
+   "det": "<p><b>Las ocho, con su puntuacion del fabricante:</b> CVE-2026-140450 (9,8, salida del directorio restringido), CVE-2026-140451 (9,1, control externo del nombre de fichero), CVE-2026-140452 (9,4, lo mismo), CVE-2026-140453 (9,8, lo mismo), CVE-2026-140454 (9,8, inyeccion de comandos del sistema), CVE-2026-140455 (9,8, desbordamiento de pila), CVE-2026-140456 (9,8, desbordamiento de monticulo) y CVE-2026-140457 (9,8, falta de autenticacion). El aviso incluye ademas CVE-2026-140449, de 7,5, que no entra en esta lista por puntuacion.</p><p><b>Todas con el mismo vector de acceso:</b> AV:N/AC:L/PR:N/UI:N, es decir por red, sin privilegios y sin interaccion del usuario. El fabricante no publica puntuacion CVSS 4.0 de ninguna.</p><p><b>Lectura de cumplimiento:</b> para una entidad financiera es un proveedor TIC que sostiene una funcion esencial, asi que el ciclo de parcheo de este componente es justo lo que un supervisor mira al revisar la gestion de riesgo de terceros bajo DORA.</p>",
+   "fu": [
+    [
+     "Aviso hitachi-sec-2026-1151",
+     "https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html"
+    ]
+   ]
+  },
+  {
+   "p": "hoy",
+   "prod": "Sitejet Builder para cPanel",
+   "ini": "SJ",
+   "area": "Alojamiento web",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-152738",
+   "tags": [
+    "sj"
+   ],
+   "res": "<b>Subir a 4.15.6-1:</b> es la version del complemento que cierra la inyeccion de argumentos. <b>Mitigacion de hoy sin tocar version:</b> desinstalar o desactivar Sitejet Builder en los servidores donde no se use, que en muchos paneles viene puesto de serie y nadie lo toca. <b>Comprobar despues:</b> que la actualizacion automatica de cPanel esta al dia, porque el complemento se distribuye por ahi.",
+   "apl": "<b>Producto y versiones:</b> Sitejet Builder for cPanel de WebPros, todas las anteriores a 4.15.6-1. <b>No es cPanel entero:</b> es el constructor de webs que cPanel integra, pero la ejecucion sale con el usuario de la cuenta de alojamiento. <b>Gancho de base instalada:</b> cPanel es el panel dominante del alojamiento compartido espanol, y un servidor con cientos de cuentas convierte un fallo sin autenticar en cientos de webs comprometidas a la vez.",
+   "imp": "<b>Ejecucion de codigo sin autenticar:</b> remota, sin credenciales y sin interaccion, con el usuario de la cuenta de alojamiento. <b>El riesgo real es el salto lateral:</b> en alojamiento compartido, desde una cuenta se llega al resto en cuanto el aislamiento no esta bien puesto. <b>Nota de verificacion:</b> el aviso de cPanel devuelve 403 al acceso automatizado, asi que la version corregida sale del registro del CNA, que en este caso es HackerOne.",
+   "det": "<p><b>Que es inyeccion de argumentos:</b> el complemento construye una orden del sistema concatenando valores que llegan por la peticion. Quien cuela un parametro que empieza por guion cambia el comportamiento del binario invocado y acaba ejecutando lo que quiera.</p><p><b>Por que la version lleva sufijo:</b> 4.15.6-1 es la numeracion de empaquetado de cPanel, no la del producto de WebPros. Al comprobarlo en un servidor hay que mirar la version del paquete instalado, no la que muestre la interfaz del constructor.</p>",
+   "fu": [
+    [
+     "Aviso de cPanel para CVE-2026-152738",
+     "https://support.cpanel.net/hc/en-us/articles/45887408663063-Vulnerability-CVE-2026-152738-Unauthenticated-Remote-Code-Execution-in-Sitejet-Builder-for-cPanel"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-152738"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Authlib joserfc",
+   "ini": "JO",
+   "area": "Componente de firma de tokens",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-156781",
+   "tags": [
+    "jo"
+   ],
+   "res": "<b>Subir joserfc a 1.8.0:</b> esta en PyPI desde el 3 de noviembre de 2026, comprobado. <b>Revisar como se cargan las claves:</b> si el codigo pasa material de clave publica a una clave de tipo oct, hay que separar los almacenes de claves simetricas y asimetricas. <b>Si no se puede subir hoy:</b> rechazar en la aplicacion los tokens cuyo encabezado declare HS256, HS384 o HS512 cuando se espere RS o ES.",
+   "apl": "<b>Componente, no producto:</b> joserfc es la biblioteca de Authlib que implementa JOSE en Python, es decir JWT, JWS y JWE. <b>Versiones:</b> de la 1.7.7 a la anterior a la 1.8.0. <b>Dentro de que viaja:</b> cualquier servicio en Python que valide tokens con Authlib o con joserfc directamente, que son muchos de los que montan inicio de sesion unico, APIs internas y pasarelas de identidad. Esto se busca en el fichero de dependencias, no en el catalogo de aplicaciones.",
+   "imp": "<b>Es confusion de clave, el fallo clasico de JWT:</b> import_from_bytes() acepta certificados y claves publicas con prefijo como si fueran secretos HMAC, asi que quien conozca el material publico, que es publico por definicion, puede firmar tokens validos. <b>Por eso va arriba aunque puntue menos:</b> una biblioteca de firma de tokens rota se lleva por delante la autenticacion de todo lo que la usa, igual que pasaba con Log4j. <b>Y hay discrepancia de baremos:</b> 9,1 en CVSS 4.0 contra 7,4 en 3.1, asi que con el baremo viejo esta ficha ni aparece en la lista.",
+   "det": "<p><b>El mecanismo:</b> OctBinding.import_from_bytes() lleva una lista negra incompleta. Deberia rechazar cualquier material que sea en realidad una clave asimetrica, pero deja pasar certificados y claves publicas con prefijo. Si una aplicacion carga esa clave como secreto simetrico, el atacante que tenga el mismo material publico firma con HMAC un token que el servidor da por bueno.</p><p><b>Otra trampa de fecha:</b> la version corregida 1.8.0 se publico en PyPI el 3 de noviembre de 2026 y la ficha del registro es del 21 de diciembre. Siete semanas. El mensaje aqui tampoco es parchea ya, es por que un cambio de version menor de una biblioteca de criptografia lleva mes y medio sin recogerse.</p><p><b>Complejidad alta:</b> el vector 4.0 marca AC:H y AT:P, es decir que hace falta conocer el material de clave concreto. No es trivial de explotar a ciegas, pero en cuanto el certificado es publico, y suele serlo, la condicion se cumple sola.</p>",
+   "fu": [
+    [
+     "Ficha del CNA en VulnCheck",
+     "https://www.vulncheck.com/advisories/authlib-joserfc-1.7.7-before-1.8.0-signature-forgery-via-prefixed-public-key-as-oct-key"
+    ],
+    [
+     "Registro de cambios de joserfc 1.8.0",
+     "https://github.com/authlib/joserfc/blob/1.8.0/docs/changelog.rst"
+    ],
+    [
+     "Fechas de version en PyPI",
+     "https://pypi.org/pypi/joserfc/json"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Pydantic Logfire (SDK de Python)",
+   "ini": "LF",
+   "area": "Componente de observabilidad",
+   "ic": "dev",
+   "punt": "9,2",
+   "cves": "CVE-2026-156488, CVE-2026-156489",
+   "tags": [
+    "lf"
+   ],
+   "res": "<b>Subir logfire a 6.0.1:</b> esta en PyPI desde el 23 de noviembre de 2026 y cierra las dos. <b>Mitigacion sin tocar version:</b> dejar de pasar diccionarios controlados por el usuario como argumentos de las llamadas de registro, y desactivar instrument_mcp() mientras tanto. <b>Comprobar la version instalada:</b> la ultima publicada es la 6.3.0, pero muchos entornos se quedaron en la rama 5 o antes.",
+   "apl": "<b>Componente de telemetria:</b> el SDK de Logfire de Pydantic, que instrumenta aplicaciones Python. <b>Versiones:</b> de la 0.27.0 a la anterior a la 6.0.1 en la integracion de logging, Loguru y structlog; de la 3.12.0 a la anterior a la 6.0.1 en la integracion de MCP. <b>Dentro de que viaja:</b> cualquier servicio Python con telemetria de Pydantic, y en particular los que han empezado a instrumentar servidores MCP este ano, que es justo lo que esta entrando ahora en los clientes que montan agentes de IA.",
+   "imp": "<b>Es el patron de Log4j otra vez:</b> un dato que controla el usuario acaba siendo la plantilla del mensaje de registro, y de ahi se pasa a ejecucion de codigo o a denegacion de servicio. <b>En la de MCP el dato ni siquiera viene del usuario:</b> el nombre de la herramienta lo pone el servidor MCP, asi que un servidor de terceros ejecuta codigo en el cliente que lo instrumenta. <b>Solo tienen CVSS 4.0:</b> 9,2 en el baremo nuevo y nada publicado en 3.1, otras dos que el filtro de criticas del registro se habria comido.",
+   "det": "<p><b>CVE-2026-156488, la de logging:</b> cuando se pasa un diccionario como args de una llamada de registro, por ejemplo logger.info('alta de %(username)s', json_body), fill_attributes() fusiona todas sus claves y esas claves pueden sobrescribir los atributos que el manejador usa por dentro, entre ellos la plantilla del mensaje.</p><p><b>CVE-2026-156489, la de MCP:</b> instrument_mcp() usa el nombre de la herramienta como parte de la plantilla del mensaje del span. Como ese nombre lo suministra el servidor MCP, el servidor controla la plantilla. Es el vector mas interesante de los dos porque invierte la confianza: el riesgo viaja del servidor al cliente.</p><p><b>Por que esto importa en gobierno de IA:</b> la recomendacion habitual al montar agentes es instrumentarlo todo para poder auditar. Aqui la propia instrumentacion es la superficie de ataque, asi que conviene revisar que version de SDK llevan los pilotos de agentes que esten en marcha.</p>",
+   "fu": [
+    [
+     "Aviso de Pydantic para la integracion de MCP",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-156489"
+    ],
+    [
+     "Aviso de Pydantic para la de logging",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-156488"
+    ],
+    [
+     "Fechas de version en PyPI",
+     "https://pypi.org/pypi/logfire/json"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Apache Roller",
+   "ini": "AR",
+   "area": "Publicacion web",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-134176",
+   "tags": [
+    "ar"
+   ],
+   "res": "<b>Subir a Roller 6.1.8:</b> esta publicada desde el 2 de diciembre y cierra esta y otras 21. <b>Comprobar primero el instalador:</b> el fallo entra por el titulo de pagina de la pagina de instalacion, que no deberia seguir accesible tras la puesta en marcha. <b>Mitigacion para hoy:</b> bloquear la ruta del instalador en el servidor web o en el balanceador.",
+   "apl": "<b>Producto y versiones:</b> Apache Roller de la 6.1.6 a la 6.1.7 incluida. <b>Es el servidor de blogs de Apache:</b> en Java, desplegado sobre Tomcat, con base instalada en intranets corporativas y sitios institucionales. <b>Gancho de base instalada:</b> Apache acumula 45 entradas en el catalogo de explotadas, 8 de ellas con campana de ransomware asociada, lo que le deja el peor historial del dia junto con Oracle.",
+   "imp": "<b>Trampa de fecha, y de las limpias:</b> la ficha es nueva en el registro, del 21 de diciembre, pero el aviso publico y la version corregida son del 2 de diciembre. Diecinueve dias. <b>Asi que el mensaje no es parchea ya:</b> es revisar por que una version que corrige 22 fallos lleva tres semanas publicada sin entrar en el ciclo. <b>Lo que si es nuevo:</b> que esta concreta sea ejecucion de codigo sin autenticar y de 9,8, lo que cambia la prioridad de todo el lote.",
+   "det": "<p><b>El mecanismo:</b> el instalador tomaba el titulo de la pagina de la propia peticion y lo evaluaba como expresion del lenguaje de plantillas. De ahi sale ejecucion de codigo, y sin autenticar, porque el instalador no la pide.</p><p><b>Lo que dice la fuente original:</b> el mensaje del 2 de diciembre en la lista de seguridad se titula 'Apache Roller 6.1.8: fixes for 22 vulnerabilities' y encabeza la lista con este identificador. Es decir que el lote entero lleva publicado desde entonces.</p>",
+   "fu": [
+    [
+     "Aviso original del 2 de diciembre",
+     "https://www.openwall.com/lists/oss-security/2026/12/02/11"
+    ],
+    [
+     "Hilo de la lista de Apache",
+     "https://lists.apache.org/thread/bmn7h4svvp7vpnx5x2ttj1prbpb9jqos"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Apache Syncope",
+   "ini": "AS",
+   "area": "Gestion de identidades",
+   "ic": "identidad",
+   "punt": "9,6",
+   "cves": "CVE-2026-152231",
+   "tags": [
+    "as"
+   ],
+   "res": "<b>Subir a 4.1.5 o a 4.2.0:</b> son las unicas versiones que Apache da como corregidas. <b>Y ahi esta el problema:</b> no hay version corregida en la rama 3.0 ni en la 4.0, asi que quien este en 3.0.16 o en 4.0.9 tiene que saltar de rama, que no es actualizar sino migrar. <b>Mitigacion mientras tanto:</b> retirar el permiso de gestion de implementaciones a los administradores delegados.",
+   "apl": "<b>Producto y versiones:</b> Apache Syncope de la 3.0.0-M0 a la 3.0.16, de la 4.0.0-M0 a la 4.0.9 y de la 4.1.0-M0 a la 4.1.4. <b>Hace falta ser administrador delegado:</b> no es un fallo sin autenticar, lo explota quien ya tiene permisos de gestion de implementaciones. <b>Gancho de base instalada:</b> Syncope es el gestor de identidades de codigo abierto mas extendido en el sector publico europeo y en universidades, y en Espana aparece en despliegues de administracion local y autonomica.",
+   "imp": "<b>Es un escape del entorno aislado de Groovy:</b> algunas anotaciones de las implementaciones Groovy las procesa el marco de la aplicacion fuera del aislamiento, asi que se ejecutan comandos con los privilegios del proceso de Syncope o se leen valores de configuracion del servidor. <b>Un gestor de identidades comprometido lo compromete todo:</b> quien manda en Syncope reparte credenciales y pertenencias a grupos en el resto del parque. <b>Matiz que le baja la prisa:</b> exige un administrador delegado con permisos, asi que el escenario realista es el abuso interno o el salto desde una cuenta de administracion ya robada, no el escaneo de internet.",
+   "det": "<p><b>Que no haya parche de rama es lo mas accionable:</b> Apache recomienda 4.1.5 o 4.2.0 y no publica 3.0.17 ni 4.0.10. Para un organismo que este en la rama 3.0 eso significa planificar una migracion, no meter un parche en la ventana de mantenimiento del mes. Conviene decirlo asi al cliente desde el primer dia para que dimensione el esfuerzo.</p><p><b>Sin CVSS 4.0:</b> el CNA de Apache publica 9,6 en CVSS 3.1 y no publica vector 4.0.</p>",
+   "fu": [
+    [
+     "Aviso de Apache Syncope",
+     "https://lists.apache.org/thread.html/swfh054tf7hphhybq4qkbo6yfggt7y87"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-152231"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Sonatype Nexus Repository 3",
+   "ini": "NX",
+   "area": "Cadena de suministro de software",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-154392",
+   "tags": [
+    "nx"
+   ],
+   "res": "<b>Subir a Nexus Repository 3.99.0:</b> es la primera version no afectada de la rama. <b>Accion que no espera al parche:</b> revocar a mano los tokens de los usuarios locales que se hayan dado de baja, y dejar de reutilizar identificadores de usuario al crear cuentas nuevas. <b>Comprobacion concreta:</b> buscar cuentas de servicio borradas y vueltas a crear con el mismo identificador, que es el escenario exacto.",
+   "apl": "<b>Producto y versiones:</b> Nexus Repository 3, de la 3.0.0 a la anterior a la 3.99.0, es decir toda la rama 3. <b>Afecta a los tokens de formato:</b> los que usan Maven, npm, Docker y el resto de clientes para autenticarse contra el repositorio, no a la sesion del navegador. <b>Gancho de base instalada:</b> Nexus es el repositorio de artefactos por defecto en la mayoria de cadenas de montaje Java en Espana, y es el sitio desde el que salen los binarios que acaban en produccion.",
+   "imp": "<b>Es un fallo de cadena de suministro:</b> un token emitido para una cuenta borrada sigue siendo valido, y si despues se crea una cuenta con el mismo identificador, ese token autentica como la cuenta nueva y hereda sus privilegios. <b>El escenario realista es el de siempre:</b> se va una persona, se borra su cuenta y meses despues se da de alta otra con el mismo identificador. <b>Solo tiene CVSS 4.0:</b> 9,1 en el baremo nuevo y nada en 3.1, otra que el filtro prohibido se habria comido.",
+   "det": "<p><b>Por que importa mas de lo que parece:</b> quien se hace con un token de formato con permiso de escritura puede publicar artefactos. Un artefacto malicioso publicado en el repositorio interno lo consume despues toda la organizacion sin preguntar, que es exactamente como se encadena un compromiso de cadena de suministro.</p><p><b>Nota de verificacion:</b> el articulo de soporte de Sonatype devuelve 403 al acceso automatizado, asi que el rango de versiones y la version corregida salen del registro del CNA del propio fabricante.</p>",
+   "fu": [
+    [
+     "Articulo de soporte de Sonatype",
+     "https://support.sonatype.com/hc/en-us/articles/58676340610963/"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-154392"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "dcm4che",
+   "ini": "DC",
+   "area": "Imagen medica",
+   "ic": "ficheros",
+   "punt": "9,1",
+   "cves": "CVE-2026-144471",
+   "tags": [
+    "dc"
+   ],
+   "res": "<b>No hay version corregida publicada:</b> el arreglo esta como commit en el repositorio y la rama afectada llega hasta la 5.35.2 incluida. <b>Apano para hoy:</b> configurar el formato de ruta con la opcion --filepath en StoreSCP, que es lo que evita usar el identificador recibido como nombre de fichero. <b>Y lo de siempre con DICOM:</b> que el puerto del servicio de almacenamiento no mire a ninguna red que no sea la de imagen.",
+   "apl": "<b>Producto y versiones:</b> dcm4che hasta la 5.35.2 incluida, en la herramienta StoreSCP. <b>El condicionante:</b> solo cuando no se ha configurado ningun formato de ruta, que es el comportamiento por defecto. <b>Gancho de base instalada:</b> dcm4che es la pila DICOM de codigo abierto de referencia y esta dentro de archivos de imagen medica de hospitales espanoles, a veces integrada por el fabricante del PACS sin que el cliente sepa que la lleva.",
+   "imp": "<b>Permite escribir ficheros donde no debe:</b> el identificador de instancia SOP recibido se usa tal cual como ruta, asi que un emisor hostil coloca ficheros fuera del directorio previsto. <b>Sanidad es sector esencial:</b> un hospital entra en el anexo I de NIS2, asi que esto no es solo riesgo tecnico, es obligacion de gestion de vulnerabilidades. <b>Lo que baja la prisa:</b> hay que poder hablar DICOM contra el servicio, lo que en una red de imagen bien segmentada no es trivial.",
+   "det": "<p><b>Donde esta:</b> en org.dcm4che3.tool.storescp.StoreSCP. Sin formato de ruta configurado, el valor del Affected SOP Instance UID se usa como nombre de fichero sin normalizar, lo que permite salir del directorio con secuencias de ruta.</p>",
+   "fu": [
+    [
+     "Incidencia del proyecto",
+     "https://github.com/dcm4che/dcm4che/issues/1616"
+    ],
+    [
+     "Ficha del CNA",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-144471"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "Redis Commander",
+   "ini": "RC",
+   "area": "Administracion de bases de datos",
+   "ic": "contenedor",
+   "punt": "9,8",
+   "cves": "CVE-2026-157031",
+   "tags": [
+    "rc"
+   ],
+   "res": "<b>Subir a 1.0.2:</b> es la version que corrige la logica de createApp(). <b>Mitigacion inmediata:</b> configurar tambien credenciales estaticas de HTTP Basic aunque se use inicio de sesion unico, que es lo que desactiva el fallo. <b>Comprobar:</b> si la instancia esta publicada, porque este panel suele levantarse en un contenedor y quedarse ahi.",
+   "apl": "<b>Producto y versiones:</b> redis-commander de la 0.7.0 a la anterior a la 1.0.2. <b>El condicionante es claro:</b> solo cuando se ha configurado unicamente inicio de sesion unico por JWT y no hay credenciales estaticas de HTTP Basic. <b>Gancho de base instalada:</b> es el visor de Redis mas usado en entornos de desarrollo y preproduccion, y acaba publicado por descuido mas veces de las que se admite.",
+   "imp": "<b>Deja el panel sin autenticacion:</b> quien llega por red lee y escribe en Redis a traves de la interfaz. <b>Y Redis suele guardar sesiones:</b> escribir en el almacen de sesiones es suplantar usuarios de la aplicacion que hay delante. <b>Lo que baja la prisa:</b> la configuracion afectada es una combinacion concreta, no el valor por defecto.",
+   "det": "<p><b>El mecanismo:</b> createApp() decide si monta la capa de autenticacion mirando si hay credenciales estaticas. Con solo inicio de sesion unico configurado, la condicion no se cumple y la capa no se monta, asi que el panel queda abierto aunque el administrador crea que exige identificacion.</p>",
+   "fu": [
+    [
+     "Ficha del CNA en VulnCheck",
+     "https://www.vulncheck.com/advisories/redis-commander-0.7.0-before-1.0.2-missing-authentication-via-sso-only-configuration"
+    ],
+    [
+     "Version 1.0.2",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-157031"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "Complementos de WordPress (tres)",
+   "ini": "WP",
+   "area": "Gestores de contenidos",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-147724, CVE-2026-87751, CVE-2026-86704",
+   "tags": [
+    "wp"
+   ],
+   "res": "<b>PasswordFree:</b> subir a 1.1.8 o posterior. <b>WooCommerce Live Preview:</b> subir a 3.0.0 o posterior. <b>Bricksforge:</b> el aviso no nombra version corregida, asi que desactivarlo hasta confirmarlo con el fabricante; afecta a todas las versiones hasta la 4.1.0 incluida.",
+   "apl": "<b>Los tres son de carga sin autenticar o salto de autenticacion:</b> Bricksforge permite subir ficheros arbitrarios por su elemento de modelo 3D y de ahi ejecutar codigo; WooCommerce Live Preview no valida tipo ni extension de lo que sube a un directorio publico; PasswordFree no verifica bien el codigo de acceso en una de sus rutas REST y entrega sesion de cualquier usuario, administrador incluido. <b>Gancho de base instalada:</b> el comercio electronico espanol va mayoritariamente sobre WooCommerce, y Bricksforge es un complemento comercial de Bricks Builder con implantacion real, no un proyecto marginal.",
+   "imp": "<b>Van juntos a proposito:</b> tres complementos distintos, el mismo patron y el mismo dia. La carga de ficheros sin autenticar en WordPress es la via de entrada mas explotada en el parque espanol, por delante de cualquier fallo de perimetro. <b>Hay material publico para Bricksforge:</b> una de las referencias del aviso es un archivo con una version vulnerable del complemento. Eso es material de explotacion disponible, que no es lo mismo que explotacion observada: ninguna fuente oficial declara explotacion de estas tres. <b>Nota de verificacion:</b> wordfence.com devolvio respuesta vacia al acceso automatizado, asi que la version corregida de Bricksforge no se ha podido confirmar.",
+   "det": "<p><b>Por que entran pese a la regla de complementos:</b> el encargo deja fuera los complementos marginales de gestores de contenidos. Estos tres no lo son por el patron que comparten: los dos primeros son carga de ficheros sin autenticar que termina en ejecucion de codigo, y el tercero entrega directamente sesion de administrador. En un parque con WordPress, esto es la prioridad por delante de casi todo lo demas de la lista.</p><p><b>Historial del fabricante:</b> WordPress acumula 7 entradas en el catalogo de explotadas, ninguna con campana de ransomware asociada, y tres de ellas son precisamente de complementos: File Manager, Duplicator y Social Warfare.</p>",
+   "fu": [
+    [
+     "Bricksforge, ficha de Wordfence",
+     "https://www.wordfence.com/threat-intel/vulnerabilities/id/5bd39b84-0798-4b15-93fa-701bcaa99dac?source=cve"
+    ],
+    [
+     "WooCommerce Live Preview",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-87751"
+    ],
+    [
+     "PasswordFree",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-86704"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "Google Cloud Dataproc Metastore",
+   "ini": "DP",
+   "area": "Plataforma de datos en nube",
+   "ic": "contenedor",
+   "punt": "9,3",
+   "cves": "CVE-2026-85269",
+   "tags": [
+    "dp"
+   ],
+   "res": "<b>En el servicio gestionado no hay que hacer nada:</b> Google lo dice expresamente, ya esta corregido en su lado desde el 26 de noviembre. <b>Donde si hay que actuar:</b> en los clusteres de Dataproc 2.3, que hay que llevar a la version de imagen 2.3.42. <b>Y una comprobacion mas:</b> las imagenes publicas de contenedor de hive-metastore en gcr.io estan retiradas, asi que quien las usara tiene que cambiar de origen.",
+   "apl": "<b>Producto y versiones:</b> Dataproc Metastore anterior al 26 de noviembre de 2026 y Dataproc 2.3 en versiones de imagen anteriores a la 2.3.42. <b>Es deserializacion insegura con Kryo:</b> en el procesamiento de expresiones del metastore Thrift. <b>Gancho de base instalada:</b> plataformas de datos sobre Google Cloud, que en Espana aparecen sobre todo en banca, retail y telecomunicaciones.",
+   "imp": "<b>Es menos urgente de lo que sugiere la puntuacion, y conviene decirlo:</b> 9,3 asusta, pero para quien usa el servicio gestionado no hay accion ninguna y el proveedor ya ha parcheado. <b>La urgencia esta solo en lo autogestionado:</b> clusteres 2.3 propios e imagenes de contenedor retiradas. <b>Y el propio Google marca reserva:</b> su vector incluye U:Amber, es decir que el fabricante no da la via por completamente clara.",
+   "det": "<p><b>Por que esta ficha vale aunque no haya que hacer nada:</b> es el caso contrario al de Webmin. Sirve para calibrar: un 9,3 en servicio gestionado y parcheado por el proveedor importa menos que un 7,8 que se este explotando. Lo util aqui es saber que existe para no gastar una ventana de mantenimiento en algo que ya esta resuelto.</p>",
+   "fu": [
+    [
+     "Notas de version de Dataproc Metastore",
+     "https://docs.cloud.google.com/dataproc-metastore/docs/release-notes#December_19_2026"
+    ],
+    [
+     "Ficha del CNA de Google Cloud",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-85269"
+    ]
+   ]
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCIDOS",
+   "urgente": true,
+   "prod": "La cola de vencidos crece a 42 entradas",
+   "cve": "8 de Mitel MiCollab, 5 de Microsoft, y 29 mas",
+   "nota": "<b>La prevision de ayer se cumple al identificador:</b> CISA no ha retirado ninguna de las ocho de Mitel MiCollab, que vencian ayer, asi que la cola pasa de 34 a 42. Es el mayor salto de la serie. <b>Por fabricante:</b> Mitel 8, Microsoft 5, y dos cada uno Apple, Veeam, F5, Liferay, Apache, Fortinet y Cisco. <b>Las de Mitel son las que mas pesan:</b> el propio fabricante confirmo el 21 la explotacion activa de esas ocho, y Mitel arrastra cinco entradas previas con campana de ransomware asociada."
+  },
+  {
+   "vence": "manana 23/12",
+   "urgente": true,
+   "prod": "F5 AI Guardrails and Red Team",
+   "cve": "CVE-2026-144435",
+   "nota": "Sin campana de ransomware conocida asociada. F5 acumula ademas dos entradas en la cola de vencidos."
+  },
+  {
+   "vence": "manana 23/12",
+   "urgente": true,
+   "prod": "Meta Platforms WhatsApp",
+   "cve": "CVE-2026-23871",
+   "nota": "Sin campana de ransomware conocida asociada. Si hay WhatsApp corporativo en moviles gestionados, entra en el alcance del inventario."
+  },
+  {
+   "vence": "24/12",
+   "urgente": false,
+   "prod": "Palo Alto Networks PAN-OS",
+   "cve": "CVE-2026-0342",
+   "nota": "Sin campana de ransomware conocida asociada. Es perimetro, asi que conviene cerrarla antes del puente."
+  }
+ ],
+ "plazos_pie": "Los plazos del catalogo de vulnerabilidades explotadas conocidas de CISA obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola son referencia de priorizacion, no obligacion legal. Ahora bien, el articulo 21 de NIS2 y DORA si exigen gestion de vulnerabilidades basada en riesgo, y cumplir estos plazos sirve como prueba de diligencia ante un supervisor o ante la aseguradora de ciber. Solo tres plazos vencen en los proximos siete dias, lo que es consecuencia directa de que el catalogo lleve cuatro dias sin publicar.",
+ "discrepancias": {
+  "entrada": "Cuatro discrepancias, y dos son de Webmin, que es la ficha de portada. Se recogen tal cual y no se arbitran: las dos cifras, las dos posturas, y que decida quien conoce su parque. La de Microsoft va por su sexto dia consecutivo y sigue siendo la mas longeva de la serie.",
+  "filas": [
+   [
+    "CVE-2026-145705 (Microsoft Windows HTTP.sys)",
+    "El catalogo de CISA la da por explotada y su plazo vencio el 19 de diciembre sin que la hayan retirado.",
+    "La API de Microsoft responde hoy exploited = No, severidad Important, sin divulgacion publica, con ultima revision del 16 de diciembre.",
+    "Sexta jornada igual. Reverificada hoy contra la API del fabricante, no arrastrada."
+   ],
+   [
+    "CVE-2026-156781 (Authlib joserfc)",
+    "9,1 en CVSS 4.0, que es lo que la mete en esta lista.",
+    "7,4 en CVSS 3.1, que la dejaria fuera por debajo del umbral.",
+    "Dos baremos sobre el mismo fallo. Con el filtro de criticas que el encargo prohibe, esta ficha no existiria."
+   ],
+   [
+    "CVE-2026-156569 (Webmin), alcance",
+    "La ficha del CNA la describe sin condicion previa: espacios y campos extra en la cabecera Host o en el usuario y ya esta.",
+    "El registro de cambios del fabricante la acota a tener activados a la vez el modo de conversacion PAM y los usuarios solo de PAM.",
+    "Cambia a cuanta gente afecta. Comprobar la configuracion de miniserv antes de darla por descartada."
+   ],
+   [
+    "CVE-2026-156569 (Webmin), version corregida",
+    "El registro de cambios anuncia la version 2.690 con fecha 21 de diciembre de 2026 y describe el arreglo.",
+    "No existe etiqueta 2.690 en el repositorio, el fichero de version de la rama principal dice 2.683, y la descarga oficial sirve 2.680.",
+    "Tipo de trampa nuevo: registro de cambios que anuncia una version que aun no se ha publicado."
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no haya nada: <b>support.cpanel.net</b> devolvio 403 con pantalla de verificacion, asi que la version corregida de Sitejet sale del registro del CNA. <b>support.sonatype.com</b> devolvio 403 igual, y el rango de Nexus sale tambien del CNA. <b>wordfence.com</b> devolvio respuesta vacia, y por eso la version corregida de Bricksforge queda sin confirmar y la recomendacion es desactivar. Ademas, y sin contarlo como caida: el catalogo de explotadas de CISA responde pero lleva cuatro dias sin publicar entradas nuevas, lo que se ha comprobado por la cabecera last-modified y no por ausencia de resultados.",
+ "fuentes_pie": "Explotacion activa: catalogo de vulnerabilidades explotadas conocidas de CISA, version 2026.12.18, 1.861 entradas, cabecera last-modified del 18 de diciembre a las 19:46:52 GMT, identica a la que leyeron los correos del 19, 20 y 21. Criticas por puntuacion: API del registro nacional de vulnerabilidades del NIST, barrido completo del 21 de diciembre y del 22 hasta las 07:00, sin filtro de severidad y cribando en local sobre CVSS 4.0, 3.1 y 3.0. Verificacion por producto: cveawg.mitre.org para 14 identificadores, hitachi.com, webmin.com, raw.githubusercontent.com, pypi.org para fechar joserfc y logfire, openwall.com para la fecha real del aviso de Roller, api.msrc.microsoft.com para la discrepancia de Windows y api.snapcraft.io para el seguimiento de LXD."
+}
