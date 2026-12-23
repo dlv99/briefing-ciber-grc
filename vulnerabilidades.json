@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-23",
+  "fecha": "miercoles 23 de diciembre de 2026",
+  "titular": "Apple iOS: una de 7,0 que se esta explotando contra objetivos concretos, y por eso encabeza el dia. ServiceNow: escape del entorno aislado sin credenciales, tambien explotada, plazo el 25. Adobe Experience Manager: tres de 9,9 en la familia que ya acumula dos entradas de explotadas. LibVNCServer: desbordamiento en la biblioteca y ninguna version corregida que instalar. El catalogo de explotadas vuelve a publicar tras cuatro dias de silencio.",
+  "explotadas": 2,
+  "criticas": 97,
+  "umbral": 977,
+  "plazos": 9,
+  "incluidas": 13
+ },
+ {
   "iso": "2026-12-22",
   "fecha": "martes 22 de diciembre de 2026",
   "titular": "Webmin: salto de autenticacion a root sin credenciales en la ultima version que se puede descargar, y la version que lo corrige todavia no existe. Hitachi Replication Manager: ocho criticas en la consola que gobierna la replicacion de las cabinas, con aviso de hoy mismo. El dia de los parches viejos: joserfc, Logfire y Apache Roller llevan entre tres y siete semanas corregidos y la ficha sale hoy.",

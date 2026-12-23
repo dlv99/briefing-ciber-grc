@@ -1,0 +1,539 @@
+{
+ "iso": "2026-12-23",
+ "fecha": "miercoles 23 de diciembre de 2026",
+ "cierre": "07:55 CET",
+ "titular": "Apple iOS: una de 7,0 que se esta explotando contra objetivos concretos, y por eso encabeza el dia. ServiceNow: escape del entorno aislado sin credenciales, tambien explotada, plazo el 25. Adobe Experience Manager: tres de 9,9 en la familia que ya acumula dos entradas de explotadas. LibVNCServer: desbordamiento en la biblioteca y ninguna version corregida que instalar. El catalogo de explotadas vuelve a publicar tras cuatro dias de silencio.",
+ "kpi": {
+  "explotadas": 2,
+  "criticas": 97,
+  "umbral": 977,
+  "plazos": 9,
+  "caidas": 3
+ },
+ "nota": "1.542 fichas revisadas del 22 de diciembre completo y del 23 hasta las 07:20. 977 traen puntuacion publicada, 11 estaban rechazadas y 554 no publican ninguna. 97 pasan el umbral de 9,0: 23 incluidas en 13 fichas y 74 descartadas por no tener base instalada real aqui. De esas 74 descartadas, 19 ya salieron en el correo de ayer. El catalogo de explotadas ha publicado hoy por primera vez en cinco dias: version 2026.12.22, 1.863 entradas, dos nuevas.",
+ "grupos": [
+  {
+   "t": "Puesto y movilidad",
+   "ic": "puesto",
+   "e": [
+    [
+     "ap",
+     "Apple iOS y iPadOS"
+    ]
+   ]
+  },
+  {
+   "t": "Plataformas de empresa y web",
+   "ic": "web",
+   "e": [
+    [
+     "sn",
+     "ServiceNow AI Platform"
+    ],
+    [
+     "ad",
+     "Adobe Experience Manager"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "lv",
+     "LibVNCServer"
+    ],
+    [
+     "lu",
+     "Lucee"
+    ],
+    [
+     "cm",
+     "Camunda 8"
+    ]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    [
+     "as",
+     "Apache Syncope"
+    ],
+    [
+     "ev",
+     "Evidian Web Access Manager"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas y virtualizacion",
+   "ic": "sistemas",
+   "e": [
+    [
+     "px",
+     "Proxmox VE"
+    ],
+    [
+     "gf",
+     "Grafana"
+    ],
+    [
+     "mo",
+     "MongoDB Ops Manager"
+    ]
+   ]
+  },
+  {
+   "t": "Contenedores y nube",
+   "ic": "contenedor",
+   "e": [
+    [
+     "rh",
+     "Red Hat OpenShift y operadores"
+    ]
+   ]
+  },
+  {
+   "t": "Correo",
+   "ic": "correo",
+   "e": [
+    [
+     "ax",
+     "Axigen Mail Server"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Apple iOS y iPadOS",
+   "ini": "AP",
+   "area": "Movilidad corporativa",
+   "ic": "puesto",
+   "punt": "7,0",
+   "cves": "CVE-2026-145459",
+   "tags": [
+    "ap"
+   ],
+   "res": "<b>Subir a iOS y iPadOS 27.3.1:</b> Apple la publico el 21 de diciembre y es la unica via, no hay mitigacion de configuracion. <b>Donde se aplica de verdad:</b> desde el gestor de moviles, forzando la actualizacion en los perfiles corporativos en vez de dejarla al usuario. <b>Mientras llega:</b> el fallo se dispara al procesar una base de datos SQLite durante una copia de seguridad, asi que no emparejar el terminal con equipos ni cables que no sean de confianza.",
+   "apl": "<b>Producto y versiones:</b> iOS y iPadOS anteriores a la 27.3.1, en iPhone 11 y posteriores, iPad Pro de 12,9 pulgadas de 4a generacion y posteriores, iPad Pro de 11 pulgadas de 2a y posteriores, iPad Air de 4a y posteriores, iPad de 9a y posteriores e iPad mini de 6a y posteriores. <b>El condicionante segun Apple:</b> la explotacion que conoce se dio en versiones anteriores a la 27.3, contra personas concretas. <b>Gancho de base instalada:</b> el parque de iPhone corporativo de cualquier cliente espanol, y en particular los terminales de direccion y de consejo, que son justo el perfil contra el que se usa esto.",
+   "imp": "<b>Es la ficha que explica el criterio de este correo:</b> su unica puntuacion publicada es un 7,0, y aun asi encabeza el dia por delante de tres de 9,9, porque es la que alguien esta usando. <b>El patron es de programa espia mercenario:</b> Apple habla de un ataque extremadamente sofisticado contra objetivos seleccionados, que es como describe siempre las cadenas de Pegasus y equivalentes. <b>El plazo aprieta:</b> entra hoy en el catalogo de explotadas con fecha limite el 25 de diciembre, y CISA exige ademas triaje forense del dispositivo, no solo parchear.",
+   "fu": [
+    [
+     "Aviso de seguridad de iOS y iPadOS 27.3.1",
+     "https://support.apple.com/en-us/150281"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+    ]
+   ],
+   "det": "<p><b>Por que el 7,0 y no mas:</b> el unico vector publicado, de fuente secundaria, es <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code>: acceso local, complejidad alta y con interaccion del usuario. Ni Apple ni el registro nacional publican una puntuacion propia. Es el ejemplo de manual de que la puntuacion mide dificultad teorica y no si hay alguien al otro lado: el vector describe bien el fallo y describe fatal el riesgo.</p><p><b>Donde esta el fallo:</b> en MobileBackup, el componente que atiende las copias de seguridad. Es inyeccion SQL (CWE-89) al procesar una base de datos SQLite manipulada, y termina en ejecucion de codigo arbitrario.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "ServiceNow AI Platform",
+   "ini": "SN",
+   "area": "Gestion de servicios y plataforma de empresa",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-138442",
+   "tags": [
+    "sn"
+   ],
+   "res": "<b>Subir al parche del aviso:</b> ServiceNow publico KB3241765 el 17 de diciembre y enumera como afectadas Yokohama Patch 13 Hot Fix 5a, Zurich Patch 10 Hot Fix 4b, Zurich Patch 12, 12a y 13, y Australia Patch 5. <b>Si la instancia la aloja ServiceNow, que es lo normal:</b> no hay ventana propia que planificar, lo que toca es exigir por escrito a ServiceNow la confirmacion de que la instancia concreta ya esta parcheada y con que fecha. <b>Sin apano intermedio:</b> el fabricante no publica mitigacion alternativa al parche.",
+   "apl": "<b>Producto y versiones:</b> ServiceNow AI Platform en las familias Yokohama, Zurich y Australia, en los niveles de parche que lista el aviso. <b>El condicionante es que no hay condicionante:</b> el vector es AV:N/AC:L/PR:N/UI:N, sin credenciales, sin privilegios previos y sin que nadie tenga que hacer clic. <b>Gancho de base instalada:</b> ServiceNow es el gestor de servicios de buena parte del IBEX y de la administracion espanola, y la instancia esta siempre publicada en internet porque la usan empleados y proveedores.",
+   "imp": "<b>Explotacion activa declarada hoy:</b> entra en el catalogo de explotadas con plazo el 25 de diciembre, tres dias, y con exigencia de triaje forense. <b>El historial del producto es el argumento:</b> ServiceNow ya tenia dos entradas en el catalogo, las dos de julio de 2024 sobre Now Platform, que se explotaron de forma indiscriminada en cuanto hubo exploit publico. Esta es la tercera. <b>Lo que la convierte en compromiso total:</b> es un escape del entorno aislado de scripts, asi que no se queda en ejecutar codigo: deja al alcance la tabla de usuarios, los registros de incidencias y las credenciales de las integraciones.",
+   "fu": [
+    [
+     "Aviso KB3241765 de ServiceNow",
+     "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+    ]
+   ],
+   "det": "<p><b>Mecanica:</b> uso de entrada controlada desde fuera para seleccionar clases o codigo, lo que se llama reflexion insegura (CWE-470). El atacante consigue que la plataforma instancie una clase que no deberia, y con eso sale del entorno aislado en el que ServiceNow encierra los scripts de cliente.</p><p><b>Nota de encuadre:</b> la accion que exige CISA remite a la guia para servicios en la nube de su directiva BOD 26-04. Para una empresa espanola eso no obliga, pero marca el camino: la responsabilidad de comprobar la exposicion y de reclamar el parche al proveedor es del cliente, no del proveedor.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Adobe Experience Manager y AEM Forms",
+   "ini": "AE",
+   "area": "Gestor de contenidos y formularios",
+   "ic": "web",
+   "punt": "9,9",
+   "cves": "CVE-2026-121278, CVE-2026-119015, CVE-2026-119016 (3 CVE)",
+   "tags": [
+    "ad"
+   ],
+   "res": "<b>Para AEM:</b> CVE-2026-121278 se corrige con el parche puntual para GRANITE-77606, que Adobe publica sobre 6.5.26 y sobre los Service Pack 1, 2 y 3 de 6.5 LTS. <b>Para AEM Forms:</b> las dos de 9,9 se cierran con 6.5.26.0 en la rama 6.5, con el Cumulative Security Hotfix 6.1.298 sobre el Service Pack 3 de 6.5 LTS, y con la version 2026.10.0 en el servicio en la nube. <b>Si la cola de cambios es larga:</b> AEM Forms suele estar detras de un balanceador propio, asi que cortar el acceso externo al modulo de formularios es un apano real mientras se parchea.",
+   "apl": "<b>Producto y versiones:</b> AEM 6.5 hasta 6.5.26 y AEM 6.5 LTS hasta SP3; AEM Forms 6.5 hasta 6.5.25.0, AEM Forms 6.5 LTS hasta SP3 y AEM Forms Cloud Service hasta 2026.7.0. <b>El condicionante hay que leerlo:</b> las tres piden privilegios bajos (PR:L), es decir una cuenta cualquiera, no administrador; lo que no piden es interaccion de nadie, y las tres cambian de ambito (S:C), que es lo que las sube a 9,9. <b>Gancho de base instalada:</b> AEM es el gestor de contenidos de banca, seguros y grandes utilities en Espana, y AEM Forms es justo el modulo con el que esos mismos clientes publican formularios de alta y de contratacion de cara a internet.",
+   "imp": "<b>El historial de la familia es el mejor argumento del dia:</b> AEM Forms ya tiene una entrada en el catalogo de explotadas desde octubre de 2025 (CVE-2025-54253) y AEM otra desde el 16 de diciembre (CVE-2025-54249), cuyo plazo vence el 30. <b>Adobe como fabricante:</b> 84 entradas en el catalogo, 11 con campana de ransomware asociada. No es un producto al que se le pueda dar la vuelta de hoja. <b>Lo que encadena:</b> una de las tres es deserializacion de datos no confiables y otra es inyeccion de codigo, las dos sobre AEM Forms JEE; con una cuenta de bajo privilegio, cualquiera de las dos da ejecucion de codigo en el servidor.",
+   "fu": [
+    [
+     "Aviso APSB26-199 de Adobe para AEM",
+     "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html"
+    ],
+    [
+     "Aviso APSB26-240 de Adobe para AEM Forms",
+     "https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-121278"
+    ]
+   ],
+   "det": "<p><b>Reparto exacto:</b> CVE-2026-121278 es un salto de directorio (CWE-22) en AEM; CVE-2026-119015 es inyeccion de codigo (CWE-94) y CVE-2026-119016 es deserializacion de datos no confiables (CWE-502), las dos en AEM Forms JEE. Las tres comparten vector <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code>.</p><p><b>Aviso de fuente:</b> las dos paginas de avisos de Adobe devuelven 403 al acceso automatizado, asi que los rangos de version de esta ficha salen del registro del CNA de Adobe, no de la pagina. Conviene abrirlas a mano antes de planificar la ventana.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "LibVNCServer",
+   "ini": "LS",
+   "area": "Componente de escritorio remoto",
+   "ic": "dev",
+   "punt": "9,3",
+   "cves": "CVE-2026-157866",
+   "tags": [
+    "lv"
+   ],
+   "res": "<b>No hay version corregida que instalar, y conviene decirlo asi:</b> la ultima publicada es la 0.9.15 y es la vulnerable; la etiqueta 0.9.16 no existe en el repositorio y el registro de cambios no se toca desde diciembre de 2024. <b>El arreglo esta solo en codigo:</b> son dos commits en la rama principal, asi que quien compile puede aplicarlos, y quien consuma paquetes de distribucion tiene que esperar al parche de su distribucion. <b>Mitigacion para hoy:</b> no exponer ningun servicio VNC a internet y, donde se pueda, desactivar la codificacion Tight en el servidor, que es donde esta el fallo.",
+   "apl": "<b>Producto y versiones:</b> LibVNCServer en todas las versiones hasta la 0.9.15 incluida. <b>El condicionante importa:</b> lo dispara un cliente VNC ya conectado, asi que la pregunta no es solo si hay VNC publicado, sino quien puede conectarse a el. <b>Gancho de base instalada, que es el motivo de que vaya arriba:</b> casi nadie instala LibVNCServer a proposito; viaja dentro de herramientas de escritorio remoto, de aulas informaticas, de consolas de virtualizacion y, sobre todo, de firmware de camaras, grabadores y equipos industriales, donde no hay quien lo actualice.",
+   "imp": "<b>Es el caso Log4j en pequeno y por eso encabeza el bloque:</b> el lector no sabe que lo tiene, no aparece en ningun inventario de software y el fabricante del producto que lo incorpora tarda meses en recompilar. <b>Lo que lo agrava:</b> es desbordamiento de memoria dinamica en el codificador Tight y el CNA le da un vector sin autenticacion, AV:N/PR:N/UI:N, con 9,8 en el baremo viejo y 9,3 en el nuevo. <b>Lo que lo atenua, para no inflarlo:</b> ninguna fuente oficial declara explotacion observada, y el exploit publico disponible no es explotacion observada.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-157866"
+    ],
+    [
+     "Commit del arreglo en la rama principal",
+     "https://github.com/LibVNC/libvncserver/commit/ee369da52afde00b65ec71ba605f65a872190dbe"
+    ]
+   ],
+   "det": "<p><b>Como se comprobo que no hay version:</b> dos peticiones independientes. La etiqueta <code>LibVNCServer-0.9.15</code> responde 200 y <code>LibVNCServer-0.9.16</code> responde 404, y la entrada mas reciente del registro de cambios de la rama principal es del 22 de diciembre de 2024. El aviso de seguridad de GitHub (GHSA-h6cx-vwvv-2xf4) devuelve 403 al acceso automatizado.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Red Hat OpenShift AI y operadores",
+   "ini": "RH",
+   "area": "Contenedores y plataforma de nube",
+   "ic": "contenedor",
+   "punt": "9,9",
+   "cves": "CVE-2026-11599, CVE-2026-134857, CVE-2026-156546, CVE-2026-158189, CVE-2026-158192 (5 CVE)",
+   "tags": [
+    "rh"
+   ],
+   "res": "<b>Las dos de OpenShift AI tienen erratas publicadas:</b> CVE-2026-11599 y CVE-2026-134857 se cierran con RHSA-2026:121471 y RHSA-2026:121497 sobre OpenShift AI 2.25 y 3.5. <b>Las otras tres no tienen errata todavia:</b> Red Hat las publica como afectadas con articulos de base de conocimiento y sin version corregida, asi que lo que toca es revisar a mano los roles agregados de los operadores implicados. <b>Mitigacion comun:</b> restringir quien puede crear recursos personalizados en los espacios de nombres de esos operadores, que es el requisito que comparten las tres.",
+   "apl": "<b>Producto y versiones:</b> Red Hat OpenShift AI 2.25 y 3.5 para las dos primeras; Red Hat OpenStack Platform 18.0, Multicluster Global Hub y Confidential Compute Attestation para las tres restantes. <b>El condicionante:</b> las cinco exigen poder crear objetos en el cluster, no son accesibles desde fuera; la que menos pide es la del enrutador de Agent Sandbox, que Red Hat describe como acceso entre espacios de nombres sin autenticar. <b>Gancho de base instalada:</b> OpenShift es la plataforma de contenedores de la banca, las telecos y buena parte del sector publico espanol, y OpenShift AI es exactamente lo que esos mismos clientes estan desplegando ahora para sus proyectos de IA.",
+   "imp": "<b>Las tres sin errata comparten una misma causa raiz y eso es lo que hay que mirar:</b> las tres apuntan a CVE-2026-133354, agregacion de roles RBAC en la version 0 del gestor de ciclo de vida de operadores. No son tres fallos, es uno que se manifiesta en cada operador que lo usa. <b>Por que importa el matiz:</b> si la causa es la agregacion de roles de OLM v0, es razonable esperar mas identificadores de otros operadores en los proximos dias, asi que conviene tratarlo como revision de plataforma y no como cinco parches sueltos. <b>Historial del fabricante:</b> Red Hat acumula 9 entradas en el catalogo de explotadas, 4 de ellas con campana de ransomware asociada.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-134857"
+    ],
+    [
+     "Errata RHSA-2026:121471",
+     "https://access.redhat.com/errata/RHSA-2026:121471"
+    ],
+    [
+     "Causa raiz comun CVE-2026-133354",
+     "https://access.redhat.com/security/cve/CVE-2026-133354"
+    ]
+   ],
+   "det": "<p><b>Reparto:</b> CVE-2026-11599 es escalada a cluster-admin por validacion incorrecta de una URL en odh-model-controller; CVE-2026-134857 es robo de secretos entre espacios de nombres por RBAC de lmevaljob y volumenes de pod sin restringir en trustyai-service-operator; y CVE-2026-156546, CVE-2026-158189 y CVE-2026-158192 son la misma agregacion de roles de OLM v0 en el operador de OpenStack, en Multicluster Global Hub y en el operador de Agent Sandbox.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Apache Syncope",
+   "ini": "AS",
+   "area": "Gestion de identidades",
+   "ic": "identidad",
+   "punt": "9,8",
+   "cves": "CVE-2026-135104, CVE-2026-152139, CVE-2026-143863, CVE-2026-154895 (4 CVE)",
+   "tags": [
+    "as"
+   ],
+   "res": "<b>Subir a 3.0.17, 4.0.10 o 4.1.5 segun la rama:</b> los rangos del CNA cierran en 3.0.16, 4.0.9 y 4.1.4, asi que la version inmediatamente posterior de cada rama es la que sale del problema. <b>Atencion a la de Neo4j:</b> CVE-2026-135104 solo afecta a 4.0.9 y 4.1.4 con persistencia en Neo4j; si la instalacion va sobre base de datos relacional, esa concreta no aplica. <b>Mitigacion mientras tanto para la de Entra:</b> desactivar el proveedor de inicio de sesion unico con Microsoft Entra hasta parchear, porque es la unica de las cuatro que se explota desde fuera.",
+   "apl": "<b>Producto y versiones:</b> Apache Syncope de 3.0.0-M0 a 3.0.16, de 4.0.0-M0 a 4.0.9 y de 4.1.0-M0 a 4.1.4. La de Neo4j, solo 4.0.9 y 4.1.4. <b>El condicionante reparte el riesgo:</b> tres de las cuatro exigen ser administrador delegado, es decir que el atacante ya este dentro con permisos; la de Microsoft Entra no exige nada. <b>Gancho de base instalada:</b> Syncope es el gestor de identidades de codigo abierto que usan universidades, ayuntamientos y empresas medianas espanolas para aprovisionar cuentas, de modo que quien lo tiene, lo tiene gobernando todo el alta y baja de usuarios.",
+   "imp": "<b>La que de verdad importa es CVE-2026-152139:</b> Syncope no valida ni la audiencia ni la validez del JWT que recibe de Microsoft Entra, asi que un token emitido para otra aplicacion sirve para entrar. Eso es salto de autenticacion completo en el sistema que reparte las identidades. <b>Las tres de administrador delegado no son relleno:</b> permiten apropiarse de aplicaciones cliente y de conectores de otros ambitos, que es exactamente como se convierte un permiso acotado en control del aprovisionamiento. <b>Contexto de ayer:</b> el correo del 22 ya llevaba CVE-2026-152231 de Syncope. Con estas cuatro son cinco en dos dias sobre el mismo producto, lo que sugiere una revision de seguridad en bloque y no hallazgos sueltos.",
+   "fu": [
+    [
+     "Aviso de CVE-2026-152139 en la lista de Apache",
+     "https://lists.apache.org/thread.html/o1cx9pyt58vb3x8krzy9by77x5onqr8p"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-152139"
+    ]
+   ],
+   "det": "<p><b>Nota de indexacion:</b> las cuatro las publico el CNA de Apache el 21 de diciembre entre las 11:47 y las 12:00, y el registro nacional no las indexo hasta el 22. El barrido de ayer del 21 completo no las vio. Es el mismo retraso de indexacion que viene apareciendo toda la semana, y la razon por la que no se optimiza el barrido para empezar donde termino el anterior.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Grafana",
+   "ini": "GF",
+   "area": "Observabilidad y cuadros de mando",
+   "ic": "sistemas",
+   "punt": "9,2",
+   "cves": "CVE-2026-142621",
+   "tags": [
+    "gf"
+   ],
+   "res": "<b>La mitigacion de hoy es mejor que el parche y no toca version:</b> desactivar el interruptor de funcionalidad <code>sqlExpressions</code> elimina el problema, y asi lo dice el propio aviso. <b>Antes de subir version, leer el aviso:</b> el registro del CNA lista como afectadas exactamente 12.1.10, 12.2.8, 12.3.6, 12.4.2 y 13.0.0, sin rangos, lo que no cuadra con el texto del aviso. Ver la discrepancia. <b>Lo prioritario si hay acceso anonimo:</b> quitar el acceso anonimo con rol de lector, que es lo que convierte esto en explotable sin cuenta.",
+   "apl": "<b>Producto y versiones:</b> Grafana OSS y Grafana Enterprise. <b>El condicionante es el que manda aqui:</b> las expresiones SQL vienen activadas de serie a partir de Grafana 13.1.0; en versiones anteriores solo es vulnerable si alguien activo el interruptor <code>sqlExpressions</code> a mano. Eso deja fuera a la mayoria de instalaciones todavia en la rama 12. <b>Gancho de base instalada:</b> Grafana esta en el cuadro de mando de practicamente cualquier area de sistemas espanola, y muchas veces con acceso de lectura abierto a toda la plantilla o directamente anonimo en la intranet.",
+   "imp": "<b>El producto ya esta en el catalogo de explotadas y con plazo esta semana:</b> CVE-2025-4123 entro el 16 de diciembre con fecha limite el 30. Quien no haya cerrado aquella tiene ahora dos motivos para mirar Grafana. <b>Lo que la hace grave pese al rol minimo:</b> basta el rol de lector, o nadie si el acceso anonimo esta activo, y se ejecuta codigo como el proceso de Grafana, que suele tener las credenciales de todas las fuentes de datos. <b>Lo que la atenua:</b> es una condicion de carrera, que es lo que refleja el AT:P del vector 4.0: no sale a la primera.",
+   "fu": [
+    [
+     "Aviso de Grafana",
+     "https://grafana.com/security/security-advisories/cve-2026-142621"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-142621"
+    ]
+   ],
+   "det": "<p><b>Mecanica:</b> condicion de carrera en las expresiones SQL. Una expresion con una expresion comun de tabla recursiva dentro de una consulta agrupada corrompe memoria del servidor; de ahi se pasa de tirar el proceso a ejecutar codigo como el usuario de Grafana. Vector del CNA: <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H</code>.</p><p><b>Por que PR:N:</b> el aviso contempla expresamente al visitante anonimo cuando el acceso anonimo con rol de lector esta habilitado. Con cuentas, basta el rol de lector.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Evidian Web Access Manager",
+   "ini": "EW",
+   "area": "Gestion de identidades y acceso web",
+   "ic": "identidad",
+   "punt": "9,8",
+   "cves": "CVE-2026-146670",
+   "tags": [
+    "ev"
+   ],
+   "res": "<b>Hay mitigacion inmediata y el fabricante la publica:</b> en cada servidor de autenticacion de WAM, desde la consola de administracion, se anaden las lineas que indica el aviso Q009697 en la pestana avanzada del servidor. Es lo que hay que hacer hoy. <b>Version corregida segun la rama:</b> 9.0.10.8 Evolution 10 HotFix 2, 9.0.10.9 Evolution 10 PL1 HotFix 4, 9.0.10.12 PL2 HotFix 8, 9.0.10.14 PL3 HotFix 6 o 9.0.10.15 PL4 HotFix 2. <b>Si es el servicio gestionado:</b> las instalaciones SaaS anteriores al 14 de diciembre estaban afectadas; conviene pedir a Evidian confirmacion por escrito de la fecha de parcheo del tenant.",
+   "apl": "<b>Producto y versiones:</b> Evidian Web Access Manager de la 9.0.7.5 a la 9.0.9.10, y el servicio SaaS anterior al 14 de diciembre de 2026. <b>El condicionante es que no hay condicionante:</b> la API REST de gestion de credenciales WebAuthn y FIDO2 esta accesible sin autenticar, vector AV:N/AC:L/PR:N/UI:N. <b>Gancho de base instalada, y es el mas cercano del dia:</b> Evidian es la division de identidad de Atos y Eviden, europea, y WAM es el portal de acceso con el que se autentican los empleados en sanidad publica, administracion y gran empresa en Espana y Francia.",
+   "imp": "<b>Lo que esta en juego no es una sesion, es el segundo factor:</b> una API de gestion de credenciales WebAuthn abierta sin autenticar permite dar de alta una llave de acceso propia contra la cuenta de otro, y a partir de ahi entrar como esa persona con el factor fuerte a favor. <b>Por que merece la prisa pese a no estar explotada:</b> es un producto de autenticacion, el fallo es de los que no dejan rastro en los registros de acceso, y el apano del fabricante se aplica en minutos. <b>Lo que lo atenua:</b> ninguna fuente oficial declara explotacion observada, y Evidian no acumula ninguna entrada en el catalogo de explotadas.",
+   "fu": [
+    [
+     "Aviso Q009697 de Evidian",
+     "https://customercare.evidian.com/page/q009697"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-146670"
+    ]
+   ],
+   "det": "<p><b>Mecanica:</b> falta de autenticacion (ausencia de control de acceso) en la API REST de WebAuthn y FIDO2, tanto en despliegue propio como en el servicio gestionado. El CNA publica los dos baremos y coinciden en lo grave: 9,8 en CVSS 3.1 y 9,3 en CVSS 4.0.</p><p><b>Sobre el apano:</b> el aviso Q009697 da dos pasos concretos que se aplican en la consola de administracion, pestana avanzada de cada servidor de autenticacion, sin reinicio de servicio ni cambio de version. Por eso esta ficha dice mitigar primero y parchear despues, al reves de lo habitual.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Proxmox VE",
+   "ini": "PV",
+   "area": "Virtualizacion",
+   "ic": "sistemas",
+   "punt": "9,4",
+   "cves": "CVE-2026-157312, CVE-2026-158251 (2 CVE)",
+   "tags": [
+    "px"
+   ],
+   "res": "<b>Dos paquetes distintos:</b> subir <code>spiceterm</code> a 3.4.3 o posterior y <code>libpve-network-api-perl</code> a 1.6.16 o posterior, con el repositorio de Proxmox al dia. <b>Mitigacion para la de la consola:</b> quitar el permiso VM.Console a quien no lo necesite, que es el unico requisito de CVE-2026-157312. <b>Mitigacion para la de red:</b> CVE-2026-158251 exige ser administrador de redes definidas por software, asi que revisar quien tiene ese rol es tan util como parchear.",
+   "apl": "<b>Producto y versiones:</b> Proxmox VE con <code>spiceterm</code> anterior a 3.4.3 y <code>libpve-network-api-perl</code> anterior a 1.6.16. <b>El condicionante reparte mucho:</b> la primera la explota cualquiera con permiso de consola sobre una maquina virtual, que suele ser medio departamento de sistemas; la segunda exige privilegios altos de administrador de SDN. <b>Gancho de base instalada:</b> Proxmox es el hipervisor con el que la pyme y la mediana empresa espanola se han ido saliendo de VMware desde las subidas de precio de Broadcom, asi que hay mucha instalacion reciente y poco procedimiento de parcheo todavia.",
+   "imp": "<b>Lo que importa aqui es el salto de ambito:</b> las dos tienen SC:H/SI:H/SA:H en el baremo nuevo, es decir que de la maquina virtual o del interfaz de red se sale al anfitrion. En un hipervisor eso es pasar de un inquilino a todos. <b>La primera es la que de verdad preocupa:</b> solo pide VM.Console, que es el permiso que se reparte con mas alegria, y termina en desbordamiento de memoria en el proceso del anfitrion. <b>Lo que lo atenua:</b> Proxmox no tiene ninguna entrada en el catalogo de explotadas y ninguna fuente declara explotacion observada.",
+   "fu": [
+    [
+     "Ficha del registro nacional de CVE-2026-157312",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-157312"
+    ],
+    [
+     "Avisos de seguridad de Proxmox en el foro",
+     "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/"
+    ]
+   ],
+   "det": "<p><b>Discrepancia de descripcion:</b> el registro nacional describe CVE-2026-157312 como desbordamiento de entero en <code>init_spiceterm()</code>, mientras que el titulo del CNA habla de desbordamiento de memoria dinamica al redimensionar via <code>VD_AGENT_MONITORS_CONFIG</code>. Puede ser el mismo fallo contado por sus dos extremos, pero no se da por resuelto: conviene leer los dos commits antes de describirselo a nadie.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Lucee",
+   "ini": "LU",
+   "area": "Servidor de aplicaciones CFML",
+   "ic": "dev",
+   "punt": "9,3",
+   "cves": "CVE-2026-157914",
+   "tags": [
+    "lu"
+   ],
+   "res": "<b>No seguir la version que dice la ficha, porque no existe:</b> el registro habla de subir a 5.4.4.22 y a 6.0.1.1, y ninguna de las dos es una version publicada de Lucee. Ver la discrepancia. <b>Lo que si se puede hacer:</b> estar en una rama con soporte, que hoy es la 6.2.x, y comprobar que <code>Admin.cfc</code> no es alcanzable desde fuera. <b>Mitigacion efectiva:</b> bloquear en el servidor web el acceso a <code>/lucee/admin</code> y a la ruta de contexto de administracion, que es por donde se invoca.",
+   "apl": "<b>Producto y versiones:</b> Lucee, segun el CNA, anterior a 5.4.4.22 y la rama 6.0 anterior a 6.0.1.1. Las referencias del propio aviso apuntan a codigo de la 5.4.3.16. <b>El condicionante es que no hay condicionante:</b> el CNA le da AV:N/PR:N/UI:N, ejecucion de codigo sin autenticar al invocar <code>invoke()</code> de <code>Admin.cfc</code>. <b>Gancho de base instalada:</b> Lucee es el motor CFML libre con el que se mantienen aplicaciones heredadas de ColdFusion, que en Espana siguen vivas en seguros y en administracion local; son justo las que nadie mira.",
+   "imp": "<b>Esto no es parchea ya, es revisa por que esto no entro en el ciclo:</b> las versiones que cita el aviso son de hace anos y la rama estable de Lucee va por la 6.2.x. Si hay una instalacion afectada, el problema no es este fallo, es que lleva anos sin tocarse. <b>El dato que lo confirma:</b> en el proveedor de actualizaciones de Lucee, la rama 5.4.4 cierra en 5.4.4.38 y la 6.0.1 en 6.0.1.83, muy por encima de los numeros del aviso. <b>Lo que lo atenua:</b> ninguna fuente declara explotacion observada y Lucee no tiene entradas en el catalogo de explotadas.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-157914"
+    ],
+    [
+     "Commit del arreglo",
+     "https://github.com/lucee/Lucee/commit/57dac7c08f9db024f5dd4be28be388b9db517a90"
+    ]
+   ],
+   "det": "<p><b>Como se comprobo la discrepancia de versiones:</b> el proveedor de actualizaciones de Lucee publica 2.223 versiones. En la rama 5.4.4 la ultima estable es 5.4.4.38 y 5.4.4.22 solo aparece como compilacion de desarrollo; en la rama 6.0.1 la ultima es 6.0.1.83 y 6.0.1.1 no existe. Las ramas vivas hoy llegan a 6.2.11.</p><p><b>Mecanica:</b> el metodo <code>invoke()</code> de <code>Admin.cfc</code> es alcanzable sin autenticar y permite ejecutar codigo. Las referencias del aviso apuntan a codigo de la 5.4.3.16, lo que encaja con que el fallo y su arreglo sean antiguos.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "MongoDB Ops Manager",
+   "ini": "MO",
+   "area": "Bases de datos",
+   "ic": "sistemas",
+   "punt": "9,3",
+   "cves": "CVE-2026-155101",
+   "tags": [
+    "mo"
+   ],
+   "res": "<b>Subir a 9.0.4 o a 8.0.30:</b> los rangos afectados cierran en 9.0.3 y en 8.0.29, asi que la siguiente de cada rama lo corrige. <b>Mitigacion mientras tanto:</b> sacar el portal de Ops Manager de internet y dejarlo solo en red interna o detras de VPN, porque el fallo se dispara desde la pantalla de recuperacion de contrasena. <b>Comprobacion util hoy:</b> revisar si existen cuentas cuyos correos se diferencien solo en mayusculas y minusculas, que es la condicion del fallo.",
+   "apl": "<b>Producto y versiones:</b> MongoDB Ops Manager de la 9.0.0 a la 9.0.3 y de la 8.0.0 a la 8.0.29. <b>El condicionante es real y acota mucho:</b> hace falta que exista un par de cuentas cuyos identificadores coincidan al normalizar mayusculas y minusculas en Unicode; en instalaciones con un unico dominio de correo corporativo es poco probable, en las que han ido fusionando directorios no tanto. <b>Gancho de base instalada:</b> Ops Manager es la consola con la que se gestionan los despliegues de MongoDB autoalojados, habituales en comercio electronico y en banca espanola.",
+   "imp": "<b>Lo que esta en juego es la cuenta de maximo privilegio:</b> un tercero sin autenticar puede conseguir que el token de recuperacion de una cuenta gemela por mayusculas acabe fijando la contrasena del Global Owner, que es quien manda sobre todos los despliegues gestionados. <b>Por que no esta mas arriba:</b> depende de que se de esa colision de cuentas, no es explotable contra cualquier instalacion. <b>Los dos baremos coinciden en lo grave:</b> 9,8 en el baremo viejo y 9,3 en el nuevo, sin discrepancia entre ellos.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-155101"
+    ],
+    [
+     "Incidencia CLOUDP-483114 de MongoDB",
+     "https://jira.mongodb.org/browse/CLOUDP-483114"
+    ]
+   ],
+   "det": "<p><b>Mecanica:</b> desajuste en el tratamiento de mayusculas y minusculas en Unicode dentro de la recuperacion de contrasena. Cuando existen dos cuentas cuyos identificadores colapsan al mismo valor al normalizar, el token emitido para una sirve para fijar la contrasena de la otra, y el escenario que describe MongoDB es que la otra sea el Global Owner.</p><p><b>Los dos baremos:</b> 9,8 en CVSS 3.1 y 9,3 en CVSS 4.0, publicados los dos por el CNA de MongoDB y sin contradiccion entre si.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Camunda 8",
+   "ini": "CA",
+   "area": "Orquestacion de procesos de negocio",
+   "ic": "dev",
+   "punt": "9,2",
+   "cves": "CVE-2026-77229",
+   "tags": [
+    "cm"
+   ],
+   "res": "<b>Subir a 8.9.19 o posterior:</b> el rango afectado cierra en 8.9.18, y las alfa 8.10.0-alpha4 y alpha5 tambien estan dentro. <b>Mitigacion que vale mas que el parche:</b> el fallo esta en el transporte entre nodos del cluster de Zeebe, que no deberia ser alcanzable desde fuera del cluster; cerrar esos puertos a la red de aplicacion resuelve la exposicion real. <b>Comprobacion de hoy:</b> verificar que los puertos de transporte interno de Zeebe no estan publicados ni accesibles desde las redes de usuario.",
+   "apl": "<b>Producto y versiones:</b> Camunda 8 de la 8.9.0 a la 8.9.18 y las alfa 8.10.0-alpha4 y alpha5. <b>El condicionante es la exposicion de red:</b> la deserializacion insegura va por el serializador Java de Kryo en el transporte del cluster, asi que el riesgo depende por completo de quien llega a esos puertos. <b>Gancho de base instalada:</b> Camunda es el motor de procesos con el que banca y seguros en Espana orquestan altas, contratacion y reclamaciones; donde esta, esta en el camino critico del negocio.",
+   "imp": "<b>Entra por el baremo nuevo y no por el viejo, y conviene saberlo:</b> 9,2 en CVSS 4.0 frente a 8,1 en CVSS 3.1. Con el filtro de criticas del registro nacional esta ficha no habria aparecido. Ver la discrepancia. <b>Lo que la hace seria donde aplica:</b> la deserializacion insegura con Kryo y el serializador de Java es el patron clasico de ejecucion de codigo remota, y aqui corre en los nodos que ejecutan los procesos. <b>Lo que la atenua:</b> el AT:P del vector refleja que hacen falta condiciones del entorno, y Camunda no tiene entradas en el catalogo de explotadas.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-77229"
+    ],
+    [
+     "Commit del arreglo",
+     "https://github.com/camunda/camunda/commit/ddff64a6a5c52ebffe2333ab359363fac6034f57"
+    ]
+   ],
+   "det": "<p><b>Mecanica:</b> deserializacion insegura en el transporte del cluster de Zeebe por el uso del serializador de Java dentro de Kryo. Kryo con <code>JavaSerializer</code> acepta grafos de objetos arbitrarios, que es el camino clasico a ejecucion de codigo.</p><p><b>Los dos baremos, que es lo que la mete en este correo:</b> <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H</code> da 9,2, mientras que <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</code> da 8,1. El baremo nuevo trata la condicion de entorno como AT:P y el viejo la metia en AC:H, y esa sola diferencia cruza el umbral de 9,0.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Axigen Mail Server",
+   "ini": "AX",
+   "area": "Correo",
+   "ic": "correo",
+   "punt": "9,1",
+   "cves": "CVE-2026-157298",
+   "tags": [
+    "ax"
+   ],
+   "res": "<b>Subir a 10.6.43 o a 10.7.6:</b> son las dos versiones correctoras, una por rama, y Axigen las documenta en sus notas de actualizacion. <b>Mitigacion mientras tanto:</b> forzar la caducidad de los tokens de sesion y de recuperacion vivos, porque el fallo es que son predecibles y los ya emitidos siguen siendolo despues de parchear. <b>Despues de parchear:</b> obligar a reiniciar sesion a toda la plantilla, que es la unica forma de invalidar lo que se pudiera haber predicho.",
+   "apl": "<b>Producto y versiones:</b> Axigen Mail Server de la 10.4.0 a la 10.6.43 y de la 10.7.0 a la 10.7.6. <b>El condicionante baja el riesgo:</b> el vector trae AC:H y AT:P, complejidad alta y condiciones del entorno, porque hay que acertar con la ventana de generacion del token. <b>Gancho de base instalada:</b> Axigen es el servidor de correo que usan bastantes proveedores de alojamiento y pymes espanolas que no han ido a Microsoft 365 ni a Google, y ahi atiende el correo de todos sus clientes a la vez.",
+   "imp": "<b>Entra por el baremo nuevo y la diferencia es enorme:</b> 9,1 en CVSS 4.0 frente a 7,4 en CVSS 3.1. Es la segunda ficha del dia que el filtro de criticas del registro nacional se habria comido. Ver la discrepancia. <b>Lo que esta en juego:</b> un generador de numeros aleatorios debil hace predecibles los tokens de seguridad, y con un token de recuperacion predicho se entra en el buzon sin tocar la contrasena. <b>Lo que la atenua:</b> ninguna fuente declara explotacion observada y Axigen no tiene entradas en el catalogo de explotadas.",
+   "fu": [
+    [
+     "Aviso 422 de Axigen",
+     "https://www.axigen.com/kb/show/422"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-157298"
+    ]
+   ],
+   "det": "<p><b>Mecanica:</b> generador de numeros pseudoaleatorios debil, de modo que los tokens de seguridad que emite el servidor son predecibles. El CNA es VulnCheck y publica los dos baremos.</p><p><b>La diferencia de puntuacion:</b> <code>CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N</code> da 9,1 frente a <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</code>, que da 7,4. Mismo vector en lo esencial y punto y siete decimas de diferencia: es el ejemplo mas limpio del dia de por que no se usa el filtro de criticas del registro nacional.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "HOY 23/12",
+   "urgente": true,
+   "prod": "Meta WhatsApp y F5 AI Guardrails and Red Team",
+   "cve": "CVE-2026-23871 y CVE-2026-144435",
+   "nota": "<b>Vencen hoy, no ayer:</b> el registro de ayer las daba por vencidas el 22 y su fecha limite real es el 23, asi que la cola de vencidos sigue en 42 y no en 44. <b>Las dos entraron el 9 de diciembre:</b> catorce dias de plazo, el estandar antes de la directiva nueva. <b>Campana de ransomware asociada:</b> ninguna de las dos."
+  },
+  {
+   "vence": "MANANA 24/12",
+   "urgente": true,
+   "prod": "Palo Alto Networks PAN-OS",
+   "cve": "CVE-2026-0342",
+   "nota": "<b>Perimetro, y en visperas:</b> entro el 10 de diciembre. Es el tipico plazo que se pasa por el puente. <b>Si hay cortafuegos de Palo Alto en el alcance:</b> conviene cerrarla antes del 24 aunque sea con ventana de urgencia, porque a partir del 25 nadie va a mirarlo. <b>Campana de ransomware asociada:</b> no consta."
+  },
+  {
+   "vence": "25/12",
+   "urgente": true,
+   "prod": "ServiceNow AI Platform y Apple iOS y iPadOS",
+   "cve": "CVE-2026-138442 y CVE-2026-145459",
+   "nota": "<b>Las dos nuevas de hoy:</b> tres dias de plazo, que es lo mas corto que concede el catalogo, y las dos con exigencia de triaje forense ademas del parche. <b>Lo que significa el triaje forense:</b> CISA no se conforma con parchear, pide comprobar si el equipo ya estaba comprometido. Para una empresa espanola no obliga, pero es exactamente lo que preguntaria un perito o la aseguradora. <b>Campana de ransomware asociada:</b> desconocida en las dos."
+  },
+  {
+   "vence": "30/12",
+   "urgente": false,
+   "prod": "Google Chromium, Adobe Experience Manager, Grafana y Liferay Portal y DXP",
+   "cve": "CVE-2024-3157, CVE-2025-54249, CVE-2025-4123 y CVE-2024-25608",
+   "nota": "<b>Las cuatro entraron el 16 de diciembre.</b> <b>Dos de ellas se cruzan con fichas de hoy:</b> Adobe Experience Manager y Grafana aparecen hoy con criticas nuevas, asi que el mismo equipo tiene que mirar el producto por dos motivos a la vez y conviene juntar las dos ventanas. <b>Liferay suma dos entradas en la cola de vencidos,</b> asi que ahi ya hay un patron de plazos que no se cierran."
+  },
+  {
+   "vence": "VENCIDOS",
+   "urgente": true,
+   "prod": "La cola de vencidos se mantiene en 42 entradas",
+   "cve": "8 de Mitel MiCollab, 5 de Microsoft, y 29 mas",
+   "nota": "<b>Contada entrada a entrada, igual que ayer:</b> 42, con fecha de alta desde el 1 de diciembre y plazo ya pasado. No ha crecido porque las dos que se esperaban vencer ayer vencen hoy. <b>Por fabricante:</b> Mitel 8, Microsoft 5, y dos cada uno Apple, Veeam, F5, Liferay, Apache, Fortinet y Cisco. <b>Las de Mitel siguen siendo las que mas pesan:</b> ocho entradas y cinco antecedentes del fabricante con campana de ransomware asociada."
+  }
+ ],
+ "plazos_pie": "Las dos entradas nuevas de hoy llevan ademas exigencia de triaje forense, que es la novedad de la directiva BOD 26-04: no basta con parchear, hay que comprobar si el activo ya estaba comprometido. Ninguna de las nueve consta con uso en campanas de ransomware: las nueve figuran como desconocido.",
+ "discrepancias": {
+  "entrada": "Seis discrepancias hoy, y cinco de ellas cambian lo que hay que hacer. Las dos de baremo son el argumento de siempre: con el filtro de criticas del registro nacional, Camunda y Axigen no habrian aparecido en este correo. Ninguna se arbitra aqui: se dan las dos cifras o las dos versiones y se deja la decision al que conoce su instalacion.",
+  "filas": [
+   [
+    "CVE-2026-145459 (Apple iOS y iPadOS)",
+    "El catalogo de CISA la lista como explotada, sin matices, con plazo el 25 de diciembre y exigencia de triaje forense.",
+    "Apple dice que conoce un informe de que el fallo puede haber sido explotado en un ataque extremadamente sofisticado contra personas concretas, en versiones anteriores a iOS 27.3.",
+    "No es contradiccion, es alcance. Hay que parchear igual, pero la probabilidad de estar afectado depende de si alguien tiene a esa plantilla en el punto de mira."
+   ],
+   [
+    "CVE-2026-145459 (Apple iOS y iPadOS)",
+    "Unica puntuacion publicada: 7,0, de fuente secundaria, con vector local, complejidad alta e interaccion del usuario.",
+    "Ni Apple ni el registro nacional publican puntuacion propia, y el catalogo de explotadas no puntua.",
+    "Se publica el 7,0 porque es lo que hay, y se la pone la primera del dia de todas formas. La puntuacion mide dificultad teorica, no si alguien esta explotandola."
+   ],
+   [
+    "CVE-2026-157914 (Lucee)",
+    "El CNA da como corregidas la 5.4.4.22 y la 6.0.1.1.",
+    "En el proveedor de actualizaciones de Lucee la rama 5.4.4 solo publica hasta 5.4.4.38 y la 6.0.1 hasta 6.0.1.83; 5.4.4.22 solo existe como compilacion de desarrollo y 6.0.1.1 no existe.",
+    "No se puede recomendar subir a una version que no existe. La accion util es estar en la rama con soporte, hoy la 6.2.x, y cerrar el acceso a la consola de administracion."
+   ],
+   [
+    "CVE-2026-142621 (Grafana)",
+    "El registro del CNA lista como unicas afectadas las versiones exactas 12.1.10, 12.2.8, 12.3.6, 12.4.2 y 13.0.0, con el resto como no afectadas y sin rangos.",
+    "El texto del aviso describe la exposicion por interruptor de funcionalidad y dice que las expresiones SQL vienen activadas de serie a partir de 13.1.0, version que la tabla no menciona.",
+    "Las cinco tienen pinta de ser las versiones ya corregidas y no las vulnerables, pero no se arbitra. La accion que no depende de resolverlo es desactivar el interruptor sqlExpressions."
+   ],
+   [
+    "CVE-2026-77229 (Camunda 8)",
+    "CVSS 4.0: 9,2, con AT:P.",
+    "CVSS 3.1: 8,1, con AC:H.",
+    "Entra en este correo por el baremo nuevo. Con el filtro de criticas del registro nacional no habria salido."
+   ],
+   [
+    "CVE-2026-157298 (Axigen Mail Server)",
+    "CVSS 4.0: 9,1.",
+    "CVSS 3.1: 7,4.",
+    "Punto y siete decimas de diferencia sobre el mismo fallo. Entra por el baremo nuevo, igual que Camunda."
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no hay nada: devolvieron 403 las dos paginas de avisos de Adobe (APSB26-199 de Experience Manager y APSB26-240 de AEM Forms), que son fabricante nuevo en esta lista, y tambien la API y la pagina de versiones de GitHub, de donde se queria confirmar si existe una version 0.9.16 de LibVNCServer. El articulo KB3241765 de ServiceNow responde 200 pero sirve una pagina vacia que se rellena con JavaScript, asi que en la practica no entrega contenido: cuenta como no alcanzada igual que un 403. En los tres casos los rangos de version y las soluciones salen del registro del CNA, que respondio para los 27 identificadores consultados. Lo de LibVNCServer se resolvio por otra via: comprobando que la etiqueta 0.9.16 no existe en el repositorio y que el registro de cambios no se toca desde diciembre de 2024.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, con cabecera last-modified comprobada), registro nacional de vulnerabilidades del NIST barrido sin filtro de severidad, cveawg.mitre.org para 27 identificadores, y los avisos de Apple, Grafana, Evidian, Axigen, MongoDB y Red Hat. Las versiones de Lucee se contrastaron contra su proveedor de actualizaciones y las de LXD y Webmin contra sus repositorios."
+}
