@@ -1,0 +1,562 @@
+{
+ "iso": "2026-12-24",
+ "fecha": "jueves 24 de diciembre de 2026",
+ "cierre": "08:15 CET",
+ "titular": "Movable Type: dos entradas en el catalogo de explotadas, y el fabricante ya declaraba ataques el 1 de diciembre, 22 dias antes que CISA. Quantum CatDV: dos fallos que se encadenan hasta crear un administrador y vaciar la base del archivo, plazo el 26. Mitel MiCollab: cuatro criticas sin autenticar, tres de ellas de 10,0, sobre un producto que ya arrastra ocho entradas de explotadas vencidas el 21. La biblioteca keras: ejecucion de codigo con solo cargar un modelo, y viaja dentro de media plataforma de IA. IBM Verify Access: 28 identificadores el mismo dia, seis por encima de 9,0, en la pasarela que autentica todo lo demas.",
+ "kpi": {
+  "explotadas": 4,
+  "criticas": 58,
+  "umbral": 718,
+  "plazos": 11,
+  "caidas": 3
+ },
+ "nota": "794 fichas revisadas del 23 de diciembre completo y del 24 hasta las 06:30. 718 traen puntuacion publicada, 7 estaban rechazadas y 69 no publican ninguna. 58 pasan el umbral de 9,0: 23 entran en el correo y 35 se descartan por no tener base instalada real aqui. De esas 35 descartadas, 5 ya salieron en el correo de ayer. El catalogo de explotadas ha publicado por segundo dia seguido: version 2026.12.23, 1.867 entradas, cuatro altas nuevas y las cuatro con plazo el 26 de diciembre.",
+ "grupos": [
+  {
+   "t": "Plataformas de empresa y web",
+   "ic": "web",
+   "e": [
+    [
+     "mt",
+     "Movable Type"
+    ],
+    [
+     "yt",
+     "YOOtheme Pro para Joomla"
+    ]
+   ]
+  },
+  {
+   "t": "Comunicaciones unificadas",
+   "ic": "correo",
+   "e": [
+    [
+     "mc",
+     "Mitel MiCollab"
+    ]
+   ]
+  },
+  {
+   "t": "Gestion de archivo y medios",
+   "ic": "ficheros",
+   "e": [
+    [
+     "qc",
+     "Quantum CatDV"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "ke",
+     "keras"
+    ],
+    [
+     "lo",
+     "pb33f libopenapi-validator"
+    ],
+    [
+     "gr",
+     "Gravitee API Management"
+    ],
+    [
+     "fj",
+     "Forgejo"
+    ]
+   ]
+  },
+  {
+   "t": "Gestion de identidades",
+   "ic": "identidad",
+   "e": [
+    [
+     "iv",
+     "IBM Verify Identity Access y Security Verify Access"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas, datos e IA",
+   "ic": "sistemas",
+   "e": [
+    [
+     "mv",
+     "Milvus"
+    ],
+    [
+     "ow",
+     "Open WebUI"
+    ],
+    [
+     "mo",
+     "MongoDB Ops Manager"
+    ]
+   ]
+  },
+  {
+   "t": "Contenedores y plataforma",
+   "ic": "contenedor",
+   "e": [
+    [
+     "rh",
+     "Red Hat OpenShift sandboxed containers"
+    ]
+   ]
+  },
+  {
+   "t": "Industrial y OT",
+   "ic": "industrial",
+   "e": [
+    [
+     "xo",
+     "XONA CSG"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Movable Type",
+   "ini": "MT",
+   "area": "Gestion de contenidos",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-125615, CVE-2026-144980 (2 CVE, las dos explotadas)",
+   "tags": [
+    "mt"
+   ],
+   "res": "<b>Subir a 9.3.3, 9.0.13 u 8.8.9 segun la rama:</b> es la version del aviso del 22 de diciembre y cierra las dos; Movable Type Premium va a 9.3.3, 9.0.13 o 2.21. <b>Mitigacion aplicable hoy sin tocar version:</b> Six Apart pide borrar el fichero mt-wizard.cgi, no solo quitarle el permiso de ejecucion, porque el comportamiento cambia segun el servidor. <b>Triaje forense, que CISA exige ademas de parchear:</b> buscar en los registros de acceso peticiones sospechosas a mt-wizard.cgi.",
+   "apl": "<b>Producto y versiones:</b> Movable Type y Movable Type Advanced anteriores a 9.3.3, 9.0.13 y 8.8.9; Premium y Premium Advanced Edition anteriores a 9.3.3, 9.0.13 y 2.21. <b>El alcance real es mucho mayor:</b> el fabricante confirma que la inyeccion de comandos afecta a todas las versiones desde la 3.3, incluidas las ramas 4, 5, 6, 7, 8.0 y 8.4 que ya estan fuera de soporte. <b>Y viaja dentro de otro producto:</b> PowerCMS de Alfasado hereda CVE-2026-125615 en sus ramas 5.00 a 5.44, 6.00 a 6.84 y 7.00 a 7.2.",
+   "imp": "<b>El fabricante declaro ataques el 1 de diciembre y el catalogo ha tardado 22 dias:</b> el aviso de Six Apart ya decia entonces, con esas palabras, que observaba ataques. Quien sigue los avisos del fabricante iba tres semanas por delante del catalogo. <b>No es una vulnerabilidad nueva:</b> lo nuevo es su entrada en el catalogo de explotadas, con plazo el 26. El parche lleva 23 dias disponible, asi que la pregunta no es parchear ya, es por que esto no entro en el ciclo. <b>Campana de ransomware asociada:</b> ninguna, consta como desconocido.",
+   "fu": [
+    [
+     "Aviso de Six Apart del 1 de diciembre (CVE-2026-125615)",
+     "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"
+    ],
+    [
+     "Aviso de Movable Type 9.3.3 del 22 de diciembre",
+     "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+    ]
+   ],
+   "det": "<p><b>Son tres identificadores y conviene no confundirlos.</b> <code>CVE-2026-125615</code> es inyeccion de comandos del sistema en mt-wizard.cgi, sin autenticar, 9,8 en CVSS 3.0 y 9,3 en 4.0, corregida el 1 de diciembre en 9.3.2. <code>CVE-2026-144980</code> es divulgacion de informacion en la Data API, corregida el 22 de diciembre en 9.3.3. <b>Las dos estan en el catalogo de explotadas desde ayer.</b> La tercera, <code>CVE-2026-139968</code>, es ejecucion de codigo Perl sin autenticar con 9,8, del mismo aviso del 22, y <b>no</b> consta como explotada.</p><p><b>La leccion incomoda del dia:</b> este correo descarto ayer CVE-2026-139968 por base instalada, con el argumento de que Movable Type tiene presencia real en Japon y testimonial en Espana. Veinticuatro horas despues el producto entra en el catalogo de explotadas por otras dos. El argumento de base instalada sigue siendo valido para decidir el orden, pero <b>no sirve para decidir que un producto no se mira</b>: lo que ha cambiado no es la base instalada espanola, es que hay alguien explotando el producto.</p><p><b>Y el detalle que mas descoloca:</b> de las tres, la que no esta declarada explotada es precisamente la de 9,8, y una de las dos que si lo estan puntua 8,7 como maximo. Es otra vez el criterio del encargo, y esta vez dentro de un mismo producto y un mismo aviso.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Quantum CatDV",
+   "ini": "QC",
+   "area": "Gestion de archivo audiovisual",
+   "ic": "ficheros",
+   "punt": "9,1",
+   "cves": "CVE-2026-156441, CVE-2026-156442 (2 CVE, las dos explotadas)",
+   "tags": [
+    "qc"
+   ],
+   "res": "<b>Subir a CatDV Server 10.8.1 o posterior:</b> es la unica via que publica Quantum y cierra las dos de golpe. <b>No hay mitigacion de configuracion publicada:</b> si no se puede subir hoy, sacar el servidor de Internet y dejarlo solo en red interna, porque las dos se explotan por red. <b>Triaje forense:</b> revisar la tabla de usuarios buscando cuentas de administrador creadas sin expediente, que es la huella que deja la primera.",
+   "apl": "<b>Producto y versiones:</b> Quantum CatDV Server anterior a 10.8.1, todas las ramas. <b>El condicionante reparte el riesgo:</b> CVE-2026-156441 no pide nada en absoluto, y CVE-2026-156442 exige un usuario autenticado con privilegios altos. <b>Gancho de base instalada:</b> CatDV es el catalogador de archivo audiovisual de televisiones, productoras y archivos de medios, y en Espana aparece sobre todo en cadenas autonomicas y productoras, gobernando el archivo maestro y los soportes de emision.",
+   "imp": "<b>Las dos se encadenan, y eso es lo que las convierte en compromiso total:</b> la primera crea una cuenta de administrador sin autenticar, y esa cuenta es justo el privilegio alto que la segunda necesita para inyectar SQL. Por separado son 9,1 y 7,7; juntas son el control de la base de datos del archivo. <b>Fabricante nuevo en el catalogo:</b> Quantum no tenia ninguna entrada previa y entra con dos el mismo dia, lo que suele indicar explotacion detectada en incidente y no investigacion de laboratorio. <b>Campana de ransomware asociada:</b> ninguna, consta como desconocido.",
+   "fu": [
+    [
+     "Boletines de seguridad de Quantum",
+     "https://www.quantum.com/en/service-support/security-bulletins/"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-156441"
+    ]
+   ],
+   "det": "<p><b>Por que importa el encadenamiento y no cada puntuacion por separado.</b> <code>CVE-2026-156441</code> es ausencia de autenticacion en una funcion critica (CWE-306): un atacante remoto sin credenciales crea una cuenta de usuario, administrador incluido, y la usa para entrar. Su vector es <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code>, 9,1. <code>CVE-2026-156442</code> es inyeccion SQL (CWE-89) que exige <code>PR:H</code>, privilegios altos, y por eso se queda en 7,7.</p><p>Leidas por separado, la segunda parece poco urgente porque pide un usuario privilegiado. Leidas juntas, <b>la primera fabrica exactamente ese usuario privilegiado</b>, asi que el requisito de privilegios de la segunda deja de ser una barrera. Es el caso de manual de dos fallos medianos que suman uno grave, y la razon por la que el catalogo las ha dado de alta a la vez.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Mitel MiCollab",
+   "ini": "MC",
+   "area": "Comunicaciones unificadas",
+   "ic": "correo",
+   "punt": "10,0",
+   "cves": "CVE-2026-158912, CVE-2026-158921, CVE-2026-158923, CVE-2026-158924 (4 CVE)",
+   "tags": [
+    "mc"
+   ],
+   "res": "<b>Cuidado con la trampa de version, que es lo importante de esta ficha:</b> subir a 10.2 SP1 FP2 (10.2.1.205) cierra las tres de 10,0 del aviso MISA-2026-0005, pero esa misma version sigue afectada por la de 9,8 del aviso MISA-2026-0006. <b>La unica version que cierra las cuatro:</b> MiCollab 10.3 (10.3.0.18). <b>Si no se puede saltar a la 10.3:</b> Mitel publica parches sueltos para 10.2.1.205 y para 9.8 SP3 FP2 (9.8.3.203) en el articulo KB000128275, y para MiVB SVI la version 2.1.0.9-4.",
+   "apl": "<b>Producto y versiones:</b> MiCollab de 10.0 (10.0.0.26) a 10.2 SP1 FP1 (10.2.1.102) y ramas 9.8 anteriores a 9.8.3.203; MiVoice Business Solution Virtual Instance anterior a 2.1.0.9-4; y para la de 9,8, MiCollab hasta 10.3 (10.3.0.18). <b>Sin condicionante ninguno:</b> las cuatro son para atacante no autenticado por red. <b>Gancho de base instalada:</b> MiCollab es centralita y mensajeria unificada muy extendida en empresa mediana y administracion local espanolas, y suele estar publicada a Internet para dar servicio al teletrabajo.",
+   "imp": "<b>Este producto ya se esta explotando, y es el argumento mas fuerte del dia:</b> MiCollab acumula ocho entradas en el catalogo de explotadas dadas de alta el 18 de diciembre con plazo el 21, es decir las ocho ya vencidas. Mitel suma 20 entradas historicas y cinco con campana de ransomware asociada. <b>Encima de eso llegan hoy cuatro criticas mas sin autenticar, tres de ellas de 10,0.</b> <b>Y el aviso describe doce fallos, no cuatro:</b> MISA-2026-0005 enumera doce, de los que solo cuatro tienen identificador por ahora, asi que es razonable esperar mas.",
+   "fu": [
+    [
+     "Aviso MISA-2026-0005 de Mitel",
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005"
+    ],
+    [
+     "Aviso MISA-2026-0006 de Mitel",
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0006"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-158912"
+    ]
+   ],
+   "det": "<p><b>Que es cada una.</b> <code>CVE-2026-158912</code> (MTLVULN-1631), inyeccion de comandos en NuPoint Unified Messaging, 10,0. <code>CVE-2026-158921</code> (MTLVULN-1666), inyeccion de comandos en el modulo de opiniones del MiCollab Client Service, 10,0. <code>CVE-2026-158923</code> (MTLVULN-1667), inyeccion de comandos en el MiCollab Client Service por validacion defectuosa de certificado, 10,0. Las tres con vector <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code>, cambio de ambito incluido. <code>CVE-2026-158924</code> (MTLVULN-1694), inyeccion de comandos en el componente de audio, web y videoconferencia, 9,8, y es la del segundo aviso.</p><p><b>Los otros ocho fallos del aviso, todavia sin identificador:</b> MTLVULN-1669 y MTLVULN-1672 (inyeccion de comandos), MTLVULN-1668 (ausencia de autorizacion), MTLVULN-1641 (falsificacion de peticion del lado del servidor), MTLVULN-1665 y MTLVULN-1640 (inyeccion SQL), MTLVULN-1633 (escritura de ficheros arbitrarios), MTLVULN-1632 (subida de ficheros arbitrarios) y MTLVULN-1664 (entidad externa XML). Casi todos calificados de criticos por el fabricante y casi todos sin autenticar.</p><p><b>Las ocho entradas vencidas del catalogo:</b> CVE-2026-146857, CVE-2026-146859, CVE-2026-146868, CVE-2026-146879, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112 y CVE-2026-155117. Todas con fecha limite 21 de diciembre.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "keras",
+   "ini": "KE",
+   "area": "Componente de aprendizaje automatico",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-14284",
+   "tags": [
+    "ke"
+   ],
+   "res": "<b>Subir a keras 3.12.3 o 3.15.0 segun la rama:</b> son las dos correctoras y no hay mitigacion de configuracion. <b>Apano aplicable hoy:</b> no cargar modelos ni configuraciones de origen no confiable, y en concreto no llamar a from_config() sobre nada que venga de fuera de la organizacion. <b>Donde hay que mirar:</b> en el inventario de los entornos de ciencia de datos, porque keras entra como dependencia arrastrada y casi nunca figura como componente propio.",
+   "apl": "<b>Producto y versiones:</b> keras anterior a 3.12.3 y anterior a 3.15.0. <b>El condicionante:</b> hace falta que la aplicacion deserialice una configuracion controlada por el atacante con keras.Model.from_config() o keras.Sequential.from_config(). <b>Dentro de que productos viaja:</b> keras es la interfaz de alto nivel que acompana a TensorFlow y va empaquetada dentro de plataformas de ciencia de datos, imagenes de contenedor de aprendizaje automatico y cuadernos gestionados de los tres grandes proveedores de nube, de modo que esta instalada en sitios donde nadie la ha pedido.",
+   "imp": "<b>Es el componente del dia y por eso encabeza el bloque:</b> una capa Lambda dentro de una configuracion permite ejecutar codigo arbitrario al reconstruir el modelo, asi que cargar un modelo descargado equivale a ejecutar lo que traiga dentro. <b>Es el patron de Log4j a menor escala:</b> el fallo no esta en un producto que se parchea sino en una biblioteca que viaja dentro de muchos, y el trabajo caro es el inventario, no el parche. <b>Exploit publico disponible no es explotacion observada:</b> hay prueba de concepto publicada en la plataforma de recompensas y ninguna fuente oficial la declara explotada.",
+   "fu": [
+    [
+     "Aviso y prueba de concepto en la plataforma de recompensas",
+     "https://huntr.com/bounties/98fde685-0b1d-47d0-a477-805715c3de62"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-14284"
+    ]
+   ],
+   "det": "<p><b>Por que una capa Lambda es ejecucion de codigo.</b> Una capa Lambda de keras envuelve una funcion de Python arbitraria dentro del grafo del modelo. Al serializar el modelo, esa funcion se guarda como codigo de bytes dentro de la configuracion; al llamar a <code>from_config()</code>, keras la reconstruye y la deja lista para ejecutarse. Sin la comprobacion que anaden 3.12.3 y 3.15.0, no hay nada que distinga una capa legitima de una preparada.</p><p><b>El vector es <code>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></b>, de fuente secundaria. El corrector esta en el commit 55888d3 del repositorio del proyecto.</p><p><b>Lo accionable de verdad:</b> cualquier flujo que descargue modelos de un repositorio publico de modelos y los cargue sin revisar es, a efectos practicos, un flujo que ejecuta codigo de terceros. Conviene tratarlo como se trata una dependencia de software y no como se trata un fichero de datos.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "pb33f libopenapi-validator",
+   "ini": "LO",
+   "area": "Componente de validacion de API",
+   "ic": "dev",
+   "punt": "9,3",
+   "cves": "CVE-2026-159159, CVE-2026-159160 (2 CVE)",
+   "tags": [
+    "lo"
+   ],
+   "res": "<b>Subir a libopenapi-validator 0.16.3:</b> cierra las dos y es la unica via. <b>No hay interruptor que desactivar:</b> el fallo esta en como se comparan las rutas, asi que no existe mitigacion de configuracion. <b>Lo que si se puede hacer hoy:</b> si la validacion de OpenAPI es la unica capa que decide la autorizacion, poner tambien una comprobacion de permisos dentro del servicio, que es justo lo que falta cuando el validador se salta.",
+   "apl": "<b>Producto y versiones:</b> pb33f libopenapi-validator anterior a 0.16.3. <b>El condicionante:</b> aplica cuando la biblioteca se usa para hacer cumplir los requisitos de seguridad declarados en la especificacion OpenAPI, que es exactamente su uso tipico en una pasarela. <b>Dentro de que productos viaja:</b> es la biblioteca de validacion de OpenAPI mas usada en Go, y aparece dentro de pasarelas de API, servidores intermedios y capas de validacion escritas a medida, donde casi nadie la tiene inventariada como dependencia de seguridad.",
+   "imp": "<b>Las dos son salto de autenticacion, no validacion defectuosa, y la diferencia es todo:</b> una compara segmentos de ruta sin descodificar el porcentaje, asi que una peticion con caracteres codificados no casa con la ruta protegida y entra sin credenciales; la otra se salta el prefijo de la ruta base sin tener en cuenta los segmentos. <b>Por que importa mas de lo que dice su puntuacion:</b> el componente afectado es precisamente el que decide si una peticion esta autorizada, asi que su fallo no degrada la seguridad, la anula para todo lo que protege.",
+   "fu": [
+    [
+     "Aviso del proyecto y version 0.16.3",
+     "https://github.com/pb33f/libopenapi-validator/releases/tag/v0.16.3"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-159159"
+    ]
+   ],
+   "det": "<p><b>Donde esta cada fallo.</b> <code>CVE-2026-159159</code> esta en <code>lookupRecursive()</code> del arbol radix (fichero radix/tree.go), que compara los segmentos de ruta escapados sin descodificar el porcentaje: una peticion con <code>%2f</code> o secuencias equivalentes no casa con la ruta declarada y se escapa de la comprobacion. <code>CVE-2026-159160</code> esta en el emparejamiento de la ruta base del servidor (router/server.go), que recorta el prefijo sin tener en cuenta los limites de segmento.</p><p>Las dos puntuan 9,3 en CVSS 4.0 y 9,1 en 3.1, las dos por encima del umbral, y las dos se corrigen en el mismo commit 70dff79. <b>El aviso conjunto es GHSA-jqw8-43g9-626f</b>, que no se pudo abrir directamente porque los avisos de GitHub rechazan el acceso automatizado; los rangos y los ficheros salen del registro del CNA.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "IBM Verify Identity Access y Security Verify Access",
+   "ini": "IV",
+   "area": "Gestion de identidades",
+   "ic": "identidad",
+   "punt": "9,8",
+   "cves": "CVE-2026-125351, CVE-2026-17205, CVE-2026-13261, CVE-2026-16820, CVE-2026-19495, CVE-2026-16995 (6 CVE)",
+   "tags": [
+    "iv"
+   ],
+   "res": "<b>Subir a IBM Verify Identity Access 11.0.4 o a Security Verify Access 10.0.9.5:</b> IBM publica las dos y cubren el lote completo, tanto en formato aparato como en contenedor. <b>No hay mitigacion de configuracion para la de 9,8 sin autenticar:</b> mientras no se pueda subir, dejar el aparato fuera de Internet y limitar el acceso a la consola a la red de administracion. <b>Para la de 9,0:</b> es deserializacion insegura de objetos Java, asi que ayuda filtrar el trafico hacia los puntos que aceptan objetos serializados.",
+   "apl": "<b>Producto y versiones:</b> IBM Security Verify Access de 10.0 hasta 10.0.9.4 Interim Fix 001 e IBM Verify Identity Access de 11.0 hasta 11.0.3.2 Interim Fix 001. <b>Condicionante solo en una:</b> CVE-2026-13261, la de validacion criptografica mas debil de lo esperado, depende de la configuracion; las otras cinco no piden nada especial. <b>Gancho de base instalada:</b> es la pasarela de acceso con la que banca, seguros y gran empresa espanolas publican sus aplicaciones internas, de modo que esta colocada justo delante de todo lo demas.",
+   "imp": "<b>No son seis fallos sueltos, es una revision completa del producto:</b> IBM ha publicado 28 identificadores sobre esta misma pareja de productos el mismo dia y a la misma hora, de los que seis pasan de 9,0. Eso se planifica como actualizacion de plataforma, no como seis parches. <b>Lo que de verdad aprieta:</b> CVE-2026-125351 es ejecucion de comandos del sistema sin autenticar en el aparato que controla la autenticacion de todo lo demas, y CVE-2026-17205, CVE-2026-16820 y CVE-2026-19495 son respectivamente salto de autenticacion, suplantacion de usuarios y falsificacion de testigos de seguridad.",
+   "fu": [
+    [
+     "Boletin de seguridad de IBM (nodo 7301977)",
+     "https://www.ibm.com/support/pages/node/7301977"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-125351"
+    ]
+   ],
+   "det": "<p><b>Las seis que pasan el umbral.</b> <code>CVE-2026-125351</code>, 9,8, ejecucion de comandos del sistema sin autenticar. <code>CVE-2026-17205</code>, 9,8, salto de autenticacion por validacion defectuosa de certificado. <code>CVE-2026-13261</code>, 9,1, validacion criptografica mas debil de lo esperado en ciertas configuraciones. <code>CVE-2026-16820</code>, 9,1, salto de autenticacion y suplantacion de otros usuarios por validacion defectuosa de atributos controlados por el usuario. <code>CVE-2026-19495</code>, 9,1, falsificacion de testigos de seguridad. <code>CVE-2026-16995</code>, 9,0, ejecucion de codigo por deserializacion insegura de objetos Java.</p><p><b>El dato de contexto que cambia la planificacion:</b> el barrido del dia devuelve <b>28 identificadores</b> sobre Verify Access y Verify Identity Access, publicados todos el 23 de diciembre a las 16:19. Las otras 22 van de 2,9 a 8,1 e incluyen cinco por encima de 8,0. Quien solo mire las seis criticas aplicara el mismo parche igualmente, pero medira mal el alcance de la ventana de mantenimiento.</p><p><b>Fuente:</b> los dos boletines son los nodos 7301976 y 7301977 del portal de soporte de IBM. <b>Ninguno de los dos entrego contenido en esta ejecucion:</b> responden 200 y sirven una pagina de busqueda sin resultados. Los rangos, las puntuaciones y las versiones correctoras salen del registro del CNA de IBM.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "YOOtheme Pro para Joomla",
+   "ini": "YT",
+   "area": "Gestion de contenidos",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-154967",
+   "tags": [
+    "yt"
+   ],
+   "res": "<b>Subir a YOOtheme Pro 5.0.60:</b> publicada el 23 de diciembre y confirmada en el registro de cambios del fabricante, que cita el identificador expresamente. <b>Para la rama 4:</b> el rango afectado cierra en 4.5.36, asi que hay que ir a 4.5.37 o posterior. <b>Mitigacion mientras tanto:</b> restringir el acceso al constructor de paginas y comprobar si el punto de entrada de GraphQL responde sin sesion iniciada.",
+   "apl": "<b>Producto y versiones:</b> YOOtheme Pro para Joomla de 4.5.0 a 4.5.36 y de 5.0.0 a 5.0.59. <b>Sin condicionante:</b> es ejecucion de codigo remoto sin autenticar mediante las directivas de las consultas de GraphQL del constructor de paginas. <b>Gancho de base instalada:</b> YOOtheme Pro es la plantilla y el constructor comercial mas extendido en Joomla, y Joomla sigue sosteniendo webs de ayuntamientos, colegios profesionales y pymes espanolas, muchas mantenidas por agencias pequenas sin ciclo de parcheo.",
+   "imp": "<b>Es ejecucion de codigo sin credenciales en la capa de plantilla, que es el peor sitio posible:</b> el constructor de paginas esta activo en todas las paginas del sitio, no en un modulo que se pueda desactivar mientras se parchea. <b>Historial del gestor en el catalogo:</b> Joomla acumula dos entradas de explotadas, entre ellas CVE-2023-23752, que se uso de forma indiscriminada para leer configuraciones y robar credenciales de base de datos. <b>Por que entra cuando decenas de complementos se quedan fuera:</b> esta no es un complemento marginal, es la capa de presentacion del sitio entero.",
+   "fu": [
+    [
+     "Registro de cambios de YOOtheme Pro 5.0.60",
+     "https://yootheme.com/support/yootheme-pro/changelog"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-154967"
+    ]
+   ],
+   "det": "<p><b>Donde esta el fallo:</b> el constructor de paginas acepta consultas de GraphQL y no valida suficientemente las directivas que llevan dentro, de modo que una directiva interna se puede usar en un contexto en el que no deberia estar permitida. El resultado es ejecucion de codigo en el servidor sin necesidad de sesion.</p><p><b>Confirmado contra el fabricante:</b> el registro de cambios de YOOtheme recoge, bajo el epigrafe de seguridad de la version 5.0.60 del 23 de diciembre de 2026, la linea literal <code>CVE-2026-154967: Fix insufficient validation of directives in GraphQL queries</code>, junto con otras tres correcciones de seguridad del mismo lanzamiento: validacion insuficiente de sesion en la vista previa del personalizador, validacion insuficiente de tipo de fichero en el cargador de Google Fonts y comprobaciones de acceso insuficientes al guardar modulos del constructor.</p><p><b>Unica puntuacion publicada:</b> 9,3 en CVSS 4.0, vector <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</code>, asignada por el CNA de Joomla. No hay puntuacion en CVSS 3.1, asi que <b>con el filtro de criticas que este encargo prohibe usar, esta ficha no habria aparecido.</b></p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Milvus",
+   "ini": "MV",
+   "area": "Bases de datos vectoriales",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-158813",
+   "tags": [
+    "mv"
+   ],
+   "res": "<b>Subir a Milvus 2.6.25 o 3.0.3 segun la rama:</b> son las dos versiones correctoras. <b>Mitigacion aplicable hoy sin tocar version:</b> cortar el acceso al punto /management/config/alter desde fuera, que es donde falta la autenticacion, y dejar el puerto de gestion solo en red interna. <b>Comprobacion:</b> revisar si las claves de configuracion de etcd han cambiado sin que haya ningun cambio planificado detras.",
+   "apl": "<b>Producto y versiones:</b> Milvus de 2.6.16 a 2.6.24 y de 3.0.0 a 3.0.2. <b>El condicionante:</b> hace falta alcanzar el puerto de gestion, que en los despliegues por defecto de contenedor queda escuchando sin autenticacion ninguna. <b>Gancho de base instalada:</b> Milvus es la base de datos vectorial que esta debajo de buena parte de los proyectos de busqueda semantica y de asistentes con IA que las empresas espanolas han montado este ano, y suele vivir en un contenedor que nadie ha vuelto a mirar desde que se desplego.",
+   "imp": "<b>Escribir configuracion arbitraria en etcd es control del cumulo, no una simple fuga:</b> quien escribe la configuracion decide donde se guardan los datos y con que credenciales se accede a ellos, asi que el fallo termina en toma del servicio completo. <b>Sin autenticar y por red:</b> 9,8 en el baremo 3.1 y 9,3 en el 4.0, los dos muy por encima del umbral. <b>Por que no es nicho:</b> es infraestructura desplegada deprisa a lo largo de 2026, normalmente fuera del inventario de sistemas y fuera del ciclo de parcheo, que es la combinacion que mas incidentes produce.",
+   "fu": [
+    [
+     "Version 3.0.3 del proyecto",
+     "https://github.com/milvus-io/milvus/releases/tag/v3.0.3"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-158813"
+    ]
+   ],
+   "det": "<p><b>Donde esta el fallo:</b> en <code>HandleAlterConfig()</code>, la funcion que atiende <code>POST /management/config/alter</code>. No comprueba autenticacion, de modo que cualquiera que alcance el puerto de gestion puede escribir claves arbitrarias de configuracion en etcd, que es el almacen de configuracion y de metadatos del cumulo.</p><p><b>Los dos baremos coinciden en que es grave:</b> 9,8 en <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code> y 9,3 en CVSS 4.0, los dos del mismo asignador. Se corrige en los commits 8dc64e9 y 3f63d4e.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Open WebUI",
+   "ini": "OW",
+   "area": "Plataformas de IA",
+   "ic": "sistemas",
+   "punt": "9,6",
+   "cves": "CVE-2026-154786",
+   "tags": [
+    "ow"
+   ],
+   "res": "<b>Subir a Open WebUI 0.13.5:</b> es la version que corrige y la unica via. <b>Mitigacion mientras tanto:</b> desactivar la pestana de navegador y la vista previa de terminal, que es el componente afectado y rara vez es imprescindible. <b>Donde hay que mirar:</b> en los despliegues internos de asistentes con modelos propios, que es donde esta herramienta se instala por iniciativa de un equipo y sin pasar por sistemas.",
+   "apl": "<b>Producto y versiones:</b> Open WebUI de 0.13.0 a 0.13.4. <b>El condicionante:</b> requiere que la victima visite una pagina preparada, porque el salto se produce en el servidor intermedio de la vista previa, que normaliza la ruta despues de anadir el identificador de sesion en lugar de antes. <b>Gancho de base instalada:</b> Open WebUI es la interfaz con la que la mayoria de las organizaciones que han montado un modelo propio se lo publican a su plantilla, y suele quedar accesible desde la red interna entera sin segmentar.",
+   "imp": "<b>El cambio de ambito es lo que lo sube a 9,6:</b> el vector marca S:C, es decir que desde la pagina previsualizada se alcanza la API del servidor de terminal y se sale del ambito del navegador al del servidor. <b>Lo que hay al otro lado:</b> un servidor de terminal, o sea ejecucion de ordenes en la maquina que aloja el asistente, con las credenciales de los modelos y de las fuentes de datos conectadas. <b>Sin explotacion declarada:</b> ninguna fuente oficial la da por explotada, y tampoco consta prueba de concepto publica.",
+   "fu": [
+    [
+     "Version 0.13.5 del proyecto",
+     "https://github.com/open-webui/open-webui/releases/tag/v0.13.5"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-154786"
+    ]
+   ],
+   "det": "<p><b>El detalle tecnico que explica la puntuacion:</b> el servidor intermedio de la vista previa de la pestana de navegador anade el identificador de sesion de vista previa a la ruta de la pagina y <b>despues</b> la normaliza. Ese orden permite que segmentos de tipo <code>..</code> colocados en la ruta original salgan del espacio reservado a la vista previa y alcancen la API del servidor de terminal.</p><p><b>Vector completo:</b> <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code>. Pide interaccion del usuario (<code>UI:R</code>) pero no credenciales, y marca cambio de ambito. El aviso del proyecto es GHSA-p369-m483-pcw7 y el corrector es el commit a548e9d.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Red Hat OpenShift sandboxed containers",
+   "ini": "RH",
+   "area": "Contenedores y plataforma",
+   "ic": "contenedor",
+   "punt": "9,9",
+   "cves": "CVE-2026-158191",
+   "tags": [
+    "rh"
+   ],
+   "res": "<b>Aplicar la errata del operador de contenedores aislados:</b> Red Hat la publica en el articulo 7151146 y la encuadra en el aviso RHSB-2026-022. <b>Mitigacion aplicable hoy sin tocar version:</b> revisar las vinculaciones de rol por espacio de nombres y quitar el permiso de edicion sobre los recursos personalizados de PeerPods a los inquilinos que no lo necesiten. <b>Lo que de verdad hay que revisar no es este operador:</b> es el mecanismo, y esta en la nota de importancia.",
+   "apl": "<b>Producto y versiones:</b> OpenShift sandboxed containers, operador osc-rhel9, y Confidential Compute Attestation sobre OpenShift Container Platform 4 y 5.0. <b>El condicionante:</b> basta con un inquilino que tenga permiso de edicion acotado a su propio espacio de nombres, es decir alguien que ya esta dentro con permisos que se consideran normales. <b>Gancho de base instalada:</b> OpenShift es la plataforma de contenedores de referencia en banca y administracion publica espanolas, y los entornos multiinquilino son justo los que reparten permisos por espacio de nombres.",
+   "imp": "<b>Es el sexto operador con la misma causa raiz, y el registro de ayer lo anticipo:</b> sus referencias citan CVE-2026-133354, agregacion automatica de permisos de RBAC en Operator Lifecycle Manager v0, que es el mismo mecanismo que ya explicaba tres identificadores del 22 de diciembre. <b>Por eso el mensaje no es aplica un parche:</b> es revisa que operadores de la plataforma agregan permisos a los roles integrados, porque van a seguir saliendo identificadores. <b>Historial:</b> Red Hat suma nueve entradas en el catalogo de explotadas, cuatro de ellas con campana de ransomware asociada.",
+   "fu": [
+    [
+     "Articulo 7151146 de Red Hat",
+     "https://access.redhat.com/kb/7151146"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-158191"
+    ]
+   ],
+   "det": "<p><b>Que permite exactamente:</b> un inquilino con permiso de edicion limitado a su espacio de nombres puede crear, modificar o borrar recursos personalizados de PeerPods en ese espacio. Como esos recursos nombran un identificador de instancia de nube arbitrario, el inquilino consigue que el operador actue sobre instancias que no son suyas. El vector es <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code>, 9,9, con cambio de ambito.</p><p><b>La causa raiz, y por que esto se repite:</b> <code>CVE-2026-133354</code>, publicada el 8 de diciembre con 9,9, describe que Operator Lifecycle Manager v0 agrega automaticamente los permisos de los recursos personalizados que posee un operador dentro de los roles integrados de Kubernetes (admin, edit, view). Cualquier operador instalado por esa via hereda el problema, asi que no es un fallo por operador: es un fallo del mecanismo que los instala.</p><p><b>Lo que conviene hacer con esto:</b> listar los operadores instalados por OLM v0, mirar que recursos personalizados poseen, y comprobar que roles los han heredado. Es trabajo de una tarde y evita repetir la revision cada vez que salga el siguiente identificador.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "MongoDB Ops Manager",
+   "ini": "MO",
+   "area": "Bases de datos",
+   "ic": "sistemas",
+   "punt": "9,4",
+   "cves": "CVE-2026-159120",
+   "tags": [
+    "mo"
+   ],
+   "res": "<b>Subir Ops Manager, y aqui hay que leer dos fuentes:</b> los rangos del CNA cierran en 7.0.23 y 8.0.25, mientras que las notas de version que el propio aviso enlaza apuntan a 8.0.27 y a 9.0.0. <b>Mitigacion aplicable hoy:</b> forzar contrasena local a las cuentas que no la tengan, que es la condicion exacta del fallo. <b>Comprobacion:</b> buscar cuentas sin contrasena local, situacion tipica despues de migrar de autenticacion externa a local.",
+   "apl": "<b>Producto y versiones:</b> MongoDB Ops Manager de 7.0.0 a 7.0.23 y de 8.0.0 a 8.0.25. <b>El condicionante es muy concreto y acota mucho:</b> solo afecta a cuentas que no tienen contrasena local almacenada, situacion que se da cuando la instalacion pasa de autenticacion externa a autenticacion local. <b>Gancho de base instalada:</b> Ops Manager es la consola con la que se gobiernan los cumulos de MongoDB instalados en casa, de modo que una cuenta tomada ahi da acceso a la copia de seguridad y a la configuracion de todas las bases.",
+   "imp": "<b>El fallo entrega un credencial valido de restablecimiento a quien no esta autenticado:</b> la respuesta de error del inicio de sesion con contrasena vacia filtra el testigo de restablecimiento, asi que no hay que adivinar ni forzar nada. <b>Segundo dia seguido del mismo producto:</b> el correo de ayer ya llevaba CVE-2026-155101 de Ops Manager, lo que apunta a revision de seguridad en bloque y no a hallazgos sueltos. <b>Los dos baremos no coinciden:</b> 9,4 en 3.1 y 9,2 en 4.0, los dos por encima del umbral.",
+   "fu": [
+    [
+     "Notas de version de Ops Manager",
+     "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-159120"
+    ]
+   ],
+   "det": "<p><b>Mecanica del fallo:</b> cuando una cuenta no tiene contrasena local almacenada y alguien intenta iniciar sesion con contrasena vacia, el servicio de inicio de sesion devuelve en el mensaje de error un credencial de restablecimiento valido. Con el, un tercero no autenticado fija una contrasena nueva y toma la cuenta. El vector es <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L</code>, y en CVSS 4.0 se queda en 9,2 porque el baremo nuevo introduce <code>AT:P</code>, requisitos de ataque presentes, reflejando que la cuenta tiene que estar en ese estado concreto.</p><p><b>La discrepancia de versiones, sin arbitrar:</b> el registro del CNA declara afectadas las ramas hasta 7.0.23 y 8.0.25, lo que implicaria 7.0.24 y 8.0.26 como correctoras. Las dos referencias que el mismo aviso enlaza son las notas de version de Ops Manager 8.0.27 y de la serie 9.0.0. No se resuelve aqui: antes de planificar la subida conviene confirmar con el fabricante cual es la version minima que cierra esta concreta.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Gravitee API Management",
+   "ini": "GR",
+   "area": "Pasarelas de API",
+   "ic": "dev",
+   "punt": "9,3",
+   "cves": "CVE-2026-158883, CVE-2026-158933 (2 CVE)",
+   "tags": [
+    "gr"
+   ],
+   "res": "<b>Subir a la correctora de cada rama, y ojo porque no son las mismas para las dos:</b> CVE-2026-158883 se cierra en 4.10.48, 4.11.45, 4.12.39, 4.13.18 o 4.14.7; CVE-2026-158933, en 4.10.44, 4.11.41, 4.12.35, 4.13.13 o 4.14.3. <b>Mitigacion mientras tanto:</b> limitar quien puede editar descripciones de aplicaciones y de API, que es por donde entra el codigo. <b>Donde mirar primero:</b> el portal de desarrolladores, que es la parte publicada.",
+   "apl": "<b>Producto y versiones:</b> Gravitee API Management hasta 4.9.42 y las ramas 4.10 a 4.14 por debajo de las correctoras citadas. <b>El condicionante baja la urgencia de verdad:</b> las dos exigen una cuenta con permisos de propietario de API y que la victima visite el portal, de ahi el PR:L y el UI:P del vector. <b>Gancho de base instalada:</b> Gravitee es la pasarela de API de codigo abierto de origen frances mas usada en Europa, y en Espana aparece en banca mediana y en administracion como capa de publicacion de servicios.",
+   "imp": "<b>Es guion entre sitios almacenado, no ejecucion de codigo, y conviene decirlo:</b> no se trata igual que las de arriba. Lo que la sube a 9,3 es el cambio de ambito, porque el guion se ejecuta en el portal al que entran los consumidores de la API, no en la sesion del que lo inserta. <b>Caso de libro de los dos baremos:</b> 9,3 en CVSS 4.0 frente a 8,7 en 3.1. <b>Con el filtro de criticas del registro nacional que este encargo prohibe usar, estas dos se habrian perdido.</b> Sin explotacion declarada por ninguna fuente oficial.",
+   "fu": [
+    [
+     "Corrector en el repositorio del proyecto",
+     "https://github.com/gravitee-io/gravitee-api-management/commit/2faba339d0eee4a21fd3c7da6d04f463a525e955"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-158883"
+    ]
+   ],
+   "det": "<p><b>Las dos, y donde estan.</b> <code>CVE-2026-158883</code> es guion entre sitios almacenado en las descripciones de aplicaciones y de API de la version 2 del portal de desarrolladores. <code>CVE-2026-158933</code> es el mismo tipo de fallo en el portal de desarrolladores nuevo, e introducida por los propietarios de API a traves de los metadatos.</p><p><b>Por que 9,3 y no menos:</b> el vector de CVSS 4.0 es <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N</code>. Lo decisivo son <code>SC:H</code> y <code>SI:H</code>, impacto alto en confidencialidad e integridad del <b>ambito afectado</b>, que es lo que el baremo nuevo puntua con mas severidad que el 3.1 en los fallos de guion entre sitios con cambio de ambito. El mismo fallo en CVSS 3.1 se queda en 8,7.</p><p><b>Lectura practica:</b> en una pasarela de API el portal de desarrolladores es donde entran los equipos que consumen los servicios, asi que un guion almacenado ahi alcanza a terceros con credenciales de integracion, no solo a administradores.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Forgejo",
+   "ini": "FJ",
+   "area": "Desarrollo y cadena de suministro",
+   "ic": "dev",
+   "punt": "9,9",
+   "cves": "CVE-2026-159194",
+   "tags": [
+    "fj"
+   ],
+   "res": "<b>Subir a Forgejo 15.0.15 o 17.0.5 segun la rama:</b> son las dos correctoras publicadas en las notas de version del proyecto. <b>Mitigacion mientras tanto:</b> desactivar los flujos de trabajo con el evento pull_request_target en los repositorios que acepten peticiones de fuera. <b>Y lo que no se puede dejar sin hacer:</b> rotar los secretos de los repositorios que hayan ejecutado ese evento desde una peticion externa, porque si se ha usado, ya estan fuera.",
+   "apl": "<b>Producto y versiones:</b> Forgejo anterior a 15.0.15, y ramas 16.x y 17.x anteriores a 17.0.5. <b>El condicionante:</b> hace falta poder abrir una peticion de cambios, es decir una cuenta cualquiera en una instancia que acepte contribuciones; de ahi el PR:L del vector. <b>Gancho de base instalada:</b> Forgejo es la bifurcacion de Gitea que han adoptado universidades, administraciones y empresas europeas que quieren su codigo fuera de las grandes plataformas, y guarda los secretos de despliegue de esos proyectos.",
+   "imp": "<b>Lo grave es el acceso a los secretos del repositorio:</b> una peticion de cambios creada con una referencia de Git inesperada como rama base hace que se ejecute un flujo de trabajo aportado por el atacante con el evento pull_request_target, que es precisamente el que si tiene acceso a los secretos. <b>Donde termina:</b> en las credenciales de despliegue, o sea en la cadena de suministro del software propio. <b>Por que va en comprueba y no en esta semana:</b> solo aplica si la instancia acepta contribuciones externas; en una instancia interna y cerrada el riesgo baja mucho.",
+   "fu": [
+    [
+     "Notas de version de Forgejo 17.0.5",
+     "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-159194"
+    ]
+   ],
+   "det": "<p><b>Por que pull_request_target es el evento sensible:</b> a diferencia de pull_request, se ejecuta en el contexto del repositorio de destino y por eso tiene acceso a los secretos. La norma de higiene es que nunca ejecute codigo aportado por el que abre la peticion. El fallo rompe esa garantia: permite crear una peticion de cambios cuya rama base es una referencia de Git no prevista, y con ella conseguir que se ejecute el flujo de trabajo del atacante con acceso a secretos.</p><p><b>Vector:</b> <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:L</code>, 9,9, de fuente secundaria. <b>Sin explotacion declarada</b> por ninguna fuente oficial.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "XONA CSG",
+   "ini": "XO",
+   "area": "Acceso remoto industrial",
+   "ic": "industrial",
+   "punt": "9,4",
+   "cves": "CVE-2026-19180",
+   "tags": [
+    "xo"
+   ],
+   "res": "<b>La version correctora queda por confirmar:</b> el aviso XSA-2026-002 de XONA responde 200 pero no entrega contenido, asi que no hay numero de version verificado que dar. <b>Mitigacion aplicable hoy, y es la buena aqui:</b> el vector es de red adyacente, asi que aislar el servicio interno de gestion en su propia red de administracion y no dejarlo en la red plana de planta. <b>Si no hay version:</b> restringir por lista de control de acceso quien alcanza el puerto de gestion.",
+   "apl": "<b>Producto y versiones:</b> XONA CSG 5.3.0, la unica version que el CNA declara afectada. <b>El condicionante importa y baja la urgencia:</b> el vector es AV:A, red adyacente, no Internet, asi que hace falta estar ya dentro del segmento de red. <b>Gancho de base instalada:</b> XONA CSG es pasarela de acceso remoto seguro para entornos OT e industriales, y en Espana aparece via integradores en utilities y en industria de proceso, normalmente para dar acceso a fabricantes y mantenedores externos.",
+   "imp": "<b>Es el unico de hoy que toca entorno industrial, y por eso entra aunque la base instalada aqui sea acotada:</b> un servicio interno de gestion sin autenticar permite leer y modificar datos de usuario en la pasarela que precisamente controla quien entra en la planta. <b>Lo que lo hace delicado:</b> el vector marca cambio de ambito con confidencialidad, integridad y disponibilidad altas tambien en el ambito afectado, que en OT se traduce en el proceso. <b>Sin explotacion declarada y sin entradas previas del fabricante en el catalogo</b>, dicho expresamente para no inflar la ficha.",
+   "fu": [
+    [
+     "Aviso XSA-2026-002 de XONA (no entrego contenido en esta ejecucion)",
+     "https://www.xonasystems.com/advisories/xsa-2026-002"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-19180"
+    ]
+   ],
+   "det": "<p><b>Vector completo:</b> <code>CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/S:N/R:U/V:D</code>, 9,4, unica puntuacion publicada y asignada por el propio CNA. Lo relevante del vector son dos cosas a la vez: <code>AV:A</code>, que exige presencia en la red adyacente y rebaja bastante la probabilidad, y el bloque <code>SC:H/SI:H/SA:H</code>, que declara impacto alto en el ambito afectado, es decir mas alla del propio aparato.</p><p><b>Sin puntuacion en CVSS 3.1:</b> otra ficha que el filtro de criticas prohibido se habria comido entera.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "HOY 24/12",
+   "urgente": true,
+   "prod": "Palo Alto Networks PAN-OS",
+   "cve": "CVE-2026-0342",
+   "nota": "<b>Vence hoy:</b> entro el 10 de diciembre con catorce dias de plazo. <b>Es perimetro, que es lo peor para dejar vencer:</b> si no esta cerrada, pasa manana a la cola de vencidos y la cola sube a 45. <b>Campana de ransomware asociada:</b> ninguna, consta como desconocido."
+  },
+  {
+   "vence": "25/12",
+   "urgente": true,
+   "prod": "ServiceNow AI Platform y Apple iOS y iPadOS",
+   "cve": "CVE-2026-138442 y CVE-2026-145459",
+   "nota": "<b>Vencen manana, que es Navidad:</b> entraron el 22 de diciembre con solo tres dias de plazo. <b>Las dos siguen en el catalogo:</b> comprobado hoy, CISA no las ha retirado ni ha movido la fecha por festivo. <b>Las dos exigen ademas triaje forense,</b> no solo parchear."
+  },
+  {
+   "vence": "26/12",
+   "urgente": true,
+   "prod": "Quantum CatDV y Six Apart Movable Type",
+   "cve": "CVE-2026-156441, CVE-2026-156442, CVE-2026-125615 y CVE-2026-144980",
+   "nota": "<b>Son las cuatro altas de ayer, y las cuatro de esta edicion:</b> tres dias de plazo otra vez, que es el estandar nuevo. <b>Las cuatro con triaje forense exigido.</b> <b>Ninguna consta con campana de ransomware.</b>"
+  },
+  {
+   "vence": "30/12",
+   "urgente": false,
+   "prod": "Google Chromium, Adobe Experience Manager, Grafana y Liferay Portal y DXP",
+   "cve": "CVE-2024-3157, CVE-2025-54249, CVE-2025-4123 y CVE-2024-25608",
+   "nota": "<b>Las cuatro entraron el 16 de diciembre</b> con catorce dias de plazo. <b>Dos vienen arrastradas de ediciones anteriores:</b> la de Adobe Experience Manager y la de Grafana, las dos con ficha propia en el correo del 23. <b>Ninguna de las cuatro consta con campana de ransomware asociada.</b>"
+  }
+ ],
+ "plazos_pie": "Once plazos vencen en los proximos siete dias y ninguno de los once consta con uso en campanas de ransomware: los once figuran como desconocido. La cola de vencidos del mes sube hoy a 44 entradas, contadas una a una con fecha de alta a partir del 1 de diciembre y fecha limite anterior al 24. Ocho de esas 44 son de Mitel MiCollab y vencieron el 21 de diciembre, que es el dato que sostiene la ficha de hoy de ese producto. Solo una de las 44 consta con campana de ransomware asociada.",
+ "discrepancias": {
+  "entrada": "Cinco discrepancias hoy, y cuatro cambian lo que hay que hacer. La primera es la mas util de toda la serie, porque mide cuanto se tarda en enterarse segun a quien se escuche. Ninguna se arbitra aqui: se dan las dos cifras o las dos versiones y la decision queda en quien conoce su instalacion.",
+  "filas": [
+   [
+    "CVE-2026-125615 (Movable Type)",
+    "El catalogo de CISA la da de alta como explotada el 23 de diciembre de 2026, con plazo el 26 y exigencia de triaje forense.",
+    "Six Apart publico el 1 de diciembre que la vulnerabilidad es grave y que la empresa ya observaba ataques, con esas palabras, y saco el parche ese mismo dia.",
+    "No es contradiccion, es retraso: 22 dias entre el fabricante y el catalogo. Quien sigue los avisos del fabricante iba tres semanas por delante. Es el argumento para no depender solo del catalogo."
+   ],
+   [
+    "CVE-2026-144980 (Movable Type)",
+    "Figura en el catalogo de explotadas desde el 23 de diciembre, al mismo nivel que la anterior.",
+    "Sus dos puntuaciones son 7,5 en CVSS 3.0 y 8,7 en CVSS 4.0. Ninguna de las dos llega a 9,0.",
+    "Entra en este correo por la lista de explotadas, no por puntuacion. Y en el mismo aviso hay una de 9,8, CVE-2026-139968, que no consta como explotada. La puntuacion no ordena el riesgo."
+   ],
+   [
+    "CVE-2026-158924 (Mitel MiCollab)",
+    "El aviso MISA-2026-0005 da como solucion subir a 10.2 SP1 FP2 (10.2.1.205) o a 9.8 SP3 FP2 (9.8.3.203).",
+    "El aviso MISA-2026-0006 declara afectada la rama que va de 10.0 (10.0.0.26) hasta 10.2 SP1 FP2 (10.2.1.205), es decir incluye la version que el otro aviso daba por buena.",
+    "No es error de ninguno de los dos: son avisos distintos sobre fallos distintos. La consecuencia practica es que solo 10.3 (10.3.0.18) cierra las cuatro, o bien 10.2.1.205 mas el parche del articulo KB000128275."
+   ],
+   [
+    "CVE-2026-159120 (MongoDB Ops Manager)",
+    "El registro del CNA declara afectadas las ramas hasta 7.0.23 y hasta 8.0.25, lo que implicaria 7.0.24 y 8.0.26 como correctoras.",
+    "Las dos referencias que el propio aviso enlaza son las notas de version de Ops Manager 8.0.27 y de la serie 9.0.0. Ademas puntua 9,4 en CVSS 3.1 y 9,2 en CVSS 4.0.",
+    "Sin resolver aqui. Antes de planificar la subida conviene confirmar con el fabricante cual es la version minima que cierra esta concreta, porque la diferencia entre 8.0.26 y 8.0.27 no es trivial en una consola de gestion."
+   ],
+   [
+    "CVE-2026-158883 y CVE-2026-158933 (Gravitee API Management)",
+    "CVSS 4.0 las puntua 9,3, por encima del umbral de este correo.",
+    "CVSS 3.1 las puntua 8,7, por debajo del umbral.",
+    "Se publican las dos cifras. Es el caso que justifica barrer sin filtro de severidad: con el filtro de criticas del registro nacional, estas dos no habrian aparecido, y tampoco YOOtheme Pro ni XONA, que solo traen CVSS 4.0."
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no haya nada: tres fuentes respondieron 200 y no entregaron contenido, que es el tercer tipo de fuente no alcanzada que viene repitiendose esta semana. Los dos boletines de IBM (nodos 7301976 y 7301977 del portal de soporte) sirven una pagina de busqueda sin resultados pese a responder 200 con 82 KB. El aviso XSA-2026-002 de XONA devuelve 109 KB de los que solo salen lineas de marketing: el contenido del aviso se carga por JavaScript, asi que la version correctora de XONA CSG queda sin confirmar y asi se dice en su ficha. El aviso ZSL-2026-6040 del laboratorio Zero Science devuelve 408 KB con la portada del sitio, porque la direccion del aviso va detras de una ruta de JavaScript. En los tres casos las puntuaciones, los rangos de version y los vectores salen del registro del CNA, que respondio para los 29 identificadores consultados y van 33 dias seguidos sin fallar. Los avisos de seguridad de GitHub (GHSA-jqw8-43g9-626f de libopenapi-validator y GHSA-p369-m483-pcw7 de Open WebUI) siguen rechazando el acceso automatizado, como todos los dias, y se resolvieron por la via de las etiquetas de version del repositorio.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, con cabecera last-modified comprobada: 23 de diciembre a las 17:48 GMT, version 2026.12.23, 1.867 entradas), registro nacional de vulnerabilidades del NIST barrido sin filtro de severidad los dos dias, y cveawg.mitre.org para 29 identificadores. Abrieron ademas con contenido util los avisos de Six Apart del 1 y del 22 de diciembre, los dos avisos MISA de Mitel, el registro de cambios de YOOtheme Pro y las notas de version de Forgejo, Milvus y Open WebUI. Se comprobaron por su cuenta la API de Microsoft para CVE-2026-145705 (octavo dia, sigue declarando que no esta explotada), la API de Snapcraft para LXD (decimoctavo dia: 5.21.12 y 5.0.14 ya existen en el canal candidato desde el 21 de diciembre, pero el canal estable sigue en 5.21.11 y 5.0.13 del 6 de diciembre), y las etiquetas de Webmin 2.690 y de LibVNCServer 0.9.16, que siguen sin existir."
+}

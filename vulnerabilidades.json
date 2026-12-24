@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-24",
+  "fecha": "jueves 24 de diciembre de 2026",
+  "titular": "Movable Type: dos entradas en el catalogo de explotadas, y el fabricante ya declaraba ataques el 1 de diciembre, 22 dias antes que CISA. Quantum CatDV: dos fallos que se encadenan hasta crear un administrador y vaciar la base del archivo, plazo el 26. Mitel MiCollab: cuatro criticas sin autenticar, tres de ellas de 10,0, sobre un producto que ya arrastra ocho entradas de explotadas vencidas el 21. La biblioteca keras: ejecucion de codigo con solo cargar un modelo, y viaja dentro de media plataforma de IA. IBM Verify Access: 28 identificadores el mismo dia, seis por encima de 9,0, en la pasarela que autentica todo lo demas.",
+  "explotadas": 4,
+  "criticas": 58,
+  "umbral": 718,
+  "plazos": 11,
+  "incluidas": 14
+ },
+ {
   "iso": "2026-12-23",
   "fecha": "miercoles 23 de diciembre de 2026",
   "titular": "Apple iOS: una de 7,0 que se esta explotando contra objetivos concretos, y por eso encabeza el dia. ServiceNow: escape del entorno aislado sin credenciales, tambien explotada, plazo el 25. Adobe Experience Manager: tres de 9,9 en la familia que ya acumula dos entradas de explotadas. LibVNCServer: desbordamiento en la biblioteca y ninguna version corregida que instalar. El catalogo de explotadas vuelve a publicar tras cuatro dias de silencio.",
