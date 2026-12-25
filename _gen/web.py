@@ -13,12 +13,17 @@ from incidentes import (INCIDENTES, FICHAS, TABLA, BULOS, LAGUNAS,
                         NIVELES_HECHO, NIVELES_CAUSA, ORIGENES)
 
 # Plazos vivos: los marcados como tales, no todos. Se cuenta, no se escribe a mano.
+# Un plazo puede llevar un quinto campo con los perfiles de cliente (utiles.py).
+PLAZOS_CLI = [(_p[4] if len(_p) > 4 else None) for _p in PLAZOS]
+PLAZOS = [tuple(_p[:4]) for _p in PLAZOS]
 VIVOS = sum(1 for _p in PLAZOS if _p[1])
 import unicodedata, datetime
 from siglas import marcar as _marcar
 from silabas import blandear
 import redaccion  # [reglas-2026-12-25]
 import grafico
+import utiles
+import contenido as _cont
 try:
     import contexto as _contexto
 except ImportError:      # una edicion antigua puede no traer el fondo de contexto
@@ -36,6 +41,13 @@ if _RED_ERR and NUM >= redaccion.DESDE:
         raise SystemExit(redaccion.informe(NUM, _RED_ERR, _RED_AVI) + redaccion.COMO_SE_ARREGLA)
 # Los graficos se validan tambien aqui, antes de escribir nada. Cada cifra de una
 # lamina tiene que estar en el texto del asunto: un grafico no anade datos.
+# Utilidades del lector, desde la edicion 019: filtro por cliente, calendario, hilos y audio.
+UTIL = NUM >= redaccion.DESDE
+GUION = getattr(_cont, "GUION", "") or ""
+for _k, _p in zip(PLAZOS_CLI, PLAZOS):
+    utiles.perfiles(_k, "el plazo del %s" % _p[0])
+for _it in ITEMS:
+    utiles.perfiles(redaccion.partes(_it)[8].get("cli"), "el asunto «%s»" % redaccion.texto(_it[3])[:50])
 HAY_GRAF = False
 for _it in ITEMS:
     _p = redaccion.partes(_it)
@@ -650,7 +662,7 @@ def render(eds, permalink=False):
       f'<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@'
       f'0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Inter:wght@500;600;700'
       f'&display=swap" rel="stylesheet">'
-      f'<style>{CSS}{grafico.CSS if HAY_GRAF else ""}</style></head><body><div class="stripe">')
+      f'<style>{CSS}{grafico.CSS if HAY_GRAF else ""}{utiles.CSS if UTIL else ""}</style></head><body><div class="stripe">')
     for k in SEC: A(f'<i style="background:var(--{k})"></i>')
     A(f'</div><header class="masthead">{pwa.LOGO}<h1>Briefing Ciber-GRC</h1>'
       f'<div class="mast-sub"><span>España y Unión Europea</span><span>·</span>'
@@ -675,7 +687,7 @@ def render(eds, permalink=False):
           f'<span class="tn" style="background:var(--{_sec})">{_n}</span>'
           f'<span class="tt">{_txt}</span>'
           f'<span class="ts" style="color:var(--{_sec})">{NOMBRES[_sec]}</span></a></li>')
-    A(f'</ol>'
+    A(f'</ol>{utiles.barra(GUION) if UTIL else ""}'
       f'<p class="entradilla">{ENTRADA}</p>'
       f'<div class="firma"><span><b>Periodo</b> {PERIODO}</span>'
       f'<span><b>{TOTAL} asuntos</b></span><span><b>{VIVOS} plazos vivos</b></span>'
@@ -704,10 +716,12 @@ def render(eds, permalink=False):
       f'son los que vencen antes. La cuenta atrás de cada uno se calcula al abrir la página.</p>'
       f'</div><div class="tabla">'
       f'<table><thead><tr><th>Fecha</th><th>Qué vence</th><th>A quién obliga</th></tr></thead><tbody>')
-    for f_, urg, q, a in PLAZOS:
+    for (f_, urg, q, a), _pc in zip(PLAZOS, PLAZOS_CLI):
         v = set()
-        A(f'<tr class="{"u" if urg else ""}"><td class="f">{f_}'
-          f'<span class="cd" data-venc="{iso(f_)}"></span></td>'
+        _cal = utiles.calendario(iso(f_), q) if UTIL and iso(f_) else ''
+        _dc = utiles.perfiles(_pc, f_) if UTIL else ''
+        A(f'<tr class="{"u" if urg else ""}"{_dc}><td class="f">{f_}'
+          f'<span class="cd" data-venc="{iso(f_)}"></span>{_cal}</td>'
           f'<td>{marcar(q, v)}</td><td class="a">{marcar(a, v)}</td></tr>')
     A('</tbody></table></div></section>')
 
@@ -737,7 +751,7 @@ def render(eds, permalink=False):
             b_hacer = (f'<h4 class="ladillo hacer-h" style="color:var(--{k})">¿Qué hago con esto?</h4>'
                        f'<p class="hacer">{h_hacer}</p>') if hacer else ""
             b_graf = grafico.render(extra["grafico"], k, sid) if extra.get("grafico") else ""
-            A(f'<article id="a-{sid}" data-sec="{k}">'
+            A(f'<article id="a-{sid}" data-sec="{k}"{utiles.perfiles(extra.get("cli"), sid) if UTIL else ""}>'
               f'<p class="ante" style="color:var(--{k})">{pri}{marcas}</p>'
               f'<div class="tit-w"><h3 class="titular">{tit}</h3>'
               f'<button class="ancla" data-a="a-{sid}" title="Copiar enlace a este asunto" '
@@ -882,7 +896,7 @@ def render(eds, permalink=False):
       f'<label for="d1">Desde <input type="date" id="d1" min="{CMIN}" max="{CMAX}"></label>'
       f'<label for="d2">Hasta <input type="date" id="d2" min="{CMIN}" max="{CMAX}"></label>'
       f'</div></div></div>'
-      f'</div></div><div class="col" id="lista-inc">')
+      f'</div></div>{utiles.lista_hilos(INCIDENTES) if UTIL else ""}<div class="col" id="lista-inc">')
     # ── Registro aparte (07/12/2026, decision de David) ──────────────────
     # El HTML lleva inline solo los incidentes VIVOS de esta edicion. El resto
     # del registro se escribe en un fichero de datos aparte, que el navegador
@@ -916,8 +930,9 @@ def render(eds, permalink=False):
             a(f'<span class="tag tip" style="--tg:{vc}">{vn}</span>')
         a(f'</div><h4>{r["ent"]}</h4>'
           f'<p class="meta"><b>{r["pais"]}</b> &nbsp;·&nbsp; se conoció el '
-          f'<time datetime="{r["conf"]}">{fecha_es(r["conf"])}</time></p>'
-          f'{b_hoy}'
+          f'<time datetime="{r["conf"]}">{fecha_es(r["conf"])}</time>'
+          + (f' &nbsp;·&nbsp; <a href="caso-{r["id"]}.html">Hilo completo</a>' if UTIL and len(r["act"]) >= utiles.MIN_HILO else '') +
+          f'</p>{b_hoy}'
           f'<p class="est">{b_est}{r["estado"]}</p>'
           f'<p class="meta crono">{r["fecha"]}</p>'
           + badges(r) + cifras(r) +
@@ -1351,7 +1366,8 @@ def render(eds, permalink=False):
       'pinta("nis2");'
       'go(location.hash.slice(1)||"portada");'
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'
-      '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '') + '</body></html>')
+      '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '')
+      + (f'<script>{utiles.JS}</script>' if UTIL else '') + '</body></html>')
     return "".join(o)
 
 ARCHIVO_AP = []
@@ -1390,6 +1406,20 @@ assert _dentro + len(_ap) == len(INCIDENTES), (
     "el reparto no cuadra: %d inline + %d aparte != %d en el registro"
     % (_dentro, len(_ap), len(INCIDENTES)))
 
+if UTIL:
+    def _fes(x):
+        y, m, d = x.split("-")
+        return "%d de %s de %s" % (int(d), ("enero febrero marzo abril mayo junio julio agosto septiembre "
+                                             "octubre noviembre diciembre").split()[int(m) - 1], y)
+    _raiz = (re.findall(r":root\{[^}]*\}", CSS)[:1]
+             + re.findall(r"@media\(prefers-color-scheme:dark\)\{:root\{[^}]*\}", CSS)[:1])
+    _raiz = "".join(x + ("}" if x.startswith("@") else "") for x in _raiz)
+    _hil = utiles.con_hilo(INCIDENTES)
+    for _r in _hil:
+        _pg = enlaces(utiles.pagina(_r, eds, _raiz, _fes, marcar))
+        assert not re.search(r"[–—]", _pg), "guion largo en el hilo de " + _r["id"]
+        open(f"{RAIZ}/caso-{_r['id']}.html", "w", encoding="utf-8").write(_pg)
+    print(f"hilos: {len(_hil)} páginas caso-*.html, que van en el commit")
 open(f"{RAIZ}/index.html", "w", encoding="utf-8").write(pag)
 open(f"{RAIZ}/ed-{FECHA_ISO}.html", "w", encoding="utf-8").write(pag)
 open(f"{RAIZ}/robots.txt", "w", encoding="utf-8").write("User-agent: *\nDisallow: /\n")
@@ -1398,6 +1428,8 @@ print(f"registro: {_dentro} incidentes inline + {len(_ap)} aparte = {len(INCIDEN
       f"| {os.path.basename(ARCH)}: {os.path.getsize(ARCH)/1024:.1f} KB")
 print(f"iconos: {pag.count('<svg')} | justificado: {'text-align:justify' in pag}")
 print(redaccion.informe(NUM, _RED_ERR, _RED_AVI))
+if UTIL and not GUION.strip():
+    print("AVISO: falta GUION en contenido.py, el resumen en audio no sale.")
 if _contexto is not None:
     for _l in _contexto.avisos(FECHA_ISO):
         print(_l)

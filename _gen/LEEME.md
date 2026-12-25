@@ -24,6 +24,9 @@ haría que fuese degradándose.
 >    gráficos del segundo y del tercer asunto, y se publica diciéndolo. Los antecedentes y la
 >    verificación no se sacrifican nunca.
 > 6. **El ejemplo:** `_gen/modelo_asunto.py`.
+> 7. **Tres cosas más que escribir cada lunes** (sección «Utilidades del lector»): `"cli"` en el noveno
+>    campo de CADA asunto, un quinto campo en cada plazo y `GUION`, el resumen para escuchar.
+>    Y **los `caso-*.html` que genera `web.py` van en el commit**, o sus enlaces dan 404.
 
 ## Qué se reescribe cada semana
 
@@ -320,6 +323,25 @@ bien investigados que una con treinta y cinco a medias.
   reconsidere) y 18 de mayo de 2027 (vencen las medidas si no se prorrogan). Valorar si van a `PLAZOS`.
 - **La edición 018 no dejó sección en este LEEME.** Lo aprendido aquel lunes no está escrito. La 019
   debe dejar la suya.
+
+## Utilidades del lector (25/12/2026, aprobadas por David). Rigen desde la 019
+
+Las pone `utiles.py`. Con `NUM < 19` no sale nada: la 018 se regenera idéntica.
+
+- **Filtro por cliente.** Cada asunto lleva en su noveno campo `"cli"`, una lista con `fin` (banca y
+  seguros), `ene` (energía e industria), `san` (sanidad), `adm` (administración) y `tic` (proveedor
+  TIC), o `"todos"`. Cada plazo, lo mismo en un quinto campo: `("8 ene 2027", True, "...", "...", ["fin"])`.
+  Se marca a quien la norma o el fallo ALCANZA según la fuente, no a quien pueda interesarle. En la duda,
+  `"todos"`: esconder a un cliente algo que le obliga es peor que enseñarle de más.
+- **Plazos al calendario.** Automático. El texto del plazo acaba en la agenda del lector, así que lleva la
+  fecha escrita: nada de «mañana» ni «hoy». `redaccion.py` avisa.
+- **Hilo de cada caso.** Automático: `caso-<id>.html` por cada incidente con tres o más entradas en `act`.
+  Sale de `banco.json` y no añade nada. Todos van en el commit.
+- **Resumen en audio.** `GUION` en `contenido.py`: texto plano, de 450 a 600 palabras (tres o cuatro
+  minutos), escrito para el oído. Frases cortas, sin siglas sin desplegar, sin enlaces ni números de
+  expediente, y solo con lo que ya dice la edición. Lo lee la voz del dispositivo, no hay fichero de audio.
+- **Pendiente:** hilos de temas normativos (transposición de NIS2 y CER) y la medición de lectura, que
+  espera una decisión de David.
 
 ## Previsión de transposición en el mapa (añadido el 22/09/2026)
 

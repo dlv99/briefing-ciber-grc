@@ -144,10 +144,10 @@ def partes(it):
     if not isinstance(extra, dict):
         raise SystemExit("contenido.py: el noveno campo de «%s...» tiene que ser un diccionario "
                          "con las claves «viene» y «hacer»." % texto(it[3])[:60])
-    raras = set(extra) - {"viene", "hacer", "grafico"}
+    raras = set(extra) - {"viene", "hacer", "grafico", "cli"}
     if raras:
         raise SystemExit("contenido.py: el asunto «%s...» trae claves que no existen: %s. "
-                         "Solo valen «viene», «hacer» y «grafico»." % (texto(it[3])[:60], ", ".join(sorted(raras))))
+                         "Solo valen «viene», «hacer», «grafico» y «cli»." % (texto(it[3])[:60], ", ".join(sorted(raras))))
     return tuple(it[:8]) + (extra,)
 
 
@@ -168,6 +168,8 @@ def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1=
         if urg and not extra.get("grafico"):
             avi.append("%s: es prioritario y no lleva gráfico. Los tres primeros de la portada "
                        "deben llevarlo; el resto, cuando el asunto se deje dibujar." % nom)
+        if num >= DESDE and "cli" not in extra:
+            avi.append("%s: no declara a qué clientes afecta. Añade \"cli\": [...] o \"cli\": \"todos\"." % nom)
         vistas = set()
         for campo, h in (("¿De dónde viene?", extra.get("viene", "")),
                          ("¿Qué ha cambiado?", cambio), ("¿Por qué te importa?", porque),
@@ -176,6 +178,15 @@ def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1=
     for nombre, h in (("Entradilla", entrada), ("Clave 1", clave_1), ("Clave 2", clave_2),
                       ("Lagunas del registro", lagunas)):
         revisa_texto(h, nombre, err, avi, exige_titulo=False)
+    if num >= DESDE:
+        try:
+            from contenido import PLAZOS as _pl
+        except ImportError:
+            _pl = []
+        for p in _pl:
+            if _re.search(r"\b(hoy|mañana|ayer|esta semana|este (lunes|martes|miércoles|jueves|viernes))\b", texto(p[2]), _re.I):
+                avi.append("Plazo del %s: fecha relativa. Ese texto acaba en el calendario del lector, "
+                           "donde «mañana» no significa nada: pon la fecha." % p[0])
     for b in bulos:
         revisa_texto(b[1], "Bulo %s" % texto(b[0])[:48], err, avi, exige_titulo=False)
     for r in incidentes:
@@ -207,6 +218,8 @@ _CLASES = (("pregunta sin signos", "títulos que son preguntas sin signos"),
            ("sin su pareja", "signos de interrogación sin pareja"),
            ("no lleva «¿De dónde viene?»", "prioritarios sin «¿De dónde viene?»"),
            ("no lleva gráfico", "prioritarios sin gráfico"),
+           ("no declara a qué clientes", "asuntos sin perfil de cliente"),
+           ("fecha relativa", "plazos con fecha relativa"),
            ("título de", "títulos de más de %d palabras" % MAX_TITULO),
            ("frase de", "frases de más de %d palabras" % MAX_FRASE),
            ("frase sin título", "frases sin título en negrita"),
