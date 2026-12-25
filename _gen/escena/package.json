@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "modelos": "node hornea.mjs",
-    "construye": "esbuild escena.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=../../lib/escena.min.js"
+    "construye": "esbuild escena.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=../../lib/escena.min.js",
+    "funciones": "node funciones.mjs"
   },
   "dependencies": {
     "three": "0.188.0"
