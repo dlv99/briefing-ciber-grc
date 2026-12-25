@@ -1176,7 +1176,7 @@ def render(eds, permalink=False):
       '<p><b>Limitaciones de acceso.</b> <code>ccn-cert.cni.es</code>, <code>aepd.es</code>, '
       '<code>incibe.es</code> y <code>cisa.gov</code> bloquean el acceso automatizado, y el texto '
       'completo de EUR-Lex falla con frecuencia. Los asuntos afectados llevan advertencia explícita.</p>'
-      f'<p><b>Próxima edición</b> {PROXIMA}.</p></footer></main>'
+      f'<p><b>Próxima edición</b> {PROXIMA}.</p>{utiles.NOTA_MEDIR if UTIL else ""}</footer></main>'
       '<script>'
       'const tabs=[...document.querySelectorAll("nav button")];'
       'function go(id){let art=null,hash=id;'
@@ -1367,7 +1367,7 @@ def render(eds, permalink=False):
       'go(location.hash.slice(1)||"portada");'
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'
       '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '')
-      + (f'<script>{utiles.JS}</script>' if UTIL else '') + '</body></html>')
+      + (f'<script>{utiles.JS}</script>{utiles.medir(NUM)}' if UTIL else '') + '</body></html>')
     return "".join(o)
 
 ARCHIVO_AP = []
@@ -1419,6 +1419,9 @@ if UTIL:
         _pg = enlaces(utiles.pagina(_r, eds, _raiz, _fes, marcar))
         assert not re.search(r"[–—]", _pg), "guion largo en el hilo de " + _r["id"]
         open(f"{RAIZ}/caso-{_r['id']}.html", "w", encoding="utf-8").write(_pg)
+    _pg = enlaces(utiles.hilo_transposicion(_raiz, _fes))
+    assert not re.search(r"[–—]", _pg), "guion largo en hilo-transposicion"
+    open(f"{RAIZ}/hilo-transposicion.html", "w", encoding="utf-8").write(_pg)
     print(f"hilos: {len(_hil)} páginas caso-*.html, que van en el commit")
 open(f"{RAIZ}/index.html", "w", encoding="utf-8").write(pag)
 open(f"{RAIZ}/ed-{FECHA_ISO}.html", "w", encoding="utf-8").write(pag)

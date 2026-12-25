@@ -336,12 +336,19 @@ Las pone `utiles.py`. Con `NUM < 19` no sale nada: la 018 se regenera idéntica.
 - **Plazos al calendario.** Automático. El texto del plazo acaba en la agenda del lector, así que lleva la
   fecha escrita: nada de «mañana» ni «hoy». `redaccion.py` avisa.
 - **Hilo de cada caso.** Automático: `caso-<id>.html` por cada incidente con tres o más entradas en `act`.
-  Sale de `banco.json` y no añade nada. Todos van en el commit.
+  Sale de `banco.json` y no añade nada. Todos van en el commit, y también `hilo-transposicion.html`, que
+  cuenta la transposición de NIS2 y CER con las fechas de `contador.py`. Si hay sentencia o ley, se añade
+  el hito verificado en `utiles.hilo_transposicion`.
 - **Resumen en audio.** `GUION` en `contenido.py`: texto plano, de 450 a 600 palabras (tres o cuatro
   minutos), escrito para el oído. Frases cortas, sin siglas sin desplegar, sin enlaces ni números de
   expediente, y solo con lo que ya dice la edición. Lo lee la voz del dispositivo, no hay fichero de audio.
-- **Pendiente:** hilos de temas normativos (transposición de NIS2 y CER) y la medición de lectura, que
-  espera una decisión de David.
+- **Contador anónimo de lectura** (autorizado por David el 25/12/2026, activo desde la 018). Suma uno cuando un
+  asunto o una ficha pasa ocho segundos en el centro de la pantalla. Solo guarda edición, clave y total, en
+  `briefing_lectura.totales` del proyecto Supabase `ccqnfoomplhivvxvmhnf`: ni cookies, ni quién, ni cuándo.
+  No se añade ningún dato más sin preguntar a David: con nueve lectores, permitiría saber quién lee qué.
+  Es orientativo: quien vuelve a abrir la página cuenta otra vez, y la suma es pública y se puede falsear.
+  **Cada lunes**, en el resumen de cierre, los cinco asuntos más leídos de la edición anterior:
+  `select clave, lecturas from briefing_lectura.totales where edicion = N order by 2 desc limit 6;`
 
 ## Previsión de transposición en el mapa (añadido el 22/09/2026)
 

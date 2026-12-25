@@ -7,6 +7,9 @@
   2. Plazos al calendario: Google Calendar o fichero .ics, con aviso previo.
   3. Hilo de cada caso: una pagina caso-<id>.html por incidente con MIN_HILO o
      mas actualizaciones, con la cronologia entera. Sale de banco.json, no anade nada.
+  5. Contador anonimo de lectura (medir): suma uno por asunto que ha estado ocho segundos
+     en el centro de la pantalla. Solo totales; ni cookies, ni identificadores, ni fecha.
+  6. Hilo de la transposicion (hilo_transposicion): hitos de contador.py, ya verificados.
   4. Resumen en audio: GUION en contenido.py, leido por la voz del propio movil.
 """
 import datetime as _dt
@@ -73,7 +76,7 @@ def lista_hilos(incidentes):
 
     def en(rs):
         return "".join('<a href="caso-%s.html">%s <i>%d</i></a>' % (r["id"], r["ent"], len(r["act"])) for r in rs)
-    return ('<div class="col hilos"><span class="et">Casos con hilo completo</span><div class="cli-b">%s</div></div>'
+    return ('<div class="col hilos"><span class="et">Casos con hilo completo</span><div class="cli-b"><a href="hilo-transposicion.html">Transposición de NIS2 y CER en España</a>%s</div></div>'
             % (en(c[:5]) + ('<details><summary>Otros %d casos</summary><div class="cli-b">%s</div></details>'
                             % (len(c) - 5, en(c[5:])) if len(c) > 5 else "")))
 
@@ -99,6 +102,52 @@ def pagina(r, eds, css_raiz, fecha_es, marcar):
             '<p><a href="%s">Fuente principal del caso</a></p></main></body></html>'
             % (_plano(r["ent"]), css_raiz, CSS_CASO, r["id"], r["pais"], r["ent"], fecha_es(r["conf"]),
                len(r["act"]), hoy, pasos, _h.escape(r["url"], True)))
+
+
+NOTA_MEDIR = ("<p><b>Medición.</b> Contamos cuántas veces se lee cada asunto, solo en totales, sin cookies y "
+              "sin identificar a nadie. Si tu navegador pide no ser rastreado, no contamos nada.</p>")
+
+
+def medir(num):
+    """Guion del contador. Solo actua en la web publicada, nunca en pruebas ni vistas previas."""
+    return ("""<script>(function(){
+ var H=["briefing-ciber-grc.pages.dev","dlv99.github.io"];
+ if(H.indexOf(location.hostname)<0&&!window.__medir)return;
+ if(navigator.globalPrivacyControl||navigator.doNotTrack==="1")return;
+ var hecho={},seg={};
+ function suma(c){if(hecho[c])return;hecho[c]=1;
+  fetch("https://ccqnfoomplhivvxvmhnf.supabase.co/rest/v1/rpc/briefing_lectura_suma",{method:"POST",keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",
+   headers:{"content-type":"application/json",apikey:"sb_publishable_USTc0GxYPCzuxJaMCZ1nHA_tXmCTHJ1"},body:JSON.stringify({p_edicion:%d,p_clave:c})}).catch(function(){});}
+ setTimeout(function(){suma("visita");},3000);
+ setInterval(function(){if(document.hidden)return;
+  var e=document.elementFromPoint(innerWidth/2,innerHeight/2),a=e&&e.closest("article[id],.inc[id]");if(!a)return;
+  var c=a.id.slice(0,90);seg[c]=(seg[c]||0)+2;if(seg[c]>=8)suma(c);},2000);
+})();</script>""" % num)
+
+
+def hilo_transposicion(css_raiz, fecha_es):
+    """Pagina fija del hilo de NIS2 y CER en España. Todas las fechas salen de contador.py."""
+    from contador import CER, NIS2
+    p = [(CER["fin_plazo"], "Fin del plazo", "vence el plazo para transponer las directivas NIS2 y CER. España no lo cumple en ninguna de las dos."),
+         (NIS2["emplazamiento"], "Carta de emplazamiento por NIS2", "la Comisión abre el expediente %s." % NIS2["expediente"]),
+         (NIS2["dictamen_motivado"], "Dictamen motivado por NIS2", "último aviso de la Comisión antes de poder ir al Tribunal de Justicia."),
+         (CER["recurso"], "Recurso por CER", "la Comisión demanda a España ante el Tribunal de Justicia, asunto %s." % CER["asunto"]),
+         (NIS2["decision_remision"], "Decisión de remisión por NIS2", "la Comisión decide llevar a España al Tribunal y pedir sanciones económicas."),
+         (CER["publicacion_doue"], "Publicación del recurso por CER", "el Diario Oficial publica el asunto %s, C/2026/3986." % CER["asunto"]),
+         (NIS2["recurso"], "Recurso por NIS2", "la Comisión presenta la demanda, asunto %s." % NIS2["asunto"]),
+         (NIS2["publicacion_doue"], "Publicación del recurso por NIS2", "el Diario Oficial publica el asunto %s, C/2026/5893." % NIS2["asunto"])]
+    pasos = "".join('<li><p class="f"><time datetime="%s">%s</time></p><p><b>%s:</b> %s</p></li>'
+                    % (d.isoformat(), fecha_es(d.isoformat()), t, x) for d, t, x in sorted(p, key=lambda z: z[0], reverse=True))
+    return ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex"><title>Transposición de NIS2 y CER en España</title><style>%s%s</style></head><body><header>'
+            '<a href="index.html">Volver al Briefing</a><p>Hilo del caso · España</p><h1>Transposición de NIS2 y CER en España</h1>'
+            '<p class="f">Seguridad de redes (NIS2) y resiliencia de entidades críticas (CER) · %d hitos</p></header><main>'
+            '<section class="hoy"><h2>¿Dónde está hoy?</h2><p>El estado de esta semana y lo que se acumula en sanciones están en el '
+            '<a href="index.html#es">asunto fijo de la edición</a>.</p></section>'
+            '<section><h2>Cronología, de lo último a lo primero</h2><ol>%s</ol></section>'
+            '<p>Fuentes: <a href="http://data.europa.eu/eli/C/2026/3986/oj">recurso por CER</a> y '
+            '<a href="http://data.europa.eu/eli/C/2026/5893/oj">recurso por NIS2</a>, en el Diario Oficial.</p></main></body></html>'
+            % (css_raiz, CSS_CASO, len(p), pasos))
 
 
 CSS_CASO = """
