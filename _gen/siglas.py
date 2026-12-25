@@ -99,6 +99,7 @@ SOLO_ABBR = {
  "BOE": "Boletín Oficial del Estado",
  "IA": "inteligencia artificial",
  "VPN": "red privada virtual",
+ "PESC": "política exterior y de seguridad común de la Unión",
 }
 TODAS = {**EXPANDIR, **SOLO_ABBR}
 _RX = re.compile(r"\b(" + "|".join(sorted(TODAS, key=len, reverse=True)) + r")\b")

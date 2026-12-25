@@ -228,6 +228,11 @@ def _carga():
         # derivado que no se declara como tal es un dato falso.
         r.setdefault("retro", False)
         r.setdefault("conf_aprox", False)
+        # hoy: resumen de donde esta el caso AHORA. Es el unico campo de una
+        # entrada que se reescribe (decision del 25/12/2026); el resto de la
+        # ficha queda como entro y lo nuevo va a act. Opcional: solo lo llevan
+        # los casos que se alargan mas de una edicion.
+        r.setdefault("hoy", "")
         _valida(r)
         if r["id"] in vistos:
             _mal(r["id"], "está dos veces en el banco.")

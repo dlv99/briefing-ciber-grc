@@ -17,9 +17,47 @@ VIVOS = sum(1 for _p in PLAZOS if _p[1])
 import unicodedata, datetime
 from siglas import marcar as _marcar
 from silabas import blandear
+import redaccion  # [reglas-2026-12-25]
+import grafico
+try:
+    import contexto as _contexto
+except ImportError:      # una edicion antigua puede no traer el fondo de contexto
+    _contexto = None
+
+# Reglas de redaccion (decision de David del 25/12/2026). Se comprueban aqui,
+# antes de escribir un solo fichero: abortar a medias dejaria ediciones.json tocado.
+_RED_ERR, _RED_AVI = redaccion.revisa(NUM, ITEMS, INCIDENTES, BULOS, LAGUNAS,
+                                      ENTRADA, CLAVE_1, CLAVE_2)
+if _RED_ERR and NUM >= redaccion.DESDE:
+    if os.environ.get("REDACCION_SOLO_AVISA") == "1":
+        # Salida de emergencia: ver «Reglas de redaccion» en el LEEME. Quien la usa lo dice.
+        print("REDACCIÓN: REDACCION_SOLO_AVISA=1, se genera CON ERRORES. Hay que decírselo a David.")
+    else:
+        raise SystemExit(redaccion.informe(NUM, _RED_ERR, _RED_AVI) + redaccion.COMO_SE_ARREGLA)
+# Los graficos se validan tambien aqui, antes de escribir nada. Cada cifra de una
+# lamina tiene que estar en el texto del asunto: un grafico no anade datos.
+HAY_GRAF = False
+for _it in ITEMS:
+    _p = redaccion.partes(_it)
+    if _p[8].get("grafico"):
+        HAY_GRAF = True
+        grafico.valida(_p[8]["grafico"], redaccion.texto(_p[3]),
+                       " ".join([_p[3], _p[8].get("viene", ""), _p[4], _p[5],
+                                 _p[8].get("hacer", ""), _p[7] or ""]))
 
 def marcar(t, v, modo='web', contexto=None):
     return blandear(_marcar(t, v, modo, contexto))
+
+def _proxima(iso_hoy):
+    """El lunes siguiente a la fecha de la edicion, en palabras. Antes era un
+    texto fijo y la web publico «lunes 17 de agosto de 2026» hasta diciembre."""
+    d = datetime.date(*(int(x) for x in iso_hoy.split("-")))
+    d += datetime.timedelta(days=(7 - d.weekday()) or 7)
+    meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+             "septiembre", "octubre", "noviembre", "diciembre")
+    return "lunes %d de %s de %d" % (d.day, meses[d.month - 1], d.year)
+
+PROXIMA = _proxima(FECHA_ISO)
 
 TOTAL = sum(counts.values())
 
@@ -297,7 +335,9 @@ td .cd.urg{{color:var(--hot)}} td .cd.pron{{color:#E65100}}
 .ancla{{flex:none;margin-top:9px;background:none;border:none;cursor:pointer;padding:4px;
 color:var(--ink3);opacity:0;transition:opacity .15s;border-radius:3px}}
 article:hover .ancla{{opacity:1}}
-article.resalta{{animation:res 2s ease-out}}
+article.resalta,.inc.resalta{{animation:res 2s ease-out}}
+p.ctx{{border-left:3px solid var(--rule);padding-left:15px;color:var(--ink2)}}
+h4.hacer-h{{margin-top:22px}}
 @keyframes res{{0%,55%{{background:var(--hair)}}100%{{background:transparent}}}}
 @media(prefers-reduced-motion:reduce){{article.resalta{{animation:none}}}}
 .ancla:hover{{color:var(--ink);background:var(--hair)}}
@@ -462,6 +502,15 @@ color:var(--ink3);margin:14px 0 6px}}
 .inc dd{{margin:0;font-size:16.5px}}
 .inc .lec{{background:var(--es-t);border-radius:4px;padding:15px 17px;margin-top:15px}}
 .inc .lec dt{{margin-top:0;color:var(--es)}}
+.inc .hoy{{border-left:3px solid var(--es);padding:2px 0 2px 15px;margin:0 0 16px}}
+.inc .hoy-t{{display:block;font:700 9.5px/1 var(--san);letter-spacing:.15em;text-transform:uppercase;
+color:var(--es);margin:0 0 8px}}
+.inc .hoy p{{margin:0;font-size:16.5px}}
+.inc .est .lbl{{font-weight:600;color:var(--ink3)}}
+.inc .est{{margin:-8px 0 14px;font:400 14.5px/1.55 var(--san);color:var(--ink2)}}
+.inc .fte{{margin:6px 0 0;font:600 13px/1.3 var(--san)}}
+.act-l details{{margin-top:8px}}
+.act-l summary{{cursor:pointer;font:600 13px/1.4 var(--san);color:var(--es);margin:0 0 8px}}
 .vacio{{padding:30px;text-align:center;font:400 17px/1.5 var(--ser);color:var(--ink3)}}
 
 
@@ -601,7 +650,7 @@ def render(eds, permalink=False):
       f'<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@'
       f'0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Inter:wght@500;600;700'
       f'&display=swap" rel="stylesheet">'
-      f'<style>{CSS}</style></head><body><div class="stripe">')
+      f'<style>{CSS}{grafico.CSS if HAY_GRAF else ""}</style></head><body><div class="stripe">')
     for k in SEC: A(f'<i style="background:var(--{k})"></i>')
     A(f'</div><header class="masthead">{pwa.LOGO}<h1>Briefing Ciber-GRC</h1>'
       f'<div class="mast-sub"><span>España y Unión Europea</span><span>·</span>'
@@ -651,8 +700,9 @@ def render(eds, permalink=False):
     A(f'<section id="t-plazos" hidden><div class="col izq">'
       f'<p class="ante" style="color:var(--hot)">Calendario</p>'
       f'<h2 class="tit">Plazos vivos</h2>'
-      f'<p class="entradilla">Cuatro vencen antes de octubre. Los resaltados caen dentro '
-      f'de los próximos 35 días.</p></div><div class="tabla">'
+      f'<p class="entradilla"><b>{VIVOS} de {len(PLAZOS)}</b> están vivos y van resaltados: '
+      f'son los que vencen antes. La cuenta atrás de cada uno se calcula al abrir la página.</p>'
+      f'</div><div class="tabla">'
       f'<table><thead><tr><th>Fecha</th><th>Qué vence</th><th>A quién obliga</th></tr></thead><tbody>')
     for f_, urg, q, a in PLAZOS:
         v = set()
@@ -665,13 +715,28 @@ def render(eds, permalink=False):
     for k in SEC:
         A(f'<section id="t-{k}" hidden><div class="sec-h" data-sec="{k}" style="background:var(--{k})">'
           f'{icono(k)}<h3>{SEC[k][3]}</h3><span>{counts[k]} asuntos</span></div><div class="col">')
-        for sec, marcas, urg, tit, cambio, porque, leer, aviso in ITEMS:
+        for _it in ITEMS:
+            sec, marcas, urg, tit, cambio, porque, leer, aviso, extra = redaccion.partes(_it)
             if sec != k: continue
             v = set()
             pri = f'<span class="pri" style="background:var(--{k})">Prioritario</span>' if urg else ''
             lk = leer.replace("@L", f"style=color:var(--{k})").replace("%%", "%")
-            ctx = " ".join([tit, cambio, porque, lk, aviso or ""])
+            # Bloques nuevos, opcionales: antecedentes delante y acciones detras.
+            viene = (extra.get("viene") or "").replace("@L", f"style=color:var(--{k})")
+            hacer = (extra.get("hacer") or "").replace("@L", f"style=color:var(--{k})")
+            ctx = " ".join([tit] + ([viene] if viene else []) + [cambio, porque]
+                           + ([hacer] if hacer else []) + [lk, aviso or ""])
             sid = slug(tit)
+            # Las siglas se despliegan en el orden en que se leen.
+            h_viene = marcar(viene, v, contexto=ctx) if viene else ""
+            h_cambio = marcar(cambio, v, contexto=ctx)
+            h_porque = marcar(porque, v, contexto=ctx)
+            h_hacer = marcar(hacer, v, contexto=ctx) if hacer else ""
+            b_viene = (f'<h4 class="ladillo" style="color:var(--{k})">¿De dónde viene?</h4>'
+                       f'<p class="ctx">{h_viene}</p>') if viene else ""
+            b_hacer = (f'<h4 class="ladillo hacer-h" style="color:var(--{k})">¿Qué hago con esto?</h4>'
+                       f'<p class="hacer">{h_hacer}</p>') if hacer else ""
+            b_graf = grafico.render(extra["grafico"], k, sid) if extra.get("grafico") else ""
             A(f'<article id="a-{sid}" data-sec="{k}">'
               f'<p class="ante" style="color:var(--{k})">{pri}{marcas}</p>'
               f'<div class="tit-w"><h3 class="titular">{tit}</h3>'
@@ -680,11 +745,13 @@ def render(eds, permalink=False):
               f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
               f'stroke-linecap="round"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.1-2.1a3 3 0 1 0-4.3-4.3l-1.2 1.2"/>'
               f'<path d="M9.4 6.6a3 3 0 0 0-4.3 0L3 8.7a3 3 0 1 0 4.3 4.3l1.2-1.2"/></svg></button></div>'
+              f'{b_graf}{b_viene}'
               f'<h4 class="ladillo" style="color:var(--{k})">¿Qué ha cambiado?</h4>'
-              f'<p>{marcar(cambio, v, contexto=ctx)}</p>'
+              f'<p>{h_cambio}</p>'
               f'<aside class="why" style="background:var(--{k}-t)">'
               f'<h4 class="ladillo" style="color:var(--{k})">¿Por qué te importa?</h4>'
-              f'<p>{marcar(porque, v, contexto=ctx)}</p></aside>'
+              f'<p>{h_porque}</p></aside>'
+              f'{b_hacer}'
               f'<div class="read"><h4 class="ladillo" style="color:var(--{k})">¿Dónde leerlo?</h4>'
               f'<p class="izq">{marcar(lk, v, contexto=ctx)}</p></div>')
             if aviso:
@@ -832,7 +899,13 @@ def render(eds, permalink=False):
         a = B.append
         sn, sc = SECTORES[r["sec"]]
         v = set()
-        ctx = " ".join([r["sabe"], r["quien"], r["obl"], r["lec"]])
+        hoy = (r.get("hoy") or "").strip()
+        ctx = " ".join(([hoy] if hoy else []) + [r["sabe"], r["quien"], r["obl"], r["lec"]])
+        # «hoy» es el unico campo de un caso que se REESCRIBE: el resumen de donde
+        # esta el caso ahora. Lo demas es la ficha tal como entro, y el historial.
+        b_hoy = (f'<div class="hoy"><span class="hoy-t">¿Dónde está hoy?</span>'
+                 f'<p>{marcar(hoy, v, contexto=ctx)}</p></div>') if hoy else ""
+        b_est = ('<span class="lbl">Estado al entrar en el registro:</span> ' if hoy else "")
         a(f'<div class="inc" id="i-{r["id"]}" data-ord="{orden}" {datos(r)}>'
           f'<div class="inc-h"><span class="tag sec" style="--tg:{sc}">{sn}</span>')
         for t in r["tips"]:
@@ -843,20 +916,35 @@ def render(eds, permalink=False):
             a(f'<span class="tag tip" style="--tg:{vc}">{vn}</span>')
         a(f'</div><h4>{r["ent"]}</h4>'
           f'<p class="meta"><b>{r["pais"]}</b> &nbsp;·&nbsp; se conoció el '
-          f'<time datetime="{r["conf"]}">{fecha_es(r["conf"])}</time> &nbsp;·&nbsp; {r["estado"]}</p>'
+          f'<time datetime="{r["conf"]}">{fecha_es(r["conf"])}</time></p>'
+          f'{b_hoy}'
+          f'<p class="est">{b_est}{r["estado"]}</p>'
           f'<p class="meta crono">{r["fecha"]}</p>'
           + badges(r) + cifras(r) +
-          f'<dl><dt>Qué se sabe</dt><dd><p>{marcar(r["sabe"], v, contexto=ctx)}</p></dd>'
-          f'<dt>Quién lo sostiene</dt><dd><p>{marcar(r["quien"], v, contexto=ctx)} '
-          f'<a href="{r["url"]}">Fuente</a>.</p></dd>'
-          f'<dt>Qué obligaciones dispara</dt><dd><p>{marcar(r["obl"], v, contexto=ctx)}</p></dd>'
-          f'<div class="lec"><dt>Qué te llevas</dt><dd><p>{marcar(r["lec"], v, contexto=ctx)}</p></dd></div>'
+          f'<dl><dt>¿Qué se sabe?</dt><dd><p>{marcar(r["sabe"], v, contexto=ctx)}</p></dd>'
+          f'<dt>¿Quién lo sostiene?</dt><dd><p>{marcar(r["quien"], v, contexto=ctx)}</p>'
+          f'<p class="fte"><a href="{r["url"]}">Abrir la fuente</a></p></dd>'
+          f'<dt>¿Qué obligaciones dispara?</dt><dd><p>{marcar(r["obl"], v, contexto=ctx)}</p></dd>'
+          f'<div class="lec"><dt>¿Qué te llevas?</dt><dd><p>{marcar(r["lec"], v, contexto=ctx)}</p></dd></div>'
           f'</dl>')
         if r["act"]:
+            # Lo de esta edicion va a la vista; lo anterior, plegado. Un caso con
+            # quince actualizaciones era un muro que nadie leia en el movil.
+            def _act(u):
+                return (f'<p><time datetime="{u["fecha"]}">{fecha_es(u["fecha"])}</time>, '
+                        f'edición {u["ed"]}: {u["nota"]}</p>')
+            _nuevas = [u for u in r["act"] if u["ed"] == NUM] or r["act"][-1:]
+            _viejas = [u for u in r["act"] if u not in _nuevas]
             a('<div class="act-l">')
-            for u in r["act"]:
-                a(f'<p><time datetime="{u["fecha"]}">{fecha_es(u["fecha"])}</time>, '
-                  f'edición {u["ed"]}: {u["nota"]}</p>')
+            for u in _nuevas:
+                a(_act(u))
+            if _viejas:
+                a(f'<details><summary>Historial del caso: {len(_viejas)} '
+                  f'{"actualización anterior" if len(_viejas) == 1 else "actualizaciones anteriores"}'
+                  f'</summary>')
+                for u in _viejas:
+                    a(_act(u))
+                a('</details>')
             a('</div>')
         a('</div>')
         return "".join(B)
@@ -1073,12 +1161,14 @@ def render(eds, permalink=False):
       '<p><b>Limitaciones de acceso.</b> <code>ccn-cert.cni.es</code>, <code>aepd.es</code>, '
       '<code>incibe.es</code> y <code>cisa.gov</code> bloquean el acceso automatizado, y el texto '
       'completo de EUR-Lex falla con frecuencia. Los asuntos afectados llevan advertencia explícita.</p>'
-      '<p><b>Próxima edición</b> lunes 17 de agosto de 2026.</p></footer></main>'
+      f'<p><b>Próxima edición</b> {PROXIMA}.</p></footer></main>'
       '<script>'
       'const tabs=[...document.querySelectorAll("nav button")];'
       'function go(id){let art=null,hash=id;'
-      'if(id&&id.indexOf("a-")===0){art=document.getElementById(id);'
-      'if(art){const sc=art.closest("main>section");if(sc)id=sc.id.slice(2);}else{art=null;hash=id="portada"}}'
+      'if(id&&(id.indexOf("a-")===0||id.indexOf("i-")===0)){const esInc=id.indexOf("i-")===0;'
+      'art=document.getElementById(id);'
+      'if(art&&!(esInc&&art.hasAttribute("data-oculto"))){const sc=art.closest("main>section");if(sc)id=sc.id.slice(2);}'
+      'else{art=null;hash=id=esInc?"incidentes":"portada"}}'
       'tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));'
       'document.querySelectorAll("main>section").forEach(s=>s.hidden=(s.id!=="t-"+id));'
       'if(location.hash.slice(1)!==hash)history.replaceState(null,"","#"+hash);'
@@ -1261,7 +1351,7 @@ def render(eds, permalink=False):
       'pinta("nis2");'
       'go(location.hash.slice(1)||"portada");'
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'
-      '</script></body></html>')
+      '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '') + '</body></html>')
     return "".join(o)
 
 ARCHIVO_AP = []
@@ -1307,3 +1397,7 @@ print(f"web: {len(pag)/1024:.1f} KB | {TOTAL} asuntos | siglas desplegadas: {pag
 print(f"registro: {_dentro} incidentes inline + {len(_ap)} aparte = {len(INCIDENTES)} "
       f"| {os.path.basename(ARCH)}: {os.path.getsize(ARCH)/1024:.1f} KB")
 print(f"iconos: {pag.count('<svg')} | justificado: {'text-align:justify' in pag}")
+print(redaccion.informe(NUM, _RED_ERR, _RED_AVI))
+if _contexto is not None:
+    for _l in _contexto.avisos(FECHA_ISO):
+        print(_l)

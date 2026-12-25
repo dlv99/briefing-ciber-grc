@@ -6,13 +6,26 @@ FORMATO DESDE LA EDICIÓN 016 (decisión de David del 03/12/2026): en
 «¿Qué ha cambiado?», «¿Por qué te importa?», las notas, los recuadros, la
 entradilla y los textos del mapa, CADA FRASE EMPIEZA POR UN TÍTULO CORTO EN
 NEGRITA de dos a seis palabras, seguido de dos puntos y del detalle. Una idea
-por frase y frases de unas cuarenta palabras como mucho.
+por frase y frases de unas cuarenta palabras como mucho. En el móvil, `pwa.py`
+convierte cada frase en un punto con su título encima (comprobado el 25/12/2026:
+ese troceado SÍ existe, la nota que decía lo contrario era antigua).
 
-AVISO PARA QUIEN VENGA: la decisión dice que «en el móvil la web convierte cada
-frase en un punto con su título encima y el detalle debajo». Comprobado otra vez
-hoy: `web.py` SIGUE SIN TENER ese troceado. Sale como prosa encabezada en
-negrita, que ya se lee mucho mejor que el texto corrido, pero la conversión en
-puntos hay que implementarla en `web.py` y un lunes no toca maqueta.
+FORMATO DESDE LA EDICIÓN 019 (decisión de David del 25/12/2026). Lo comprueba
+`redaccion.py` y `web.py` ABORTA si no se cumple. Está explicado en el LEEME,
+sección «Reglas de redacción y de gráficos», y hay un asunto entero escrito así
+en `modelo_asunto.py`. En corto:
+  1. El título en negrita de cada frase es un SUSTANTIVO («Personas
+     sancionadas:») o una PREGUNTA COMPLETA con sus dos signos («¿Desde cuándo
+     se aplica?»). «Qué se publicó y cuándo:» ya no vale.
+  2. Un asunto puede llevar un NOVENO CAMPO, un diccionario con tres claves
+     opcionales: "viene" (el bloque «¿De dónde viene?», dos o tres frases de
+     antecedentes fechados), "hacer" (el bloque «¿Qué hago con esto?», acciones
+     concretas con verbo y destinatario) y "grafico" (la historia en láminas,
+     ver `grafico.py`).
+  3. Todo asunto PRIORITARIO lleva "viene". Los tres de la portada llevan además
+     "hacer" y "grafico".
+  4. Los antecedentes que se repiten salen de `contexto.py` con `ctx("clave")`,
+     no se reescriben de memoria cada lunes.
 
 FORMATO DEL TITULAR DE PORTADA (decisión de David del 14/12/2026): `TITULAR` es
 una lista de tuplas (titular_corto, seccion, titular_completo), construida con
@@ -314,6 +327,7 @@ TITS = {
 }
 
 # (seccion, marcas, prioritario, titular, que_cambia, por_que, que_leer, aviso)
+# y, opcional, un noveno campo: {"viene": ..., "hacer": ..., "grafico": {...}}
 ITEMS = []
 
 ITEMS += [

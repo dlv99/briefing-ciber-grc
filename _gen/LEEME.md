@@ -15,6 +15,10 @@ haría que fuese degradándose.
 | `mapa.py` | Cada lunes, al menos la previsión | Estado de las 5 normas en los 27 Estados y previsión de los que no tienen ley |
 | `siglas.py` | Al añadir siglas nuevas | Despliegue de siglas |
 | `glosario.py` | Al añadir siglas nuevas | Explicaciones largas del glosario |
+| `contexto.py` | **Cada lunes, SE AÑADE** | Fondo de contexto: antecedentes verificados de los temas que se repiten, con fuentes y fecha de revisión. Ver «Reglas de redacción y de gráficos» |
+| `redaccion.py` | Solo si David cambia una regla | Reglas de redacción comprobadas a máquina. `web.py` aborta si no se cumplen |
+| `grafico.py` | Solo para añadir un tipo de lámina o un icono | La «historia en láminas» de un asunto |
+| `modelo_asunto.py` | No se toca | Un asunto entero escrito con las reglas del 25/12/2026. Es el ejemplo que hay que imitar |
 
 ## Qué NO se toca nunca
 
@@ -54,6 +58,192 @@ descárgalo antes desde el repositorio.
    se publicó con «2 %%» visible en tres incidentes.)
 5. **`counts` se inicializa con todos los ámbitos a cero**, para que una sección vacía no rompa
    la plantilla. Una semana sin nada en un ámbito es un resultado válido.
+6. **Títulos sustantivos, preguntas con sus dos signos y antecedentes en los prioritarios**
+   (desde la edición 019). `redaccion.py` lo comprueba y `web.py` aborta. Ver la sección siguiente.
+7. **Un gráfico no dice nada que el texto no diga.** `grafico.valida()` aborta si una cifra de una
+   lámina no está en el texto del asunto.
+
+## Reglas de redacción y de gráficos (25/12/2026, decididas por David). LEE ESTO ANTES DEL PASO 5
+
+**Qué pidió David**, con la edición 018 abierta en el móvil: «Me gustan más sustantivos, tema de
+preguntas siempre con símbolos de interrogación, me gusta explica mejor las cosas, con más contexto,
+investigar mil veces más todo, tema de incidentes». Después mandó dos reels de webs inmersivas y dijo
+«así de gráficos». Estas reglas rigen **desde la edición 019**. Las ediciones anteriores se pueden
+regenerar sin tocarlas: nada de esto se aplica hacia atrás.
+
+**El ejemplo manda más que la regla.** `modelo_asunto.py` es el asunto de Shahid Kaveh de la 018
+reescrito entero con estas reglas, con su gráfico. Antes de escribir un prioritario, ábrelo y léelo.
+`python3 modelo_asunto.py` lo valida.
+
+### 1. Cómo se escribe un asunto desde la 019
+
+Un asunto sigue siendo una tupla de ocho campos y puede llevar un **noveno**, un diccionario con tres
+claves opcionales. En pantalla el orden es este:
+
+| Bloque | Campo | Qué es |
+|---|---|---|
+| Gráfico | `extra["grafico"]` | La historia en láminas. Se ve antes de leer nada |
+| ¿De dónde viene? | `extra["viene"]` | Dos o tres frases de antecedentes **fechados**. Lo que el lector necesita saber de antes |
+| ¿Qué ha cambiado? | 5.º campo | La noticia de la semana, con nombres, fechas y números de norma |
+| ¿Por qué te importa? | 6.º campo | La consecuencia para quien lee, no un resumen de lo anterior |
+| ¿Qué hago con esto? | `extra["hacer"]` | Acciones concretas: qué se revisa, quién lo hace y dónde se mira |
+| ¿Dónde leerlo? | 7.º campo | Fuentes primarias primero |
+
+Reglas de escritura, por orden de importancia:
+
+1. **Títulos sustantivos.** La negrita que abre cada frase es un grupo nominal: «Personas sancionadas:»,
+   «Daños en Francia:», «Límites de la atribución:». Si de verdad es una pregunta, se escribe entera y
+   con sus dos signos: «¿Desde cuándo se aplica?». Lo que ya no vale es la pregunta a medias, «Qué se
+   publicó y cuándo:». De dos a seis palabras.
+2. **Antecedentes antes que la noticia.** Todo asunto prioritario lleva «¿De dónde viene?». Si el caso
+   está en el registro de incidentes, el bloque enlaza a su ficha con
+   `<a href="#i-ID_DE_LA_FICHA" @L>la ficha del registro</a>`. El enlace abre la pestaña de incidentes
+   y baja hasta la ficha.
+3. **Nombres, no categorías.** «Tres mandos» no explica nada; «Hamid Reza Lashgarian, que dirige el
+   mando ciberelectrónico» sí. Persona, cargo y por qué importa, tal como lo diga la fuente.
+4. **Cada término se explica la primera vez.** Qué es una Decisión PESC y en qué se distingue del
+   reglamento que la aplica; qué es un controlador; qué quiere decir congelar fondos. Una subordinada
+   basta. Las siglas van a `siglas.py`.
+5. **Los límites se dicen.** Qué no afirma la fuente, qué atribución es de un Estado y cuál de la
+   Unión, y si España aparece o no en el texto (búscalo en la fuente antes de escribirlo).
+6. **«¿Qué hago con esto?» son acciones**, no consejos generales: una por frase, con el sitio donde se
+   comprueba. «Revisa tu ciberseguridad» no es una acción. «Busca el puerto 502 abierto a internet en
+   tu perímetro» sí.
+7. **Fechas absolutas** («14 de diciembre de 2026»), y los plazos que nacen de la noticia, con su día.
+8. Siguen vigentes las de siempre: una idea por frase, unas cuarenta palabras como mucho, ni guiones
+   largos ni medios, cifras calculadas.
+
+### 2. Lo que comprueba `redaccion.py`
+
+`web.py` lo ejecuta antes de escribir ningún fichero. Con `NUM >= 19`:
+
+- **Aborta** si un título es una pregunta sin signos, si lleva un signo de interrogación sin su
+  pareja o si un asunto prioritario no trae «¿De dónde viene?».
+- **Avisa**, sin abortar, de los prioritarios sin gráfico, de los títulos de más de seis palabras, de
+  las frases de más de cuarenta y cinco, de las frases sin título en negrita y de las siglas sin
+  registrar. Los avisos salen impresos al generar: se leen y se corrigen los que tengan arreglo.
+
+`cd _gen && python3 redaccion.py` lista todo sin generar la web. Hazlo antes del PASO 6.
+
+En el registro de incidentes solo se miran las entradas y las actualizaciones de la edición 019 en
+adelante, más el campo `hoy`, que se revisa siempre.
+
+**Cuando aborta, se corrige `contenido.py` o `banco.json`**, nunca el HTML. Existe una salida de
+emergencia, `REDACCION_SOLO_AVISA=1 python3 web.py`, pensada para regenerar a mano una edición
+antigua. Si alguna vez se usa en la edición de la semana, se le dice a David en el informe, con el
+recuento de errores que se han dejado pasar.
+
+Referencia para no asustarse: el contenido de la 018 pasado por estas reglas daba 166 errores (153
+preguntas sin signos y 13 prioritarios sin antecedentes) y 312 avisos. Es lo esperado: la 018 se
+escribió con las reglas viejas. La 019 se escribe ya con las nuevas, no se convierte la 018.
+
+### 3. El fondo de contexto: `contexto.py`
+
+Investigar los antecedentes desde cero cada lunes no cabe en la mañana, y lo averiguado se pierde.
+`contexto.py` hace con el contexto lo que `banco.json` hace con los incidentes: **se acumula**. Cada
+entrada lleva su texto (dos o tres frases con título sustantivo), una versión corta de una frase, las
+fuentes primarias que se abrieron y `rev`, la fecha de la última comprobación.
+
+```python
+from contexto import ctx
+{"viene": ctx("sanciones-ciber-ue") + " <b>Atribución francesa:</b> ..."}
+```
+
+`ctx()` aborta si la clave no existe. El generador avisa de las entradas usadas cuya `rev` tiene más
+de 45 días: antes de reutilizarlas hay que releerlas contra sus fuentes y subir la fecha. Hoy hay una
+sola entrada, `sanciones-ciber-ue`, con las ocho tandas del régimen europeo de sanciones por
+ciberataques y sus totales calculados. **Cada lunes, al menos una entrada nueva**: la del tema del
+prioritario que más vaya a repetirse (la transposición de NIS2 y CER en España, DORA, el Reglamento
+de Ciberresiliencia, la campaña del frío).
+
+### 4. Los gráficos: `grafico.py`, la «historia en láminas»
+
+Un asunto puede llevar arriba un carrusel de láminas oscuras, a toda anchura, que se pasa con el dedo
+como una historia. Se escribe en `extra["grafico"]`; el formato exacto y los 43 iconos están en la
+cabecera de `grafico.py`, y un ejemplo completo de siete láminas, en `modelo_asunto.py`.
+
+- **Tipos de lámina:** `portada`, `cifras`, `pasos`, `arbol`, `mapa`, `fechas`, `lista` y `cita`.
+- **Cuándo:** los **tres asuntos de la portada** lo llevan siempre. El resto de prioritarios, cuando el
+  asunto se deje dibujar. Un asunto de trámite no necesita gráfico.
+- **Regla que no se negocia:** un gráfico no puede decir nada que el texto verificado no diga.
+  `grafico.valida()` aborta si una cifra de una lámina no aparece en el texto del asunto. Si el texto
+  la da en letras, la cifra lleva un tercer elemento con el fragmento literal que la respalda.
+- Entre tres y ocho láminas, la primera una portada, textos con tope de longitud y los títulos que son
+  pregunta, con sus dos signos.
+- En un mapa, cada país lleva su nota y una clase que distingue la cifra oficial de la contada a la
+  prensa. Esa distinción se mantiene siempre que las fuentes sean de distinto peso.
+- Sin JavaScript o al imprimir se ven todas las láminas una debajo de otra. El movimiento es CSS, sin
+  librerías (la política de seguridad del sitio no deja cargar guiones de fuera) y se apaga con
+  `prefers-reduced-motion`.
+
+### 5. Incidentes: lo que cambia
+
+- **Campo `hoy`.** Una ficha con muchas actualizaciones abría con el texto del día en que entró en el
+  registro, aunque el caso hubiera cambiado por completo. `hoy` es un resumen de dónde está el caso
+  **ahora**, y sale arriba de la ficha con el rótulo «¿Dónde está hoy?». Es el **único campo de una
+  entrada antigua que se reescribe**. Se escribe con lo que ya dicen las notas verificadas de `act`,
+  sin añadir nada nuevo, en cuatro o cinco frases con título sustantivo (Autoría, Daños reconocidos,
+  Punto débil, Estado técnico, Asuntos abiertos). Solo lo lleva `refrigeracion`. **Cada lunes:**
+  escríbelo o actualízalo en todo caso que reciba una actualización y tenga ya tres o más.
+- **El hilo va en los dos sentidos.** Si un asunto de la semana nace de un incidente del registro, el
+  asunto enlaza a la ficha (`#i-id`) y la ficha recibe una entrada en `act` que lo cuenta.
+- **Los encabezados de la ficha ya son preguntas** («¿Qué se sabe?», «¿Quién lo sostiene?», «¿Qué
+  obligaciones dispara?», «¿Qué te llevas?»). Los pone `web.py`: en los datos no cambia nada.
+- **Historial plegado.** Se ven las actualizaciones de la edición en curso; las anteriores quedan en
+  un desplegable «Historial del caso». En el móvil, además, la ficha se pliega tras los primeros
+  puntos con «Leer la ficha entera».
+- Todo lo demás del registro sigue igual: entra todo con etiqueta, `obl` estricto, los vectores no se
+  infieren, no se vacía el banco y no se reescriben entradas antiguas (salvo `hoy`).
+
+### 6. Qué quiere decir «investigar mil veces más»
+
+Para **cada asunto prioritario**, antes de escribir una línea:
+
+1. **Fuente primaria abierta y leída entera**: el acto en el Diario Oficial o el BOE, la sentencia, el
+   informe técnico. Una nota de prensa no es la fuente primaria de una norma.
+2. **Dos fuentes independientes más** para lo que la primaria no cuenta, y anotado quién dice qué.
+3. **Cronología** con fechas exactas, desde el primer antecedente hasta el siguiente plazo.
+4. **Búsqueda de España** en el texto primario. Si no aparece, se dice.
+5. **Lo que la fuente no dice**: atribuciones que son de un Estado y no de la Unión, casos que nadie
+   ha vinculado, cifras que solo ha dado una parte.
+6. **Antecedentes al fondo de contexto**, para que la semana siguiente no haya que repetirlo.
+
+Eso cuesta tiempo, y el tiempo sale de aquí: **menos asuntos de relleno**. Un asunto que solo repite
+una nota de prensa va a «comprobado y sin novedad» o no va. Es mejor una edición con veinte asuntos
+bien investigados que una con treinta y cinco a medias.
+
+### 7. Maqueta tocada el 25/12/2026 (esta vez `web.py` y `pwa.py` SÍ van en el commit)
+
+- `web.py`: noveno campo de los asuntos, bloques nuevos, gráfico, ficha de incidente con preguntas,
+  `hoy`, historial plegado, enlaces `#i-id`, y dos textos fijos que llevaban meses caducados y ahora
+  se calculan: el pie decía «Próxima edición lunes 17 de agosto de 2026» en todas las ediciones desde
+  agosto, y la entradilla de los plazos decía «Cuatro vencen antes de octubre».
+- `pwa.py`: en el móvil el contexto queda siempre a la vista y se pliega lo demás; las fichas de
+  incidente se parten en puntos y se pliegan, también las que se cargan con «todo el histórico».
+- `siglas.py`: `PESC`.
+- Comprobado: con el contenido de la 018 sin tocar, la salida es idéntica a la publicada salvo esos
+  dos textos, la sigla nueva y la función de enlaces.
+- **Pruebas de navegador:** `_gen/pruebas.js` (Playwright). Sirve la carpeta de salida con
+  `python3 -m http.server 8767` y ejecuta `node _gen/pruebas.js http://127.0.0.1:8767 ed-AAAA-MM-DD.html -`.
+  Comprueba a 380 y a 1.280 px los cinco desplegables, los contadores, «todo el histórico», el orden,
+  el plegado de fichas, los enlaces a fichas y, si le pasas el identificador de un asunto con gráfico
+  en lugar del guion final, el carrusel entero. Sustituye a mano lo que haga falta, pero no lo saltes.
+
+### 8. Pendiente para la edición 019, heredado del 25/12/2026
+
+- **Corrección que hay que publicar.** La 018 dijo que la Unión sancionó a la unidad Shahid Kaveh y a
+  «tres personas que la dirigen». El anexo distingue: **dos la dirigen** (Mahdi Lashgarian y Reza
+  Salarvand) y **uno la supervisa** como jefe del mando ciberelectrónico (Hamid Reza Lashgarian). Va a
+  la sección de correcciones de la 019.
+- **No vincular el caso de los economatos estadounidenses** con la campaña del frío: ninguna autoridad
+  lo ha hecho. El prompt antiguo hablaba de «tres capítulos»; el registro dice lo contrario y manda el
+  registro.
+- **Reacción de Teherán del 18/12/2026** (portavoz de Exteriores, vía prensa): sin verificar en fuente
+  primaria. No entra hasta que se abra la fuente.
+- **Plazos que nacen de las sanciones:** 15 de enero de 2027 (fin del plazo para pedir al Consejo que
+  reconsidere) y 18 de mayo de 2027 (vencen las medidas si no se prorrogan). Valorar si van a `PLAZOS`.
+- **La edición 018 no dejó sección en este LEEME.** Lo aprendido aquel lunes no está escrito. La 019
+  debe dejar la suya.
 
 ## Previsión de transposición en el mapa (añadido el 22/09/2026)
 
@@ -2444,8 +2634,9 @@ Centro Criptológico que implementa MAGERIT soporta ya la versión 4. **No se af
 
 ### Encargo de David del 18/12/2026: brecha de Chollometro (y del resto del grupo Atolls)
 
-**David es afectado directo**: el 18/12/2026 a las 22:54 (hora de Madrid) recibió en davidlv4850@gmail.com
-el correo «Aviso de seguridad importante sobre tu cuenta de Chollometro», de incident@chollometro.com.
+**Origen del encargo**: el 18/12/2026 a las 22:54 (hora de Madrid) llegó a un usuario el correo
+«Aviso de seguridad importante sobre tu cuenta de Chollometro», de incident@chollometro.com.
+(Este repositorio es público: aquí no se escriben direcciones de correo ni datos personales de nadie.)
 Pide que entre en el registro de incidentes de la 018. Lo leído en ese correo:
 
 - **Detección:** 16/12/2026, «durante una auditoría de seguridad rutinaria».

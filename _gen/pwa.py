@@ -252,7 +252,12 @@ p.titular .bul li{font-size:19px;line-height:1.4;margin-bottom:9px}
 #hoja #grupos .panelgr{position:static!important;box-shadow:none!important;min-width:0!important;margin-top:6px}
 #hoja .accs{display:flex!important;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
 #hoja .ver-res{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:12px;padding:13px}
-article.plegado .resto{display:none!important}
+article.plegado .resto,.inc.plegado .resto{display:none!important}
+/* reglas-2026-12-25 */
+.inc .est .bul li,.inc .crono .bul li{font-size:14.5px;line-height:1.5;margin-bottom:8px}
+.inc .est .bul li.td .pt,.inc .crono .bul li.td .pt{font-size:14px}
+.inc dd .bul li,.inc .hoy .bul li{font-size:16.5px}
+p.ctx.con-bul{border-left:0;padding-left:0}
 .leer-todo{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;
  margin:4px 0 8px;padding:11px 12px;border-radius:10px;border:1px solid var(--rule,#d9d3c8);background:var(--paper,#fffdfa);
  font:700 13.5px/1 'Inter',ui-sans-serif,-apple-system,Arial,sans-serif;color:var(--ac,#0f2b46)}
@@ -462,11 +467,12 @@ document.addEventListener("DOMContentLoaded",function(){
   [].forEach.call(document.querySelectorAll('article[id^="a-"]'),function(a){
    var lad=a.querySelector("h4.ladillo");if(lad)a.style.setProperty("--ac",getComputedStyle(lad).color);
    var ps=a.querySelectorAll(':scope > p:not(.ante):not(.izq), :scope > aside.why > p, :scope > p.warn');
-   var primera=null;[].forEach.call(ps,function(p){var ul=enPuntos(p);if(ul&&!primera&&p.parentNode===a)primera=ul;});
-   // plegado: titular + primeros tres puntos; el resto tras «Leer todo»
-   var tit=a.querySelector(".tit-w"),primerP=primera?primera.parentNode:a.querySelector(':scope > p:not(.ante)');
+   var primera=null;[].forEach.call(ps,function(p){var ul=enPuntos(p);if(ul&&!primera&&p.parentNode===a&&!p.classList.contains("ctx"))primera=ul;});
+   // plegado: titular + «¿De dónde viene?» + primeros tres puntos de «¿Qué ha cambiado?»; el resto tras «Leer todo»
+   var tit=a.querySelector(".tit-w"),primerP=primera?primera.parentNode:a.querySelector(':scope > p:not(.ante):not(.ctx)');
    if(!tit||!primerP)return;
    var ocultos=0,pasado=false;
+   var cx=a.querySelector(':scope > p.ctx .bul');if(cx)[].forEach.call(cx.children,function(li,i){if(i>=3){li.classList.add("resto");ocultos++;}});
    [].forEach.call(a.children,function(ch){if(ch===primerP){pasado=true;return;}if(pasado){ch.classList.add("resto");ocultos++;}});
    if(primera)[].forEach.call(primera.children,function(li,i){if(i>=3){li.classList.add("resto");ocultos++;}});
    if(!ocultos)return;
@@ -476,6 +482,39 @@ document.addEventListener("DOMContentLoaded",function(){
    bt.onclick=function(){var p=a.classList.toggle("plegado");bt.textContent=p?txtC:txtA;if(p)a.scrollIntoView({block:"start"}),window.scrollBy(0,-80);};
    a.classList.add("plegado");a.appendChild(bt);
   });
+  // ── fichas de incidentes: puntos con título y detalle, y plegado (solo en el móvil) ──
+  // A la vista quedan la cabecera, el estado, las cifras y «¿Dónde está hoy?»; si el caso no
+  // lo trae, los tres primeros puntos de «¿Qué se sabe?». Lo demás, tras «Leer la ficha entera».
+  function fichaInc(f){
+   if(f.getAttribute("data-pt"))return;f.setAttribute("data-pt","1");
+   f.style.setProperty("--ac","#B71C1C");
+   [].forEach.call(f.querySelectorAll(".hoy > p, p.est, p.crono, dl dd > p:not(.fte)"),function(p){enPuntos(p);});
+   var dl=f.querySelector("dl");if(!dl)return;
+   var n=0;function oc(e){e.classList.add("resto");n++;}
+   var cr=f.querySelector("p.crono");if(cr)oc(cr);
+   var hoy=f.querySelector(":scope > .hoy"),vistoDd=false;
+   var pe=f.querySelector("p.est");
+   if(hoy){if(pe)oc(pe);}
+   else{var es=f.querySelector("p.est .bul");if(es)[].forEach.call(es.children,function(li,i){if(i>=2)oc(li);});}
+   [].forEach.call(dl.children,function(ch){
+    if(hoy){oc(ch);return;}
+    if(!vistoDd&&ch.tagName==="DT")return;
+    if(!vistoDd&&ch.tagName==="DD"){vistoDd=true;var ul=ch.querySelector(".bul");
+     if(ul)[].forEach.call(ul.children,function(li,i){if(i>=3)oc(li);});
+     var ft=ch.querySelector(".fte");if(ft)oc(ft);return;}
+    oc(ch);});
+   var al=f.querySelector(".act-l");if(al)oc(al);
+   if(!n)return;
+   var bt=document.createElement("button");bt.type="button";bt.className="leer-todo solo-movil";
+   var tC="Leer la ficha entera",tA="Plegar";bt.textContent=tC;
+   bt.onclick=function(){var p=f.classList.toggle("plegado");bt.textContent=p?tC:tA;if(p)f.scrollIntoView({block:"start"}),window.scrollBy(0,-80);};
+   f.classList.add("plegado");f.appendChild(bt);
+  }
+  [].forEach.call(document.querySelectorAll(".inc[id]"),fichaInc);
+  // las fichas del histórico llegan después, cuando el lector quita el filtro de edición
+  var cajaInc=document.getElementById("lista-inc");
+  if(cajaInc&&window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){
+   [].forEach.call(m.addedNodes,function(nd){if(nd.nodeType===1&&nd.classList&&nd.classList.contains("inc"))fichaInc(nd);});});}).observe(cajaInc,{childList:true});
  }
  // ── el resto de párrafos largos de la página (mapa, plazos, portada, recuadros) ──
  if(window.matchMedia("(max-width:700px)").matches){
