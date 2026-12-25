@@ -27,6 +27,10 @@ haría que fuese degradándose.
 > 7. **Tres cosas más que escribir cada lunes** (sección «Utilidades del lector»): `"cli"` en el noveno
 >    campo de CADA asunto, un quinto campo en cada plazo y `GUION`, el resumen para escuchar.
 >    Y **los `caso-*.html` que genera `web.py` van en el commit**, o sus enlaces dan 404.
+> 8. **Empieza por el dosier del jueves** (desde el 31/12/2026). Otra tarea deja en el proyecto «Briefing GRC»
+>    `dosieres/dosier-AAAA-MM-DD.md`, con dos o tres temas ya investigados en fuente primaria. Léelo con la
+>    herramienta Projects antes del PASO 1. Es material de partida: reconfirma lo que marca como movible y
+>    mira qué ha pasado de jueves a domingo. Si no hay dosier de esa semana, sigue sin él y dilo en el resumen.
 
 ## Qué se reescribe cada semana
 
