@@ -4,7 +4,8 @@ const [base, fich, AID = '-'] = process.argv.slice(2);
 const R = []; let rojo = 0;
 function ok(nombre, cond, extra = '') { R.push((cond ? 'OK   ' : 'ROJO ') + nombre + (extra ? '  [' + extra + ']' : '')); if (!cond) rojo++; }
 (async () => {
-  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  // Con PRUEBAS_PROXY se puede probar contra la web publicada desde un entorno que sale por un proxy
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ...(process.env.PRUEBAS_PROXY ? { proxy: { server: process.env.PRUEBAS_PROXY } } : {}) });
   for (const [w, h, movil] of [[380, 820, true], [1280, 900, false]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: movil, hasTouch: movil });
     const p = await ctx.newPage(); const errs = [];
