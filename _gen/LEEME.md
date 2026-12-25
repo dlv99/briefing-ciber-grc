@@ -5,6 +5,26 @@ reescribe solo los ficheros de contenido y vuelve a ejecutar `web.py`. Así la m
 conserva idéntica semana a semana en lugar de reconstruirse de memoria, que es lo que
 haría que fuese degradándose.
 
+> **ANTES DE SEGUIR: reglas nuevas del 25/12/2026, decididas por David. Rigen desde la edición 019 y
+> MANDAN SOBRE EL PROMPT de la tarea semanal donde choquen con él.** Están enteras en la sección
+> «Reglas de redacción y de gráficos», un poco más abajo. Lo que cambia respecto del prompt:
+>
+> 1. **PASO 1.** Menos asuntos y mejor investigados. Cada prioritario: fuente primaria leída entera,
+>    dos fuentes independientes más, cronología, lo que la fuente no dice y búsqueda de España.
+> 2. **PASO 3.** Campo `hoy` en los casos que se mueven. Y una corrección al propio prompt: habla de
+>    «tres capítulos» de la campaña del frío empezando por los economatos de Estados Unidos, pero
+>    **ninguna autoridad ha vinculado ese caso con la campaña europea**. Manda el registro.
+> 3. **PASO 5.** Un asunto puede llevar un noveno campo. Todo prioritario lleva «¿De dónde viene?».
+>    Los tres de la portada llevan además «¿Qué hago con esto?» y gráfico, y si alguno es una cadena
+>    de verdad, su gráfico lleva la maqueta 3D (lámina `recorrido`). Títulos sustantivos; las
+>    preguntas, con sus dos signos. `web.py` ABORTA si no se cumple: ejecuta antes `python3 redaccion.py`.
+> 4. **PASO 6.** `_gen/contexto.py` va en el commit cuando se le añade una entrada. `lib/` y
+>    `_gen/escena/` no se tocan. Antes de publicar, `node _gen/pruebas.js` además de lo que pide 6c.
+> 5. **Si el tiempo no llega**, el orden de renuncia es este: primero la maqueta 3D, después los
+>    gráficos del segundo y del tercer asunto, y se publica diciéndolo. Los antecedentes y la
+>    verificación no se sacrifican nunca.
+> 6. **El ejemplo:** `_gen/modelo_asunto.py`.
+
 ## Qué se reescribe cada semana
 
 | Fichero | Frecuencia | Qué contiene |
@@ -19,6 +39,7 @@ haría que fuese degradándose.
 | `redaccion.py` | Solo si David cambia una regla | Reglas de redacción comprobadas a máquina. `web.py` aborta si no se cumplen |
 | `grafico.py` | Solo para añadir un tipo de lámina o un icono | La «historia en láminas» de un asunto |
 | `modelo_asunto.py` | No se toca | Un asunto entero escrito con las reglas del 25/12/2026. Es el ejemplo que hay que imitar |
+| `escena/` y `../lib/` | No se tocan un lunes | La maqueta 3D de la lámina «recorrido»: el código en `escena/`, lo que sirve la web en `lib/` |
 
 ## Qué NO se toca nunca
 
@@ -162,7 +183,8 @@ Un asunto puede llevar arriba un carrusel de láminas oscuras, a toda anchura, q
 como una historia. Se escribe en `extra["grafico"]`; el formato exacto y los 43 iconos están en la
 cabecera de `grafico.py`, y un ejemplo completo de siete láminas, en `modelo_asunto.py`.
 
-- **Tipos de lámina:** `portada`, `cifras`, `pasos`, `arbol`, `mapa`, `fechas`, `lista` y `cita`.
+- **Tipos de lámina:** `portada`, `cifras`, `pasos`, `arbol`, `mapa`, `fechas`, `lista`, `cita` y
+  `recorrido`, que es la maqueta en 3D y tiene su apartado más abajo.
 - **Cuándo:** los **tres asuntos de la portada** lo llevan siempre. El resto de prioritarios, cuando el
   asunto se deje dibujar. Un asunto de trámite no necesita gráfico.
 - **Regla que no se negocia:** un gráfico no puede decir nada que el texto verificado no diga.
@@ -175,6 +197,58 @@ cabecera de `grafico.py`, y un ejemplo completo de siete láminas, en `modelo_as
 - Sin JavaScript o al imprimir se ven todas las láminas una debajo de otra. El movimiento es CSS, sin
   librerías (la política de seguridad del sitio no deja cargar guiones de fuera) y se apaga con
   `prefers-reduced-motion`.
+
+#### La lámina «recorrido»: la maqueta 3D
+
+David mandó cuatro reels el 25/12/2026: una web inmersiva, un tren que se recorre vagón a vagón
+(«elige tu vagón»), un juego hecho con Unreal y otro que pedía tres herramientas: Playwright para
+ver lo que se construye, las Three.js Skills de CloudAI-X y los modelos de Kenney. **Unreal no sale a
+una web** (no exporta a navegador desde la versión 4.24; lo que ofrece es retransmitir vídeo desde
+un servidor con tarjeta gráfica, que cuesta por lector). Lo que sí corre en el móvil, dentro de la
+página y sin servidor, es WebGL. La lámina `recorrido` es eso: una ciudad en miniatura, de noche, en
+la que **cada parada es un eslabón del caso**. Se toca una parada y la cámara entra; se pasa a las
+vecinas con las pestañas; «Toda la cadena» vuelve a la vista general y «Ver el recorrido» las visita
+todas sola.
+
+```python
+{"tipo": "recorrido", "titulo": "¿Por dónde pasó el ataque?", "paradas": [
+    {"pieza": "sede", "nombre": "La unidad", "texto": "Shahid Kaveh, de la Guardia Revolucionaria iraní."},
+    {"pieza": "internet", "nombre": "Internet", "texto": "Busca controladores con la gestión abierta a la red."},
+    {"pieza": "tienda", "nombre": "Los supermercados", "texto": "Unos 700 centros franceses sin frío."}]}
+```
+
+- **Piezas** (`grafico.PIEZAS`; `valida()` aborta si se pide otra): `sede` (quien ataca), `internet`
+  (la red, la nube), `controlador` (el equipo industrial manipulado), `tienda` (el negocio afectado),
+  `institucion` (Consejo, Gobierno, regulador, tribunal), `empresa` (la del lector, la defensa),
+  `fabrica` (industria, energía) y `plaza` (ciudadanos, clientes, afectados).
+- **Entre tres y seis paradas**, en el orden del relato. Nombre de hasta 22 caracteres y texto de
+  hasta 118. Los números de los textos tienen que estar en el texto del asunto, como las cifras.
+- **Una sola lámina de recorrido por gráfico**, y solo donde el asunto sea una cadena de verdad: un
+  ataque que pasa por varios sitios, una norma que baja del Consejo a la empresa, un incidente que
+  salta de un proveedor a sus clientes. Si no hay cadena, se usa `pasos`.
+- **Tres escalones, y los tres se prueban.** Sin JavaScript o al imprimir: la lista de paradas. Con
+  JavaScript pero sin 3D (el lector ha pedido reducir movimiento, no hay WebGL, falla la red): un
+  plano en dos dimensiones con las mismas pestañas. Con todo: la maqueta. La tarjeta mide lo mismo en
+  los tres, así que no hay salto al montarse.
+- **Lo que pesa.** `lib/escena.min.js`, 697 KB (178 KB comprimido), y `lib/modelos.glb`, 218 KB (46 KB
+  comprimido). No se piden al abrir la página: solo cuando la lámina entra en pantalla, y nunca si el
+  lector ha pedido reducir movimiento. Un cuadro son unas 115 llamadas de dibujo y 17.000 triángulos
+  contando sombra, escena y brillo; fuera de su lámina, la maqueta deja de pintar.
+- **Dónde está cada cosa.** El código, en `_gen/escena/`: `escena.js` (la escena), `hornea.mjs`
+  (convierte los modelos de Kenney: hornea el color de su textura en los vértices y quita la textura,
+  porque la política de seguridad del sitio no deja cargar imágenes desde `blob:`) y `package.json`
+  con las versiones fijadas. Lo que sirve la web, en `lib/`. **`lib/` va en la raíz del sitio y tiene
+  que estar en el commit**; `web.py` aborta si una lámina de recorrido no encuentra sus dos ficheros.
+- **Para regenerarlos** (solo si se toca la escena o se añade una pieza):
+  `cd _gen/escena && npm ci && npm run modelos && npm run construye`. `npm run modelos` necesita los
+  «starter kits» de Kenney clonados (`github.com/KenneyNL/Starter-Kit-City-Builder`, `-Racing` y
+  `-3D-Platformer`) y la carpeta que los contiene como argumento de `hornea.mjs`.
+- **Para añadir una pieza:** una función más en `PIEZA` dentro de `escena.js`, el nombre en `PIEZAS`
+  de `escena.js` y de `grafico.py`, reconstruir y mirar el resultado con Playwright antes de darlo por
+  bueno. No se da por buena una pieza que no se ha visto.
+- **Licencias:** three.js, MIT; modelos de Kenney, CC0; las Three.js Skills (MIT) se usaron como
+  guía y no se redistribuyen. Está escrito en `lib/CREDITOS.md`.
+- **Un lunes no se toca la escena.** Se usa: se eligen piezas y se escriben paradas.
 
 ### 5. Incidentes: lo que cambia
 
@@ -227,7 +301,9 @@ bien investigados que una con treinta y cinco a medias.
   `python3 -m http.server 8767` y ejecuta `node _gen/pruebas.js http://127.0.0.1:8767 ed-AAAA-MM-DD.html -`.
   Comprueba a 380 y a 1.280 px los cinco desplegables, los contadores, «todo el histórico», el orden,
   el plegado de fichas, los enlaces a fichas y, si le pasas el identificador de un asunto con gráfico
-  en lugar del guion final, el carrusel entero. Sustituye a mano lo que haga falta, pero no lo saltes.
+  en lugar del guion final, el carrusel entero y la maqueta 3D con sus tres escalones. Son 92
+  comprobaciones con el asunto modelo. La carpeta que se sirve tiene que llevar `lib/` dentro.
+  Sustituye a mano lo que haga falta, pero no lo saltes.
 
 ### 8. Pendiente para la edición 019, heredado del 25/12/2026
 
