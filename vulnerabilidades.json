@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-25",
+  "fecha": "viernes 25 de diciembre de 2026",
+  "titular": "Forgejo: el registro CVE declara explotacion en la naturaleza y las notas de version del fabricante no la mencionan. Argo CD: veintiun identificadores en un solo dia, dos de 9,9 que entregan el servidor que despliega, y un plazo del catalogo ya vencido el 19 sobre el mismo producto. Dell System Update: 9,8 sin autenticar sobre la herramienta que actualiza la flota, con el aviso publicado hace nueve dias. El catalogo de explotadas no publica desde el 23: hoy no hay altas nuevas.",
+  "explotadas": 0,
+  "criticas": 29,
+  "umbral": 397,
+  "plazos": 12,
+  "incluidas": 7
+ },
+ {
   "iso": "2026-12-24",
   "fecha": "jueves 24 de diciembre de 2026",
   "titular": "Movable Type: dos entradas en el catalogo de explotadas, y el fabricante ya declaraba ataques el 1 de diciembre, 22 dias antes que CISA. Quantum CatDV: dos fallos que se encadenan hasta crear un administrador y vaciar la base del archivo, plazo el 26. Mitel MiCollab: cuatro criticas sin autenticar, tres de ellas de 10,0, sobre un producto que ya arrastra ocho entradas de explotadas vencidas el 21. La biblioteca keras: ejecucion de codigo con solo cargar un modelo, y viaja dentro de media plataforma de IA. IBM Verify Access: 28 identificadores el mismo dia, seis por encima de 9,0, en la pasarela que autentica todo lo demas.",

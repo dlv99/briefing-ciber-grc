@@ -1,0 +1,346 @@
+{
+ "iso": "2026-12-25",
+ "fecha": "viernes 25 de diciembre de 2026",
+ "cierre": "08:05 CET",
+ "titular": "Forgejo: el registro CVE declara explotacion en la naturaleza y las notas de version del fabricante no la mencionan. Argo CD: veintiun identificadores en un solo dia, dos de 9,9 que entregan el servidor que despliega, y un plazo del catalogo ya vencido el 19 sobre el mismo producto. Dell System Update: 9,8 sin autenticar sobre la herramienta que actualiza la flota, con el aviso publicado hace nueve dias. El catalogo de explotadas no publica desde el 23: hoy no hay altas nuevas.",
+ "kpi": {
+  "explotadas": 0,
+  "criticas": 29,
+  "umbral": 397,
+  "plazos": 12,
+  "caidas": 3
+ },
+ "nota": "436 fichas revisadas: el 24 de diciembre completo y el 25 hasta las 06:30. 397 traen puntuacion publicada, 2 estaban rechazadas y 37 no publican ninguna. 29 pasan el umbral de 9,0. 12 entran en el correo y 17 se descartan por no tener base instalada real aqui. De esas 17 descartadas, 8 ya salieron en el correo de ayer y se dicen, no se callan. Argo CD publico 21 identificadores en un solo dia y Argo Workflows otros 9: solo 4 pasan de 9,0, pero el parche es el mismo y la ventana de mantenimiento tambien. Dell System Update publico 9 identificadores en un unico aviso, de los que 2 pasan de 9,0. El catalogo de explotadas sigue en la version 2026.12.23 con 1.867 entradas y cabecera last-modified del 23 a las 17:48 GMT: no ha publicado ni el 24 ni el 25, asi que hoy no hay altas nuevas.",
+ "grupos": [
+  {
+   "t": "Desarrollo y entrega de software",
+   "ic": "dev",
+   "e": [
+    [
+     "fj",
+     "Forgejo"
+    ],
+    [
+     "ac",
+     "Argo CD"
+    ],
+    [
+     "lk",
+     "Lookyloo, LacusCore y PlaywrightCapture"
+    ]
+   ]
+  },
+  {
+   "t": "Puesto de trabajo y gestion de flota",
+   "ic": "puesto",
+   "e": [
+    [
+     "ds",
+     "Dell System Update"
+    ]
+   ]
+  },
+  {
+   "t": "Sistemas y bases de datos",
+   "ic": "sistemas",
+   "e": [
+    [
+     "mo",
+     "MongoDB Ops Manager"
+    ]
+   ]
+  },
+  {
+   "t": "Comunicaciones unificadas",
+   "ic": "correo",
+   "e": [
+    [
+     "ne",
+     "NEC UNIVERGE SV9100 UC Suite"
+    ]
+   ]
+  },
+  {
+   "t": "Gestion de contenidos",
+   "ic": "web",
+   "e": [
+    [
+     "jc",
+     "JoomCCK para Joomla"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Forgejo",
+   "ini": "FJ",
+   "area": "Forja de codigo y CI",
+   "ic": "dev",
+   "punt": "9,9",
+   "cves": "CVE-2026-159194 (y 159196 y 159197 en el mismo lote)",
+   "tags": [
+    "fj"
+   ],
+   "res": "<b>Subir a 17.0.5 o a 15.0.15:</b> son las dos versiones de emergencia del 23 de diciembre y cierran las cuatro correcciones de seguridad del lote. <b>Mitigacion aplicable hoy sin tocar version:</b> desactivar Forgejo Actions deja fuera de alcance el fallo explotado, porque el ataque llega por un flujo de trabajo con evento pull_request_target. <b>Y esto es lo que se olvida:</b> con los indexadores bleve, elasticsearch o meilisearch hay que ejecutar ademas la tarea Rebuild issue indexer del panel de administracion, porque sin ella una de las cuatro correcciones no surte efecto.",
+   "apl": "<b>Producto y versiones:</b> Forgejo anterior a 15.0.15 y la rama 16.x y 17.x anterior a 17.0.5. <b>El condicionante importa y rebaja el alcance:</b> el atacante necesita una cuenta en la instancia, aunque no necesita permiso de escritura sobre el repositorio, asi que las expuestas de verdad son las instancias publicas con registro abierto. <b>Base instalada aqui:</b> es la forja autoalojada a la que estan migrando administraciones y empresas europeas que quieren salir de GitHub por soberania del dato, y en muchos casos guarda los secretos de despliegue de toda la organizacion.",
+   "imp": "<b>Explotacion declarada, y por una sola fuente:</b> el registro CVE dice literalmente que se explota en la naturaleza desde diciembre de 2026, mientras que las notas de version del propio fabricante describen el arreglo y no mencionan ataques, y el catalogo de CISA no la recoge. Las tres cosas se dicen aqui sin arbitrar. <b>El dano es el robo de secretos:</b> un flujo de trabajo del atacante se ejecuta con acceso a los secretos del repositorio, que en una forja suelen ser las credenciales de despliegue a produccion. <b>Es un arreglo incompleto de otro arreglo:</b> las versiones 15.0.14 y 17.0.4 ya habian parcheado una ejecucion remota en la inicializacion de repositorios y el lote de ahora cierra una via adicional que quedo abierta, asi que estar al dia de la anterior no basta.",
+   "fu": [
+    [
+     "Notas de version de Forgejo 17.0.5",
+     "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-159194"
+    ]
+   ],
+   "det": "<p>El lote de Forgejo trae <b>tres identificadores</b> en el barrido: <code>CVE-2026-159194</code> (9,9), <code>CVE-2026-159196</code> (3,7, fuga de incidencias en busquedas anonimas sobre repositorios publicos con propietario privado) y <code>CVE-2026-159197</code> (4,2, confusion entre claves SSH y principales cuando hay una autoridad de certificacion de confianza configurada). <b>Las notas de version describen cuatro correcciones, no tres:</b> la cuarta, sobre escrituras inesperadas a traves de enlaces simbolicos durante la inicializacion de repositorios, no aparece con identificador propio en el barrido de hoy.</p><p><b>El mecanismo de la explotada:</b> al crear una peticion de incorporacion de cambios, Forgejo no comprobaba que la rama base fuese una rama con nombre creada en el repositorio base. Como el contenido de una peticion queda expuesto en el repositorio base, una peticion posterior podia usar esa referencia como base y disparar un flujo de trabajo suministrado por el atacante con el evento <code>pull_request_target</code>, que es el unico evento de Actions que corre con los secretos del repositorio. La correccion obliga a que la rama base sea una rama con nombre, cosa que solo puede crear quien tiene permiso de escritura.</p><p><b>Sobre quien la explota:</b> la prensa especializada situa el ataque contra la organizacion Forgejo alojada en Codeberg, antes de que el parche se publicara. Es prensa, no fuente oficial, y asi se cita. Lo que si es oficial es el texto del registro CVE. <b>Forgejo no tiene ninguna entrada en el catalogo de explotadas de CISA</b>; Gitea, del que procede, tiene una, <code>CVE-2026-60004</code>, dada de alta el 25 de agosto de 2026.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Argo CD",
+   "ini": "AC",
+   "area": "Entrega continua en Kubernetes",
+   "ic": "dev",
+   "punt": "9,9",
+   "cves": "CVE-2026-159562, CVE-2026-159564, CVE-2026-159568, CVE-2026-159580 (4 de las 21 del dia)",
+   "tags": [
+    "ac"
+   ],
+   "res": "<b>Subir a 3.6.7, 3.5.13 o 3.4.19 segun la rama:</b> son las unicas versiones que el fabricante declara parcheadas para los dos fallos de 9,9. <b>Mitigacion aplicable hoy sin tocar version, y es la que hay que aplicar si no se puede parchear:</b> poner safe.bareRepository = explicit en el fichero /etc/gitconfig del argocd-repo-server, y tambien del argocd-commit-server si se usa el Source Hydrator, montandolo desde un ConfigMap. Si se usa Git LFS hay que conservar los filtros LFS del gitconfig original. <b>Quien este en la rama 2.x tiene un problema distinto:</b> el aviso del fabricante no nombra ninguna version correctora para las ramas 1.x y 2.x, asi que ahi la unica salida es el apano del gitconfig o el salto de version mayor.",
+   "apl": "<b>Producto y versiones:</b> Argo CD desde la 1.8.0 hasta 3.4.19, 3.5.13 y 3.6.7 para la ejecucion de codigo por enlaces simbolicos; desde la 2.1.0 para la inyeccion de argumentos; desde la 1.2.0 para el guion entre sitios almacenado; y de la 2.8.0 a la 2.10.0 para la fuga por generadores de ApplicationSet. La 1.7.14 y anteriores no estan afectadas. <b>El condicionante cambia mucho segun la via:</b> una de las tres vias de ataque no necesita ninguna cuenta en Argo CD, solo poder empujar a un repositorio Git que el producto vigile; otra se conforma con una cuenta de solo lectura. <b>Base instalada aqui:</b> es la herramienta de entrega continua estandar en practicamente todo despliegue serio de Kubernetes, y en banca y seguros en Espana es la que mueve los manifiestos a produccion.",
+   "imp": "<b>El producto ya arrastra un plazo del catalogo vencido:</b> CVE-2024-37152 entro en el catalogo de explotadas el 16 de diciembre con fecha limite el 19, y lleva seis dias vencida. Eso solo ya mete a Argo CD en el bloque de hoy aunque ninguna de las cuatro de hoy conste como explotada. <b>Lo que se pierde no es un servidor, es la cadena de despliegue:</b> los comandos corren como el usuario del repo-server, cuyo entorno lleva la contrasena de Redis en los manifiestos estandar, y como ese usuario posee los clones de todos los repositorios, el atacante lee los repositorios de otros proyectos y cambia los manifiestos que se renderizan para las aplicaciones de otros. En el commit-server obtiene ademas las credenciales de escritura de todos los repositorios a los que se hidratan manifiestos. <b>Y encadena:</b> una cuenta de solo lectura llega a ejecucion de codigo, y los generadores de ApplicationSet permiten a un usuario que no es administrador acunar credenciales de administrador.",
+   "fu": [
+    [
+     "Aviso del fabricante GHSA-32j2-vqvw-hj3m (enlaces simbolicos)",
+     "https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m"
+    ],
+    [
+     "Aviso del fabricante GHSA-43vj-mr2c-f2gw (inyeccion de argumentos)",
+     "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw"
+    ],
+    [
+     "Configuracion de Git en Argo CD (el apano del gitconfig)",
+     "https://argo-cd.readthedocs.io/en/stable/operator-manual/git_configuration/"
+    ]
+   ],
+   "det": "<p><b>Trampa de fecha, y es la del tipo peor:</b> los avisos del fabricante estan publicados el <b>15 de diciembre de 2026</b> y las fichas del registro nacional no han aparecido hasta el <b>24</b>. Nueve dias. El parche lleva diez dias disponible, asi que el mensaje no es parchea ya, es <b>averigua por que esto no entro en el ciclo</b> y revisa si alguien ya lo instalo sin decirlo.</p><p><b>El lote completo, que es lo que decide la ventana de mantenimiento:</b> 21 identificadores de Argo CD y 9 de Argo Workflows publicados el mismo dia, 30 en total. Solo 4 pasan de 9,0, pero entre los que no pasan hay <code>CVE-2026-159571</code> (8,8, cabeceras de identidad y de cumulo reenviadas desde el cliente), <code>CVE-2026-159574</code> (8,9, exposicion de credenciales) y <code>CVE-2026-159570</code> (8,3, fallo de autorizacion). Si el correo dijera solo cuatro, se planificarian cuatro parches; son una ventana de plataforma.</p><p><b>Las tres vias de la de enlaces simbolicos, por quien hace falta ser:</b> via Kustomize, un usuario que pueda ver una sola aplicacion, por ejemplo con el rol <code>role:readonly</code> de serie, y empujar cualquier rama al repositorio. Via Helm, cualquiera que pueda empujar a un repositorio vigilado por dos aplicaciones con fuentes Helm, <b>sin cuenta en Argo CD</b>, ganando una carrera que un webhook de empuje hace probable. Via Source Hydrator, cualquiera que pueda empujar a la rama de manifiestos hidratados, sin cuenta y sin carrera, aunque es una funcion en beta desactivada de serie.</p><p><b>El clon no se repara solo:</b> una vez sobrescrito el fichero HEAD, la generacion de manifiestos de ese repositorio falla y el comando vuelve a ejecutarse en cada descarga posterior hasta que se borre el clon. En el commit-server, que usa un clon nuevo por hidratacion, se ejecuta en cada hidratacion hasta que se limpie la rama. <b>Historial del fabricante en el catalogo:</b> Argo Project tiene 1 entrada, sin uso conocido en campanas de ransomware, y es la que esta vencida.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Dell System Update",
+   "ini": "DE",
+   "area": "Actualizacion de flota",
+   "ic": "puesto",
+   "punt": "9,8",
+   "cves": "CVE-2026-128955 y CVE-2026-128953 (2 de las 9 del aviso)",
+   "tags": [
+    "ds"
+   ],
+   "res": "<b>Subir a Dell System Update 2.3.0.2 o posterior:</b> es la unica version correctora y cierra los nueve identificadores del aviso DSA-2026-553. <b>No hay mitigacion que valga sin tocar version:</b> el aviso no ofrece ninguna, asi que donde no se pueda actualizar hay que limitar quien alcanza por red al equipo con DSU instalado. <b>Donde buscar el inventario:</b> DSU viene preinstalado en buena parte de la flota corporativa Dell y lo despliegan los equipos de puesto, no los de servidor, asi que el inventario que hay que cruzar es el de puesto de trabajo.",
+   "apl": "<b>Producto y versiones:</b> Dell System Update en todas las versiones anteriores a 2.3.0.2. <b>Las dos que pasan de 9,0 no exigen nada:</b> la de 9,8 es un desbordamiento de pila que un atacante <b>sin autenticar y con acceso remoto</b> usa para ejecutar codigo, y la de 9,0 es un salto de directorio que permite leer, modificar y borrar ficheros arbitrarios, tambien sin autenticar. <b>Base instalada aqui:</b> es la herramienta con la que se actualizan los controladores y la BIOS de los portatiles y sobremesas Dell, que es el parque mayoritario en administracion publica y en gran empresa en Espana.",
+   "imp": "<b>Lo grave es donde esta:</b> una ejecucion de codigo sin autenticar en la herramienta que actualiza firmware y controladores corre con el privilegio que necesita para actualizar firmware y controladores, y lo hace sobre toda la flota a la vez. <b>Trampa de fecha de nueve dias:</b> el aviso de Dell es del 16 de diciembre, revision 1.0, y las fichas del registro no aparecieron hasta el 24, asi que el parche lleva nueve dias disponible. Revisa por que no entro en el ciclo de diciembre antes de tratarlo como novedad. <b>Historial del fabricante:</b> Dell tiene 2 entradas en el catalogo de explotadas, ninguna con uso conocido en campanas de ransomware, y una de ellas es la famosa del controlador dbutil.",
+   "fu": [
+    [
+     "Aviso de Dell DSA-2026-553",
+     "https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-128955"
+    ]
+   ],
+   "det": "<p><b>El aviso trae nueve identificadores</b>, todos sobre Dell System Update anterior a 2.3.0.2, y se cierran con el mismo paquete: <code>CVE-2026-128955</code> (9,8, desbordamiento de pila, ejecucion de codigo sin autenticar), <code>CVE-2026-128953</code> (9,0, salto de directorio, lectura y escritura y borrado sin autenticar), <code>CVE-2026-128949</code> (8,2, error por uno, denegacion de servicio sin autenticar), <code>CVE-2026-128940</code> (8,1, desbordamiento de entero, ejecucion de codigo sin autenticar), <code>CVE-2026-128930</code> (8,1, verificacion incorrecta de firma criptografica, ejecucion de codigo sin autenticar), <code>CVE-2026-128932</code> (8,0, permisos incorrectos, elevacion de privilegios en local), <code>CVE-2026-128946</code> (7,7, desbordamiento de monticulo), <code>CVE-2026-152239</code> (7,6, inyeccion de comandos, exige privilegio alto) y <code>CVE-2026-128937</code> (6,5, desbordamiento de monticulo en local).</p><p><b>Merece la pena fijarse en la de 8,1 de firma criptografica:</b> una verificacion incorrecta de firma en la herramienta que instala controladores y firmware es, en la practica, la puerta para que le cuelen a la flota un paquete que no es de Dell. No pasa el umbral de este correo, pero en una revision de cadena de suministro es la que mas pesa.</p><p><b>Dell publico ese dia 21 identificadores en total</b>: ademas de los nueve de System Update, seis de SupportAssist for Aluminium OS, tres de Container Storage Modules, dos de Unisphere for PowerMax y uno de OpenManage Ansible Modules. Ninguno de esos doce pasa de 9,0, pero el de mas puntuacion es <code>CVE-2026-143923</code> (8,8, inyeccion SQL en la API REST de copia de seguridad de Unisphere for PowerMax), que conviene mirar si hay cabinas PowerMax.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "MongoDB Ops Manager",
+   "ini": "MO",
+   "area": "Base de datos",
+   "ic": "sistemas",
+   "punt": "9,6",
+   "cves": "CVE-2026-159612",
+   "tags": [
+    "mo"
+   ],
+   "res": "<b>Subir a Ops Manager 7.0.23 o a 8.0.25 segun la rama:</b> son las versiones de las notas de publicacion que cierran la fuga. <b>Mitigacion aplicable hoy sin tocar version:</b> revisar quien tiene el rol global de solo lectura y retirarlo a quien no lo necesite, porque es exactamente el rol que ve las credenciales. <b>Y lo que hay que hacer aunque se parchee:</b> rotar las credenciales de la base de datos de respaldo, porque si alguien con ese rol las leyo, el parche no las cambia.",
+   "apl": "<b>Producto y versiones:</b> MongoDB Ops Manager de la 7.0.0 a la 7.0.23 y de la 8.0.0 a la 8.0.25. <b>El condicionante:</b> afecta a quien tenga el rol global de solo lectura, que es un rol que se reparte con alegria precisamente porque suena inofensivo. <b>Base instalada aqui:</b> Ops Manager es la consola de gestion de MongoDB autoalojado, y el MongoDB autoalojado sigue siendo mayoritario en banca y seguros en Espana por las restricciones de salida de datos.",
+   "imp": "<b>Lo que se expone son credenciales, no datos:</b> la API publica de administracion de copias de seguridad devuelve en claro el usuario y la contrasena del almacen de respaldo, en lugar de enmascararlos. Quien tiene lectura sobre la consola acaba teniendo escritura sobre las copias. <b>Las copias de seguridad son el objetivo de cualquier ransomware que se precie:</b> por eso una fuga de credenciales del almacen de respaldo pesa mas de lo que sugiere su categoria de divulgacion de informacion. <b>Tercer dia seguido de MongoDB en este correo</b>, y el fabricante tiene 2 entradas en el catalogo de explotadas, ninguna con uso conocido en campanas de ransomware.",
+   "fu": [
+    [
+     "Notas de publicacion de Ops Manager 8.0.27",
+     "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-159612"
+    ]
+   ],
+   "det": "<p><b>Los dos baremos se separan dos puntos enteros y aqui estan los dos:</b> el CNA de MongoDB publica <b>9,6</b> en CVSS 3.1, con vector <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</code>, y <b>7,6</b> en CVSS 4.0, con vector <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</code>. La diferencia viene de dos sitios: el baremo nuevo reconoce que el ataque tiene requisitos previos (<code>AT:P</code>) y no propaga el impacto al sistema siguiente (<code>SC:N/SI:N</code>), mientras que el 3.1 cambia de ambito (<code>S:C</code>) y por eso dispara. <b>Aqui no se arbitra:</b> con el baremo viejo es critica y con el nuevo es alta, y quien conoce su reparto de roles decide.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "NEC UNIVERGE SV9100 UC Suite",
+   "ini": "NE",
+   "area": "Telefonia y centro de contacto",
+   "ic": "correo",
+   "punt": "9,3",
+   "cves": "CVE-2026-113346",
+   "tags": [
+    "ne"
+   ],
+   "res": "<b>Actualizar el instalador UC Services a la version 7.7.4:</b> es lo que pide NEC Platforms, y afecta a los componentes instalados con ese instalador, no a la centralita en si. <b>No hay mitigacion publicada:</b> el aviso no ofrece ninguna, asi que mientras no se actualice hay que sacar de la red general el servidor de UC Suite y dejarlo solo alcanzable desde la red de voz. <b>Donde mirar:</b> Contact Center e InControl son componentes que vienen dentro del instalador de UC Services, asi que la version que hay que comprobar es la del instalador, no la de cada componente.",
+   "apl": "<b>Producto y versiones:</b> UNIVERGE SV9100 UC Suite Contact Center y UC Suite InControl instalados con UC Services v7.7.3 o anterior. <b>El condicionante no existe, que es lo malo:</b> un tercero <b>sin autenticar</b> accede a informacion del servidor y ejecuta programas arbitrarios. <b>Base instalada aqui:</b> la SV9100 es la centralita de gama media de NEC que se ha vendido mucho en pymes y en sedes medianas en Espana y en Europa, y el modulo de centro de contacto suele estar en el mismo servidor que el resto de la telefonia.",
+   "imp": "<b>Un centro de contacto es un almacen de datos personales:</b> ejecutar programas en el servidor que graba y enruta las llamadas da acceso a grabaciones y a la relacion de llamadas, que es categoria de datos personales con consecuencias en materia de proteccion de datos ademas de las de seguridad. <b>No consta explotada por ninguna fuente oficial y no hay exploit publico conocido:</b> entra por puntuacion y por falta de autenticacion, no por amenaza observada. <b>NEC Platforms no tiene ninguna entrada en el catalogo de explotadas</b>, y conviene decirlo para no inflar la urgencia.",
+   "fu": [
+    [
+     "Aviso de NEC NV26-007",
+     "https://jpn.nec.com/security-info/secinfo/nv26-007_en.html"
+    ],
+    [
+     "Avisos de seguridad de NEC Platforms",
+     "https://www.necplatforms.co.jp/en/product/security_adv/index.html"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-113346"
+    ]
+   ],
+   "det": "<p>El fallo es un <b>paso critico ausente en la autenticacion</b> (CWE-304): el componente no llega a comprobar un paso del proceso de autenticacion, de modo que la comprobacion existe pero se puede saltar. NEC lo publica <b>solo con CVSS 4.0</b>, 9,3, vector <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</code>, y <b>no publica puntuacion en CVSS 3.1</b>. Con el filtro de severidad critica del registro nacional que este correo tiene prohibido usar, esta ficha no habria aparecido hoy. El hallazgo fue comunicado de forma responsable por Arian Eidizadeh.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Lookyloo, LacusCore y PlaywrightCapture",
+   "ini": "LO",
+   "area": "Herramientas de analisis de SOC",
+   "ic": "dev",
+   "punt": "9,2",
+   "cves": "CVE-2026-159263 y CVE-2026-159278 (2 de las 6 del lote)",
+   "tags": [
+    "lk"
+   ],
+   "res": "<b>Subir LacusCore por encima de 1.28.10 y PlaywrightCapture por encima de 1.43.12:</b> los dos arreglos estan en commits del proyecto, y Lookyloo lleva ademas su propio commit de actualizacion. <b>Mitigacion aplicable hoy sin tocar version:</b> cerrar el envio de capturas a usuarios identificados y bloquear en el cortafuegos la salida del motor de captura hacia la red interna y hacia loopback, que es lo que el fallo permite alcanzar. <b>Si la instancia es publica, esto es lo primero:</b> el endpoint de envio sin autenticar es la via de entrada.",
+   "apl": "<b>Producto y versiones:</b> LacusCore hasta la 1.28.10, que es el motor de captura que usan Lacus y Lookyloo, y PlaywrightCapture hasta la 1.43.12. <b>El condicionante de la primera:</b> la comprobacion de direcciones privadas se salta entera en cuanto la peticion de captura incluye un objeto proxy, asi que basta con mandar un proxy que resuelva a loopback. <b>Base instalada aqui:</b> Lookyloo es herramienta del CIRCL de Luxemburgo y esta desplegada en equipos de respuesta y centros de operaciones de seguridad de media Europa, incluidos los de clientes que la usan para analizar enlaces sospechosos.",
+   "imp": "<b>Es la herramienta de seguridad la que da el salto a la red interna:</b> un atacante que solo puede mandar una URL a analizar consigue que el motor de captura alcance servicios internos y de loopback que nadie expone, que es el patron clasico de peticion falsificada desde el servidor. <b>Y la segunda es mas fina:</b> los interceptores de rutas de Playwright se registraban por pagina y no por contexto, de modo que un documento HTML que abre una ventana nueva se salta el bloqueo de ficheros locales y de recursos de red local. <b>Va en comprueba si lo tienes y no mas arriba</b> porque la base instalada es de equipos de seguridad, no de negocio, y ninguna fuente oficial declara explotacion.",
+   "fu": [
+    [
+     "Correccion de LacusCore",
+     "https://github.com/ail-project/LacusCore/commit/ef30ddfd18c3a5a16649a32752eac4326813bbc2"
+    ],
+    [
+     "Correccion de PlaywrightCapture",
+     "https://github.com/Lookyloo/PlaywrightCapture/commit/828c87b8367f84bb515d6c5615dca79be4313e10"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-159263"
+    ]
+   ],
+   "det": "<p><b>El lote son seis identificadores</b> sobre el mismo conjunto de herramientas, publicados el 24 de diciembre: <code>CVE-2026-159263</code> (9,2, el salto de la comprobacion de IP privada via proxy), <code>CVE-2026-159278</code> (9,2, el ambito de los interceptores de ruta en ventanas emergentes), <code>CVE-2026-159262</code> (8,7, el modelo ProxySettings aceptaba un campo bypass suministrado por el usuario), y tres de 6,9 sobre la resolucion de cadenas CNAME, la funcion de traer capturas de otra instancia de forma anonima y una tercera via. <b>Ninguno llega al catalogo de explotadas:</b> ni CIRCL ni Lookyloo tienen entradas. Se agrupan en una sola ficha porque el arreglo es coordinado entre los tres repositorios.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "JoomCCK para Joomla",
+   "ini": "JC",
+   "area": "Gestion de contenidos",
+   "ic": "web",
+   "punt": "9,2",
+   "cves": "CVE-2026-155576",
+   "tags": [
+    "jc"
+   ],
+   "res": "<b>Subir JoomCCK a 6.4.9:</b> es la version que publica JoomCoder y cierra la ejecucion de codigo. <b>Mitigacion aplicable hoy sin tocar version:</b> desactivar los campos de tipo Image en modo subida, que son los que completan la cadena, y prohibir en el servidor web la ejecucion de PHP dentro de la carpeta de subidas. <b>Y la comprobacion que no se puede saltar:</b> si la extension estaba expuesta, hay que buscar ficheros con extension PHP dentro de la carpeta de subidas antes de dar el incidente por cerrado.",
+   "apl": "<b>Producto y versiones:</b> la extension JoomCCK para Joomla, de la 1.0 a la 6.4.8. <b>El condicionante:</b> hace falta que haya un campo de tipo Image en modo subida en el formulario, pero una vez se da, el atacante <b>no necesita autenticarse</b>. <b>Base instalada aqui:</b> Joomla sigue sosteniendo muchos portales de ayuntamientos, colegios profesionales y pymes en Espana, y JoomCCK es el kit de construccion de contenidos que se usa precisamente en esos portales con fichas y directorios.",
+   "imp": "<b>El orden de las comprobaciones es el fallo:</b> la tarea de copiar un registro procesaba los nombres de fichero de los campos de subida <b>antes</b> de comprobar el acceso al campo, y copiaba sin validar ni el origen ni la extension de destino. <b>Por que va en comprueba y no mas arriba:</b> es una extension de un gestor de contenidos, que es la categoria que este correo descarta por norma, y entra solo porque es ejecucion remota de codigo sin autenticar y porque el historial del ecosistema lo justifica. <b>Historial del catalogo, que es el argumento que la salva del descarte:</b> Joomla tiene 3 entradas en el catalogo de explotadas y <b>dos de las tres son extensiones</b>, no el nucleo: Page Builder de Joomlack y Joomla Content Editor de Widget Factory. Las extensiones de Joomla se explotan.",
+   "fu": [
+    [
+     "Aviso del fabricante GHSA-vcxv-m52g-v2c5",
+     "https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-vcxv-m52g-v2c5"
+    ],
+    [
+     "Version 6.4.9 de JoomCCK",
+     "https://github.com/JoomCoder-com/JoomCCK/releases/tag/6.4.9"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-155576"
+    ]
+   ],
+   "det": "<p>La publica el CNA de Joomla y trae <b>solo CVSS 4.0</b>, 9,2, sin puntuacion en CVSS 3.1: es la segunda ficha de hoy que se habria perdido con el filtro de severidad critica del registro nacional, junto con la de NEC.</p><p>Conviene no confundir el alcance: el fallo esta en la extension de joomcoder.com, no en el nucleo de Joomla. Quien no tenga JoomCCK instalado no tiene que hacer nada, y por eso la ficha va en el bloque de comprobar si lo tienes.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "HOY 25/12",
+   "urgente": true,
+   "prod": "ServiceNow AI Platform y Apple iOS y iPadOS",
+   "cve": "CVE-2026-138442, CVE-2026-145459",
+   "nota": "<b>Vencen hoy, y en Navidad:</b> las dos entraron el 22 de diciembre con tres dias de plazo, y CISA no ha movido la fecha por festivo. <b>Comprobado entrada a entrada:</b> siguen en el catalogo con la fecha limite intacta. <b>Campana de ransomware asociada:</b> ninguna de las dos, las dos constan como desconocido."
+  },
+  {
+   "vence": "26/12",
+   "urgente": true,
+   "prod": "Quantum CatDV y Six Apart Movable Type",
+   "cve": "CVE-2026-156441, CVE-2026-156442, CVE-2026-125615, CVE-2026-144980",
+   "nota": "<b>Vencen manana:</b> las cuatro entraron el 23 de diciembre con tres dias de plazo y las cuatro exigen triaje forense ademas de parchear. <b>Son las del correo de ayer:</b> si quedaron abiertas, manana pasan a la cola de vencidos y la cola sube de 45 a 49. <b>Campana de ransomware asociada:</b> ninguna de las cuatro."
+  },
+  {
+   "vence": "30/12",
+   "urgente": false,
+   "prod": "Adobe Experience Manager, Google Chromium, Grafana y Liferay Portal y DXP",
+   "cve": "CVE-2025-54249, CVE-2024-3157, CVE-2025-4123, CVE-2024-25608",
+   "nota": "<b>Cinco dias de margen:</b> las cuatro entraron el 16 de diciembre con catorce dias. <b>Las dos que mas base tienen aqui son Grafana y Liferay:</b> Grafana esta en casi todo cuadro de mando de operaciones, y Liferay sostiene sedes electronicas y portales del sector publico en Espana. <b>Campana de ransomware asociada:</b> ninguna de las cuatro."
+  },
+  {
+   "vence": "01/01",
+   "urgente": false,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-152070, CVE-2026-152079",
+   "nota": "<b>Vencen en Ano Nuevo:</b> las dos entraron el 18 de diciembre con catorce dias. <b>Es software de copia de seguridad</b>, que es lo que un ransomware busca antes de cifrar, asi que el plazo conviene no apurarlo hasta el dia 1. <b>Campana de ransomware asociada:</b> ninguna de las dos, aunque la categoria de producto lo haga sonar raro."
+  }
+ ],
+ "plazos_pie": "Doce plazos vencen en los proximos siete dias y ninguno de los doce consta con uso conocido en campanas de ransomware: los doce figuran como desconocido. La cola de vencidos del mes sube hoy a 45 entradas, contadas una a una con fecha de alta a partir del 1 de diciembre y fecha limite anterior al 25. La subida de 44 a 45 es la de PAN-OS CVE-2026-0342, que vencia ayer: el correo de ayer la anuncio y se ha cumplido. De esas 45, ocho son de Mitel MiCollab y vencieron el 21, cinco son de Microsoft y una es de Argo Project, que es la que sostiene la ficha de Argo CD de hoy. Y el dato de metodo del dia festivo: CISA no ha publicado ni el 24 ni el 25, pero tampoco ha movido ni una sola fecha limite por ser Navidad.",
+ "discrepancias": {
+  "entrada": "Cinco discrepancias hoy, y las dos primeras cambian lo que hay que hacer. Ninguna se arbitra aqui: se dan las dos cifras o las dos versiones y la decision queda en quien conoce su instalacion.",
+  "filas": [
+   [
+    "CVE-2026-159194 (Forgejo)",
+    "El registro CVE de MITRE dice en su descripcion, con esas palabras, que la vulnerabilidad se explota en la naturaleza desde diciembre de 2026.",
+    "Las notas de version 17.0.5 del propio fabricante, publicadas el 23 de diciembre, describen el arreglo y no mencionan ataques ni explotacion. El catalogo de explotadas de CISA no recoge ninguna entrada de Forgejo.",
+    "Es el caso inverso al de Movable Type de ayer: alli el fabricante iba por delante del catalogo, aqui el registro CVE va por delante del fabricante. Se trata como explotacion declarada por una sola fuente oficial, y se dice cual."
+   ],
+   [
+    "CVE-2026-159562 y CVE-2026-159564 (Argo CD)",
+    "El registro CVE describe la rama 2.x como afectada de la 2.0.0 o 2.1.0 hasta la 2.14.21, lo que deja entender que la 2.14.21 esta corregida.",
+    "El aviso del fabricante dice literalmente Patched versions: None para los modulos de las ramas 1.x y 2.x, y en su apartado de parches nombra solo 3.6.7, 3.5.13 y 3.4.19.",
+    "No es lo mismo subir de version que no tener a donde subir. Quien este en la rama 2.x debe asumir que no hay parche y aplicar el apano de safe.bareRepository o saltar de version mayor."
+   ],
+   [
+    "CVE-2026-159612 (MongoDB Ops Manager)",
+    "El CNA de MongoDB publica 9,6 en CVSS 3.1, porque el vector cambia de ambito.",
+    "El mismo CNA publica 7,6 en CVSS 4.0, porque el baremo nuevo reconoce requisitos previos del ataque y no propaga el impacto al sistema siguiente.",
+    "Dos puntos enteros de diferencia sobre la misma vulnerabilidad y el mismo fabricante. Con el baremo viejo es critica y con el nuevo es alta."
+   ],
+   [
+    "CVE-2026-159568 (Argo CD)",
+    "9,3 en CVSS 4.0.",
+    "8,7 en CVSS 3.1, por debajo del umbral de este correo.",
+    "Entra solo por el baremo nuevo. Es guion entre sitios almacenado en un endpoint de insignias que no pide autenticacion."
+   ],
+   [
+    "CVE-2026-113346 (NEC) y CVE-2026-155576 (JoomCCK)",
+    "Las dos publican solo CVSS 4.0: 9,3 y 9,2.",
+    "Ninguna de las dos publica puntuacion en CVSS 3.1.",
+    "Con el filtro de severidad critica del registro nacional, que este correo tiene prohibido usar, hoy se habrian perdido estas dos fichas de siete."
+   ]
+  ]
+ },
+ "caidas": "Tres fuentes rechazaron el acceso hoy, y conviene decir cual fue la consecuencia de cada una, porque este correo distingue no hay nada de no he podido mirar. Codeberg devolvio 429 con el mensaje de que la direccion de salida esta bloqueada, asi que las notas de version de Forgejo no se pudieron leer por la via directa: se leyeron por otra ruta y el dato quedo confirmado. El portal de soporte de Dell devolvio 403 por la via directa y tambien se resolvio por otra ruta, de modo que el aviso DSA-2026-553 esta leido entero, con su tabla de nueve identificadores y su historial de revisiones. La tercera es floss.social, donde Forgejo publica sus anuncios, que devolvio 403 y esa si quedo sin leer, aunque no aporta nada que no estuviera ya en las notas de version. El balance del dia, por tanto, es que ninguna de las tres dejo un hueco real de datos, que es la primera vez que ocurre en bastantes dias. Siguen en 403 de siempre los avisos de seguridad de GitHub por la via directa y api.github.com, resueltos los dos por la ruta alternativa habitual.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA en JSON, con la cabecera last-modified comprobada: 23 de diciembre a las 17:48 GMT, version 2026.12.23, 1.867 entradas. Esa cabecera es la que permite decir que el catalogo no ha publicado el 24 ni el 25, y no que nos hayamos bajado una copia en cache. Registro nacional de vulnerabilidades del NIST barrido sin filtro de severidad los dos dias completos, y cveawg.mitre.org para nueve identificadores, que es la fuente que no ha fallado ni un solo dia desde que se lleva la cuenta. Abrieron ademas con contenido util el aviso NV26-007 de NEC, el aviso DSA-2026-553 de Dell, los dos avisos GHSA de Argo CD con su apartado de apanos, las notas de version de Forgejo 17.0.5, las notas de publicacion de Ops Manager y los registros CVE de LacusCore, PlaywrightCapture y JoomCCK. No se ha declarado explotada ninguna vulnerabilidad que ninguna fuente oficial declare explotada: Argo CD, Dell, MongoDB, NEC, Lookyloo y JoomCCK entran por puntuacion y por falta de autenticacion, no por amenaza observada, y para ninguna de ellas consta exploit publico, que ademas no seria explotacion observada."
+}
