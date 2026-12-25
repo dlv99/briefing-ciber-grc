@@ -28,8 +28,25 @@ COMO SE ESCRIBE. En contenido.py, dentro del noveno campo del asunto:
          {"tipo": "lista", "titulo": "Qué hago con esto", "puntos": ["...", "..."]},
        ]}}
 
-TIPOS DE LAMINA: portada, cifras, pasos, arbol, mapa, fechas, lista y cita.
-Los iconos disponibles estan en ICONOS; `python3 grafico.py` los lista.
+TIPOS DE LAMINA: portada, cifras, pasos, arbol, mapa, fechas, lista, cita y
+recorrido. Los iconos disponibles estan en ICONOS; `python3 grafico.py` los lista.
+
+LA LAMINA «recorrido» ES LA MAQUETA EN 3D (decision de David del 25/12/2026,
+con cuatro reels de referencia). Una ciudad en miniatura, de noche, en la que
+cada parada es un eslabon del caso; se toca una parada y la camara entra:
+
+         {"tipo": "recorrido", "titulo": "¿Por dónde pasó el ataque?", "paradas": [
+              {"pieza": "sede", "nombre": "La unidad", "texto": "Quién ataca y con qué nombre firma."},
+              {"pieza": "internet", "nombre": "Internet", "texto": "Qué busca y por dónde entra."},
+              {"pieza": "tienda", "nombre": "Los supermercados", "texto": "Qué rompe."}]}
+
+Piezas que hay: las de PIEZAS. Entre tres y seis paradas, en el orden del relato.
+Como mucho UNA lamina de recorrido por grafico. Los numeros que salgan en sus
+textos tienen que estar en el texto del asunto, igual que las cifras.
+El 3D vive en lib/escena.min.js (three.js) y lib/modelos.glb (modelos de Kenney,
+CC0); el codigo fuente esta en _gen/escena/. Solo se descarga cuando la lamina
+entra en pantalla y el lector no ha pedido reducir movimiento. Si no hay WebGL,
+si falla la red o al imprimir, la lamina se queda con la lista de paradas.
 
 REGLAS, y las cuatro primeras las comprueba valida(), que ABORTA:
   1. Entre tres y ocho laminas. La primera es una portada.
@@ -46,14 +63,28 @@ SIN JAVASCRIPT O AL IMPRIMIR se ven todas las laminas una debajo de otra. El
 movimiento es CSS puro, sin librerias (la politica de seguridad del sitio no
 deja cargar guiones de fuera) y se apaga con prefers-reduced-motion.
 """
+import hashlib as _hashlib
 import html as _html
+import json as _json
 import math as _math
+import os as _os
 import re as _re
 
 MIN_LAMINAS, MAX_LAMINAS = 3, 8
 _PREGUNTA = _re.compile(r"\b(qué|quién|quiénes|cómo|cuándo|cuánto|cuánta|cuántos|cuántas|dónde|"
                         r"adónde|cuál|cuáles)\b", _re.I)
-TIPOS = ("portada", "cifras", "pasos", "arbol", "mapa", "fechas", "lista", "cita")
+TIPOS = ("portada", "cifras", "pasos", "arbol", "mapa", "fechas", "lista", "cita", "recorrido")
+# Las piezas de la maqueta 3D. Tiene que coincidir con PIEZAS de escena/escena.js.
+PIEZAS = {
+    "sede": "edificio con antena y baliza roja: quien ataca, o una unidad militar",
+    "internet": "nube con datos alrededor: la red, la nube, un servicio en línea",
+    "controlador": "nave con un armario de control y pantalla: el equipo industrial que se manipula",
+    "tienda": "comercio con camión y vitrinas de frío: el negocio afectado",
+    "institucion": "edificio alto con escalinata y bandera: Consejo, Gobierno, regulador, tribunal",
+    "empresa": "oficina con un escudo encima: la empresa del lector, la defensa",
+    "fabrica": "nave con chimeneas: industria, energía, planta de producción",
+    "plaza": "fuente y árboles: los ciudadanos, los clientes, los afectados",
+}
 
 _UE = "".join('<circle cx="%.2f" cy="%.2f" r="1.05" fill="currentColor" stroke="none"/>'
               % (12 + 7.6 * _math.sin(_math.radians(a)), 12 - 7.6 * _math.cos(_math.radians(a)))
@@ -121,6 +152,42 @@ def _t(s):
 
 def _plano(s):
     return _html.unescape(_re.sub(r"<[^>]+>", "", str(s or "")))
+
+
+def _plano_recorrido(n):
+    """El recorrido en dos dimensiones: las paradas en anillo y la ruta dorada. Es lo que
+    se ve mientras carga la maqueta 3D y lo que se queda si no hay 3D (movimiento reducido,
+    sin WebGL, sin red). Mismos angulos que escena.js, girados como su camara general."""
+    cx, cy, rx, ry = 150.0, 126.0, 102.0, 62.0
+    ang = [4 * _math.pi / 3 - i * 2 * _math.pi / n - 0.42 for i in range(n)]
+    xy = lambda a, k=1.0: (cx + _math.sin(a) * rx * k, cy + _math.cos(a) * ry * k)
+    a0, a1 = ang[0] + 0.3, ang[-1] - 0.3
+    pts = [xy(a0 + (a1 - a0) * k / 48.0, 1.27) for k in range(49)]
+    ruta = "M" + " L".join("%.1f %.1f" % q for q in pts)
+    (x1, y1), (x0, y0) = pts[-1], pts[-3]
+    g = _math.degrees(_math.atan2(y1 - y0, x1 - x0))
+    nodos = "".join(
+        '<g class="rec-nodo" data-k="%d" transform="translate(%.1f %.1f)"><circle r="15"/>'
+        '<text y="4.5" text-anchor="middle">%d</text></g>' % (i, xy(a)[0], xy(a)[1], i + 1)
+        for i, a in enumerate(ang))
+    return ('<svg class="rec-plano" viewBox="0 0 300 248" aria-hidden="true">'
+            '<ellipse cx="%.0f" cy="%.0f" rx="%.0f" ry="%.0f" class="rp-disco"/>'
+            '<ellipse cx="%.0f" cy="%.0f" rx="22" ry="13" class="rp-plaza"/>'
+            '<path d="%s" class="rp-ruta"/>'
+            '<path d="M-5 -5L6 0L-5 5Z" class="rp-punta" transform="translate(%.1f %.1f) rotate(%.1f)"/>%s</svg>'
+            % (cx, cy, rx * 1.42, ry * 1.42, cx, cy, ruta, x1, y1, g, nodos))
+
+
+def _version(fichero):
+    """Huella corta de un fichero de lib/, para que el navegador no sirva uno viejo.
+    lib/ esta en la raiz del sitio, un nivel por encima de _gen/."""
+    ruta = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib", fichero)
+    try:
+        with open(ruta, "rb") as f:
+            return _hashlib.sha256(f.read()).hexdigest()[:10]
+    except OSError:
+        raise SystemExit("grafico: una lámina de recorrido necesita lib/%s y no está. Se genera con "
+                         "`cd _gen/escena && npm ci && npm run modelos && npm run construye`." % fichero)
 
 
 # ── validacion ───────────────────────────────────────────────────────────────
@@ -207,6 +274,24 @@ def valida(g, nombre, texto_asunto=""):
                                     "Un gráfico no dice nada que el texto no diga: o entra en el "
                                     "texto, o la cifra lleva un tercer elemento con el fragmento "
                                     "literal que la respalda." % n)
+        elif tipo == "recorrido":
+            if sum(1 for x in L if x.get("tipo") == "recorrido") > 1:
+                _mal(d0, "lleva más de una lámina de recorrido. Como mucho una por gráfico.")
+            ps = l.get("paradas") or []
+            if not (3 <= len(ps) <= 6):
+                _mal(d, "lleva %d paradas y deben ser entre tres y seis." % len(ps))
+            for p in ps:
+                if not isinstance(p, dict) or set(p) != {"pieza", "nombre", "texto"}:
+                    _mal(d, "tiene una parada mal formada: %r. Es {\"pieza\", \"nombre\", \"texto\"}." % (p,))
+                if p["pieza"] not in PIEZAS:
+                    _mal(d, "pide la pieza %r, que no existe. Las que hay: %s."
+                            % (p["pieza"], "; ".join("%s (%s)" % kv for kv in PIEZAS.items())))
+                _largo(d, "nombre de la parada", p["nombre"], 22)
+                _largo(d, "texto de la parada", p["texto"], 118)
+                for n in _re.findall(r"\d[\d.,]*\d|\d{2,}", _plano(p["texto"])):
+                    if n not in plano and n.replace(".", "") not in sin_puntos:
+                        _mal(d, "da el número %s en la parada «%s» y ese número no está en el texto "
+                                "del asunto. Un gráfico no dice nada que el texto no diga." % (n, p["nombre"]))
         elif tipo == "pasos":
             ps = l.get("pasos") or []
             if not (2 <= len(ps) <= 5):
@@ -294,6 +379,26 @@ def _lamina(l):
         ps = "".join('<li style="--i:%d"><span class="p-ico">%s</span><div><b>%s</b><span>%s</span></div></li>'
                      % (i, _ico(p[0]), _t(p[1]), _t(p[2])) for i, p in enumerate(l["pasos"]))
         return '%s<ol class="pasos">%s</ol>%s' % (_cab(l), ps, _pie(l))
+    if tipo == "recorrido":
+        ps = l["paradas"]
+        datos = _json.dumps({"paradas": [{"pieza": p["pieza"], "nombre": _plano(p["nombre"]),
+                                          "texto": _plano(p["texto"])} for p in ps],
+                             "modulo": "lib/escena.min.js?v=" + _version("escena.min.js"),
+                             "modelos": "lib/modelos.glb?v=" + _version("modelos.glb")},
+                            ensure_ascii=False, separators=(",", ":"))
+        lista = "".join('<li><b>%s</b><span>%s</span></li>' % (_t(p["nombre"]), _t(p["texto"])) for p in ps)
+        plano = _plano_recorrido(len(ps))
+        pest = "".join('<button type="button" role="tab" aria-selected="false" data-k="%d"><i>%d</i>%s</button>'
+                       % (i, i + 1, _t(p["nombre"])) for i, p in enumerate(ps))
+        return ('%s<div class="rec" data-rec="%s">'
+                '<div class="rec-vista">%s<div class="rec-lienzo"></div><div class="rec-chapas"></div>'
+                '<button type="button" class="rec-bt rec-todo" hidden>Toda la cadena</button>'
+                '<button type="button" class="rec-bt rec-auto">Ver el recorrido</button></div>'
+                '<p class="rec-panel" aria-live="polite"><b></b><span>Toca una parada de la maqueta, o deja '
+                'que el recorrido te lleve por todas.</span></p>'
+                '<div class="rec-pest" role="tablist" aria-label="Paradas">%s</div>'
+                '<ol class="rec-lista">%s</ol></div>%s'
+                % (_cab(l), _html.escape(datos, quote=True), plano, pest, lista, _pie(l)))
     if tipo == "arbol":
         out, i = [], 0
         for nv in l["niveles"]:
@@ -380,6 +485,7 @@ def texto(g):
         out += ["%s %s" % (p[1], p[2]) for p in l.get("pasos", [])]
         out += ["%s %s" % (f[0], f[1]) for f in l.get("fechas", [])]
         out += list(l.get("puntos", []))
+        out += ["%s %s" % (p["nombre"], p["texto"]) for p in l.get("paradas", [])]
         for nv in l.get("niveles", []):
             out += ["%s %s" % (n.get("t", ""), n.get("s", "")) for n in nv.get("nodos", [])]
         out += [v[0] for v in (l.get("paises") or {}).values()]
@@ -528,6 +634,60 @@ background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14
 .hist .lam{visibility:visible;opacity:1;display:block;border-top:1px solid #ccc;padding:10px 0}
 .hist-esc{display:block;min-height:0}.hist-nav,.hist-bar,.hist::before{display:none}
 .hist p,.hist b,.hist span,.hist li,.hist time{color:#000!important;-webkit-text-fill-color:#000;background:none!important}}
+
+/* recorrido: la maqueta 3D. Sin la clase rec3d es una lista; con ella, lienzo, panel y pestanas */
+.lam-recorrido{justify-content:flex-start!important}
+.hist .lam{min-width:0}.rec{min-width:0;max-width:100%}
+.rec-vista,.rec-panel,.rec-pest{display:none}
+.js .rec{display:flex;flex-direction:column;flex:1 1 auto}
+.lam-recorrido .lam-t{font-size:clamp(19px,5.7vw,24px);margin-bottom:10px!important}
+.js .rec-vista{display:block;position:relative;flex:1 1 248px;min-height:248px;border-radius:14px;overflow:hidden;background:#0a1626;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);touch-action:pan-y}
+.js .rec-lista{display:none}
+.rec-plano{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s ease}
+.rp-disco{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.1)}.rp-plaza{fill:none;stroke:rgba(120,190,255,.45)}
+.rp-ruta{fill:none;stroke:var(--oro);stroke-width:2;stroke-linecap:round}.rp-punta{fill:var(--oro)}
+.rec-nodo{cursor:pointer}.rec-nodo circle{fill:#0d1d33;stroke:var(--oro);stroke-width:1.5;transition:fill .2s}
+.rec-nodo text{font:800 13px var(--san);fill:var(--oro);transition:fill .2s}
+.rec-nodo.sel circle{fill:var(--oro)}.rec-nodo.sel text{fill:#0a1626}
+.rec3d .rec-plano{opacity:0;pointer-events:none}
+.rec-lienzo{opacity:0;transition:opacity .6s ease}.rec3d .rec-lienzo{opacity:1}
+.rec-cargando .rec-vista::before{content:"Cargando la maqueta";position:absolute;left:12px;top:10px;z-index:3;font:700 9.5px/1 var(--san);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,246,250,.5)}
+@media print{.js .rec-lista{display:grid!important}.js .rec-vista,.js .rec-panel,.js .rec-pest{display:none!important}}
+.rec-lienzo{position:absolute;inset:0;z-index:1}
+.rec-lienzo canvas{display:block;width:100%;height:100%;outline:none}
+.rec-vista::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:14px;
+box-shadow:inset 0 0 26px 6px rgba(10,22,38,.85)}
+.rec-chapas{position:absolute;inset:0;pointer-events:none;z-index:2}
+.rec-ch{position:absolute;left:0;top:0;width:26px;height:26px;padding:0;border-radius:50%;cursor:pointer;pointer-events:auto;
+border:1.5px solid var(--oro);background:rgba(10,22,38,.82);color:var(--oro);font:800 12px/1 var(--san);
+transition:background .2s,color .2s,box-shadow .2s;will-change:transform}
+.rec-ch.sel{background:var(--oro);color:#0a1626;box-shadow:0 0 0 5px rgba(227,194,122,.22)}
+.rec-bt{position:absolute;z-index:3;bottom:9px;padding:6px 11px;border-radius:99px;cursor:pointer;
+font:700 10.5px/1 var(--san);letter-spacing:.08em;text-transform:uppercase;
+border:1px solid rgba(255,255,255,.22);background:rgba(10,22,38,.72);color:#f4f6fa;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rec-todo{left:9px}.rec-auto{right:9px;border-color:var(--oro);color:var(--oro)}
+.rec-auto.on{background:var(--oro);color:#0a1626}
+.rec-bt[hidden]{display:none}
+.js .rec-panel{display:block;min-height:84px;margin:11px 0 0!important;font:400 14.5px/1.42 var(--ser)}
+.rec-panel b{display:block;font:800 16px/1.2 var(--san);color:#fff;margin-bottom:4px}
+.rec-panel b:empty{display:none}
+.rec-panel span{display:block;color:rgba(244,246,250,.88)}
+.js .rec-pest{display:flex;gap:6px;margin-top:9px;overflow-x:auto;scrollbar-width:none;padding:0 26px 2px 0;
+-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+.rec-pest::-webkit-scrollbar{display:none}
+.rec-pest button{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:99px;cursor:pointer;
+border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(244,246,250,.82);font:600 12px/1 var(--san);white-space:nowrap}
+.rec-pest button i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;font:800 10.5px/1 var(--san);font-style:normal;
+background:rgba(227,194,122,.16);color:var(--oro)}
+.rec-pest button.sel{border-color:var(--oro);background:rgba(227,194,122,.14);color:#fff}
+.rec-pest button.sel i{background:var(--oro);color:#0a1626}
+.rec-lista{list-style:none;counter-reset:rec;margin:0;padding:0;display:grid;gap:11px}
+.rec-lista li{counter-increment:rec;position:relative;padding-left:38px}
+.rec-lista li::before{content:counter(rec);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+border:1.5px solid var(--oro);color:var(--oro);font:800 12px/1 var(--san)}
+.rec-lista b{display:block;font:800 15px/1.25 var(--san);color:#fff}
+.rec-lista span{font:400 14px/1.4 var(--ser);color:rgba(244,246,250,.86)}
 """
 
 JS = r"""
@@ -546,18 +706,19 @@ JS = r"""
  function monta(h){
   if(h.getAttribute("data-ok"))return;h.setAttribute("data-ok","1");
   var ls=[].slice.call(h.querySelectorAll(".lam")),bs=[].slice.call(h.querySelectorAll(".hist-bar i")),
-      prev=h.querySelector(".prev"),next=h.querySelector(".next"),cont=h.querySelector(".hist-c"),i=0,n=ls.length;
+      prev=h.querySelector(".prev"),next=h.querySelector(".next"),cont=h.querySelector(".hist-c"),i=0,n=ls.length,recs=[];
   function pinta(){
    ls.forEach(function(l,k){var on=k===i;l.classList.toggle("on",on);l.setAttribute("aria-hidden",on?"false":"true");});
    bs.forEach(function(b,k){b.className=k<i?"ya":k===i?"on":"";});
    cont.textContent=(i+1)+" / "+n;prev.disabled=i===0;next.disabled=i===n-1;
-   [].forEach.call(ls[i].querySelectorAll("b[data-num]"),cuenta);}
+   [].forEach.call(ls[i].querySelectorAll("b[data-num]"),cuenta);
+   recs.forEach(function(f){f();});}
   function ir(d){var j=Math.max(0,Math.min(n-1,i+d));if(j!==i){i=j;pinta();}}
   prev.onclick=function(e){e.stopPropagation();ir(-1);};
   next.onclick=function(e){e.stopPropagation();ir(1);};
   // como una historia: tocar la mitad derecha avanza y la izquierda retrocede
   h.querySelector(".hist-esc").addEventListener("click",function(e){
-   if(e.target.closest("a,button"))return;
+   if(e.target.closest("a,button,.rec-vista,.rec-pest"))return;
    var r=this.getBoundingClientRect();ir(e.clientX-r.left>r.width*.4?1:-1);});
   var x0=null,y0=null;
   h.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
@@ -574,6 +735,46 @@ JS = r"""
     nota.appendChild(s);nota.appendChild(document.createTextNode(" "+b.getAttribute("data-nota")));}
    bots.forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();sel(b);});});
    var ini=m.querySelector("button.pa[data-ini]")||bots[0];if(ini)ini.classList.add("sel");});
+  // recorrido: la maqueta 3D. El motor (three.js) solo se pide cuando la lamina esta a la vista,
+  // y nunca si el lector ha pedido reducir movimiento: en ese caso se queda la lista.
+  [].forEach.call(h.querySelectorAll(".rec"),function(r){
+   var d;try{d=JSON.parse(r.getAttribute("data-rec"));}catch(e){return;}
+   var lam=r.closest(".lam"),pn=r.querySelector(".rec-panel"),pb=pn.querySelector("b"),px=pn.querySelector("span"),
+       guia=px.textContent,pest=[].slice.call(r.querySelectorAll(".rec-pest button")),
+       nodos=[].slice.call(r.querySelectorAll(".rec-nodo")),
+       bTodo=r.querySelector(".rec-todo"),bAuto=r.querySelector(".rec-auto"),api=null,estado="",sel=-1,auto=null,ala=false;
+   function marca(k){sel=k;
+    pest.forEach(function(b,j){var on=j===k;b.classList.toggle("sel",on);b.setAttribute("aria-selected",on?"true":"false");
+     if(on&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2;});
+    nodos.forEach(function(g,j){g.classList.toggle("sel",j===k);});
+    if(k<0){pb.textContent="";px.textContent=guia;}
+    else{pb.textContent=(k+1)+". "+d.paradas[k].nombre;px.textContent=d.paradas[k].texto;}
+    bTodo.hidden=k<0;}
+   function para(){if(auto){clearInterval(auto);auto=null;bAuto.classList.remove("on");bAuto.textContent="Ver el recorrido";}}
+   function elige(k,solo){if(!solo)para();marca(k);if(api)api.ve(k);}
+   pest.forEach(function(b,j){b.addEventListener("click",function(e){e.stopPropagation();elige(j);});});
+   nodos.forEach(function(g,j){g.addEventListener("click",function(e){e.stopPropagation();elige(j);});});
+   bTodo.addEventListener("click",function(e){e.stopPropagation();elige(-1);});
+   bAuto.addEventListener("click",function(e){e.stopPropagation();
+    if(auto){para();return;}
+    var k=0;elige(0,true);bAuto.classList.add("on");bAuto.textContent="Parar";
+    auto=setInterval(function(){k++;if(k>=d.paradas.length){para();elige(-1,true);}else elige(k,true);},4300);});
+   function vigila(){var on=lam.classList.contains("on");
+    if(on&&ala&&!estado&&!quieto)carga();
+    if(!on)para();
+    if(api)api.activa(on&&ala&&!document.hidden);}
+   function carga(){estado="cargando";r.classList.add("rec-cargando");
+    import("./"+d.modulo).then(function(m){
+      return m.monta(r,{paradas:d.paradas,modelos:d.modelos},{alElegir:function(k){elige(k);},
+       alFallar:function(){estado="fallo";api=null;r.classList.remove("rec3d");}});})
+     .then(function(a){api=a;estado="ok";r.classList.remove("rec-cargando");r.classList.add("rec3d");
+      r.__rec=a;if(sel>=0)a.ve(sel,true);vigila();})
+     .catch(function(e){estado="fallo";r.classList.remove("rec-cargando");r.classList.remove("rec3d");
+      if(window.console)console.warn("recorrido 3D no disponible:",e&&e.message);});}
+   if("IntersectionObserver" in window){new IntersectionObserver(function(es){ala=es[0].isIntersecting;vigila();},
+     {rootMargin:"160px 0px"}).observe(h);}else ala=true;
+   document.addEventListener("visibilitychange",vigila);
+   recs.push(vigila);});
   h.classList.add("js");pinta();}
  function todas(){[].forEach.call(document.querySelectorAll("[data-hist]"),monta);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",todas);else todas();

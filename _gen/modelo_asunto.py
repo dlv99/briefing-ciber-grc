@@ -167,7 +167,7 @@ MODELO = (
   # el dedo. Nada de lo que dicen es nuevo: cada dato está en el texto de arriba o en
   # la ficha del registro que el texto enlaza, y las cifras las comprueba el generador.
   "grafico": {
-   "titulo": "El sabotaje del frío, en siete láminas",
+   "titulo": "El sabotaje del frío, en ocho láminas",
    "fuente": "Elaboración del boletín con los actos del Consejo, el informe francés y el registro de incidentes.",
    "laminas": [
     {"tipo": "portada", "icono": "copo",
@@ -175,6 +175,19 @@ MODELO = (
      "titulo": "La Unión pone nombre al sabotaje del frío",
      "texto": "Una unidad de la Guardia Revolucionaria iraní y tres de sus mandos entran en la "
               "lista europea de sanciones por ciberataques."},
+    {"tipo": "recorrido", "titulo": "¿Por dónde pasó el ataque?", "paradas": [
+       {"pieza": "sede", "nombre": "La unidad",
+        "texto": "Shahid Kaveh, de la Guardia Revolucionaria iraní. Firma con cinco seudónimos."},
+       {"pieza": "internet", "nombre": "Internet",
+        "texto": "Busca controladores con la gestión abierta a la red o con la contraseña de fábrica."},
+       {"pieza": "controlador", "nombre": "El controlador",
+        "texto": "La noche del 11 al 12 de octubre le fija el desescarche a alta temperatura."},
+       {"pieza": "tienda", "nombre": "Los supermercados",
+        "texto": "Unos 700 centros franceses sin frío, género perdido y al menos quince incendios."},
+       {"pieza": "institucion", "nombre": "El Consejo",
+        "texto": "El 14 de diciembre sanciona a la unidad y a tres mandos: fondos congelados y veto de entrada."},
+       {"pieza": "empresa", "nombre": "Tu empresa",
+        "texto": "Listas de cribado al día y ningún controlador de frío a la vista en internet."}]},
     {"tipo": "cifras", "titulo": "Los daños, en cuatro números", "cifras": [
        ("700", "supermercados franceses sin frío"),
        ("15", "incendios, como mínimo", "quince incendios"),

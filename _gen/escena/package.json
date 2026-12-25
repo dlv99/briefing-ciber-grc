@@ -1,0 +1,21 @@
+{
+  "name": "briefing-escena",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Escena 3D del boletin (lamina «recorrido»). Se empaqueta en lib/escena.min.js.",
+  "type": "module",
+  "scripts": {
+    "modelos": "node hornea.mjs",
+    "construye": "esbuild escena.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=../../lib/escena.min.js"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.25.12",
+    "pngjs": "7.0.0"
+  }
+}

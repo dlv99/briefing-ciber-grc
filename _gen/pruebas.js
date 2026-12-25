@@ -4,7 +4,7 @@ const [base, fich, AID = '-'] = process.argv.slice(2);
 const R = []; let rojo = 0;
 function ok(nombre, cond, extra = '') { R.push((cond ? 'OK   ' : 'ROJO ') + nombre + (extra ? '  [' + extra + ']' : '')); if (!cond) rojo++; }
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   for (const [w, h, movil] of [[380, 820, true], [1280, 900, false]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: movil, hasTouch: movil });
     const p = await ctx.newPage(); const errs = [];
@@ -124,6 +124,54 @@ function ok(nombre, cond, extra = '') { R.push((cond ? 'OK   ' : 'ROJO ') + nomb
       await p.evaluate(a => { const l = document.querySelector('#a-' + a + ' a[href="#i-refrigeracion"]'); l.click(); }, AID); await p.waitForTimeout(600);
       ok(T('el enlace de «¿De dónde viene?» lleva a la ficha del registro'), await p.evaluate(() => !document.getElementById('t-incidentes').hidden && location.hash === '#i-refrigeracion'));
     }
+    // ── recorrido: la maqueta 3D
+    if (AID !== '-' && await p.evaluate(s => !!document.querySelector(s + ' .rec'), '#h-' + AID)) {
+      const hs = '#h-' + AID, rs = hs + ' .rec', lib = [];
+      p.on('response', r => { if (/\/lib\//.test(r.url())) lib.push(r.status()); });
+      await p.goto(`${base}/${fich}?v=${w}#a-${AID}`, { waitUntil: 'load' }); await p.waitForTimeout(900); // con consulta, para que recargue de verdad
+      ok(T('recorrido: el motor 3D no se pide al abrir la página'), lib.length === 0, lib.join(','));
+      const idx = await p.evaluate(s => [...document.querySelectorAll(s + ' .lam')].findIndex(l => l.classList.contains('lam-recorrido')), hs);
+      for (let k = 0; k < idx; k++) await p.click(hs + ' .next');
+      const altoAntes = await p.evaluate(s => Math.round(document.querySelector(s).getBoundingClientRect().height), hs);
+      const t0 = Date.now();
+      const montado = await p.waitForSelector(rs + '.rec3d', { timeout: 90000 }).then(() => true).catch(() => false);
+      ok(T('recorrido: el 3D se monta al llegar a la lámina'), montado && lib.length === 2 && lib.every(x => x === 200), `${Date.now() - t0} ms, respuestas ${lib.join(',')}`);
+      if (!montado) { console.log(R.join('\n')); console.log(`\n${R.length} comprobaciones, ${rojo} en rojo. El 3D no se montó y la batería se corta aquí.`); await b.close(); process.exit(1); }
+      await p.waitForTimeout(1200);
+      await p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); window.scrollBy(0, r.top - 92); }, hs); await p.waitForTimeout(300);
+      const e1 = await p.evaluate(s => { const r = document.querySelector(s), c = r.querySelector('canvas'), d = JSON.parse(r.getAttribute('data-rec'));
+        return { lienzo: c ? c.getBoundingClientRect().width : 0, chapas: r.querySelectorAll('.rec-ch').length, paradas: d.paradas.length, lista: getComputedStyle(r.querySelector('.rec-lista')).display,
+          guia: r.querySelector('.rec-panel span').textContent, actual: r.__rec.actual(), coste: r.__rec.info(), brillo: r.__rec.conBrillo }; }, rs);
+      ok(T('recorrido: lienzo, una chapa por parada y la lista de reserva oculta'), e1.lienzo > 250 && e1.chapas === e1.paradas && e1.lista === 'none' && e1.actual === -1, JSON.stringify({ lienzo: Math.round(e1.lienzo), chapas: e1.chapas }));
+      ok(T('recorrido: un cuadro cuesta poco'), e1.coste.llamadas < 400 && e1.coste.triangulos < 40000, JSON.stringify(e1.coste) + ' brillo:' + e1.brillo);
+      await p.click(rs + ' .rec-pest button[data-k="2"]'); await p.waitForTimeout(1800);
+      const e2 = await p.evaluate(s => { const r = document.querySelector(s); return { t: r.querySelector('.rec-panel b').textContent, a: r.__rec.actual(), todo: !r.querySelector('.rec-todo').hidden, sel: r.querySelectorAll('.rec-pest button.sel').length }; }, rs);
+      ok(T('recorrido: una pestaña lleva a su parada y cambia el texto'), e2.t.startsWith('3. ') && e2.a === 2 && e2.todo && e2.sel === 1, JSON.stringify(e2));
+      await p.click(rs + ' .rec-todo'); await p.waitForTimeout(1800);
+      const e3 = await p.evaluate(s => { const r = document.querySelector(s); return { a: r.__rec.actual(), g: r.querySelector('.rec-panel span').textContent, todo: r.querySelector('.rec-todo').hidden }; }, rs);
+      ok(T('recorrido: «Toda la cadena» vuelve a la vista general'), e3.a === -1 && e3.g === e1.guia && e3.todo, JSON.stringify(e3));
+      // tocar un edificio en el propio 3D: justo debajo de su chapa
+      const ch = await p.evaluate(s => { const b = document.querySelectorAll(s + ' .rec-ch')[4].getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.bottom + 30 }; }, rs);
+      if (movil) await p.touchscreen.tap(ch.x, ch.y); else await p.mouse.click(ch.x, ch.y);
+      await p.waitForTimeout(1800);
+      const e4 = await p.evaluate(s => { const r = document.querySelector(s); return { a: r.__rec.actual(), t: r.querySelector('.rec-panel b').textContent, c: document.querySelector(s.replace(' .rec', '') + ' .hist-c').textContent }; }, rs);
+      ok(T('recorrido: tocar un edificio de la maqueta lo elige'), e4.a === 4 && e4.t.startsWith('5. '), JSON.stringify(e4));
+      ok(T('recorrido: tocar la maqueta no pasa de lámina'), e4.c.startsWith((idx + 1) + ' /'), e4.c);
+      await p.click(rs + ' .rec-auto'); await p.waitForTimeout(5400);
+      const e5 = await p.evaluate(s => { const r = document.querySelector(s); return { a: r.__rec.actual(), bt: r.querySelector('.rec-auto').textContent }; }, rs);
+      await p.click(rs + ' .rec-auto'); await p.waitForTimeout(4700);
+      const e6 = await p.evaluate(s => { const r = document.querySelector(s); return { a: r.__rec.actual(), bt: r.querySelector('.rec-auto').textContent }; }, rs);
+      ok(T('recorrido: «Ver el recorrido» avanza solo y «Parar» lo detiene'), e5.a === 1 && e5.bt === 'Parar' && e6.a === 1 && e6.bt === 'Ver el recorrido', JSON.stringify([e5, e6]));
+      await p.click(hs + ' .next'); await p.waitForTimeout(500);
+      const f1 = await p.evaluate(s => document.querySelector(s).__rec.cuadros(), rs); await p.waitForTimeout(700);
+      const f2 = await p.evaluate(s => document.querySelector(s).__rec.cuadros(), rs);
+      await p.click(hs + ' .prev'); await p.waitForTimeout(800);
+      const f3 = await p.evaluate(s => document.querySelector(s).__rec.cuadros(), rs);
+      ok(T('recorrido: fuera de su lámina deja de pintar, y al volver sigue'), f2 === f1 && f3 > f2, `${f1} ${f2} ${f3}`);
+      const med = await p.evaluate(s => { const h = document.querySelector(s).getBoundingClientRect(); return { alto: Math.round(h.height), scroll: document.documentElement.scrollWidth, ancho: innerWidth }; }, hs);
+      ok(T('recorrido: sin desbordamiento' + (movil ? ' y la tarjeta cabe en la pantalla' : '')), med.scroll <= med.ancho && (!movil || med.alto <= 660), JSON.stringify(med));
+      ok(T('recorrido: la tarjeta no cambia de alto al montarse el 3D'), med.alto === altoAntes, `${altoAntes} -> ${med.alto}`);
+    }
     ok(T('sin errores de consola'), errs.length === 0, errs.slice(0, 3).join(' || '));
     await ctx.close();
   }
@@ -133,13 +181,40 @@ function ok(nombre, cond, extra = '') { R.push((cond ? 'OK   ' : 'ROJO ') + nomb
     const p = await ctx.newPage(); await p.goto(`${base}/${fich}`, { waitUntil: 'load' });
     const html = await p.content();
     ok('sin JavaScript: la historia no depende del guion para existir', html.includes('id="h-' + AID + '"') && !/class="hist js/.test(html));
+    if (html.includes('class="rec"')) ok('sin JavaScript: las paradas del recorrido están escritas en la página', /<ol class="rec-lista"><li><b>/.test(html));
     await ctx.close();
     // movimiento reducido
     const ctx2 = await b.newContext({ viewport: { width: 380, height: 820 }, reducedMotion: 'reduce' });
     const p2 = await ctx2.newPage(); await p2.goto(`${base}/${fich}#a-${AID}`, { waitUntil: 'load' }); await p2.waitForTimeout(600);
     const an = await p2.evaluate(a => { const h = document.getElementById('h-' + a); const x = h.querySelector('.lam.on > *'); return { anim: getComputedStyle(x).animationName, vis: getComputedStyle(x).opacity }; }, AID);
     ok('movimiento reducido: la lámina no se anima y se ve', an.anim === 'none' && an.vis === '1', JSON.stringify(an));
+    const recSel = '#h-' + AID + ' .rec';
+    if (await p2.$(recSel)) {
+      const lib2 = []; p2.on('request', r => { if (/\/lib\//.test(r.url())) lib2.push(r.url()); });
+      const idx = await p2.evaluate(a => [...document.querySelectorAll('#h-' + a + ' .lam')].findIndex(l => l.classList.contains('lam-recorrido')), AID);
+      for (let k = 0; k < idx; k++) await p2.click('#h-' + AID + ' .next');
+      await p2.waitForTimeout(2000);
+      await p2.click(recSel + ' .rec-pest button[data-k="2"]'); await p2.waitForTimeout(300);
+      const q = await p2.evaluate(s => { const r = document.querySelector(s), pl = r.querySelector('.rec-plano'); return { d3: r.classList.contains('rec3d'), plano: pl && getComputedStyle(pl).opacity === '1' && pl.getBoundingClientRect().height > 200, nodos: r.querySelectorAll('.rec-nodo').length, sel: r.querySelectorAll('.rec-nodo.sel').length, t: r.querySelector('.rec-panel b').textContent, alto: Math.round(r.closest('.hist').getBoundingClientRect().height) }; }, recSel);
+      ok('movimiento reducido: el motor 3D ni se descarga; queda el plano, y las pestañas funcionan', lib2.length === 0 && !q.d3 && q.plano && q.nodos >= 3 && q.sel === 1 && q.t.startsWith('3. ') && q.alto <= 660, JSON.stringify(q) + ' pedidos:' + lib2.length);
+    }
     await ctx2.close();
+    // el motor no llega (red caida, fichero borrado): se queda la lista y no rompe nada
+    const ctx3 = await b.newContext({ viewport: { width: 380, height: 820 } });
+    const p3 = await ctx3.newPage(); const err3 = [];
+    p3.on('pageerror', e => err3.push(e.message));
+    await p3.route('**/lib/**', r => r.abort());
+    await p3.goto(`${base}/${fich}#a-${AID}`, { waitUntil: 'load' }); await p3.waitForTimeout(600);
+    if (await p3.$(recSel)) {
+      const idx = await p3.evaluate(a => [...document.querySelectorAll('#h-' + a + ' .lam')].findIndex(l => l.classList.contains('lam-recorrido')), AID);
+      for (let k = 0; k < idx; k++) await p3.click('#h-' + AID + ' .next');
+      await p3.waitForTimeout(2500);
+      await p3.evaluate(s => document.querySelector(s + ' .rec-nodo[data-k="3"]').dispatchEvent(new MouseEvent('click', { bubbles: true })), recSel); await p3.waitForTimeout(300);
+      const q = await p3.evaluate(s => { const r = document.querySelector(s), pl = r.querySelector('.rec-plano'); return { d3: r.classList.contains('rec3d'), carg: r.classList.contains('rec-cargando'), plano: getComputedStyle(pl).opacity === '1', t: r.querySelector('.rec-panel b').textContent, alto: Math.round(r.closest('.hist').getBoundingClientRect().height), lienzos: r.querySelectorAll('canvas').length }; }, recSel);
+      await p3.click('#h-' + AID + ' .next'); const c3 = await p3.evaluate(a => document.querySelector('#h-' + a + ' .hist-c').textContent, AID);
+      ok('si el motor 3D no llega: queda el plano, sus nodos eligen parada, no sobra ningún lienzo y el carrusel sigue', !q.d3 && !q.carg && q.plano && q.t.startsWith('4. ') && q.alto <= 660 && q.lienzos === 0 && err3.length === 0 && c3.startsWith((idx + 2) + ' /'), JSON.stringify(q) + ' ' + c3 + ' ' + err3.join('|'));
+    }
+    await ctx3.close();
   }
   console.log(R.join('\n')); console.log(`\n${R.length} comprobaciones, ${rojo} en rojo`);
   await b.close(); process.exit(rojo ? 1 : 0);
