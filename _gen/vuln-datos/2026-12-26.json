@@ -1,0 +1,422 @@
+{
+ "iso": "2026-12-26",
+ "fecha": "sabado 26 de diciembre de 2026",
+ "cierre": "08:00 CET",
+ "titular": "RSA Authentication Manager: ejecucion de codigo sin autenticar en el servicio que provisiona los tokens SecurID. Solace Event Broker: una de 9,9 sin autenticar cuyo parche salio hace treinta y dos dias, asi que la pregunta no es parchear, es por que no entro en el ciclo. Docusnap: el inventario que guarda las credenciales de dominio ejecuta codigo sin autenticar y el parche lleva cincuenta y nueve dias publicado. El controlador pgx de PostgreSQL para Go acepta cualquier certificado publico y viaja dentro de decenas de binarios ajenos. El catalogo de explotadas no publica desde el 23 y hoy es sabado: cero altas nuevas y cuatro plazos venciendo igualmente.",
+ "kpi": {
+  "explotadas": 0,
+  "criticas": 21,
+  "umbral": 294,
+  "plazos": 10,
+  "caidas": 3
+ },
+ "nota": "308 fichas revisadas: el 25 de diciembre completo y el 26 hasta las 06:20. 294 traen puntuacion publicada, 1 estaba rechazada y 13 no publican ninguna metrica. 21 pasan de 9,0. De esas 21, once entran en este correo repartidas en nueve fichas y diez se descartan. De las diez descartadas, cuatro son el solape de la madrugada del 25 que el correo de ayer ya cogio y seis son descartes nuevos por base instalada.",
+ "grupos": [
+  {
+   "t": "Identidad y acceso",
+   "ic": "identidad",
+   "e": [
+    [
+     "rsa",
+     "RSA Authentication Manager"
+    ],
+    [
+     "ak",
+     "authentik"
+    ]
+   ]
+  },
+  {
+   "t": "Mensajeria, sistemas y almacenamiento",
+   "ic": "sistemas",
+   "e": [
+    [
+     "so",
+     "Solace Event Broker"
+    ],
+    [
+     "dc",
+     "Docusnap Server"
+    ],
+    [
+     "is",
+     "InfoScale License Management"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "px",
+     "Controlador pgx de PostgreSQL"
+    ]
+   ]
+  },
+  {
+   "t": "Contribucion de video y difusion",
+   "ic": "ficheros",
+   "e": [
+    [
+     "hv",
+     "Haivision Streamhub"
+    ]
+   ]
+  },
+  {
+   "t": "Gestion de contenidos y firma electronica",
+   "ic": "web",
+   "e": [
+    [
+     "im",
+     "imperia CMS"
+    ],
+    [
+     "os",
+     "OpenSign"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "RSA Authentication Manager",
+   "ini": "RS",
+   "area": "Identidad y segundo factor",
+   "ic": "identidad",
+   "punt": "9,8",
+   "cves": "CVE-2026-103052",
+   "tags": [
+    "rsa"
+   ],
+   "res": "<b>Subir al parche que toque segun rama:</b> 8.7 SP2 P8, 8.8 P5 o 8.9 P4, que son las tres versiones que el CNA da por corregidas. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay ninguna publicada, asi que lo unico que reduce el riesgo mientras tanto es sacar el servicio ctkip-ws de la red publica y dejarlo solo accesible desde la red de gestion. <b>Y esto es lo que se olvida:</b> comprobar si el servicio esta publicado hacia internet, porque el propio registro dice que CT-KIP esta disenado para estarlo.",
+   "apl": "<b>Producto y versiones:</b> RSA Authentication Manager desde la 0 hasta la 8.7 SP2 P8, la rama 8.8 anterior a 8.8 P5 y la rama 8.9 anterior a 8.9 P4. <b>El condicionante importa:</b> la via de ataque es el servicio web CT-KIP, el que provisiona el material criptografico de los tokens SecurID a los clientes finales, y por eso esta pensado para quedar expuesto. <b>Base instalada aqui:</b> SecurID sigue siendo el segundo factor clasico en banca, aseguradoras y utilities espanolas, normalmente delante del acceso remoto por VPN o por escritorio publicado.",
+   "imp": "<b>Sin autenticar y cadena completa:</b> el vector es AV:N/AC:L/PR:N/UI:N con impacto total en confidencialidad, integridad y disponibilidad, es decir ejecucion de codigo remota sin credenciales sobre el servidor que emite los factores de autenticacion de toda la organizacion. <b>Se encadena con una anterior:</b> el registro la declara expresamente emparentada con CVE-2026-90436, lo que sugiere que la correccion de aquella no cerro la via entera. <b>Sin explotacion observada:</b> ninguna fuente oficial la declara explotada y el catalogo de CISA no tiene ni una sola entrada de RSA, asi que no se presenta como explotada.",
+   "fu": [
+    [
+     "Aviso RSA-2026-21 del fabricante",
+     "https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-103052"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-103052"
+    ]
+   ],
+   "det": "<p>El registro describe la via como una <b>cadena de ejecucion de codigo remota sin autenticar en el servicio web CT-KIP</b>, y anade que es un problema emparentado con <code>CVE-2026-90436</code>. CT-KIP es el protocolo propio de RSA para provisionar el material de los tokens SecurID a los clientes de usuario final, de forma que el servicio <code>ctkip-ws</code> esta pensado para quedar de cara a la red.</p><p>El texto de solucion que publica el CNA dice que la correccion esta disponible y que RSA recomienda encarecidamente actualizar cuanto antes, y remite a los avisos <b>RSA-2026-21</b> y a la pagina de parches de Authentication Manager. <b>Esas dos paginas no se han podido leer en la fuente original:</b> community.rsa.com devuelve 200 con 245 KB pero la pagina se monta con JavaScript sobre Salesforce Community y no entrega texto a una descarga automatizada, asi que figura en fuentes no alcanzadas. Las versiones correctoras y el vector proceden del registro CVE, que si recoge el bloque de solucion del CNA.</p><p>Consecuencia practica del hueco: <b>no se ha podido fijar la fecha del aviso del fabricante</b>, asi que no se puede descartar que este sea otro caso de parche antiguo con ficha nueva. La ficha del registro nacional es del 25 de diciembre a las 23:59.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Solace Event Broker",
+   "ini": "SO",
+   "area": "Bus de mensajeria empresarial",
+   "ic": "sistemas",
+   "punt": "9,9",
+   "cves": "CVE-2026-146900",
+   "tags": [
+    "so"
+   ],
+   "res": "<b>Subir a la version de tu rama:</b> 10.26.11.15216 en la rama continua, 10.26.0.9280, 10.25.0.435 o 10.8.1.638, publicadas todas el 24 de noviembre. <b>Mitigacion aplicable hoy sin tocar version:</b> el fabricante dice que desactivar el servicio de transporte web en todos los nodos impide la explotacion, con el coste de dejar sin servicio las API de JavaScript y de mensajeria web. <b>Y esto es lo que cambia el orden:</b> el parche lleva fuera un mes, asi que la pregunta no es parchear ya, es revisar por que esto no entro en el ciclo de noviembre.",
+   "apl": "<b>Producto y versiones:</b> todas las versiones de Solace Event Broker anteriores a 10.8.1.638, 10.25.0.435, 10.26.0.9280 y 10.26.11.15216, en las tres formas de despliegue: broker software, appliance y Solace Cloud. <b>El condicionante rebaja el alcance de verdad:</b> el transporte web viene <b>desactivado por defecto en los brokers empresariales autogestionados</b>, segun el propio fabricante, de modo que quien no lo haya habilitado no esta expuesto; el appliance y la nube si lo estan. <b>Base instalada aqui:</b> Solace es bus de mensajeria de banca, seguros y telecomunicaciones, con la particularidad de que cuando cae el bus no cae una aplicacion, caen todas las que hablan por el.",
+   "imp": "<b>Sin autenticar y con reinicio del broker:</b> el desbordamiento de memoria dinamica se alcanza desde la red sin credenciales y el fabricante confirma que provoca el reinicio del broker, es decir denegacion de servicio sobre la columna vertebral de integracion. <b>Trampa de fecha, y es la del dia:</b> las versiones correctoras salieron el 24 de noviembre y el aviso se actualizo el 14 de diciembre, pero la ficha del registro no aparece hasta el 26 de diciembre: <b>treinta y dos dias</b> entre el parche y la ficha. <b>Discrepancia que no se arbitra:</b> el registro habla de desbordamiento de entero y de posible impacto mas alla de la denegacion de servicio, el fabricante habla de subdesbordamiento de entero y solo de reinicio, y la puntuacion 9,9 del propio CNA reclama impacto alto en confidencialidad e integridad que su descripcion no sostiene.",
+   "fu": [
+    [
+     "Aviso SOL-158600 del fabricante",
+     "https://solace.com/support/cve-2026-146900-web-transport-heap-buffer-overflow-length-calculation/"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-146900"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-146900"
+    ]
+   ],
+   "det": "<p>El fallo esta en el calculo de la longitud del buffer durante el reensamblado de mensajes del transporte web, es decir del canal HTTP y WebSocket del motor de mensajes. Un atacante remoto sin autenticar provoca el desbordamiento de memoria dinamica y con el el reinicio del broker.</p><p><b>Las dos fuentes no cuentan lo mismo y conviene tener las dos a la vista.</b> El registro nacional dice <i>integer overflow and resultant heap-based buffer overflow</i> y cierra con <i>or possibly other impact</i>. El aviso del fabricante, referencia <code>SOL-158600</code>, dice <i>integer underflow</i> y limita el efecto a <i>denial of service (event broker restart)</i>. El vector 4.0 publicado por el CNA es <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:H</code>, que reclama impacto alto tambien en confidencialidad e integridad. No se resuelve aqui cual de las dos lecturas es la buena: se dan las dos y la decision de alcance queda en casa.</p><p>El fabricante fija la correccion en cuatro ramas simultaneas y aclara que afecta a broker software, appliance y Solace Cloud. Credito del hallazgo a Mitesh Goplani. <b>El catalogo de explotadas de CISA no tiene ninguna entrada de Solace</b>, y asi se dice para no inflar el argumento.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Docusnap Server",
+   "ini": "DC",
+   "area": "Inventario de TI y descubrimiento",
+   "ic": "sistemas",
+   "punt": "9,6",
+   "cves": "CVE-2026-108172",
+   "tags": [
+    "dc"
+   ],
+   "res": "<b>Subir a 15.0.528.26302 en la rama 15 y a 14.0.2895.26300 en la 14:</b> esas son las versiones que da por buenas el fabricante en sus notas del 27 de octubre, y la rama 15 incluye SP1 entre las afectadas. <b>Cuidado con la version correctora que leas:</b> el investigador publica 15.0.517.26300 como corregida y el fabricante exige 15.0.528.26302; se aplica la mas alta de las dos y no se arbitra cual tiene razon. <b>Y esto es lo que cambia el mensaje:</b> el parche salio hace dos meses, asi que lo que toca es revisar por que un servidor que guarda credenciales de dominio se quedo fuera del ciclo de octubre.",
+   "apl": "<b>Producto y versiones:</b> Docusnap 15 anterior a 15.0.528.26302, SP1 incluido, y toda la rama anterior a 14.0.2895.26300. <b>El condicionante importa poco, y por eso es grave:</b> basta tener acceso de red a la API HTTPS del servidor Docusnap, sin credenciales, porque el servidor acepta instantaneas de los clientes de descubrimiento y las deserializa con una configuracion insegura; ademas las contrasenas de esos clientes se derivan con una sal estatica. <b>Base instalada aqui:</b> Docusnap es el inventario de TI de referencia en el entorno germanico y lo usan bastantes consultoras y prestadores de servicios gestionados espanoles para inventariar redes de cliente, de modo que un solo servidor concentra credenciales de Windows, VMware y SQL Server de varias organizaciones a la vez.",
+   "imp": "<b>Sin autenticar y con ejecucion de comandos:</b> el investigador demuestra la cadena completa, desde el envio de una instantanea maliciosa hasta <code>Process.Start</code> en el servidor, usando un gadget <code>ObjectDataProvider</code> envuelto en un <code>System.Tuple</code> para saltarse el binder de tipos. <b>El objetivo es el peor posible:</b> una herramienta de inventario guarda por diseno las credenciales privilegiadas con las que descubre, asi que comprometerla equivale a comprometer el directorio que inventaria. <b>Prueba de concepto publica, que no es explotacion observada:</b> el detalle tecnico del gadget esta publicado en el aviso rt-sa-2026-002 y en el blog del investigador, pero ninguna fuente oficial declara explotacion en la naturaleza y el catalogo de CISA no tiene entradas de Docusnap.",
+   "fu": [
+    [
+     "Notas de version del fabricante del 27/10/2026",
+     "https://www.docusnap.com/de/on-premises/docs/release-notes/2026-10-27/"
+    ],
+    [
+     "Aviso rt-sa-2026-002 de RedTeam Pentesting",
+     "https://www.redteam-pentesting.de/advisories/rt-sa-2026-002"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-108172"
+    ]
+   ],
+   "det": "<p>El servidor Docusnap deserializa las instantaneas de los clientes de descubrimiento con <code>TypeNameHandling.Objects</code> de Newtonsoft.Json. El binder <code>SnapshotSerializationBinder</code> recorta el nombre de ensamblado y obliga a que los tipos vivan en los ensamblados de Docusnap o del nucleo de .NET, pero <b>esa restriccion solo se aplica al tipo exterior, no a los tipos contenidos</b>. Un <code>System.Tuple</code> puede llevar dentro <code>System.Windows.Data.ObjectDataProvider</code> del ensamblado PresentationFramework, y con el se invoca un metodo arbitrario.</p><p><b>La discrepancia de versiones es la que cambia lo que hay que hacer.</b> El aviso del investigador fija como corregidas 14.0.2895.26300 y 15.0.517.26300. Las notas de version del fabricante del 27 de octubre dicen que estan afectadas <i>todas las versiones de Docusnap 15 anteriores a 15.0.528.26302, SP1 incluido</i>, y el propio registro CVE recoge ese mismo 15.0.528.26302 en su bloque de versiones afectadas. Quien se quede en la 15.0.517 habra seguido al investigador y no al fabricante. Es el mismo patron que el de ayer con la rama 2.x de Argo CD, en otra forma: <b>la version correctora se lee en la tabla del fabricante, no en el texto del hallazgo</b>.</p><p>Trampa de fecha: notas de version del <b>27 de octubre</b>, ficha del registro del <b>25 de diciembre</b>, <b>cincuenta y nueve dias</b> de diferencia. Las mismas notas, por cierto, anaden informes para localizar instalaciones de PHP por la via de php2shell, lo que da idea de para que se usa la herramienta.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Controlador pgx de PostgreSQL",
+   "ini": "PX",
+   "area": "Componente de acceso a datos",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-160082",
+   "tags": [
+    "px"
+   ],
+   "res": "<b>Subir la dependencia a pgx 5.14.0:</b> esta publicada y comprobada en el indice de modulos de Go, y cierra la validacion del nombre de servidor en <code>configTLS()</code>. <b>Mitigacion aplicable hoy sin tocar version:</b> pasar la cadena de conexion de <code>sslmode=verify-ca</code> a <code>sslmode=verify-full</code>, o aportar el certificado raiz que falta, y cualquiera de las dos cosas cierra la via sin recompilar. <b>Y esto es lo que se olvida:</b> no basta con mirar tus repositorios, porque esto viaja dentro de binarios de terceros y hay que preguntar al proveedor.",
+   "apl": "<b>Producto y versiones:</b> pgx de jackc desde la 5.0.0 hasta la 5.14.0 sin incluir, es decir toda la rama 5 publicada hasta ahora salvo la ultima. <b>El condicionante es concreto y hay que comprobarlo:</b> solo aplica cuando se usa <code>sslmode=verify-ca</code> <b>sin</b> certificado raiz configurado, que es precisamente la configuracion a la que se llega cuando alguien quiere cifrado y no termina de montar la cadena de confianza. <b>Base instalada aqui:</b> pgx es el controlador de PostgreSQL de facto para Go, asi que no se trata de un producto sino de una pieza que viaja dentro de plataformas de observabilidad, orquestadores, operadores de Kubernetes, pasarelas de API y aplicaciones a medida escritas en Go, muchas de ellas con PostgreSQL gestionado en la nube al otro lado.",
+   "imp": "<b>Es el caso de componente del dia y por eso va arriba:</b> una puntuacion mas baja que la de los productos concretos pesa mas cuando el fallo viaja dentro de decenas de binarios, que es la leccion de Log4j y la de las dos criticas de PHP de octubre. <b>Lo que consigue el atacante:</b> quien tenga cualquier certificado emitido por una autoridad publicamente confiable se hace pasar por el servidor PostgreSQL, captura la contrasena del cliente y lee o altera el trafico de consultas, de modo que el cifrado que se creia tener no protege nada. <b>Dos baremos muy separados, y no se arbitra:</b> 9,1 en CVSS 4.0 frente a 7,4 en CVSS 3.1, publicados los dos por el mismo CNA, <b>1,7 puntos de diferencia</b>; con el filtro de criticas por CVSS 3.1 esta ficha no existiria.",
+   "fu": [
+    [
+     "Aviso de VulnCheck, CNA del identificador",
+     "https://www.vulncheck.com/advisories/jackc-pgx-5.0.0-before-5.14.0-improper-certificate-host-validation-via-sslmode-verify-ca"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-160082"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-160082"
+    ]
+   ],
+   "det": "<p>La debilidad es <code>CWE-297</code>, validacion incorrecta del certificado con desajuste de nombre de servidor, y vive en <code>configTLS()</code> dentro de <code>pgconn/config.go</code>. Cuando se pide <code>sslmode=verify-ca</code> y no hay certificado raiz, el codigo no verifica contra que nombre se presenta el certificado, de modo que vale cualquiera que encadene con una autoridad publica. El aviso enlaza las dos porciones de codigo afectadas en la etiqueta <code>v5.13.0</code> y el commit que lo corrige.</p><p><b>Por que esta ficha existe pese a puntuar menos que otras del dia.</b> El encargo de este correo pide expresamente subir los componentes y decir dentro de que productos viajan, porque son los que pillan a todos desprevenidos. Aqui no se puede dar una lista cerrada de productos afectados sin verificarla uno a uno, y no se da: lo que si se puede decir con seguridad es que <b>pgx es el controlador de PostgreSQL para Go</b> y que la pregunta util no es si lo usas, sino <b>que binarios de terceros escritos en Go hablan con tus bases de datos PostgreSQL</b> y con que <code>sslmode</code>.</p><p>La existencia de la version correctora se ha comprobado directamente en el indice de modulos de Go, que lista <code>v5.14.0</code> como ultima version de <code>github.com/jackc/pgx/v5</code>. <b>Ni PostgreSQL ni pgx tienen entradas en el catalogo de explotadas de CISA</b>, y se dice para no inflar.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "authentik",
+   "ini": "AK",
+   "area": "Proveedor de identidad autoalojado",
+   "ic": "identidad",
+   "punt": "9,4",
+   "cves": "CVE-2026-160087 y CVE-2026-160086",
+   "tags": [
+    "ak"
+   ],
+   "res": "<b>Subir a 2026.5.9 o a 2026.8.7 segun rama:</b> las dos correcciones van en el mismo par de versiones, asi que una sola ventana cierra las dos. <b>Mitigacion aplicable hoy sin tocar version:</b> para la del proxy, bloquear en el balanceador las rutas que empiecen por <code>/outpost.goauthentik.io</code> con codificacion de caracteres; para la del JWT federado, desactivar temporalmente las fuentes OIDC federadas que no controles de extremo a extremo. <b>Y esto es lo que se olvida:</b> el outpost de proxy es un componente aparte del servidor y hay que actualizarlo tambien, no solo el nucleo.",
+   "apl": "<b>Producto y versiones:</b> authentik anterior a 2026.5.9 y la rama 2026.8.0 anterior a 2026.8.7, en las dos. <b>El condicionante difiere entre las dos y conviene separarlo:</b> CVE-2026-160086 no necesita nada mas que el outpost de proxy publicado detras de nginx con forward-auth, mientras que CVE-2026-160087 exige que una fuente OIDC federada emita un JWT con el nombre de usuario elegido por el atacante, que es mas dificil pero no imposible cuando se federa con un proveedor de terceros. <b>Base instalada aqui:</b> authentik es la alternativa autoalojada a Keycloak que mas ha crecido en empresas medianas y en administracion publica europea, y suele quedar delante de todas las aplicaciones internas a la vez.",
+   "imp": "<b>Salto de autenticacion en el sitio mas caro de todos:</b> cuando el fallo esta en el proveedor de identidad, no se compromete una aplicacion, se compromete el inicio de sesion de todas las que hay detras. <b>La del proxy es la que mas prisa tiene:</b> AV:N/AC:L/PR:N/UI:N, sin autenticar y sin complejidad, basta una ruta preparada con codificacion para que la peticion se salte la comprobacion de sesion. <b>Entra por el baremo nuevo y hay que decirlo:</b> CVE-2026-160087 puntua 9,4 en CVSS 4.0 y 8,7 en CVSS 3.1, de manera que con el filtro de criticas por CVSS 3.1 se habria perdido; su companera puntua 9,3 y 9,1 y pasaria por los dos.",
+   "fu": [
+    [
+     "Aviso GHSA-55mc-jpww-xm3p del fabricante",
+     "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p"
+    ],
+    [
+     "Notas de la rama 2026.8 del fabricante",
+     "https://docs.goauthentik.io/releases/2026.8"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-160086"
+    ]
+   ],
+   "det": "<p><b>CVE-2026-160086</b> (9,3 en 4.0 y 9,1 en 3.1) esta en el manejador forward-auth de nginx del outpost de proxy: una peticion cuya ruta empieza por <code>/outpost.goauthentik.io</code> y contiene caracteres codificados se salta la comprobacion de sesion, de modo que un atacante sin autenticar alcanza la aplicacion protegida. <b>CVE-2026-160087</b> (9,4 en 4.0 y 8,7 en 3.1) esta en el tratamiento de los JWT federados de OAuth2, que empareja usuarios <b>solo por nombre de usuario</b>: si se consigue que una fuente OIDC federada emita un JWT con un nombre de usuario existente, se obtienen tokens como ese usuario.</p><p>Las dos las publica VulnCheck como CNA y las dos van corregidas en <code>2026.5.9</code> y <code>2026.8.7</code>, con tres commits cada una enlazados desde el aviso. <b>Las paginas de publicacion del fabricante en GitHub devuelven 403</b> a una descarga automatizada, como todos los dias; la documentacion propia en <code>docs.goauthentik.io</code> si abre con 200 y confirma la numeracion de la rama 2026.8, que entre otras cosas restringio en esa misma rama el uso de cabeceras reenviadas a proxies de confianza.</p><p><b>El catalogo de explotadas de CISA no tiene ninguna entrada de authentik</b>, asi que aqui no hay historial que invocar y no se invoca.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "InfoScale License Management",
+   "ini": "IS",
+   "area": "Alta disponibilidad y almacenamiento",
+   "ic": "sistemas",
+   "punt": "9,3",
+   "cves": "CVE-2026-112890",
+   "tags": [
+    "is"
+   ],
+   "res": "<b>Subir el servicio de licencias a 9.2.0:</b> es la unica version que el registro da por corregida en la rama 9. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay ninguna publicada que se haya podido confirmar, porque el boletin del fabricante devuelve 200 vacio; lo que si reduce exposicion mientras tanto es restringir por cortafuegos el acceso al puerto del servicio de licencias a los nodos del propio cluster. <b>Y esto es lo que se olvida:</b> el LMS es un servicio auxiliar que nadie inventaria junto al cluster, y suele quedarse sin parchear cuando el producto principal si se parchea.",
+   "apl": "<b>Producto y versiones:</b> InfoScale License Management Service 9, todas las versiones anteriores a la 9.2.0. <b>El condicionante importa:</b> la via es inyeccion de comandos del sistema y el vector es <code>AV:N/AC:L/AT:N/PR:N/UI:N</code>, es decir desde la red y sin credenciales, con impacto alto en confidencialidad, integridad y disponibilidad. <b>Base instalada aqui:</b> InfoScale es el producto de alta disponibilidad y gestion de volumenes que fue de Veritas, y en Espana vive justo donde mas duele, en los nucleos de centro de datos de banca, seguros y utilities, sosteniendo bases de datos y aplicaciones que no se pueden parar.",
+   "imp": "<b>Historial de ransomware del fabricante, y es el argumento de priorizacion del dia:</b> el catalogo de CISA tiene <b>tres entradas de Veritas, y las tres constan con uso conocido en campanas de ransomware</b>, las del agente de Backup Exec dadas de alta en abril de 2023. No son de InfoScale ni del mismo producto, pero si del mismo fabricante y de la misma familia de infraestructura de respaldo y continuidad, que es exactamente la que buscan los operadores de ransomware antes de cifrar. <b>Sin explotacion observada:</b> InfoScale no tiene entradas propias en el catalogo y ninguna fuente oficial la declara explotada. <b>Solo publica CVSS 4.0:</b> no hay puntuacion 3.1, de modo que con el filtro de criticas por CVSS 3.1 esta ficha tampoco existiria.",
+   "fu": [
+    [
+     "Boletin del fabricante para CVE-2026-112890",
+     "https://supportinfoscale.cloud.com/support-home/kbsearch/article?articleNumber=1000766234"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-112890"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-112890"
+    ]
+   ],
+   "det": "<p>La descripcion del registro es escueta y no da mas que la categoria: <i>InfoScale License Management Service (LMS) 9 before 9.2.0 allows OS command injection</i>. El vector 4.0 publicado es <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L</code>, que sostiene la lectura de inyeccion de comandos alcanzable sin autenticar.</p><p><b>Hueco de datos declarado.</b> El boletin del fabricante, articulo 1000766234 de supportinfoscale.cloud.com, devuelve 200 con 8 KB y sin contenido legible, y la referencia a veritas.com del registro apunta a un documento de soporte que tampoco entrega texto. Por tanto <b>no se ha podido confirmar si existe mitigacion sin subir version</b> ni si el aviso del fabricante es anterior a la ficha, es decir no se puede descartar otra trampa de fecha. Lo que se afirma sale del registro CVE.</p><p>Sobre el nombre del fabricante conviene ser preciso: el registro identifica el producto como InfoScale y referencia tanto <code>infoscale.com</code> como <code>veritas.com</code>. En el catalogo de explotadas <b>no hay ninguna entrada bajo InfoScale</b>; las tres de Veritas son <code>CVE-2021-27876</code>, <code>CVE-2021-27877</code> y <code>CVE-2021-27878</code>, todas del agente de Backup Exec y todas con ransomware conocido.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Haivision Streamhub",
+   "ini": "HV",
+   "area": "Contribucion de video sobre IP",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-150062 y CVE-2026-150061",
+   "tags": [
+    "hv"
+   ],
+   "res": "<b>Subir a 4.4.9, que cubre las dos:</b> la de 9,8 se corrige en la 4.0.0 y la de 9,1 en la 4.4.9, asi que subir a la segunda cierra el par de una vez. <b>Mitigacion aplicable hoy sin tocar version:</b> sacar el interfaz de gestion y los recursos WebSocket de cualquier red alcanzable desde internet y dejarlos solo en la red de produccion, porque la de 9,8 no necesita credenciales. <b>Y esto es lo que se olvida:</b> un valor incrustado en el codigo no se arregla cambiando la contrasena del administrador, hace falta la version nueva.",
+   "apl": "<b>Producto y versiones:</b> Haivision Streamhub, antes Aviwest, todas las versiones anteriores a 4.0.0 para CVE-2026-150062 y anteriores a 4.4.9 para CVE-2026-150061. <b>El condicionante difiere:</b> la primera no exige nada, se falsifica un JWT con un valor incrustado en el producto y se obtiene acceso administrativo a los recursos WebSocket; la segunda exige ya ser usuario autenticado y se dispara al actualizar la contrasena de Samba o FTP. <b>Base instalada aqui:</b> Streamhub es el receptor y decodificador que usan cadenas de television, productoras y servicios de informativos para recibir las senales de las mochilas de contribucion desde la calle, y en Espana esta en bastantes centros de produccion.",
+   "imp": "<b>Sin autenticar y con acceso administrativo:</b> la de 9,8 lleva vector <code>AV:N/AC:L/PR:N/UI:N</code> con impacto total, y expone los datos de configuracion del equipo ademas de permitir afectarlo. <b>Se encadena con la otra, y eso es lo relevante:</b> la primera entrega acceso administrativo sin credenciales y la segunda convierte a un usuario autenticado en ejecutor de comandos del sistema, de modo que las dos juntas llevan de cero a ejecucion de comandos en el equipo. <b>Prioridad mas baja de lo que sugiere la puntuacion:</b> no es un producto de proposito general, va en redes de produccion de video que casi nunca estan publicadas, y por eso esta ficha va en comprueba si lo tienes y no en actua hoy.",
+   "fu": [
+    [
+     "Pagina de vulnerabilidades del fabricante",
+     "https://support.haivision.com/s/vulnerabilities"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-150062"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-150062"
+    ]
+   ],
+   "det": "<p><b>CVE-2026-150062</b> (9,8) es un salto de autenticacion: un valor incrustado en el producto permite falsificar un JWT y obtener acceso administrativo a los recursos WebSocket del Streamhub, lo que expone los datos de configuracion y permite afectar al sistema. Se corrige en la 4.0.0. <b>CVE-2026-150061</b> (9,1) es ejecucion remota de comandos: una neutralizacion deficiente de la entrada permite a un usuario autenticado ejecutar un comando de Linux al actualizar la contrasena de Samba o de FTP. Se corrige en la 4.4.9.</p><p>Las dos las publico MITRE como CNA el 25 de diciembre y las dos remiten a la misma pagina de vulnerabilidades del fabricante, con anclas por identificador. La fecha del aviso del fabricante no consta en el registro, de forma que <b>tampoco aqui se puede descartar que el parche lleve meses disponible</b>: la version correctora de la primera es la 4.0.0, que por numeracion es bastante anterior a la 4.4.9, lo que apunta a que el problema de 9,8 se cerro hace tiempo y la ficha llega ahora.</p><p><b>Haivision no tiene entradas en el catalogo de explotadas de CISA.</b> Dicho para no inflar.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "imperia CMS",
+   "ini": "IM",
+   "area": "Gestion de contenidos web",
+   "ic": "web",
+   "punt": "9,2",
+   "cves": "CVE-2026-110355",
+   "tags": [
+    "im"
+   ],
+   "res": "<b>Subir a imperia CMS 11.8.0:</b> es la version correctora que el propio fabricante da en el bloque de solucion del registro. <b>Mitigacion aplicable hoy sin tocar version:</b> bloquear en el servidor web el acceso a <code>cgi-bin/site_active.pl</code> desde fuera, porque el punto de entrada es ese y no necesita credenciales. <b>Y esto es lo que se olvida:</b> conviene revisar si quedan otros scripts CGI heredados publicados en el mismo directorio, que es el patron que acompana a este tipo de fallo.",
+   "apl": "<b>Producto y versiones:</b> imperia CMS de pirobase imperia, todas las versiones anteriores a la 11.8.0. <b>El condicionante importa:</b> el punto de entrada <code>cgi-bin/site_active.pl</code> esta sin autenticar y pasa los parametros de la peticion directamente a <code>Imperia::SiteActive-&gt;process</code>, donde el parametro <code>TEMPLATE</code> se interpreta como nombre de plantilla de vista. <b>Base instalada aqui:</b> imperia es un gestor de contenidos empresarial muy asentado en administracion publica y grandes corporaciones del entorno germanico, con presencia pequena pero real en filiales y portales corporativos europeos, asi que entra como comprueba si lo tienes y no como accion general.",
+   "imp": "<b>Sin autenticar y con escape del envoltorio de inclusion:</b> un valor preparado de <code>{SITE_ACTIVE}</code> escapa del envoltorio generado, que es por donde se llega a la ejecucion. <b>Solo publica CVSS 4.0:</b> 9,2 en el baremo nuevo y ninguna puntuacion 3.1, de modo que es la tercera ficha del dia que el filtro de criticas por CVSS 3.1 habria hecho desaparecer. <b>Exploit publico disponible, que no es explotacion observada:</b> el detalle lo publica una consultora de seguridad en su propio aviso, pero ninguna fuente oficial declara explotacion y el catalogo de CISA no tiene entradas de imperia ni de pirobase.",
+   "fu": [
+    [
+     "Aviso del investigador para CVE-2026-110355",
+     "https://www.rcesecurity.com/advisories/cve-2026-110355/"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-110355"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-110355"
+    ]
+   ],
+   "det": "<p>El punto de entrada es el script CGI <code>cgi-bin/site_active.pl</code>, que no exige autenticacion y entrega los parametros de la peticion a <code>Imperia::SiteActive-&gt;process</code>. Ahi el parametro <code>TEMPLATE</code> se usa como nombre de plantilla de vista de imperia, y un valor preparado de <code>{SITE_ACTIVE}</code> escapa del envoltorio de inclusion que el producto genera.</p><p>El vector publicado es <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</code>, con <code>AT:P</code>, es decir que el ataque requiere condiciones previas no controladas por el atacante. El CNA es MITRE y el bloque de solucion es de una sola linea: actualizar a imperia CMS 11.8.0.</p><p>Se incluye pese a ser un producto de nicho europeo porque el punto de entrada no esta autenticado y porque la categoria, gestor de contenidos corporativo publicado en internet, es de las que acaban en el catalogo de explotadas. Lo que queda fuera por criterio son los complementos marginales de gestores de contenidos, no los gestores en si.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "OpenSign",
+   "ini": "OS",
+   "area": "Firma electronica autoalojada",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-160093",
+   "tags": [
+    "os"
+   ],
+   "res": "<b>Subir a OpenSign 3.3.1:</b> el aviso enlaza la etiqueta de version y el commit concreto que corrige la funcion. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay ninguna publicada, y la unica contencion real es dejar de servir la API REST de Parse a internet mientras se actualiza. <b>Y esto es lo que se olvida:</b> si la instancia ha estado publicada, el parche no dice nada sobre si alguien ya forzo una cuenta, asi que toca revisar los accesos y los documentos firmados del periodo.",
+   "apl": "<b>Producto y versiones:</b> OpenSign de OpenSignLabs, todas las versiones anteriores a la 3.3.1. <b>El condicionante es minimo, y por eso puntua lo que puntua:</b> basta conocer el identificador publico de aplicacion de Parse, que es publico por diseno, para escribir un codigo elegido mediante la API REST de Parse en <code>defaultdata_Otp</code> y despues llamar a <code>AuthLoginAsMail</code> con el. <b>Base instalada aqui:</b> OpenSign es la alternativa autoalojada a las plataformas comerciales de firma, y la usan sobre todo equipos pequenos y despachos que quieren tener los documentos en casa, asi que la base en Espana es pequena pero la categoria es sensible.",
+   "imp": "<b>Toma de cuenta sin autenticar en una herramienta de firma:</b> el atacante se fabrica el codigo de un solo uso del correo de cualquier cuenta y entra como ella, lo que en una plataforma de firma no significa leer datos, significa poder firmar. <b>Por que importa mas de lo que dice su base instalada:</b> una firma electronica vale por su valor probatorio, y un salto de autenticacion en el proveedor de firma contamina la cadena de evidencia de todo lo firmado mientras estuvo abierto, que es un problema de cumplimiento ademas de uno tecnico. <b>Sin explotacion observada:</b> ninguna fuente oficial la declara explotada y el catalogo de CISA no tiene entradas de OpenSign.",
+   "fu": [
+    [
+     "Aviso de VulnCheck, CNA del identificador",
+     "https://www.vulncheck.com/advisories/opensign-before-3.3.1-account-takeover-via-client-writable-defaultdata-otp-codes"
+    ],
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-160093"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-160093"
+    ]
+   ],
+   "det": "<p>La debilidad es una falta de autorizacion en la clase Parse <code>defaultdata_Otp</code>. Cualquiera que tenga el identificador publico de aplicacion de Parse puede escribir en esa clase un codigo elegido a traves de la API REST, y despues invocar <code>AuthLoginAsMail</code> con ese mismo codigo para iniciar sesion como la cuenta que quiera. El aviso enlaza las lineas concretas de <code>AuthLoginAsMail.js</code> y <code>SendMailOTPv1.js</code> en la etiqueta <code>v3.0.1</code> y el commit que lo corrige.</p><p>Puntua 9,3 en CVSS 4.0 y 9,1 en CVSS 3.1, de modo que esta pasa por los dos baremos. El CNA es VulnCheck, que hoy firma cuatro de los once identificadores de este correo.</p><p>Va en comprueba si lo tienes, no en actua hoy, por base instalada y no por gravedad: si aparece en algun cliente, sube de bloque sin discusion.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "HOY 26/12",
+   "urgente": true,
+   "prod": "Quantum CatDV y Movable Type de Six Apart",
+   "cve": "CVE-2026-156441, CVE-2026-156442, CVE-2026-125615, CVE-2026-144980",
+   "nota": "<b>Vencen hoy, y hoy es sabado:</b> las cuatro entraron en el catalogo el 23 de diciembre con tres dias de plazo, y CISA no ha movido la fecha ni por festivo ni por fin de semana. <b>Comprobado entrada a entrada:</b> las cuatro conservan su fecha limite intacta en el catalogo descargado esta manana. <b>Ninguna de las cuatro consta con uso conocido en campanas de ransomware.</b>"
+  },
+  {
+   "vence": "30/12",
+   "urgente": false,
+   "prod": "Google Chromium y Adobe Experience Manager",
+   "cve": "CVE-2024-3157, CVE-2025-54249",
+   "nota": "<b>Entraron el 16 de diciembre con catorce dias de plazo.</b> <b>Chromium pesa por base instalada:</b> el navegador esta en todos los puestos y el parche va por el canal de actualizacion normal, asi que lo que hay que comprobar es que el canal no este bloqueado en la flota. <b>Experience Manager pesa por exposicion:</b> suele estar publicado hacia internet como gestor de contenidos corporativo."
+  },
+  {
+   "vence": "30/12",
+   "urgente": false,
+   "prod": "Grafana y Liferay Portal y DXP",
+   "cve": "CVE-2025-4123, CVE-2024-25608",
+   "nota": "<b>Mismo lote del 16 de diciembre.</b> <b>Grafana es el caso de componente dentro de los plazos:</b> no suele inventariarse como producto, viaja empaquetado en pilas de observabilidad y en appliances de terceros. <b>Liferay esta en bastante administracion publica espanola</b> como portal del ciudadano y del empleado. <b>Ninguno de los dos consta con ransomware conocido.</b>"
+  },
+  {
+   "vence": "01/01",
+   "urgente": false,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-152070, CVE-2026-152079",
+   "nota": "<b>Entraron el 18 de diciembre y vencen en Ano Nuevo.</b> <b>Es la categoria que mas interesa a los operadores de ransomware:</b> el respaldo es lo primero que se busca antes de cifrar, de modo que aunque las dos consten como uso desconocido, el producto merece la prisa por lo que protege. <b>Y la fecha juega en contra:</b> vence un dia festivo en toda Espana, asi que la ventana real es esta semana."
+  }
+ ],
+ "plazos_pie": "Diez plazos vencen en los proximos siete dias y ninguno de los diez consta con uso conocido en campanas de ransomware: los diez figuran como desconocido en el catalogo. La cola de vencidos del mes sube a 47 entradas dadas de alta en diciembre cuya fecha limite ya ha pasado, y Mitel sigue siendo el mayor bloque con ocho, seguido de Microsoft con cinco. Hoy vencen cuatro mas, que la llevaran a 51 el lunes.",
+ "discrepancias": {
+  "entrada": "Cinco discrepancias hoy, y las dos primeras cambian lo que hay que hacer. Ninguna se arbitra aqui: se dan las dos cifras o las dos versiones, y la decision de alcance queda en casa.",
+  "filas": [
+   [
+    "CVE-2026-108172 (Docusnap)",
+    "El aviso rt-sa-2026-002 de RedTeam Pentesting da como corregidas las versiones 14.0.2895.26300 y 15.0.517.26300.",
+    "Las notas de version del fabricante del 27 de octubre dicen que estan afectadas todas las versiones de Docusnap 15 anteriores a 15.0.528.26302, SP1 incluido, y el registro CVE recoge ese mismo numero.",
+    "Quien siga al investigador y se quede en la 15.0.517 creera estar parcheado y no lo estara segun el fabricante. Se aplica la mas alta de las dos. Es el mismo patron de ayer con la rama 2.x de Argo CD en otra forma: la version correctora se lee en la tabla del fabricante."
+   ],
+   [
+    "CVE-2026-146900 (Solace)",
+    "El registro nacional habla de desbordamiento de entero y cierra con o posiblemente otro impacto, y el vector 4.0 del CNA reclama impacto alto en confidencialidad e integridad ademas de disponibilidad.",
+    "El aviso SOL-158600 del fabricante habla de subdesbordamiento de entero y limita el efecto a denegacion de servicio con reinicio del broker, sin mencionar lectura ni alteracion de datos.",
+    "Es ademas un caso de CNA cuya puntuacion publicada no cuadra con su propia descripcion: 9,9 con impacto alto en las tres dimensiones para un fallo que el fabricante describe como reinicio. No se resuelve: se trabaja con las dos lecturas."
+   ],
+   [
+    "CVE-2026-160082 (pgx)",
+    "CVSS 4.0 da 9,1, que es lo que mete esta ficha en el correo.",
+    "CVSS 3.1 da 7,4, publicada por el mismo CNA en la misma ficha.",
+    "Un punto y siete decimas de diferencia sobre el mismo fallo. Con el filtro de criticas por CVSS 3.1 el componente del dia no habria aparecido, que es exactamente el riesgo que ese filtro introduce."
+   ],
+   [
+    "CVE-2026-160087 (authentik)",
+    "CVSS 4.0 da 9,4.",
+    "CVSS 3.1 da 8,7, por debajo del umbral de este correo.",
+    "Entra solo por el baremo nuevo. Su companera CVE-2026-160086 puntua 9,3 y 9,1 y pasaria por los dos, de modo que la ficha habria salido igual pero con una sola de las dos vulnerabilidades."
+   ],
+   [
+    "CVE-2026-146900, CVE-2026-112890 y CVE-2026-110355",
+    "Las tres publican puntuacion en CVSS 4.0: 9,9, 9,3 y 9,2.",
+    "Ninguna de las tres publica puntuacion en CVSS 3.1.",
+    "Tres fichas enteras de las nueve del correo, incluida la de 9,9 que lo encabeza, dependen por completo del baremo nuevo. Es la razon por la que este correo barre el dia entero sin filtro de severidad y criba en local sobre las tres metricas."
+   ]
+  ]
+ },
+ "caidas": "Tres fuentes rechazaron el acceso hoy y conviene decir la consecuencia de cada una, porque este correo distingue no hay nada de no he podido mirar. La primera es community.rsa.com, donde vive el aviso RSA-2026-21: devuelve 200 con 245 KB pero la pagina se monta con JavaScript sobre Salesforce Community y no entrega texto, asi que no se ha podido leer la fecha del aviso del fabricante ni el detalle del encadenamiento con CVE-2026-90436; las versiones correctoras salen del bloque de solucion que el CNA publica en el registro CVE. La segunda es supportinfoscale.cloud.com, articulo 1000766234, que devuelve 200 con 8 KB vacios: no se ha podido confirmar si hay mitigacion sin subir version para InfoScale ni si su aviso es anterior a la ficha. La tercera son las paginas de publicacion de authentik en GitHub, que devuelven 403 como todos los dias, resueltas por el registro CVE de VulnCheck y por la documentacion propia en docs.goauthentik.io, que si abrio con 200. Ninguna de las tres dejo un hueco que impida decidir, pero las dos primeras dejan sin comprobar si hay mas trampas de fecha de las dos que si se han confirmado.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA en JSON, con la cabecera last-modified comprobada: 23 de diciembre a las 17:48 GMT, version 2026.12.23, 1.867 entradas, sin cambio desde hace tres dias. API del registro nacional estadounidense de vulnerabilidades, barrido del dia entero sin filtro de severidad y cribado en local sobre CVSS 4.0, 3.1 y 3.0. API del registro CVE de MITRE para once identificadores. Aviso SOL-158600 de solace.com. Notas de version del 27 de octubre de docusnap.com y aviso rt-sa-2026-002 de redteam-pentesting.de. Avisos de vulncheck.com para pgx y OpenSign. Documentacion de la rama 2026.8 en docs.goauthentik.io. Indice de modulos de Go en proxy.golang.org para confirmar que pgx 5.14.0 existe."
+}

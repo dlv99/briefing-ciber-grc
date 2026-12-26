@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-26",
+  "fecha": "sabado 26 de diciembre de 2026",
+  "titular": "RSA Authentication Manager: ejecucion de codigo sin autenticar en el servicio que provisiona los tokens SecurID. Solace Event Broker: una de 9,9 sin autenticar cuyo parche salio hace treinta y dos dias, asi que la pregunta no es parchear, es por que no entro en el ciclo. Docusnap: el inventario que guarda las credenciales de dominio ejecuta codigo sin autenticar y el parche lleva cincuenta y nueve dias publicado. El controlador pgx de PostgreSQL para Go acepta cualquier certificado publico y viaja dentro de decenas de binarios ajenos. El catalogo de explotadas no publica desde el 23 y hoy es sabado: cero altas nuevas y cuatro plazos venciendo igualmente.",
+  "explotadas": 0,
+  "criticas": 21,
+  "umbral": 294,
+  "plazos": 10,
+  "incluidas": 9
+ },
+ {
   "iso": "2026-12-25",
   "fecha": "viernes 25 de diciembre de 2026",
   "titular": "Forgejo: el registro CVE declara explotacion en la naturaleza y las notas de version del fabricante no la mencionan. Argo CD: veintiun identificadores en un solo dia, dos de 9,9 que entregan el servidor que despliega, y un plazo del catalogo ya vencido el 19 sobre el mismo producto. Dell System Update: 9,8 sin autenticar sobre la herramienta que actualiza la flota, con el aviso publicado hace nueve dias. El catalogo de explotadas no publica desde el 23: hoy no hay altas nuevas.",
