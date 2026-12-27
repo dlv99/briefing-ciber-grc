@@ -1,0 +1,278 @@
+{
+ "iso": "2026-12-27",
+ "fecha": "domingo 27 de diciembre de 2026",
+ "cierre": "08:00 CET",
+ "titular": "La biblioteca xmlseclibs acepta firmas XML con clave HMAC vacia, de modo que una asercion SAML falsificada pasa por firmada, y viaja dentro de SimpleSAMLphp y de media docena de pasarelas de pago. OpenSign suma una segunda via de entrada sin autenticar y esta vez sin parche: el correo del firmante vale como usuario y como contrasena. El conector MySqlConnector de .NET acepta cualquier certificado justo cuando se configura VerifyCA o VerifyFull, asi que castiga a quien hizo lo correcto. La biblioteca eventsource arrastra una trampa de fecha de veinticuatro meses: el arreglo lleva publicado desde diciembre de 2024 y la ficha sale ahora. El catalogo de explotadas no publica desde el 23 y hoy es domingo: cero altas nuevas y seis plazos venciendo igualmente.",
+ "kpi": {
+  "explotadas": 0,
+  "criticas": 28,
+  "umbral": 282,
+  "plazos": 6,
+  "caidas": 2
+ },
+ "nota": "352 fichas revisadas: el 26 de diciembre completo y el 27 hasta las 07:30. 282 traen puntuacion publicada, ninguna estaba rechazada y 70 no publican ninguna metrica. 28 pasan de 9,0. De esas 28, catorce son el solape de la madrugada del 26 que el correo de ayer ya cogio y catorce son nuevas. De las catorce nuevas, seis entran en este correo repartidas en cinco fichas y ocho se descartan por base instalada. Cuatro de las seis que entran son bibliotecas, no productos.",
+ "grupos": [
+  {
+   "t": "Identidad y federacion",
+   "ic": "identidad",
+   "e": [
+    [
+     "xs",
+     "Biblioteca xmlseclibs"
+    ]
+   ]
+  },
+  {
+   "t": "Firma electronica",
+   "ic": "ficheros",
+   "e": [
+    [
+     "os",
+     "OpenSign"
+    ]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    [
+     "mc",
+     "Conector MySqlConnector"
+    ],
+    [
+     "es",
+     "Biblioteca eventsource"
+    ]
+   ]
+  },
+  {
+   "t": "Gestores de contenidos",
+   "ic": "web",
+   "e": [
+    [
+     "jo",
+     "Extensiones de Joomla"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "Biblioteca xmlseclibs",
+   "ini": "XS",
+   "area": "Identidad y federacion SAML",
+   "ic": "identidad",
+   "punt": "9,1",
+   "cves": "CVE-2026-160417",
+   "tags": [
+    "xs"
+   ],
+   "res": "<b>Subir a la version corregida de tu rama:</b> 3.2.1 si vas por la rama 3, y 5.0.3 si vas por la 4 o la 5; las dos se publicaron en Packagist el 26 de diciembre, a las 15:33 y a las 15:44 UTC. <b>Casi nadie la instala a mano:</b> llega como dependencia, asi que el comando es <code>composer update robrichards/xmlseclibs</code> y despues <code>composer show robrichards/xmlseclibs</code> para confirmar la version resuelta. <b>Mitigacion aplicable hoy sin tocar version:</b> fijar en el verificador el algoritmo de firma esperado, normalmente RSA-SHA256, y rechazar HMAC-SHA1 en la entrada, que es lo que cierra la via sin esperar al despliegue.",
+   "apl": "<b>Producto y versiones:</b> xmlseclibs de robrichards anterior a 3.2.1, y la rama que va de 4.0.0 a cualquier version anterior a 5.0.3. <b>El condicionante importa y acota mucho:</b> la via solo se abre si el codigo que verifica acepta HMAC-SHA1 como algoritmo de firma, es decir si no tiene fijado el algoritmo esperado y deja que lo declare el propio documento que llega. Un despliegue que exige RSA-SHA256 no entra por aqui. <b>Base instalada aqui:</b> es el motor de firma XML que hay debajo de SimpleSAMLphp, con 14,3 millones de descargas en Packagist, que es a su vez el proveedor de identidad y el proveedor de servicio de SAML en universidades espanolas y en sedes electronicas.",
+   "imp": "<b>Lo que se falsifica es la identidad, no un dato:</b> si una asercion SAML forjada pasa por firmada, el atacante entra como el usuario que elija, y por eso una biblioteca de 9,1 pesa mas que un producto de 9,8. <b>Dentro de que productos viaja:</b> ademas de SimpleSAMLphp, en robrichards/wse-php con 7,1 millones de descargas, en fr3d/xmldsig, en stepup-saml-bundle de SURFnet, en wizkunde/samlbase, en Invoice Ninja y en un grupo de pasarelas de pago y de firma de recibos fiscales como wirecard/payment-sdk-php y cmpayments/ideal. <b>Sin explotacion observada:</b> ninguna fuente oficial la declara explotada y no figura en el catalogo de explotadas, ni ella ni SimpleSAMLphp tienen entrada propia alli. El propio CNA puntua la complejidad de ataque como alta.",
+   "det": "<p>La debilidad es <code>CWE-347</code>, verificacion incorrecta de firma criptografica, y vive en <code>XMLSecurityKey::verifySignature()</code> dentro de <code>src/XMLSecurityKey.php</code>. El codigo de la rama 5 comprueba <code>is_string($this->key)</code> y rechaza material asimetrico, pero la cadena vacia supera esa comprobacion, asi que acaba llamando a <code>hash_hmac(\"sha1\", $data, \"\", true)</code> con una clave que cualquiera conoce.</p><p>El arreglo se ve en una sola linea. La rama 3.2.0 devolvia <code>($key === null || is_scalar($key)) &amp;&amp; ! self::hasHmacKeyMaterial($key)</code>, que dejaba pasar tanto la clave sin asignar como la cadena vacia. La 3.2.1 devuelve <code>is_scalar($key) &amp;&amp; (string) $key !== '' &amp;&amp; ! self::hasHmacKeyMaterial($key)</code>, es decir exige una clave escalar y no vacia. Las dos porciones de codigo se han leido directamente del repositorio.</p><p>Sobre el alcance en SimpleSAMLphp: la version 2.5.6, del 14 de diciembre, declara la dependencia como <code>^5.0</code>, y las 2.5.5 y 2.5.4 como <code>^3.1.5</code>. Los dos rangos admiten la version corregida sin cambiar la restriccion, de modo que basta con actualizar la dependencia. SimpleSAMLphp no ha publicado aviso propio sobre esto en su pagina de seguridad.</p>",
+   "fu": [
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-160417"
+    ],
+    [
+     "Aviso de VulnCheck, CNA del identificador",
+     "https://www.vulncheck.com/advisories/xmlseclibs-before-3.2.1-and-4.0.0-before-5.0.3-signature-forgery-via-empty-hmac-key"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-160417"
+    ],
+    [
+     "Versiones y fechas en Packagist",
+     "https://repo.packagist.org/p2/robrichards/xmlseclibs.json"
+    ]
+   ]
+  },
+  {
+   "p": "hoy",
+   "prod": "OpenSign",
+   "ini": "OS",
+   "area": "Firma electronica de documentos",
+   "ic": "ficheros",
+   "punt": "9,3",
+   "cves": "CVE-2026-160414",
+   "tags": [
+    "os"
+   ],
+   "res": "<b>No hay version corregida:</b> el registro declara afectada la 3.3.3 incluida y no nombra ninguna posterior, asi que hoy no hay parche que instalar. <b>El apano mientras tanto:</b> forzar un restablecimiento de contrasena de todas las cuentas de contacto, porque la contrasena que trae de serie es el propio correo, y dejar el panel fuera de internet hasta que salga version. <b>Y esto es lo que se olvida:</b> revisar el registro de accesos buscando entradas en las que el usuario y la contrasena coincidan con un correo, que es la huella que deja este fallo.",
+   "apl": "<b>Producto y versiones:</b> OpenSign hasta la 3.3.3 incluida, es decir todas las publicadas. <b>El condicionante importa:</b> afecta a las cuentas de contacto, las que se crean solas cuando se envia un documento a firmar, no a las cuentas de usuario del panel, y por eso no se ve en el alta de personal. <b>Base instalada aqui:</b> es la alternativa libre a DocuSign que se autoaloja, y aparece sobre todo en despachos, en recursos humanos y en pymes que no quieren que los contratos salgan a un tercero.",
+   "imp": "<b>Se encadena con la de ayer, y eso es lo que la sube:</b> el correo de ayer traia CVE-2026-160093, que permite forjar el codigo de acceso por correo en versiones anteriores a la 3.3.1. Hoy entra una segunda via de entrada sin autenticar que ademas alcanza a la version mas reciente y no tiene parche: dos puertas distintas sobre la misma plataforma en dos dias. <b>La categoria es sensible por el valor probatorio:</b> quien entra puede leer, descargar y modificar los documentos del firmante y quedarse con la cuenta, lo que discute la validez de lo ya firmado y no solo la confidencialidad. <b>Sin explotacion observada:</b> ninguna fuente oficial la declara explotada y OpenSign no tiene entrada en el catalogo de explotadas.",
+   "det": "<p>El fallo esta en el alta de contactos. Las funciones <code>savecontact.js</code>, <code>ContactBookAftersave.js</code>, <code>linkContactToDoc.js</code> y <code>editContact.js</code> crean la cuenta del contacto usando su direccion de correo tambien como contrasena, de modo que basta con autenticarse en <code>/app/login</code> o contra la funcion <code>loginuser</code> repitiendo el correo en los dos campos.</p><p>El vector que publica el CNA es <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N</code>, sin privilegios previos, sin interaccion y con complejidad baja, que es la razon de que puntue 9,3 pese a no tocar disponibilidad. En el baremo 3.1 queda en 9,1, asi que aqui los dos baremos coinciden en el orden de magnitud.</p><p>La referencia que publica el CNA apunta a una discusion dentro de la peticion de incorporacion 2375 del proyecto y a la publicacion de la 3.3.3, que es justamente la version que sigue afectada. Conviene vigilar la aparicion de la 3.3.4.</p>",
+   "fu": [
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-160414"
+    ],
+    [
+     "Aviso de VulnCheck, CNA del identificador",
+     "https://www.vulncheck.com/advisories/opensign-through-3.3.3-account-takeover-via-email-address-default-password"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-160414"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Conector MySqlConnector",
+   "ini": "MC",
+   "area": "Componentes y acceso a datos",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2026-160212",
+   "tags": [
+    "mc"
+   ],
+   "res": "<b>Subir a la 3.1.0:</b> se publico en NuGet el 25 de diciembre a las 21:31 UTC, un dia antes de que saliera la ficha, asi que el parche es reciente de verdad. <b>Mitigacion aplicable hoy sin tocar version:</b> no hay ninguna que mantenga la garantia, porque el fallo esta en la propia validacion; lo unico que reduce la exposicion es que el trayecto entre aplicacion y base de datos no cruce red que un tercero pueda interceptar. <b>Y esto es lo que se olvida:</b> el conector viaja dentro del paquete publicado, no en el servidor, asi que hay que recompilar y volver a desplegar cada aplicacion, una a una.",
+   "apl": "<b>Producto y versiones:</b> MySqlConnector desde la 2.4.0 hasta cualquier version anterior a la 3.1.0. <b>El condicionante da la vuelta a lo normal:</b> solo aplica cuando esta configurado <code>SslMode=VerifyCA</code> o <code>SslMode=VerifyFull</code>, es decir que castiga precisamente a quien se molesto en exigir verificacion de certificado y deja fuera a quien lo dejo en el valor por defecto. <b>Base instalada aqui:</b> es el conector de MySQL y MariaDB para .NET que usa casi todo el desarrollo moderno en esa plataforma, por delante del oficial, y eso lo pone en intranets, portales y aplicaciones de gestion de medio sector publico y privado espanol.",
+   "imp": "<b>El resultado no es escuchar, es entrar:</b> el atacante presenta cualquier certificado, reenvia el desafio del servidor legitimo y replica la respuesta del cliente, con lo que obtiene una sesion autenticada contra la base de datos con la cuenta de la aplicacion. <b>El baremo nuevo acierta mas que el viejo:</b> 9,1 en CVSS 4.0 frente a 7,4 en CVSS 3.1, 1,7 puntos de diferencia, y es el segundo dia seguido que un componente entra en el correo solo gracias al baremo nuevo. <b>Distincion de fabricante que conviene no fundir:</b> MySqlConnector lo mantiene el proyecto comunitario mysql-net, no Oracle. El conector no tiene ninguna entrada en el catalogo de explotadas; las 46 entradas de Oracle, trece de ellas con ransomware conocido, son de productos de Oracle y no de este componente.",
+   "det": "<p>La debilidad es validacion incorrecta de certificado y vive en <code>ServerSession</code>, dentro de <code>src/MySqlConnector/Core/ServerSession.cs</code>. La verificacion del certificado se aplaza hasta despues del intercambio de autenticacion, de modo que durante el apreton de manos se acepta cualquier certificado y el atacante tiene tiempo de hacer de intermediario.</p><p>El vector publicado es <code>CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N</code>. La complejidad alta y el requisito de ataque presente reflejan que hace falta posicion de red en el trayecto, que es lo que separa este caso de una ejecucion remota directa y la razon de que se priorice para esta semana y no para hoy.</p><p>Forma parte de un grupo de cuatro fichas del mismo CNA publicadas el 26 de diciembre con el mismo vector y la misma pareja de puntuaciones, todas sobre validacion de certificado o de firma en bibliotecas: este conector, eventsource, xmlseclibs y el controlador pgx de PostgreSQL que ya salio en el correo de ayer. No es casualidad, es un barrido del mismo investigador.</p>",
+   "fu": [
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2026-160212"
+    ],
+    [
+     "Aviso de VulnCheck, CNA del identificador",
+     "https://www.vulncheck.com/advisories/mysqlconnector-2.4.0-before-3.1.0-authentication-relay-via-deferred-tls-validation"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-160212"
+    ]
+   ]
+  },
+  {
+   "p": "semana",
+   "prod": "Biblioteca eventsource",
+   "ini": "ES",
+   "area": "Componentes de aplicacion en Node",
+   "ic": "dev",
+   "punt": "9,1",
+   "cves": "CVE-2023-54430",
+   "tags": [
+    "es"
+   ],
+   "res": "<b>El arreglo lleva publicado veinticuatro meses:</b> la version 3.0.0 salio en npm el 7 de diciembre de 2024, asi que aqui no se trata de correr a parchear sino de averiguar por que una dependencia con arreglo de hace dos anos sigue en produccion. <b>Lo que hay que hacer:</b> <code>npm ls eventsource</code> en cada proyecto para ver quien la arrastra, y subir a la rama 3 o posterior; la rama publicada como estable hoy es la 5.1.8. <b>Mitigacion aplicable hoy sin tocar version:</b> pasar <code>rejectUnauthorized: true</code> de forma explicita en el <code>eventSourceInitDict</code> de cada llamada, que cierra la via sin cambiar de version.",
+   "apl": "<b>Producto y versiones:</b> eventsource desde la 1.0.0 hasta cualquier version anterior a la 3.0.0. <b>El condicionante importa:</b> la verificacion de certificado se desactiva cuando el objeto de inicializacion no trae <code>rejectUnauthorized</code>, es decir en el uso mas corriente, el de quien solo pasa la direccion y las cabeceras. <b>Base instalada aqui:</b> 112,8 millones de descargas en la ultima semana. Es el cliente de eventos enviados por el servidor de referencia en Node, y aparece dentro de paneles, de integraciones con pasarelas de pago y de clientes de protocolos que transportan eventos sobre HTTP.",
+   "imp": "<b>La trampa de fecha es doble, y es el hallazgo del dia:</b> el identificador es de la serie 2023 y la ficha se publica el 26 de diciembre de 2026, mientras que la version que corrige es de diciembre de 2024. No es una vulnerabilidad nueva: es una deuda vieja que acaba de recibir identificador. <b>Que se lleva el atacante:</b> suplantando el servidor de eventos con cualquier certificado lee las credenciales que viajan en las cabeceras de la peticion e inyecta eventos falsos en la aplicacion, que normalmente se los cree sin mas. <b>La senal de que sigue habiendo gente anclada:</b> el propio paquete mantiene etiquetas de distribucion para las ramas antiguas, legacy-1 en la 1.1.3 y legacy-2 en la 2.0.3, lo que solo tiene sentido si hay base instalada real en las dos ramas vulnerables.",
+   "det": "<p>La debilidad es validacion incorrecta de certificado y esta en el constructor de <code>EventSource</code>, en <code>lib/eventsource.js</code>. Cuando <code>eventSourceInitDict</code> no define <code>rejectUnauthorized</code>, el codigo lo resuelve como falso en lugar de dejar el valor seguro por defecto de Node, con lo que la conexion TLS acepta cualquier certificado.</p><p>El vector publicado es <code>CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N</code>, 9,1 en el baremo nuevo y 7,4 en el 3.1. Es exactamente el mismo vector y la misma pareja de cifras que el conector MySqlConnector y que xmlseclibs, del mismo CNA y del mismo dia.</p><p>Fechas comprobadas en el indice de npm: la 1.0.0 es de abril de 2017, la 2.0.2 de mayo de 2022 y la 3.0.0 del 7 de diciembre de 2024. Ni eventsource ni su mantenedor tienen entrada en el catalogo de explotadas.</p>",
+   "fu": [
+    [
+     "Registro CVE de MITRE",
+     "https://www.cve.org/CVERecord?id=CVE-2023-54430"
+    ],
+    [
+     "Aviso de VulnCheck, CNA del identificador",
+     "https://www.vulncheck.com/advisories/eventsource-1.0.0-before-3.0.0-improper-certificate-validation-via-eventsource-constructor"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2023-54430"
+    ],
+    [
+     "Fechas de version en el indice de npm",
+     "https://registry.npmjs.org/eventsource"
+    ]
+   ]
+  },
+  {
+   "p": "comprueba",
+   "prod": "Extensiones de Joomla: EasyDiscuss y JS Jobs",
+   "ini": "JO",
+   "area": "Gestores de contenidos",
+   "ic": "web",
+   "punt": "9,3",
+   "cves": "CVE-2026-156692, CVE-2026-156691",
+   "tags": [
+    "jo"
+   ],
+   "res": "<b>EasyDiscuss sube a la 5.0.21:</b> el fabricante la publico el 26 de diciembre, el mismo dia que la ficha, y la llama publicacion critica de seguridad. <b>Aqui esta el detalle que cambia el trabajo:</b> StackIdeas avisa de que los sitios actualizados con el actualizador de un clic antes de la 5.0.20 no recibieron los cambios de fichero de aquellas actualizaciones, incluidos los arreglos de seguridad de la 5.0.19, asi que el numero de version del inventario no prueba que el arreglo este en disco y hay que volver a aplicar la actualizacion. <b>JS Jobs no tiene version correctora publicada:</b> el registro declara afectadas de la 1.0.0 a la 1.5.9 y no nombra ninguna que corrija; la que el fabricante vende hoy es la 1.6.0, pero no dice que sea la que arregla esto.",
+   "apl": "<b>Producto y versiones:</b> EasyDiscuss de stackideas.com de la 1.0.0 a la 5.0.20, y JS Jobs de joomsky.com de la 1.0.0 a la 1.5.9. <b>El condicionante de JS Jobs acota mucho:</b> solo entra en PHP anterior a 8.1, porque el valor se inserta en la consulta con escapado de HTML, que no escapa la comilla simple en esas versiones de PHP. En PHP 8.1 o superior no aplica. <b>Base instalada aqui:</b> Joomla sigue sosteniendo sedes y portales municipales, colegios profesionales y asociaciones en Espana, y estas dos son extensiones comerciales de pago, no complementos sueltos: un foro y un portal de empleo.",
+   "imp": "<b>Las dos son inyeccion de SQL sin autenticar:</b> en EasyDiscuss por la lista de comentarios excluidos de la peticion de carga de comentarios, y en JS Jobs por los filtros de campos personalizados del listado de ofertas. Sin credenciales y contra la base de datos del portal. <b>Historial de la plataforma, con la distincion hecha:</b> ninguna de las dos extensiones tiene entrada en el catalogo de explotadas, pero Joomla si tiene tres, una de ellas sobre el propio nucleo, la CVE-2023-23752, y ninguna consta con uso en campanas de ransomware. Es decir, la plataforma esta en el punto de mira aunque estas dos piezas todavia no. <b>Por que va en comprueba y no arriba:</b> hace falta tener instalada la extension concreta, y en el caso de JS Jobs ademas una version de PHP que ya deberia estar fuera de soporte.",
+   "det": "<p>En EasyDiscuss, la lista de identificadores de comentario excluidos que acompana a la peticion de carga de comentarios se inserta en la consulta sin sanear, de modo que un visitante sin cuenta ejecuta instrucciones SQL arbitrarias. La ficha puntua 9,3 y solo publica baremo CVSS 4.0, sin equivalente en 3.1.</p><p>En JS Jobs, los valores de los campos personalizados de tipo casilla y seleccion multiple se insertan en la consulta del listado de ofertas con escapado de HTML unicamente. El escapado de HTML no neutraliza la comilla simple en PHP anterior a 8.1, y de ahi el condicionante de version de PHP. Puntua 9,2 y tambien solo en CVSS 4.0.</p><p>Las dos las asigna el CNA de Joomla, que es quien coordina los identificadores de las extensiones del ecosistema. El aviso de EasyDiscuss agradece a Phil Taylor de mySites.guru la comunicacion de los diez problemas de seguridad que se corrigieron en la 5.0.19, que son los que el actualizador de un clic no llego a aplicar.</p>",
+   "fu": [
+    [
+     "Registro CVE de EasyDiscuss",
+     "https://www.cve.org/CVERecord?id=CVE-2026-156692"
+    ],
+    [
+     "Aviso del fabricante de EasyDiscuss 5.0.21",
+     "https://stackideas.com/blog/easydiscuss-5-0-21-released"
+    ],
+    [
+     "Registro CVE de JS Jobs",
+     "https://www.cve.org/CVERecord?id=CVE-2026-156691"
+    ],
+    [
+     "Pagina de producto de JS Jobs",
+     "https://www.joomsky.com/products/js-jobs.html"
+    ]
+   ]
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "30/12",
+   "urgente": true,
+   "prod": "Google Chromium, Adobe Experience Manager, Grafana y Liferay Portal y DXP",
+   "cve": "CVE-2024-3157, CVE-2025-54249, CVE-2025-4123, CVE-2024-25608",
+   "nota": "<b>Cuatro plazos el mismo dia, el miercoles:</b> las cuatro entradas mantienen su fecha limite intacta en el catalogo descargado esta manana. <b>Grafana y Liferay son las dos que mas pesan aqui:</b> Grafana porque casi nunca figura en el inventario como producto propio, ya que viaja empaquetada dentro de pilas de observabilidad y de equipos de terceros, y Liferay porque sostiene sedes electronicas y portales del sector publico espanol. <b>Ninguna de las cuatro consta con uso conocido en campanas de ransomware.</b>"
+  },
+  {
+   "vence": "01/01",
+   "urgente": false,
+   "prod": "Acronis Backup",
+   "cve": "CVE-2026-152070, CVE-2026-152079",
+   "nota": "<b>Vencen el dia de Ano Nuevo:</b> las dos son del mismo producto de copias de seguridad y el plazo cae en festivo, lo que en la practica significa que quien no lo cierre el 31 lo cierra el 2. <b>Producto de respaldo, que es categoria sensible:</b> es justo la pieza que un atacante busca antes de cifrar. <b>Ninguna de las dos consta con uso conocido en campanas de ransomware</b> segun el catalogo, pese a la categoria."
+  }
+ ],
+ "plazos_pie": "Seis plazos vencen en los proximos siete dias y ninguno de los seis consta con uso conocido en campanas de ransomware: los seis figuran como desconocido en el catalogo. La cola de vencidos del mes esta hoy en 51 entradas dadas de alta en diciembre cuya fecha limite ya ha pasado, cuatro mas que ayer, porque las cuatro que vencian el 26 ya han pasado de plazo: las dos de Quantum CatDV y las dos de Movable Type. Mitel sigue siendo el mayor bloque con ocho, seguido de Microsoft con cinco. Hoy no vence ninguna y manana tampoco, asi que la cola seguira en 51 el lunes 29. Encuadre juridico, que conviene repetir: estas fechas obligan juridicamente solo a las agencias federales estadounidenses. Para una empresa espanola son referencia de priorizacion y no obligacion legal, pero el articulo 21 de NIS2 y DORA si exigen gestion de vulnerabilidades basada en riesgo, y cumplir estos plazos sirve como prueba de diligencia ante un supervisor o ante la aseguradora de ciber.",
+ "discrepancias": {
+  "entrada": "Cinco discrepancias hoy, y la primera es la que cambia el mensaje entero de una de las fichas. Ninguna se arbitra aqui: se dan las dos cifras o las dos versiones y la decision de alcance queda en casa.",
+  "filas": [
+   [
+    "CVE-2023-54430 (eventsource)",
+    "El identificador es de la serie 2023 y la ficha del registro nacional se publica el 26 de diciembre de 2026, lo que la presenta como novedad.",
+    "La version que corrige, la 3.0.0, esta publicada en el indice de npm desde el 7 de diciembre de 2024, y la rama estable actual es la 5.1.8.",
+    "No es una vulnerabilidad nueva sino una deuda de veinticuatro meses que acaba de recibir identificador. El mensaje no es parchea ya, es revisa por que esto no entro en el ciclo. Se da la fecha de npm como la que manda."
+   ],
+   [
+    "CVE-2026-160417, CVE-2026-160212 y CVE-2023-54430",
+    "El baremo CVSS 4.0 las puntua a las tres con 9,1, por encima del umbral de este correo.",
+    "El baremo CVSS 3.1 las puntua a las tres con 7,4, es decir 1,7 puntos por debajo y fuera del umbral.",
+    "Con el filtro de criticas del registro nacional que este correo tiene prohibido usar se habrian perdido las tres, que son las tres bibliotecas del dia. No se sustituye un baremo por el otro: se toma el maximo de los que existan y se dan las dos cifras."
+   ],
+   [
+    "CVE-2026-156691 (JS Jobs)",
+    "El registro declara afectadas las versiones de la 1.0.0 a la 1.5.9 y no nombra ninguna version correctora ni publica bloque de solucion.",
+    "La pagina de producto del fabricante ofrece hoy la 1.6.0 para Joomla 4, 5 y 6, pero no dice en ningun sitio que esa version corrija este fallo.",
+    "No se puede confirmar cual es la version corregida. Se dice que no hay version correctora publicada en lugar de deducir que es la 1.6.0, que seria arbitrar."
+   ],
+   [
+    "CVE-2026-156692 (EasyDiscuss)",
+    "El registro y el fabricante coinciden en que la 5.0.21 corrige, y el fabricante la publico el mismo 26 de diciembre.",
+    "El propio fabricante advierte de que los sitios actualizados con el actualizador de un clic antes de la 5.0.20 no recibieron los cambios de fichero, incluidos los arreglos de la 5.0.19.",
+    "No es una contradiccion entre fuentes sino una trampa de inventario: el numero de version puede decir que esta parcheado sin que los ficheros corregidos esten en disco. Hay que volver a aplicar la actualizacion, no solo mirar la version."
+   ],
+   [
+    "CVE-2026-160414 (OpenSign)",
+    "El registro declara afectada la version 3.3.3 incluida, con lo que no existe version posterior declarada como corregida.",
+    "Las referencias que publica el mismo CNA apuntan a la publicacion de la etiqueta 3.3.3, que es la version afectada, y a una discusion abierta en la peticion de incorporacion 2375.",
+    "Hay que leerlo como que no hay parche, no como que la 3.3.3 lo arregla. Se aplica el apano de restablecer contrasenas de contactos y sacar el panel de internet hasta que exista una 3.3.4."
+   ]
+  ]
+ },
+ "caidas": "Dos fuentes rechazaron el acceso hoy y conviene decir la consecuencia de cada una, porque este correo distingue no hay nada de no he podido mirar. La primera es github.com, que esta sesion solo tiene autorizado para el repositorio del propio briefing, de modo que no se han podido leer ni los dos commits del arreglo de xmlseclibs ni los ficheros de codigo que el CNA referencia. El hueco se ha cerrado por otra via: cdn.jsdelivr.net sirve el mismo codigo del repositorio por etiqueta de version, y con el se han leido y comparado las versiones 3.2.0, 3.2.1 y 5.0.2 del fichero XMLSecurityKey.php, que es de donde sale el detalle tecnico de la ficha. La segunda es el aviso de seguridad de GitHub GHSA-mwcm-wf7h-hmgq de xmlseclibs, que devuelve 403 como todos los dias; no ha dejado hueco porque el registro CVE y el aviso del CNA traen la misma informacion. Queda ademas un hueco de datos que no es culpa de ninguna fuente caida: JS Jobs no publica version correctora en ninguna de las dos fuentes abiertas, ni el registro ni la pagina del fabricante, asi que no se puede decir a que version hay que subir. Y sigue sin cerrarse el hueco de ayer con el aviso RSA-2026-21 en community.rsa.com, que no se ha reintentado hoy por no haber producto de RSA en el correo.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA en JSON, con la cabecera last-modified comprobada: 23 de diciembre a las 17:48 GMT, version 2026.12.23, 1.867 entradas, sin cambio desde hace cinco dias. API del registro nacional estadounidense de vulnerabilidades, barrido del dia entero sin filtro de severidad y cribado en local sobre CVSS 4.0, 3.1 y 3.0. API del registro CVE de MITRE para los seis identificadores del correo. Avisos del CNA en vulncheck.com para las cuatro fichas que asigna. Indices de paquetes consultados para fechar las versiones correctoras: Packagist para xmlseclibs y para las dependencias de SimpleSAMLphp, npm para eventsource y NuGet para MySqlConnector. cdn.jsdelivr.net para leer el codigo de xmlseclibs antes y despues del arreglo. Paginas de fabricante abiertas con exito: stackideas.com, joomsky.com y simplesamlphp.org. Se barrieron ademas las 352 descripciones buscando explotacion activa declarada fuera del catalogo, con cero coincidencias, y mencion de prueba de concepto publica, con una sola, que no pasa el umbral."
+}

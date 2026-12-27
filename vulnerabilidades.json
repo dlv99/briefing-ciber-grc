@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-27",
+  "fecha": "domingo 27 de diciembre de 2026",
+  "titular": "La biblioteca xmlseclibs acepta firmas XML con clave HMAC vacia, de modo que una asercion SAML falsificada pasa por firmada, y viaja dentro de SimpleSAMLphp y de media docena de pasarelas de pago. OpenSign suma una segunda via de entrada sin autenticar y esta vez sin parche: el correo del firmante vale como usuario y como contrasena. El conector MySqlConnector de .NET acepta cualquier certificado justo cuando se configura VerifyCA o VerifyFull, asi que castiga a quien hizo lo correcto. La biblioteca eventsource arrastra una trampa de fecha de veinticuatro meses: el arreglo lleva publicado desde diciembre de 2024 y la ficha sale ahora. El catalogo de explotadas no publica desde el 23 y hoy es domingo: cero altas nuevas y seis plazos venciendo igualmente.",
+  "explotadas": 0,
+  "criticas": 28,
+  "umbral": 282,
+  "plazos": 6,
+  "incluidas": 5
+ },
+ {
   "iso": "2026-12-26",
   "fecha": "sabado 26 de diciembre de 2026",
   "titular": "RSA Authentication Manager: ejecucion de codigo sin autenticar en el servicio que provisiona los tokens SecurID. Solace Event Broker: una de 9,9 sin autenticar cuyo parche salio hace treinta y dos dias, asi que la pregunta no es parchear, es por que no entro en el ciclo. Docusnap: el inventario que guarda las credenciales de dominio ejecuta codigo sin autenticar y el parche lleva cincuenta y nueve dias publicado. El controlador pgx de PostgreSQL para Go acepta cualquier certificado publico y viaja dentro de decenas de binarios ajenos. El catalogo de explotadas no publica desde el 23 y hoy es sabado: cero altas nuevas y cuatro plazos venciendo igualmente.",
