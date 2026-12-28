@@ -93,6 +93,15 @@ EXPANDIR = {
  "PCE-RFS": "Perfil de Cumplimiento Específico de Requisitos Fundamentales de Seguridad del Esquema Nacional de Seguridad",
 }
 SOLO_ABBR = {
+ "PEMCA": "pequeña empresa de mediana capitalización, figura creada por la Directiva (UE) 2026/2824",
+ "TIBER": "marco europeo de pruebas de penetración dirigidas por inteligencia de amenazas",
+ "ISO": "Organización Internacional de Normalización",
+ "IEC": "Comisión Electrotécnica Internacional",
+ "COM": "documento de la Comisión Europea, normalmente una propuesta legislativa",
+ "COD": "procedimiento legislativo ordinario del Parlamento Europeo y el Consejo",
+ "CSIF": "Central Sindical Independiente y de Funcionarios",
+ "PHP": "lenguaje de programación muy usado en servidores web",
+ "HPE": "Hewlett Packard Enterprise",
  "TIC": "tecnologías de la información y la comunicación",
  "AEPD": "Agencia Española de Protección de Datos",
  "RGPD": "Reglamento General de Protección de Datos",

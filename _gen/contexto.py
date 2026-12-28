@@ -89,6 +89,83 @@ CTX = {
  },
 }
 
+# ── Transposicion espanola de NIS2 y de entidades criticas ────────────────────
+# Fechas ancla verificadas y cuantias exactas viven en contador.py: aqui va solo
+# el relato de antecedentes que se repite cada lunes. Las cifras de dinero NO se
+# escriben aqui, se importan de alli en el propio asunto.
+TR_FIN_PLAZO = "2024-10-17"          # vencimiento de las dos directivas
+TR_HITOS = [
+    ("2024-10-17", "vence el plazo de transposicion de NIS2 y de entidades criticas"),
+    ("2024-11-27", "carta de emplazamiento de la Comision a Espana por NIS2"),
+    ("2025-01-14", "el Consejo de Ministros aprueba el anteproyecto en primera vuelta"),
+    ("2025-05-07", "dictamen motivado de la Comision por NIS2"),
+    ("2026-06-08", "la Comision interpone el recurso de entidades criticas, asunto C-616/26"),
+    ("2026-10-01", "la Comision interpone el recurso de NIS2, asunto C-1080/26"),
+    ("2026-10-06", "el Real Decreto 806/2026 disuelve las Cortes y caduca el 121/000088"),
+    ("2026-12-23", "se constituyen las Camaras de la XVI Legislatura"),
+]
+TR_HITOS_N = len(TR_HITOS)
+
+CTX["transposicion-es"] = {
+ "rev": "2026-12-28",
+ "texto": (
+  "<b>Plazo vencido desde 2024:</b> el <b>17 de octubre de 2024</b> venció el plazo para transponer NIS2 y "
+  "la directiva de entidades críticas, y España sigue sin ley de ninguna de las dos. "
+  "<b>Dos asuntos en Luxemburgo:</b> la Comisión la demandó por entidades críticas el <b>8 de junio de 2026</b> "
+  "(asunto C-616/26) y por NIS2 el <b>1 de octubre de 2026</b> (asunto C-1080/26), los dos con petición de "
+  "tanto alzado diario y de multa coercitiva. "
+  "<b>Vía ordinaria cerrada:</b> el anteproyecto se aprobó en primera vuelta el <b>14 de enero de 2025</b> y "
+  "nunca llegó a las Cortes, y el Real Decreto 806/2026 disolvió las Cámaras el <b>6 de octubre de 2026</b>."),
+ "corto": (
+  "<b>Plazo vencido desde 2024:</b> el <b>17 de octubre de 2024</b> venció la transposición de NIS2 y de "
+  "entidades críticas, España sigue sin ley de ninguna de las dos y tiene dos asuntos abiertos en Luxemburgo."),
+ "fuentes": [
+  "https://publications.europa.eu/resource/celex/32022L2555",
+  "https://publications.europa.eu/resource/celex/32022L2557",
+  "https://publications.europa.eu/resource/celex/62026CN0616",
+  "https://publications.europa.eu/resource/celex/62026CN1080",
+  "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742",
+  "https://www.congreso.es/proyectos-de-ley",
+ ],
+ "nota": ("El 121/000088 es la transposicion de ENTIDADES CRITICAS, no la de NIS2: de NIS2 no hubo nunca "
+          "proyecto de ley en la XV Legislatura. Las cuantias no se escriben aqui: salen de contador.py."),
+}
+
+# ── Campana contra los controladores de frio de la distribucion ───────────────
+# El boletin la sigue desde la edicion 009. La ficha del registro es «refrigeracion».
+FRIO_HITOS = [
+    ("2026-08", "cortes de frio en economatos de siete bases militares de Estados Unidos, caso SEPARADO"),
+    ("2026-10-12", "sabotaje del frio en unos 700 centros de la distribucion francesa"),
+    ("2026-10-16", "ultima revision de la alerta ALE-012 de CERT-FR"),
+    ("2026-11-09", "Francia atribuye los ataques a Iran y a la unidad Shahid Kaveh"),
+    ("2026-12-01", "CERT-FR cierra la alerta ALE-012"),
+    ("2026-12-14", "la Union sanciona a la unidad y a tres mandos"),
+]
+
+CTX["frio-controladores"] = {
+ "rev": "2026-12-28",
+ "texto": (
+  "<b>Sabotaje de octubre:</b> la noche del <b>11 al 12 de octubre de 2026</b> alguien fijó a alta temperatura "
+  "el desescarche de los controladores de frío de unos <b>700 centros</b> de la gran distribución francesa. "
+  "<b>Punto débil repetido:</b> en los cuatro avisos publicados hasta hoy el problema no es una cadena de "
+  "fallos encadenados, sino equipos de supervisión con la gestión abierta a internet o con credenciales previsibles. "
+  "<b>Autoría por escrito:</b> el <b>14 de diciembre de 2026</b> el Consejo sancionó a la unidad iraní Shahid "
+  "Kaveh y a tres mandos, con lo que la causa pasó de prensa a acto jurídico de la Unión."),
+ "corto": (
+  "<b>Campaña del frío:</b> desde octubre de 2026 el boletín sigue los ataques a controladores de refrigeración "
+  "de la distribución alimentaria, con autoría atribuida por la Unión el <b>14 de diciembre de 2026</b>."),
+ "fuentes": [
+  "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-012/",
+  "https://publications.europa.eu/resource/celex/32026R2748",
+  "https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-009.pdf",
+  "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+ ],
+ "nota": ("NINGUNA AUTORIDAD ha vinculado el caso de los economatos militares de Estados Unidos de agosto de "
+          "2026 con la campana europea: el registro los lleva SEPARADOS y asi deben seguir. Tampoco consta "
+          "vinculo entre el aviso de CAREL de 21/12/2026 y la campana: lo dice el propio aviso, que declara "
+          "explotacion observada en noviembre de 2026 pero no la atribuye ni la relaciona."),
+}
+
 
 def ctx(clave, corto=False):
     """Texto de contexto de un tema. Aborta si la clave no existe. Con corto=True

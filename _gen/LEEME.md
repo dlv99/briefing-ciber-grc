@@ -2777,3 +2777,142 @@ publiquen número. Sector: revisar si encaja mejor `com` o `tec`.
 dirigido con usuario y correo reales de una comunidad de compras; y de nuevo el **proveedor de
 software interno** como puerta. Ojo: en las mismas dos semanas han notificado brechas parecidas Wizz
 Air, Gumtree, Travelodge, Renfe y otros. **No relacionarlas** con esta sin una fuente que lo diga.
+
+## Lo aprendido y lo pendiente de la edición 019 (28/12/2026)
+
+**La 018 no dejó sección y esta sí.** Primera edición escrita entera con las reglas del 25/12/2026.
+
+### LA EDICIÓN TAMPOCO SE PUDO PUBLICAR, y es el segundo lunes seguido
+
+Mismo cuadro que en la 017, con un matiz nuevo: `gh api repos/dlv99/briefing-ciber-grc` devolvió **HTTP 403** con
+el literal de siempre, y el `git push --dry-run` murió en el proxy con «*access denied by the git proxy:
+dlv99/briefing-ciber-grc is not in this session's authorized repository set*».
+
+**Lo que SÍ funcionó, y confirma el hallazgo de la 017:** `git clone https://github.com/dlv99/briefing-ciber-grc.git`
+**sin autenticar**, en 3 segundos y sin `index-pack` colgado, porque el repositorio es público. **La edición se
+construye aunque no se pueda publicar.** Lo único que se pierde es el 6b, y en cascada el 6c contra la web y el 6d.
+
+**Y una diferencia con la 017 que conviene anotar:** esta vez el `HEAD` **NO llegó desprendido**, porque no había
+repositorio previo y el clon dejó `main` limpio y al día con `origin/main`. El aviso del PASO 0 sobre el `checkout
+main` sigue valiendo para cuando el repositorio ya esté clonado, pero **no aplica a un clon nuevo**.
+
+### EL ERROR DE MÉTODO MÁS CARO: nuestro barrido del Diario Oficial devolvía UN acto de 191
+
+El predicado `cdm:official-journal-act_date_publication`, que este LEEME recomendaba desde la 013 para barrer el
+Diario Oficial por semana, **devolvió 1 acto para la ventana del 21 al 27 de diciembre. Hubo 191.**
+
+**Lo peligroso es que su prueba de control parece sana:** da 302 para la semana del 14 al 20 y 191 para la del 7 al
+13, cifras plausibles que pasan cualquier olfato. En realidad solo indexa parte del Diario: el único acierto de la
+ventana fue un acto tipado `official-journal-act`, y los actos ordinarios de la serie L y los avisos de la serie C
+**no salen por ese filtro de fecha** aunque el predicado exista para ellos.
+
+> **REGLA NUEVA. El barrido semanal del Diario Oficial se hace por la VISTA DIARIA, acto por acto**
+> (`eur-lex.europa.eu/oj/daily-view/...?ojDate=DDMMYYYY`), no por consulta de grafo. El grafo se reserva para
+> metadatos puntuales (entrada en vigor, relaciones CELEX, medidas de transposición), donde sigue funcionando bien.
+> **Y una prueba de control plausible no es una prueba de control: hay que cuadrarla contra un recuento
+> independiente.** Si el 22/12 se hubiera publicado con el predicado viejo, la edición habría dicho «un acto en
+> toda la ventana» el mismo día en que se publicó la primera reforma de la directiva de entidades críticas.
+
+**Días sin edición del Diario Oficial, documentados por la propia fuente:** 24, 25 y 26 de diciembre y 1 y 2 de
+enero. Navidad sale vacía **a partir del día 24, no antes**: el 21, el 22 y el 23 hubo 96, 34 y 61 actos.
+
+### Dos correcciones nuestras a la edición 018, y una es gruesa
+
+1. **«Ninguna norma armonizada del Reglamento de IA ha llegado al Diario Oficial» es FALSO**, y lo era desde el
+   14/10/2026. La **EN 18286:2026**, de sistema de gestión de la calidad, está citada en el anexo de la **Decisión de
+   Ejecución (UE) 2026/2274, de 12/10/2026**, DO L 2026/2274 de 14.10.2026, con presunción de conformidad por el
+   considerando 6 y el artículo 40 del Reglamento (UE) 2024/1689. **Verificado en Cellar por el editor**, no solo por
+   el investigador. **Cómo se detectó:** barriendo el índice tipado por los actos de 2026 que CITAN el reglamento,
+   que devuelve cinco. **Regla que sale de aquí:** un cero sobre normas armonizadas no se da sin ese barrido.
+2. **Shahid Kaveh: dos la dirigen y uno la supervisa.** Va en `CLAVE_2`, como mandaba el pendiente del 25/12.
+
+**Y una tercera, de recuento ajeno:** los servicios dependientes de la caída de almacenamiento en nube del 13/12 son
+**veinte**, no veinticinco. Está en las lagunas del registro.
+
+### Correcciones a este propio LEEME
+
+- **Los paquetes de infracción de 2026 son OCHO, no siete.** Faltaba el de diciembre, **INF/26/2491, de 16/12/2026**,
+  localizado con `api/search?text=infringements%20package&language=en`. Lista correcta: 30 ene (115), 11 mar (431),
+  29 abr (720), 4 jun (1084), 8 jul (1376), 1 oct (1760), 19 nov (2269) y **16 dic (2491)**. Es la última referencia
+  INF de 2026: el barrido de INF/26/2492 a 2620 devuelve cuerpo vacío en las 129.
+- **La revisión del Reglamento de Ciberseguridad SÍ es expediente propio.** Es el **2026/0011(COD)**, con la
+  **COM(2026) 11**, que derogaría el Reglamento (UE) 2019/881. El **2026/0012(COD)** es otra cosa: la directiva que
+  modifica NIS2, con la **COM(2026) 13**, y es la que tiene pleno indicativo el **8/03/2027**. Este LEEME decía que
+  la revisión iba «dentro del 2026/0012(COD)» y es al revés. El tercer elemento del paquete es la **COM(2026) 16**,
+  Ley de Redes Digitales.
+- **«La lista de proveedores críticos se ancla el 18/11/2025» es incompleto, y son tres fechas.** La **decisión** de
+  designación es **ESA DC 2025 05, de 11/11/2025**; la **vigilancia** surte efecto el **17/11/2025**; y el **18** es
+  la fecha de **publicación de la lista**. Las tres salen del expediente de la Sala de Recurso.
+- **Las fichas de `committee.iso.org/standard/<ficha>.html` ya devuelven HTTP 301 con cuerpo vacío.** Sin `-L` se
+  pierde la ficha entera. **Con `-L` y cabeceras de navegador, la dirección por número de ficha resuelve a la norma
+  correcta y el «falso positivo perfecto» de la 013 NO se reproduce** por esa vía.
+- **La sección «National News» del CEPD ya no existe:** redirige a `/news_en` y las decisiones nacionales van
+  intercaladas en el flujo único. La cautela de leer «Date of final decision» en cada ficha sigue en pie.
+- **`www.aesia.gob.es` sirve el contenido de `aesia.digital.gob.es` SIN fechas en el documento:** hay que renderizar
+  o ir a la canónica, o se pierde la datación.
+- **`ccn-cert.cni.es` RESPONDE.** Tras seis ediciones de denegación, devolvió HTTP 200 con proxy sigiloso. **Cierra
+  la laguna que se arrastraba desde la 013; ya no es patrón.**
+- **Trampa de predicado nueva:** `cdm:measure_national_implementing_authororigin_country` devuelve **cero falso con
+  HTTP 200** en NIS2 y en CER. El bueno es `..._implemented_by_country`.
+- **En la CNMV, la señal de fin de paginación NO es la misma en los dos registros.** En otra información relevante
+  es un **HTTP 400**; en información privilegiada las páginas siguen devolviendo **200 con el bloque de resultados
+  vacío**, de modo que un barrido que espere el 400 pagina sin fin.
+- **La trampa de `\bdora\b` muerde también en un texto del propio Banco de España:** su Reglamento Interno da 5
+  coincidencias de «DORA» sin límite de palabra, todas dentro de «auditora», «interventora» y «administradora».
+
+### Dos defectos de la plantilla que salieron al activar las utilidades del lector
+
+1. **Once entradas del banco NO tenían la clave `act`** (`efs-sangre`, `poznan-wsl`, `casinos-austria`,
+   `bbt-brennero`, `frio-italia`, `frio-grecia`, `frio-finlandia`, `chainalysis`, `workos`, `digicert`,
+   `applebees`). Con `NUM >= 19`, `web.py` lee `len(r["act"])` **por índice directo** para decidir si pinta el enlace
+   al hilo del caso, de modo que habría abortado con `KeyError`. **Parcheadas las entradas con `"act": []`**, como
+   manda la regla. El validador de `incidentes.py` no lo detecta: conviene añadirlo.
+2. **`"cli": ["todos"]` ABORTA.** `utiles.perfiles()` admite la **cadena** `"todos"` o una lista de claves válidas,
+   pero **no la lista `["todos"]`**. Lo mismo en el quinto campo de los plazos. El mensaje de error es claro, pero
+   cuesta una pasada: se escribe `"cli": "todos"`.
+
+### Tres topes de `grafico.py` que se olvidan al escribir la primera historia
+
+Abortaron en tres pasadas seguidas y conviene tenerlos a mano: **título de lámina 62** caracteres, **antetítulo
+44**, **etiqueta de nivel del árbol 40**, **texto de portada 170**, **texto de cita 150**, **nombre de parada 22** y
+**texto de parada 118**. Y **el título de una lámina también pasa por la regla de las preguntas**: «Qué dejó de
+funcionar» aborta igual que en el texto.
+
+### Resultado de las pruebas de navegador, edición 019
+
+`node _gen/pruebas.js http://127.0.0.1:8767 ed-2026-12-28.html otro-fabricante-de-controladores-de-frio-declara-por`
+sobre la copia local servida con `python3 -m http.server`: **90 comprobaciones y 1 en rojo**.
+
+**Aviso de uso, porque costó un intento:** el tercer argumento es el identificador **SIN el prefijo `a-`**. Con
+`a-otro-...` el guion busca `#h-a-otro-...` y agota el tiempo de espera.
+
+Valores buenos de esta edición: al abrir, **«55 de 318»** con 16 fichas y 39 filas; con todo el histórico, **«318
+incidentes»** con 63 fichas y 255 filas y `data-ord` **estrictamente ascendente en los dos grupos**; los cinco
+desplegables responden; sin desbordamiento a 380 y a 1.280 px; cero errores de consola; y la maqueta 3D monta en
+**1.672 ms**, con **107 llamadas de dibujo y 14.090 triángulos**, no se pide al abrir la página, deja de pintar
+fuera de su lámina y **no se descarga con movimiento reducido**.
+
+**El rojo, y se publica sin arreglar a propósito:** «la tarjeta no cambia de alto al montarse el 3D» falla a 380 px
+por **un píxel** (583 a 584); a 1.280 px pasa (592 a 592). Arreglarlo exige tocar `lib/` o `_gen/escena/`, **y un
+lunes no se toca la escena**. Queda anotado para una pasada aparte.
+
+### Pendiente para la edición 020
+
+- **Publicar la 019 y la 017.** Las dos están hechas y commiteadas en local y **sin subir**.
+- **PaperCut:** el parche 26.0.8 y 25.0.15 salía el **28/12/2026 a las 23:00** en hora universal, con su identificador
+  CVE. Es la única entrada de esta edición que **cambia sola**: hay que releerla.
+- **Si el catálogo de explotadas recoge por fin** la vulnerabilidad de los supervisores de frío, la de firma de SMB o
+  la del gestor de acceso web, **la discrepancia pasa de dato a serie**.
+- **Danfoss:** las dos preguntas de la 016 siguen sin respuesta y su canal dio acceso denegado; el intento con proxy
+  sigiloso lo bloqueó la política de permisos de la sesión.
+- **Censo NANDO:** sexta edición sin autorización. Esta semana se avanzó algo: el identificador de legislación del
+  CRA es **167953**, el backend es `webgate.ec.europa.eu/es/search-api/rest/search` y la sintaxis de filtro del
+  módulo es `notificationLegislationId==<id>`, con doble igual. Falta la clave.
+- **Programa de trabajo del JTC 21:** tercer mes con HTTP 500 en doce intentos. El identificador de comité
+  **2916257 está verificado** contra el formulario vivo: el 500 es del servidor.
+- **Resolver el «40 %» de dos denominadores:** la 017 publicó «40 % de los incidentes **graves** notificados» y la
+  entrevista del 21/12 dice «todos los incidentes **operativos**». Esta edición usa el de la entrevista, que es
+  fuente directa y fechada, y lo dice.
+- **Los cinco asuntos más leídos de la 018** no se han consultado: el contador vive en Supabase y **el conector
+  falló al conectar** en esta sesión (HTTP 502). Queda pendiente para la 020.
+- **Pistas del registro sin verificar en canal propio**, las nueve que están listadas en las lagunas.

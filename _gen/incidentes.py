@@ -250,79 +250,85 @@ TABLA  = [r for r in INCIDENTES if r["detalle"] == "tabla"]
 # NO es la papelera de lo no confirmado: eso ahora entra al banco con
 # su etiqueta. Aqui solo lo que es falso o lo que te hara contar de mas.
 BULOS = [
- ('«El Garante italiano multa a Meta con 805 millones y a Tinder con 11 millones.»',
-  "<b>Trampa doble: de fecha y de regulador. Son de noviembre, y la segunda no es del Garante.</b> "
-  "<b>Qué circula:</b> las dos sanciones juntas, en recopilatorios de diciembre, atribuidas al mismo regulador "
-  "italiano y presentadas como sanciones de seguridad. "
-  "<b>La primera sí es del Garante, y la fecha es otra:</b> 805 millones de euros a Meta, comunicado del "
-  "<b>14 de noviembre de 2026</b>, por acceder a fotografías, vídeos y metadatos de los teléfonos de usuarios "
-  "italianos <b>sin consentimiento específico</b>, con la norma violada identificada en el artículo 122 del "
-  "código italiano de privacidad, que traspone la directiva de privacidad electrónica. "
-  "<b>La segunda NO es del Garante:</b> los 11 millones son de la <b>autoridad irlandesa</b>, con decisión del "
-  "<b>13 de noviembre de 2026</b>, contra la sociedad europea de la aplicación de citas, y no por permisos de "
-  "aplicación sino <b>por el artículo 15.3 del Reglamento General de Protección de Datos</b>, es decir por no "
-  "entregar copia completa de los datos a quien la pidió. "
-  "<b>Y ninguna de las dos es una sanción de seguridad</b>, de modo que no entran en este registro por esa vía. "
-  "<b>Por qué se publica como bulo:</b> porque un recuento de sanciones de diciembre que las incluya atribuye a "
-  "un regulador una multa de otro, con fecha equivocada y materia equivocada."),
- ('«La filtración de la pasarela de pagos española afecta a entre dos y tres millones de tarjetas, según Redsys.»',
-  "<b>Comprobado: esa cifra no es de Redsys, y además hay una tercera incompatible que tampoco es lo que "
-  "parece.</b> "
-  "<b>Qué sostiene la entidad:</b> <b>unas 500.000</b> tarjetas potencialmente comprometidas, menos del 0,34 por "
-  "ciento del parque doméstico de medios de pago de su sistema. Lo mantiene y no lo ha cambiado. "
-  "<b>De dónde sale la otra:</b> un diario económico publica <b>«hasta tres millones»</b> a partir de <b>dos "
-  "entidades directamente afectadas</b>, no de Redsys ni del supervisor. La horquilla «entre dos y tres "
-  "millones» es ya el fraseo de un tercer medio. "
-  "<b>Y la tercera cifra, que es la peor atribuida:</b> una firma de seguimiento publica <b>119.904</b>, y "
-  "<b>no son tarjetas de Redsys</b>: son las tarjetas <b>emitidas en España</b> dentro de un total de 737.793 "
-  "validadas que esa firma atribuye a <b>tres procesadores distintos</b>. "
-  "<b>Comprobado sobre su informe completo: no nombra a Redsys en ningún punto</b>, habla de «una plataforma "
-  "española de orquestación de pagos». "
-  "<b>Conclusión:</b> tres cifras, tres dueños y cero reconciliación. <b>Ninguna se puede presentar como dato de "
-  "la entidad salvo las 500.000.</b> Y ni el Banco de España ni la autoridad de protección de datos han dado "
-  "ninguna."),
- ('«La filtración de la cadena francesa de distribución afecta a 18 millones de clientes.»',
-  "<b>Trampa de cifra: los 18 millones son tarjetas repartidas, no personas afectadas.</b> "
-  "<b>Qué circula:</b> titulares de «millones de clientes» sobre la fuga de la base de fidelización. "
-  "<b>De dónde sale el número:</b> de las <b>18 millones de tarjetas de fidelidad ya distribuidas</b> a clientes "
-  "de la enseña, dato del informe anual de 2024 del banco del propio grupo. "
-  "<b>Qué dice la entidad:</b> no ha dado <b>ninguna</b> cifra de afectados y <b>ni siquiera dice si afecta a "
-  "toda la red o a una parte</b>. "
-  "<b>Dónde se detectó la trampa, y conviene decirlo:</b> la señaló el mismo blog de fuente abierta que dio la "
-  "noticia, advirtiendo que la cifra «no constituye en ningún caso un balance del ciberataque». "
-  "<b>Salvedad de método, porque este boletín no desmiente de oído:</b> el informe anual del banco <b>no se ha "
-  "abierto en fuente primaria</b>, de modo que la atribución está verificada en quien la formula y no en el "
-  "documento de origen. Si se cita, se cita así."),
- ('«Los hospitales belgas con cirugías canceladas son un caso de diciembre de 2026.»',
-  "<b>Trampa de fecha de once meses, y con una errata de consulta que la relanza.</b> "
-  "<b>Qué circula:</b> el caso de un grupo hospitalario belga con al menos setenta cirugías canceladas y "
-  "pacientes trasladados, presentado como actual. "
-  "<b>Las fechas reales:</b> detectado el <b>martes 13 de enero de 2026</b>, con sistemas reiniciados el 5 de "
-  "febrero de 2026. "
-  "<b>Qué lo resucita:</b> una ficha enciclopédica que lo recoge <b>con fecha de consulta errónea de noviembre "
-  "de 2026</b>, que es exactamente el tipo de sello que convierte un caso de enero en una noticia de diciembre. "
-  "<b>Cómo figura en el registro:</b> como caso de enero de 2026, <b>nunca con fecha de diciembre</b>."),
- ('«En España ha habido más de veinte ciberataques en una semana.»',
-  "<b>No es un bulo, es un recuento de avisos presentado como recuento de ataques, y lo advierte el propio "
-  "registro del que sale.</b> "
-  "<b>Qué circula:</b> el titular de una oleada de más de veinte ciberataques en España en siete días. "
-  "<b>Qué es en realidad:</b> una lista de <b>notificaciones y avisos publicados</b>, no de intrusiones. "
-  "<b>Y lo dice la fuente, literal:</b> «La fecha corresponde al aviso o a la publicación citada», y además "
-  "advierte de que no garantiza listarlas todas. "
-  "<b>El sesgo que explica media oleada, también en sus palabras:</b> «Más notificaciones no significa más "
-  "brechas en la misma proporción. <b>Cuando falla un proveedor, cada organización afectada puede enviar la "
-  "suya</b>». "
-  "<b>Por qué importa esta semana en concreto:</b> porque dos de los incidentes de la edición son de proveedor, "
-  "y cada comercio afectado publica su propio aviso. "
-  "<b>Regla que se mantiene:</b> cualquier cifra de ataques semanales tomada de un agregador es <b>un recuento "
-  "de notificaciones</b>, y así hay que citarla."),
- ('«Este agregador lista los ciberataques de 2026 en Alemania y en el mundo.»',
-  "<b>El cero falso conocido, quinta edición consecutiva, y sigue saliendo en primeras posiciones.</b> "
-  "<b>Qué promete:</b> rótulos de ataques actuales en Alemania y en el mundo para 2026. "
-  "<b>Qué sirve:</b> entradas antiguas y ninguna de la ventana. "
-  "<b>Por qué es peor que un bulo:</b> porque un bulo afirma algo falso y esto <b>afirma que no hay nada</b>, "
-  "que es el error que no se detecta. "
-  "<b>Sigue vetado como fuente de ventana.</b>"),
+ ('«El ciberataque a MediaMarkt afectó a 1.300 servidores y los atacantes pidieron 50 millones de dólares.»',
+  "<b>Trampa de fecha limpia: eso es de noviembre de 2021 y no tiene nada que ver con el incidente de diciembre "
+  "de 2026.</b> "
+  "<b>Lo que circula:</b> la cifra de 1.300 servidores cifrados y el rescate de 50 millones, en los primeros "
+  "resultados, junto al caso real de este mes. "
+  "<b>La realidad:</b> el ataque de un grupo de secuestro de datos de <b>noviembre de 2021</b>, verificado "
+  "con el metadato de fecha de publicación de las propias páginas que lo cuentan. "
+  "<b>El caso real:</b> un aviso propio del <b>5 de diciembre de 2026</b> sobre un ciberataque a uno de "
+  "sus proveedores de servicios, con datos limitados a nombre y correo y con exclusión expresa de datos bancarios "
+  "y de tarjeta. "
+  "<b>Motivo de la publicación:</b> porque quien busque el nombre de la cadena se lleva las dos noticias y la vieja es "
+  "mucho más llamativa que la real."),
+ ('«La cadena de mobiliario confirmó su brecha el 25 de diciembre.»',
+  "<b>Trampa de fecha, y la desmiente su propio canal: es del 16 y el 17 de diciembre.</b> "
+  "<b>Lo que circula:</b> una ola de prensa española del <b>25 de diciembre de 2026</b> que presenta la brecha como "
+  "noticia de ese día. "
+  "<b>Lo que dice su canal propio:</b> su sala de prensa recoge <b>dos declaraciones fechadas el 16 y el 17 de "
+  "diciembre de 2026</b>, y el 17 es cuando confirma que ha habido una brecha en los sistemas del proveedor. "
+  "<b>El papel del 25:</b> el día en que llegaron los correos a clientes en España, que no es la fecha de "
+  "conocimiento público. "
+  "<b>Modo de comprobarlo:</b> por el metadato de última modificación de esa página, que es del 18 de diciembre. "
+  "<b>Importancia del matiz:</b> porque fechar el hecho por el correo al cliente desplaza nueve días una cronología que "
+  "después hay que usar para contar plazos."),
+ ('«A la multinacional de alimentación le robaron los datos dos veces, con dos reclamaciones de unos 987.900 '
+  'registros cada una.»',
+  "<b>Comprobado: es una sola exfiltración reclamada dos veces, y las cifras no se suman.</b> "
+  "<b>Lo que circula:</b> dos grupos distintos reclamando sendos conjuntos de unos 987.900 registros, presentados "
+  "como dos robos. "
+  "<b>Lo que dicen los números:</b> <b>987.909</b> frente a <b>987.400</b>, es decir <b>509 registros de diferencia, "
+  "el 0,051 por ciento</b>. "
+  "<b>Lo que dicen las muestras:</b> comparten identificadores de objeto, nombres, correos corporativos y cargos, de "
+  "modo que es el mismo volcado filtrado de forma algo distinta. "
+  "<b>Cifra que sí tiene procedencia:</b> <b>1.048.287</b> direcciones de correo, de origen <b>tercero</b>, "
+  "cargadas el 20 de diciembre de 2026 en un servicio de consulta de brechas. "
+  "<b>Y la contradicción del propio atacante:</b> su prosa dice 51 gigabytes y su propio campo de tamaño dice 17, "
+  "de modo que si se cita su cifra hay que citar las dos."),
+ ('«Los atacantes entraron en la Dirección General de Tráfico el 6 de diciembre.»',
+  "<b>No es publicable como hecho: lo sostienen fuentes sin nombre y el organismo no lo ha dicho.</b> "
+  "<b>Lo que circula:</b> esa fecha de entrada, atribuida a «fuentes cercanas a la investigación», y también un robo "
+  "de datos por la vía de una aplicación de cuerpos policiales. "
+  "<b>Lo sostenido por el organismo:</b> que hubo un incidente de ciberseguridad el 21 de diciembre de 2026 y que ha "
+  "suspendido sus servicios por internet, nada más. "
+  "<b>Lo que no ha dicho:</b> ni el vector, ni los sistemas afectados, ni si se han extraído datos, que no "
+  "confirma ni descarta. "
+  "<b>Motivo de publicarlo aquí:</b> porque las dos afirmaciones circulan con apariencia de dato cerrado y ninguna "
+  "fuente con nombre las sostiene."),
+ ('«Ninguna norma armonizada del Reglamento de IA ha llegado al Diario Oficial.» (lo publicó este boletín el 21 '
+  'de diciembre de 2026)',
+  "<b>Corrección de esta casa, y es la más gruesa de la semana: sí había llegado, y hacía dos meses y medio.</b> "
+  "<b>Lo publicado:</b> que ninguna norma armonizada del Reglamento de IA había llegado al Diario Oficial. "
+  "<b>La realidad:</b> la <b>EN 18286:2026</b>, de sistema de gestión de la calidad para los fines "
+  "reglamentarios de la Ley de IA, citada en el anexo de la <b>Decisión de Ejecución (UE) 2026/2274, de 12 de "
+  "octubre de 2026</b>. "
+  "<b>Fecha de publicación:</b> en el Diario Oficial serie L del <b>14 de octubre de 2026</b>, de modo que la "
+  "afirmación ya era falsa cuando se escribió. "
+  "<b>Efecto jurídico:</b> presunción de conformidad desde esa fecha, por el considerando 6 de esa decisión y el "
+  "artículo 40 del Reglamento (UE) 2024/1689. "
+  "<b>Lección de método, que es peor que el error:</b> un cero sobre normas armonizadas no se puede dar sin "
+  "barrer los actos que citan el reglamento, y así se hará a partir de ahora."),
+ ('«La Unión sancionó a la unidad Shahid Kaveh y a tres personas que la dirigen.» (lo publicó este boletín el 21 '
+  'de diciembre de 2026)',
+  "<b>Corrección de esta casa: dos la dirigen y el tercero la supervisa, y en un acto sancionador el cargo es "
+  "parte del motivo.</b> "
+  "<b>Texto del anexo:</b> que <b>Mahdi Lashgarian y Reza Salarvand</b> dirigen la unidad, y que <b>Hamid Reza "
+  "Lashgarian</b> es jefe del mando ciberelectrónico de la Guardia Revolucionaria iraní, el órgano del que la "
+  "unidad depende. "
+  "<b>Importancia del matiz:</b> dirigir una unidad y mandar el órgano del que cuelga son dos cosas distintas, "
+  "y la descripción del cargo es parte de la motivación de la inclusión. "
+  "<b>Lo que no cambia:</b> los cuatro designados, las cuatro congelaciones de fondos, los tres vetos de entrada y "
+  "las fechas de los dos actos del 14 de diciembre de 2026."),
+ ('«La fecha de ataque que dan los sitios de seguimiento de secuestro de datos es la fecha del ataque.»',
+  "<b>No lo es: es un campo calculado, y se ha vuelto a medir en vivo esta semana.</b> "
+  "<b>Lo que circula:</b> cronologías construidas con el campo de fecha de ataque de esos sitios, como si lo "
+  "declarase el atacante. "
+  "<b>Medición realizada:</b> en la entrada de la multinacional de alimentación, el campo de fecha de ataque y el "
+  "de descubrimiento están <b>a menos de una hora</b> el mismo día, que es la hora de la reivindicación. "
+  "<b>Señal que lo delata:</b> cuando marca «estimada» y cero días de diferencia, es la fecha de la reivindicación "
+  "reetiquetada. "
+  "<b>Consecuencia:</b> ese campo no sirve para datar un incidente y no se usa en este registro."),
 ]
 
-LAGUNAS = '<b>El registro crece en veinticinco entradas, suma diez actualizaciones sobre diez entradas antiguas, sube de nivel la causa de un caso que llevaba cuatro meses abierto y cierra cuatro seguimientos.</b> Seis fichas desarrolladas y diecinueve filas de tabla, con seis países. <b>Lo que de verdad pasó esta semana en el registro es un ascenso de etiqueta, y es el que este boletín llevaba esperando desde agosto.</b> <b>La campaña contra los controladores de refrigeración de la distribución alimentaria pasa de causa publicada en prensa a causa confirmada oficialmente</b>, porque la sostiene un acto jurídico de la Unión en vigor y no una noticia. <b>Es la demostración de para qué sirven dos campos y no uno:</b> el hecho estaba confirmado desde octubre por tres equipos de respuesta nacionales y por una cadena en su propia web, y la causa tardó cuatro meses más en poder escribirse. <b>Con un solo campo, ese caso habría estado mal etiquetado los cuatro meses, en un sentido o en el otro.</b> <b>Las dos cautelas que no desaparecen por haber ganado:</b> la cifra de 700 supermercados la publica el Consejo en su motivación y <b>no se ha podido establecer quién la produjo originalmente</b> ni existe validación independiente, y <b>ninguna de las cadenas afectadas ha reaccionado</b> a la atribución. <b>El patrón de vectores de la tanda, que sigue siendo el argumento de fondo.</b> De las veinticinco entidades nuevas, <b>solo una lleva vector distinto de sin determinar</b>, y es el grupo de comunidades de compras, <b>porque la propia entidad declara que la entrada fue por una herramienta de un proveedor externo</b>. <b>Las otras veinticuatro van sin determinar.</b> <b>Y el caso que mejor explica por qué no se infiere es justo esa única excepción.</b> La misma entidad describe el mismo vector <b>de tres maneras distintas en cuatro avisos</b>: la versión española añade «ampliamente utilizado en la industria», la alemana y la polaca dicen «de un proveedor externo» y la austriaca solo «una herramienta de software externa». <b>Ninguna de las cuatro nombra al proveedor ni a la herramienta.</b> <b>Y hay una versión que contradice al comunicado y que NO se publica, porque no se ha podido verificar.</b> Circula, atribuida a un comentario en el foro alemán de la propia entidad, que la entrada no habría sido por esa herramienta sino por software libre en el portátil de un empleado. <b>Se ha intentado por cuatro vías y ninguna la sostiene:</b> los comentarios no viajan en el documento de la página, el enlace permanente del comentario responde con recurso ya retirado, la ruta de la interfaz devuelve no encontrado, y al menos una publicación profesional alemana <b>da los comentarios por desactivados</b>. <b>Tres piezas alemanas leídas no la transcriben, y dos dicen expresamente que el método de hash no consta en el comunicado.</b> <b>Por eso no va entre comillas, con autor y con fecha: va como laguna declarada.</b> Publicar una contradicción documentada exige poder enseñar el segundo canal, y aquí no se puede. <b>Lo español de la semana, y es una tanda entera.</b> Entran veinte entidades españolas, y el reparto de calidad de fuente es el dato: <b>siete tienen aviso propio verificado</b>, con el gestor aeroportuario a la cabeza, que publica en dos días, nombra <b>las cinco autoridades</b> a las que ha acudido y deslinda la operativa del dato. <b>Las otras trece constan por un recuento de prensa</b> y sus canales propios no se han abierto uno a uno: <b>no es un cero, es una laguna, y en trece entradas a la vez</b>. <b>Un negativo verificado que vale más que muchos positivos.</b> Dos grupos sanitarios privados fueron <b>preguntados expresamente el 12 de diciembre</b> por cuántas personas estaban afectadas y <b>ninguno de los dos dio cifra</b>. No es que no se sepa: es que se preguntó y no se contestó, y eso es un dato distinto y mejor que un «sin determinar». <b>Dos casos que enseñan a no confundir acceso con brecha.</b> Una entidad pública estatal declara haber cortado un acceso no autorizado y <b>descarta por ahora filtración de datos personales</b>: publicarlo como brecha de datos sería afirmar más de lo que dice la fuente. Y una plataforma de pagos <b>apagó su servicio preventivamente</b> y dice no haber encontrado extracción, de modo que lo que hay es una decisión de continuidad y no un robo confirmado. <b>Cuatro seguimientos cerrados, y los cuatro con documento.</b> Uno: el gestor de contraseñas <b>publicó su análisis de causa raíz</b>, y corrige lo que este registro decía, porque ya no es «una cuenta y no se sabe cómo»: la entidad declara señuelo de empleo ejecutado en equipo personal y pivote por una sesión remota abierta. Dos: la aseguradora estadounidense <b>presentó su formulario de hecho relevante</b> el 15 de diciembre, que era el negativo más limpio del seguimiento y ya no lo es. Tres: el informe preliminar de la caída de almacenamiento en la nube <b>se publicó</b> hacia el 17 de diciembre y el proveedor <b>mantiene que no hubo actividad maliciosa</b>, con la causa en un defecto propio activado por su propio escáner de seguridad. Y cuatro: del fabricante de infraestructura como código hay aviso propio pero <b>NO consta análisis de causa raíz</b>, y no se afirma que exista. <b>Dos avisos de método nuevos.</b> Uno: <b>el perfil corporativo en una red social puede ser el único canal propio que existe</b>, como ha pasado con la pasarela de pagos española, que no tiene sala de prensa, ni centro de anuncios, ni página de estado, y cuya web redirige entera a un portal de autenticación. Dos: <b>la página de estado puede mentir por omisión mientras el blog ya lo cuenta</b>, y esta semana un proveedor de reseñas con aviso firmado por su primer ejecutivo seguía marcando todos los sistemas operativos cinco días después. <b>Dos huecos de taxonomía que siguen abiertos y necesitan decisión.</b> El primero, el de vector: una <b>vulnerabilidad propia, no identificada y declarada por la víctima</b> sigue sin casilla. <b>El segundo sigue costando entradas:</b> no hay nivel de causa para <b>una entidad que niega expresamente que el origen fuera un ataque</b>, de modo que la caída de almacenamiento en la nube del 13 de diciembre, con la causa cibernética descartada por el proveedor y dieciocho horas y media de impacto sobre veinticinco servicios dependientes, <b>sigue fuera del registro</b>. Es lo honesto y deja fuera un incidente de consecuencia material grande. <b>Fuentes no alcanzadas, una a una.</b> El perfil propio de la pasarela de pagos, cuya publicación <b>no se ha podido abrir en su origen</b>, de modo que su texto consta por cuatro transcripciones coincidentes. La página del aviso austriaco del grupo de comunidades de compras, con verificación anti robot que <b>no se ha tocado</b>, de modo que su fecha exacta consta pero sin abrir. La categoría de anuncios del sitio británico del mismo grupo, <b>no localizada</b>, de modo que para el sitio francés el «no hay aviso» está comprobado abriendo su categoría y para el británico <b>solo por ausencia en buscador</b>, y así se dice. El aviso propio de la empresa de paquetería, un intento. Y el diario económico que publica la cifra mayor del caso de las tarjetas, bloqueado al recuperador. <b>Y lo que no se ha barrido, que también hay que decirlo:</b> los canales propios de las trece entidades españolas de la tanda de prensa, las designaciones nacionales de entidades críticas de los veintisiete y las autoridades de protección de datos de los Länder alemanes. <b>No se afirma ningún cero sobre ellos.</b> <b>Casos abiertos para la próxima edición.</b> El <b>26 de diciembre</b>, que es el plazo que un grupo extorsionador fijó para publicar los datos de la multinacional de alimentación, cuya propia página lleva <b>once días sin tocarse</b>. Si el grupo de comunidades de compras <b>corrige su comunicado</b> o da por fin cifra de cuentas, y si alguna de las dos autoridades implicadas se pronuncia. Si la pasarela de pagos publica categorías de datos en canal propio y no solo preguntada por un medio, y si la autoridad de protección de datos exige la comunicación a los titulares por la vía del artículo 34.4. Si el proveedor de reseñas dice por fin <b>cómo entraron, cuándo empezó el acceso y a qué reguladores ha notificado él</b>. Si los dos grupos sanitarios privados dan cifra. Si la autoridad letona resuelve su expediente sobre la operadora de telecomunicaciones, <b>sexta semana sin decisión</b>. Y si el fabricante de infraestructura como código publica causa raíz.'
+LAGUNAS = '<b>El registro sube a 318 entradas: 45 altas, 7 fichas desarrolladas y 38 filas de tabla, en ocho países, más once actualizaciones sobre diez entradas antiguas y tres campos de situación reescritos.</b> <b>El dato de la tanda es español y es de volumen:</b> <b>37 de las 45 altas son de España</b>, que es la mayor concentración española de todo el registro, y la mayoría son avisos propios de la entidad y no reivindicaciones. <b>Y el dato de calidad es el que de verdad importa, porque es el que sostiene el filtro:</b> de las 45 altas, <b>solo ocho declaran un vector distinto de sin determinar</b>, y las otras treinta y siete van sin determinar. <b>Rasgo común de esas ocho:</b> ninguna es una vulnerabilidad de producto. Son credenciales en tres casos, error de configuración en dos, vulnerabilidad del proveedor en dos y proveedor comprometido en uno. <b>Identidad, configuración y proceso de publicación:</b> eso es lo que declaran las entidades cuando declaran algo, y es exactamente donde no mira un escáner de vulnerabilidades. <b>El hallazgo de canal de la semana, y tiene diecisiete ejemplos:</b> hay <b>nueve entidades españolas que avisaron por correo a los afectados y no publicaron nada en su web</b>, y el organismo con el mayor corte de servicio público del año lo cuenta en una red social con la sala de prensa muda desde el 18 de diciembre. <b>Frente a eso, los que sí lo hacen bien y con fecha:</b> una eléctrica con página de incidencia propia, una empresa de paquetería con entrada de blog fechada, una cadena hotelera con aviso en cuatro idiomas y la cronología de su proveedor, una universidad con aviso urgente fechado y un gestor de contraseñas con dos informes con marcas de tiempo. <b>La diferencia no es el tamaño ni el sector:</b> es si existe o no una página pública y fechada. <b>El racimo hotelero deja de ser un incidente y pasa a ser seis, y eso cambia la lectura.</b> En la misma ventana hay <b>al menos seis proveedores de tecnología hotelera distintos</b> con incidente propio, y uno de ellos está fuera de España. <b>Efecto sobre la hipótesis:</b> la debilita, no la refuerza. <b>Y la pregunta que el encargo dejó abierta tiene respuesta, y es que NO consta:</b> ninguno de los dos hoteles por los que se preguntaba nombra a su proveedor, y uno de ellos sitúa el incidente en un proveedor de correo, que no es un gestor de canales. <b>Contradicción publicada en los dos sentidos, porque no se puede elegir una versión:</b> un proveedor declara que quedan fuera los datos de huéspedes, reservas, documentos de identidad y pagos, y su cliente declara que de los servidores de ese proveedor se descargaron datos de huéspedes incluido el documento de identidad. <b>Cuatro seguimientos cerrados y dos que no.</b> El gestor de contraseñas <b>publicó su análisis de causa raíz</b> el 17 de diciembre y su vector pasa de sin determinar a declarado por la entidad, con señuelo de empleo en equipo personal y salto por una conexión remota abierta. <b>El de infraestructura como código cerró la investigación sin declarar el vector</b>, que no es lo mismo que no constar: dice que está completa y no dice cómo entraron en sus sistemas de integración continua. <b>El plazo del 26 de diciembre no se cumplió</b>, y de paso queda demostrado que las dos reclamaciones de unos 987.900 registros son un solo volcado, con 509 registros de diferencia. <b>Y la autoridad letona entra en su octava semana sin resolver</b>, esta vez con cero verificado y no con laguna, porque su propia página se ha abierto y no dice nada del caso. <b>Un aviso que se anota y NO se fusiona, y es la decisión editorial de la semana.</b> El 21 de diciembre un cuarto fabricante de supervisores de frío publicó que su vulnerabilidad de credenciales previsibles <b>se ha explotado</b>, y eso se ha anotado en la ficha de la campaña del frío <b>como contexto y no como capítulo</b>. <b>Motivo:</b> porque ni el fabricante ni los dos equipos de respuesta que lo han recogido la relacionan con esa campaña, y nadie atribuye su explotación. <b>Es la misma regla que mantiene separado</b> el caso de los economatos militares de Estados Unidos de agosto de 2026, que ninguna autoridad ha vinculado con la campaña europea. <b>Dos huecos de taxonomía siguen abiertos y los dos necesitan decisión de David.</b> El primero, el de vector: una <b>vulnerabilidad propia, no identificada y declarada por la víctima</b> sigue sin casilla. <b>El segundo vuelve a costar una entrada:</b> no hay nivel de causa para una entidad que <b>niega expresamente que el origen fuera un ataque</b>, de modo que la caída de almacenamiento en la nube del 13 de diciembre sigue fuera del registro. <b>Y sobre esa caída hay un dato nuevo que conviene anotar:</b> el informe que el proveedor publicó hacia el 16 de diciembre <b>ya no se llama preliminar</b> y es un informe completo, de modo que la referencia apunta a un documento que ha cambiado de naturaleza. <b>Corrección de recuento que sale de ahí:</b> los servicios dependientes que enumera son <b>veinte</b> y no veinticinco, como publicó la edición 018. <b>Fuentes no alcanzadas, una a una.</b> El canal propio de la multinacional de alimentación, con acceso denegado en tres rutas, de modo que su texto consta por el índice del buscador y no por lectura en vivo. La pieza que documenta el caso de la cadena de electrónica, <b>no leída en literal</b>, por lo que esa alta entra con reserva. El aviso propio de una cadena hotelera grande, cuyas rutas candidatas y <b>una ruta falsa de control devuelven las cuatro el mismo código</b>, de modo que ahí el código no distingue lo que existe de lo que no. La entrada propia de la procesadora de pagos italiana, <b>no localizada</b>, de modo que su literal consta por transcripción de dos medios. La fecha del aviso de la cadena hotelera mejor documentada, que <b>no lleva fecha visible</b> y no se ha podido datar. Y los comunicados de dos sitios del grupo de comunidades de compras, no localizados, y otros dos con acceso denegado, que es bloqueo y no cero. <b>Lo que no se ha barrido, y también hay que decirlo:</b> los canales propios de la veintena larga de entidades españolas que constan por recuento de prensa, y las autoridades de protección de datos de los Länder alemanes. <b>No se afirma ningún cero sobre ellos.</b> <b>Nueve pistas verificables que NO entran todavía</b>, porque solo las sostiene prensa especializada: una cifra de 723.000 clientes en la filial suiza de una cadena de mobiliario, un grupo de reparto de comida que dice que los atacantes usaron herramientas basadas en inteligencia artificial, una operadora británica, una filial de servicios postales franceses con datos de perceptores de ayudas sociales, una financiera portuguesa, un portal de gestión de una entidad financiera con sospecha no confirmada, dos farmacias suizas, un proveedor alemán de boletines que declara vulnerabilidad desconocida y un hospital estadounidense cuya confirmación descansa solo en una página de preguntas frecuentes. <b>Casos abiertos para la próxima edición.</b> Si el organismo de tráfico recupera el servicio, publica nota propia alguna vez, declara vector o exfiltración, y <b>qué efecto jurídico tiene el levantamiento de la suspensión de plazos</b>, que tiene que comunicar por todos sus canales. Si el proveedor del racimo hotelero publica algo en algún canal propio, veintisiete días después. Si la procesadora de pagos italiana dice cuántas tarjetas y cuántos clientes, y si el Garante abre expediente. Si la plataforma de aprendizaje publica, como promete, el detalle del incidente con terceros expertos una vez restaurado el servicio, y si alguna institución española está entre las de acceso a datos y no solo entre las de la caída. Si los dos grupos sanitarios privados dan por fin cifra. Si el proveedor de valoraciones dice cómo entraron, cuándo empezó el acceso y a qué reguladores notificó él. Y si la siguiente publicación del catálogo de explotadas recoge por fin alguna de las cuatro vulnerabilidades que los fabricantes y los equipos de respuesta declaran explotadas y él no, <b>porque entonces la discrepancia pasa de dato a serie</b>.'
