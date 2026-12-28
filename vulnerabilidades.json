@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-28",
+  "fecha": "lunes 28 de diciembre de 2026",
+  "titular": "ITfoxtec.Identity.Saml2, la biblioteca con la que se federa media aplicacion .NET hecha a medida, comprueba la firma sobre una cadena de consulta que reconstruye ella misma y procesa otra distinta, de modo que una respuesta SAML forjada entra como el usuario que se elija. Pexip Infinity arrastra una ejecucion de codigo sin autenticar de 9,8 cuyo aviso es de noviembre, y el fabricante ya tiene dos criticas mas de diciembre que el registro nacional todavia no publica. La pasarela sshpiper acepta cualquier contrasena en sus complementos de Kubernetes y de YAML y llega con ello a los equipos de detras. El dato del dia es que las seis fichas que entran llevan el parche publicado desde hace semanas: hoy no toca parchear deprisa, toca revisar por que esto no entro en el ciclo. El catalogo de explotadas sigue sin publicar desde el 23 de diciembre y van seis dias: cero altas nuevas y seis plazos venciendo igual.",
+  "explotadas": 0,
+  "criticas": 31,
+  "umbral": 365,
+  "plazos": 6,
+  "incluidas": 6
+ },
+ {
   "iso": "2026-12-27",
   "fecha": "domingo 27 de diciembre de 2026",
   "titular": "La biblioteca xmlseclibs acepta firmas XML con clave HMAC vacia, de modo que una asercion SAML falsificada pasa por firmada, y viaja dentro de SimpleSAMLphp y de media docena de pasarelas de pago. OpenSign suma una segunda via de entrada sin autenticar y esta vez sin parche: el correo del firmante vale como usuario y como contrasena. El conector MySqlConnector de .NET acepta cualquier certificado justo cuando se configura VerifyCA o VerifyFull, asi que castiga a quien hizo lo correcto. La biblioteca eventsource arrastra una trampa de fecha de veinticuatro meses: el arreglo lleva publicado desde diciembre de 2024 y la ficha sale ahora. El catalogo de explotadas no publica desde el 23 y hoy es domingo: cero altas nuevas y seis plazos venciendo igualmente.",
