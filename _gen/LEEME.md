@@ -42,6 +42,10 @@ haría que fuese degradándose.
 > 10. **Para la 020:** la ley francesa 2026-1234 va a la portada (qué cambia, a quién alcanza, dónde inscribirse en
 >    ClubSSI, filiales de grupos españoles), con el proyecto irlandés y el búlgaro. Suecia pasa a verde en CER el
 >    1 de enero. En `CLAVE_2`, la corrección del mapa de la 019.
+> 11. **Lee la libreta de la vigilancia diaria** (desde el 29/12/2026): `vigilancia/pendiente-para-la-edicion.md`,
+>    en el proyecto «Briefing GRC», con la herramienta Projects. Trae los movimientos de transposición y los
+>    incidentes de la semana con su fuente. Todo lo que contiene entra en la edición o se explica en el resumen
+>    por qué no. Sus comprobaciones sirven para `vigilancia.py` si son de los últimos tres días.
 
 ## Qué se reescribe cada semana
 
