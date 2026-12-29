@@ -23,6 +23,7 @@ from silabas import blandear
 import redaccion  # [reglas-2026-12-25]
 import grafico
 import utiles
+import vigilancia
 import contenido as _cont
 try:
     import contexto as _contexto
@@ -43,6 +44,7 @@ if _RED_ERR and NUM >= redaccion.DESDE:
 # lamina tiene que estar en el texto del asunto: un grafico no anade datos.
 # Utilidades del lector, desde la edicion 019: filtro por cliente, calendario, hilos y audio.
 UTIL = NUM >= redaccion.DESDE
+vigilancia.revisa(NUM, FECHA_ISO, MAPA)
 GUION = getattr(_cont, "GUION", "") or ""
 for _k, _p in zip(PLAZOS_CLI, PLAZOS):
     utiles.perfiles(_k, "el plazo del %s" % _p[0])

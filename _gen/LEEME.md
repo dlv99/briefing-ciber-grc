@@ -31,6 +31,17 @@ haría que fuese degradándose.
 >    `dosieres/dosier-AAAA-MM-DD.md`, con dos o tres temas ya investigados en fuente primaria. Léelo con la
 >    herramienta Projects antes del PASO 1. Es material de partida: reconfirma lo que marca como movible y
 >    mira qué ha pasado de jueves a domingo. Si no hay dosier de esa semana, sigue sin él y dilo en el resumen.
+> 9. **Todo lo pendiente entra, siempre** (David, 29/12/2026: «cualquier transposición pendiente debería entrar,
+>    cualquiera. Y cualquier actualización igual. Al igual que cualquier incidente»). La 019 publicó que Francia
+>    no tenía ley cuatro días después de salir en su Diario Oficial, y tampoco recogió el proyecto irlandés ni el
+>    búlgaro. Desde la 020: (a) cada país pendiente de NIS2, CER o DORA se comprueba en su expediente oficial y en
+>    una búsqueda en su idioma, y se apunta en `vigilancia.py`; (b) todo movimiento cambia el mapa Y sale en la
+>    edición, aunque sea en una línea; una ley nueva es asunto prioritario; (c) todo incidente con consecuencia
+>    conocido desde la edición anterior entra en el registro con su etiqueta. Si uno se descarta por alcance, se
+>    dice cuál y por qué en el resumen de cierre. «Menos asuntos» nunca significa callar un movimiento de estos.
+> 10. **Para la 020:** la ley francesa 2026-1234 va a la portada (qué cambia, a quién alcanza, dónde inscribirse en
+>    ClubSSI, filiales de grupos españoles), con el proyecto irlandés y el búlgaro. Suecia pasa a verde en CER el
+>    1 de enero. En `CLAVE_2`, la corrección del mapa de la 019.
 
 ## Qué se reescribe cada semana
 
@@ -369,7 +380,8 @@ además «¿Quién llega antes?». Se revisa **cada lunes**:
 2. Da horizontes, no fechas inventadas: «este trimestre», «primer semestre de 2027», «más tarde»,
    y di qué lo descarta a corto plazo (por ejemplo, que ni siquiera haya pasado por el Consejo de
    Ministros). Menciona siempre la vía rápida si existe, como un real decreto-ley.
-3. Si nada cambió, actualiza solo la fecha de revisión. Si un Estado aprueba su ley, el bloque se
+3. **Nunca se cambia la fecha de revisión sin haber abierto el expediente ese día.** Lo que se abrió y lo que
+   decía se apunta en `vigilancia.py`, que aborta si falta. Si un Estado aprueba su ley, el bloque se
    sustituye por la fecha de entrada en vigor y se cuenta como asunto de la semana.
 
 > **Aviso del 22/09/2026.** El generador con el que se publicó la edición 004 no llegó al
