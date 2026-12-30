@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2026-12-30",
+  "fecha": "miercoles 30 de diciembre de 2026",
+  "titular": "CAREL boss: el fabricante confirma explotacion desde noviembre en los supervisores de refrigeracion y climatizacion, y su parche lleva ocho meses publicado. GLPI: una vulnerabilidad de 7,4 de octubre de 2020 entra hoy en el catalogo de explotadas, encadenada con un fallo del complemento GenericObject para llegar a ejecucion de codigo sin autenticar. Nu Html Checker entra en el catalogo un dia despues de que este correo lo descartara por nicho, y conviene decirlo. Rocket TE Web suma dos identificadores mas al aviso de ayer, pero con la misma version correctora.",
+  "explotadas": 4,
+  "criticas": 12,
+  "umbral": 47,
+  "plazos": 13,
+  "incluidas": 11
+ },
+ {
   "iso": "2026-12-29",
   "fecha": "martes 29 de diciembre de 2026",
   "titular": "PaperCut NG/MF esta bajo ataque dirigido: el fabricante confirma que los atacantes encadenan hasta cuatro fallos para ejecutar codigo en el servidor de aplicacion. Systancia CyberElements suma un 10,0 sin autenticar, ya explotado y encadenado hasta root en una pasarela de acceso remoto europea. SonicWall SMA1000 entra en el catalogo de explotadas con plazo el 31 de diciembre. Rocket Terminal Emulator Web es un 7,2 explotado que obliga a rotar credenciales de mainframe.",
