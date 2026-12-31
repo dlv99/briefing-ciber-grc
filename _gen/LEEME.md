@@ -347,6 +347,9 @@ bien investigados que una con treinta y cinco a medias.
 
 Las pone `utiles.py`. Con `NUM < 19` no sale nada: la 018 se regenera idéntica.
 
+- **Enlace fijo y archivo vivo** (31/12/2026). `https://briefing-ciber-grc.pages.dev/` es siempre la última
+  edición: es el que se comparte. Cada `ed-*.html` lee `ediciones.json` al abrirse, avisa si hay una más
+  reciente y rehace su archivo con todas. Automático (`utiles.hemeroteca`); las antiguas ya lo llevan.
 - **Filtro por cliente.** Cada asunto lleva en su noveno campo `"cli"`, una lista con `fin` (banca y
   seguros), `ene` (energía e industria), `san` (sanidad), `adm` (administración) y `tic` (proveedor
   TIC), o `"todos"`. Cada plazo, lo mismo en un quinto campo: `("8 ene 2027", True, "...", "...", ["fin"])`.

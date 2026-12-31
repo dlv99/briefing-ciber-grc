@@ -1348,4 +1348,23 @@ border:1.5px solid var(--oro);color:var(--oro);font:800 12px/1 var(--san)}
  setInterval(function(){if(document.hidden)return;
   var e=document.elementFromPoint(innerWidth/2,innerHeight/2),a=e&&e.closest("article[id],.inc[id]");if(!a)return;
   var c=a.id.slice(0,90);seg[c]=(seg[c]||0)+2;if(seg[c]>=8)suma(c);},2000);
-})();</script></body></html>
+})();</script><style>.aviso-ed{background:#fff4d6;color:#3d2c00;border-bottom:1px solid #e3c27a;padding:11px 18px;text-align:center;font:600 14px/1.45 Helvetica,Arial,sans-serif}
+.aviso-ed a{color:#0f2b46;font-weight:800;margin:0 7px;white-space:nowrap}.fijo{font:14px/1.5 Helvetica,Arial,sans-serif;margin:16px 0 0}
+.fijo button{margin-left:8px;padding:6px 12px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:600 13px Helvetica,Arial,sans-serif;cursor:pointer}</style>
+<script>(function(){var I="2026-12-28";fetch("ediciones.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+ d=d.filter(function(e){return /^\d{4}-\d\d-\d\d$/.test(e.iso);}).sort(function(a,b){return b.n-a.n;});if(!d.length)return;
+ function t(k,c,x){var e=document.createElement(k);if(c)e.className=c;e.textContent=x;return e;}
+ function n3(n){return ("00"+n).slice(-3);}
+ var u=d[0],yo=d.filter(function(e){return e.iso===I;})[0];
+ if(yo&&u.iso!==I){var v=t("div","aviso-ed","Estás leyendo la edición "+n3(yo.n)+", del "+yo.fecha+". "),a=t("a","","Ir a la última ("+n3(u.n)+")"),b=t("a","","Ver todas");
+  a.href="./";b.href="#archivo";b.onclick=function(e){e.preventDefault();if(typeof go==="function")go("archivo");};v.appendChild(a);v.appendChild(b);
+  var h=document.querySelector("header");h.parentNode.insertBefore(v,h.nextSibling);}
+ var s=document.getElementById("t-archivo");if(!s)return;var p=s.querySelector(".entradilla"),c=p&&p.nextElementSibling;if(!c)return;
+ p.textContent="Cada lunes se publica una edición nueva y se conservan todas. Ahora mismo hay "+d.length+" en el histórico.";
+ var f=t("p","fijo","Enlace fijo, siempre con la última edición: "),raiz=new URL("./",location.href).href,l=t("a","",raiz.replace(/^https?:\/\/|\/$/g,""));l.href=raiz;f.appendChild(l);
+ if(navigator.clipboard){var k=t("button","","Copiar");k.type="button";k.onclick=function(){navigator.clipboard.writeText(raiz).then(function(){k.textContent="Copiado";});};f.appendChild(k);}
+ p.parentNode.insertBefore(f,c);c.textContent="";
+ d.forEach(function(e){var x=t("a","ed","");x.href="ed-"+e.iso+".html";if(e.iso===I)x.style.cssText="background:var(--es-t);border-color:var(--es)";
+  x.appendChild(t("span","ed-n","Edición "+n3(e.n)));x.appendChild(t("span","ed-f",e.fecha));x.appendChild(t("span","ed-t",e.titular));
+  x.appendChild(t("span","ed-m",e.asuntos+" asuntos · "+e.plazos+" plazos vivos · "+e.periodo));c.appendChild(x);});
+}).catch(function(){});})();</script></body></html>
