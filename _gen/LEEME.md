@@ -52,6 +52,7 @@ haría que fuese degradándose.
 >    consta; nunca se deduce. Las fichas antiguas NO se reescriben. Cada bulo lleva su titular en `BULOS_TIT`
 >    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
 >    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
+>    En toda la edición, un párrafo con «<b>Título:</b> detalle» sale en puntos: escribe un título por idea.
 
 ## Qué se reescribe cada semana
 

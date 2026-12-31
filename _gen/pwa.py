@@ -445,7 +445,11 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   if(cur.trim())out.push(cur.trim());
   return out;}
- function enPuntos(p,min){var fs=frases(p.innerHTML);if(fs.length<2||p.textContent.length<(min||200))return null;
+ var ANCHA=!window.matchMedia("(max-width:700px)").matches;
+ function enPuntos(p,min){var fs=frases(p.innerHTML);
+  // en pantalla ancha, la frase sin título sigue dentro del punto anterior
+  if(ANCHA)fs=[].concat.apply([],fs.map(function(f){return f.replace(/([.!?»]<\/b>)\s+(?=<b>)/g,"$1\u0001").split("\u0001");})).reduce(function(o,f){if(o.length&&!/^<b\b/.test(f))o[o.length-1]+=" "+f;else o.push(f);return o;},[]);
+  if((fs.length<2&&!/^<b>[^<]*:<\/b>/.test(fs[0]||""))||p.textContent.length<(min||200))return null;
   var cab=null,tmp=document.createElement("div");tmp.innerHTML=fs[0];
   if(fs.length>2&&tmp.textContent.trim().length<48){cab=document.createElement("span");cab.className="bul-t";cab.innerHTML=fs.shift();}
   var ul=document.createElement("ul");ul.className="bul";
@@ -456,7 +460,7 @@ document.addEventListener("DOMContentLoaded",function(){
   while(b&&b.nodeType===3&&!b.nodeValue.trim())b=b.nextSibling;
   if(!b||b.nodeType!==1||b.tagName!=="B")return;
   var tt=b.textContent.trim(),total=li.textContent.trim();
-  if(tt.length<3||tt.length>95||total.length-tt.length<25)return;
+  if(tt.length<3||tt.length>(ANCHA?140:95)||total.length-tt.length<25)return;
   var t=document.createElement("span");t.className="pt";t.innerHTML=b.innerHTML.replace(/[\s,:;.]+$/,"");
   var d=document.createElement("span");d.className="pd";b.remove();
   while(li.firstChild)d.appendChild(li.firstChild);
@@ -543,6 +547,14 @@ document.addEventListener("DOMContentLoaded",function(){
   // en el móvil no hay ratón
   var w=document.createTreeWalker(document.querySelector("main")||document.body,NodeFilter.SHOW_TEXT),nd;
   while((nd=w.nextNode())){if(/Pasa el ratón por/.test(nd.nodeValue))nd.nodeValue=nd.nodeValue.replace(/Pasa el ratón por un país/g,"Toca un país").replace(/Pasa el ratón por cada país/g,"Toca cada país");}
+ }
+ // ── pantalla ancha: todo párrafo con «Título: detalle» va en puntos ──
+ if(ANCHA){
+  var rot=function(p){if(p.querySelector(".bul")||p.closest(".inc,.ficha,.arch,.fbar,.bu,.hist,table,button,summary")||["ante","cif","meta","pie","firma","titular"].some(function(c){return p.classList.contains(c);}))return;
+   var n=[].filter.call(p.querySelectorAll("b"),function(b){return /:\s*$/.test(b.textContent)||/^\s*:/.test((b.nextSibling||{}).nodeValue||"");}).length;
+   if(n>1||(n===1&&/^<b>[^<]*:<\/b>/.test(p.innerHTML.trim())))enPuntos(p,60);};
+  [].forEach.call(document.querySelectorAll("main p"),rot);
+  if(window.MutationObserver)[].forEach.call(document.querySelectorAll("#notaN,#explN"),function(el){new MutationObserver(function(){rot(el);}).observe(el,{childList:true});});
  }
  // ── al abrir: enlaces directos ──
  var hs=decodeURIComponent(location.hash.slice(1));

@@ -248,7 +248,7 @@ ANCHO = """
 @media screen and (min-width:1100px){
 main,.masthead,.nav-in,.busca{max-width:1800px;padding-left:44px;padding-right:44px}
 .col,footer{max-width:none}
-.col.izq>.entradilla,.col.izq>.tit{max-width:62em}.col.cab-n p{max-width:58em}
+.col.izq>.tit{max-width:none}.col.izq>.entradilla{max-width:62em}.col.cab-n p{max-width:58em}
 .col.filtros{margin-top:22px}.hilos{margin-top:30px;margin-bottom:22px}
 #t-portada>.col:first-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:56px;align-items:start}
 #t-portada>.col:first-child>*{grid-column:2;min-width:0}
@@ -258,7 +258,8 @@ main,.masthead,.nav-in,.busca{max-width:1800px;padding-left:44px;padding-right:4
 #t-portada .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 article[data-sec],#t-portada .clave,.nota-n.col,.col.panel,#t-incidentes>.col:last-child>.warn{columns:2;column-gap:48px}
 article[data-sec]>.ante,article[data-sec]>.tit-w,.col.panel>.et{column-span:all}
-article[data-sec]>.tit-w{max-width:1180px}
+article[data-sec]>.tit-w,article[data-sec]>.tit-w>*{max-width:none}article[data-sec]>.tit-w>:first-child{flex:1;text-wrap:wrap}
+.bul li{break-inside:avoid}
 article[data-sec]>h4{break-after:avoid;margin-top:0}
 article[data-sec]>.hist,.bulo,article[data-sec]>.read,article[data-sec]>.warn{break-inside:avoid}
 article[data-sec] p{orphans:3;widows:3}
@@ -315,7 +316,7 @@ CAL_CSS = """
 .bu .bul{margin-top:14px}
 
 #bulos[hidden]{display:none!important}#bulos-f{font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink3);margin-top:30px}
-.inc .bul{text-align:left}
+.bul,.bul li{text-align:left!important}
 @media screen and (min-width:701px){.inc dd .bul li,.inc .hoy .bul li{font-size:16px;margin-bottom:10px}.inc dd .bul li.td .pt{font-size:15px}
 .inc .crono .bul li{margin-bottom:5px;font-size:13.5px}.inc .crono .bul li.td .pt,.inc .crono .bul li.td .pd{display:inline;font-size:13.5px}.inc .crono .bul li.td .pt::after{content:": "}}
 
