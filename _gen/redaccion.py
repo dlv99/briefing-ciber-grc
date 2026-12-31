@@ -151,6 +151,10 @@ def partes(it):
     return tuple(it[:8]) + (extra,)
 
 
+# «¿Qué se sabe?» de una ficha nueva. Si un dato no consta, se escribe que no consta.
+FICHA_SABE = ("Hecho", "Vía de entrada", "Datos afectados", "Alcance", "Descartado", "Sin aclarar")
+
+
 def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1="", clave_2=""):
     """Devuelve (errores, avisos). Quien llama decide si aborta: web.py lo hace
     cuando num >= DESDE."""
@@ -187,6 +191,24 @@ def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1=
             if _re.search(r"\b(hoy|mañana|ayer|esta semana|este (lunes|martes|miércoles|jueves|viernes))\b", texto(p[2]), _re.I):
                 avi.append("Plazo del %s: fecha relativa. Ese texto acaba en el calendario del lector, "
                            "donde «mañana» no significa nada: pon la fecha." % p[0])
+    # Estructuras fijas desde la 020 (David, 31/12/2026): todas las fichas y todos los bulos se cuentan igual
+    if num >= 20:
+        try:
+            from incidentes import BULOS_TIT as _bt
+        except ImportError:
+            _bt = []
+        if len(_bt) != len(bulos):
+            err.append("BULOS_TIT lleva %d titulares y hay %d bulos: uno por bulo, en el mismo orden." % (len(_bt), len(bulos)))
+        for b in bulos:
+            if not _re.match(r"\s*<b>[^<]+</b>", b[1]) or "<b>Lo que circula:</b>" not in b[1]:
+                err.append("Bulo «%s»: empieza por el veredicto en negrita y lleva «<b>Lo que circula:</b>» y luego "
+                           "sus puntos con título." % texto(b[0])[:48])
+        for r in incidentes:
+            if r.get("ed") == num and r.get("detalle") == "ficha":
+                pos = [r.get("sabe", "").find("<b>%s:</b>" % k) for k in FICHA_SABE]
+                if min(pos) < 0 or pos != sorted(pos):
+                    err.append("Incidente %s, campo sabe: faltan títulos o van desordenados. Son, por este orden: %s."
+                               % (r.get("id"), ", ".join("«%s»" % k for k in FICHA_SABE)))
     for b in bulos:
         revisa_texto(b[1], "Bulo %s" % texto(b[0])[:48], err, avi, exige_titulo=False)
     for r in incidentes:

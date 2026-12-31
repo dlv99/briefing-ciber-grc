@@ -299,6 +299,26 @@ def calendario_inc(incidentes, fecha_iso, sectores):
 
 
 CAL_CSS = """
+@media screen and (min-width:701px){.bul{list-style:none;margin:6px 0 0;padding:0}.bul li{position:relative;padding:0 0 0 18px;margin:0 0 10px;font-size:16px;line-height:1.5}
+.bul li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--ac,#B71C1C)}
+.bul li.td .pt{display:block;font:700 15px/1.35 Inter,system-ui,sans-serif;color:var(--ink);margin-bottom:2px}.bul li.td .pd{display:block;color:var(--ink2)}
+.bul-t{display:block;font-weight:700;margin-bottom:6px}.con-bul::first-letter{all:unset}
+.inc .est .bul li,.inc .est .bul li.td .pt{font-size:14.5px}}
+.bu{text-align:left;hyphens:manual;break-inside:avoid}
+.bu-k{display:inline-block;font:700 11.5px/1 Inter,system-ui,sans-serif;padding:6px 9px;border-radius:4px;color:#fff;background:#B71C1C}
+.bu-k[data-k=T]{background:#8A4B00}.bu-k[data-k=S]{background:#4A5561}.bu-k[data-k=E]{background:#0f2b46}
+.bu .bu-t{font:700 21px/1.3 var(--ser);color:var(--ink);margin:10px 0 12px;text-wrap:balance}
+.bu p.bu-l,.bu p.bu-l:last-child{text-align:left;margin:0 0 10px;padding:0 0 0 14px;border-left:4px solid #C2362F;font-size:16px;line-height:1.5;color:var(--ink2)}
+.bu p.bu-s{border-left-color:#2E7D32;color:var(--ink);font-weight:600}
+.bu-l>b:first-child{display:block;font:700 13px/1.4 Inter,system-ui,sans-serif;color:#C2362F}.bu-s>b:first-child{color:#2E7D32}
+@media(prefers-color-scheme:dark){.bu-l>b:first-child{color:#FF8A80}.bu-s>b:first-child{color:#81C784}.bu-k[data-k=E]{background:#2A5C8C}}
+.bu .bul{margin-top:14px}
+
+#bulos[hidden]{display:none!important}#bulos-f{font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink3);margin-top:30px}
+.inc .bul{text-align:left}
+@media screen and (min-width:701px){.inc dd .bul li,.inc .hoy .bul li{font-size:16px;margin-bottom:10px}.inc dd .bul li.td .pt{font-size:15px}
+.inc .crono .bul li{margin-bottom:5px;font-size:13.5px}.inc .crono .bul li.td .pt,.inc .crono .bul li.td .pd{display:inline;font-size:13.5px}.inc .crono .bul li.td .pt::after{content:": "}}
+
 .calinc{margin-top:26px;margin-bottom:22px}
 .ci-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .ci-n{display:flex;gap:8px}
@@ -384,3 +404,30 @@ function mira(){if(document.hidden||document.getElementById("nueva")||(v0&&Date.
   if(!v0){v0=v;return;}if(v===v0)return;var b=document.createElement("button");b.id="nueva";b.type="button";b.textContent="Hay una versión nueva. Actualizar";
   b.onclick=function(){location.reload();};document.body.appendChild(b);}).catch(function(){});}
 mira();document.addEventListener("visibilitychange",mira);addEventListener("focus",mira);setInterval(mira,600000);})();</script>"""
+
+
+# Bulos (31/12/2026, pedido por David: titulares distintos y una estructura fija para leerlos).
+# Siempre igual: tipo, titular, «Se dice», «Veredicto» y los detalles en puntos.
+def bulo_html(frase, texto, titular="", marca=lambda t: t):
+    import re
+    m = re.match(r"\s*<b>(.+?)</b>\s*(.*)$", texto, re.S)
+    ver, resto = (m.group(1), m.group(2)) if m else ("", texto)
+    tipo = ("Trampa de fecha" if ver.startswith("Trampa de fecha") else
+            "Error nuestro" if ver.startswith("Corrección de esta casa") else
+            "Sin confirmar" if ver.startswith("No es publicable") else "Falso")
+    li = ""
+    for tr in re.split(r"(?=<b>[^<:]{3,80}:</b>)", resto):
+        if not tr.strip():
+            continue
+        k = re.match(r"<b>([^<:]{3,80}):</b>\s*(.*)$", tr.strip(), re.S)
+        if k:
+            d = k.group(2)
+            d = re.sub(r"^((?:<[^>]+>)*)([a-záéíóúñ])", lambda x: x.group(1) + x.group(2).upper(), d)
+            li += f'<li class="td"><span class="pt">{k.group(1)}</span><span class="pd">{marca(d)}</span></li>'
+        else:
+            li += f"<li>{marca(tr.strip())}</li>"
+    return (f'<div class="bulo bu"><span class="bu-k" data-k="{tipo[0]}">{tipo}</span>'
+            + (f'<h3 class="bu-t">{titular}</h3>' if titular else "")
+            + f'<p class="bu-l bu-n"><b>Se dice</b>{frase}</p>'
+            + (f'<p class="bu-l bu-s"><b>Veredicto</b>{marca(ver)}</p>' if ver else "")
+            + (f'<ul class="bul">{li}</ul>' if li else "") + "</div>")

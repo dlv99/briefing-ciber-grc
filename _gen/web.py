@@ -8,7 +8,7 @@ from contenido import (SEC, SEC_DARK, HOT, HOTBG, ITEMS, PLAZOS, BULOS,
                        NUM, FECHA_ISO, FECHA_TXT, PERIODO, TITS)
 from glosario import entradas as GLOS, CATS as GCATS
 from mapa import EST, REJILLA, PAIS, NORMAS, D as MAPA
-from incidentes import (INCIDENTES, FICHAS, TABLA, BULOS, LAGUNAS,
+from incidentes import (INCIDENTES, FICHAS, TABLA, BULOS, BULOS_TIT, LAGUNAS,
                         SECTORES, TIPOS, VECTORES,
                         NIVELES_HECHO, NIVELES_CAUSA, ORIGENES)
 
@@ -481,7 +481,8 @@ padding:23px 25px;margin:0 0 13px}}
 .tabi th:last-child,.tabi td:last-child{{padding-right:0}}
 .tabi td.pt{{white-space:nowrap;color:var(--ink3);font-variant-numeric:tabular-nums}}
 .tabi td.pt a{{display:block;margin-top:5px}}
-.tabi .mini{{display:inline-block;font:600 10px/1.35 var(--san);padding:3px 6px;
+.tabi td.ci .nada,.tabi td.ci i,.tabi td.ci u,.tabi td.cf span,.tabi td.ent em,.tabi td.pt,.tabi td.pt time,.tabi td.pt a,.tabi td.pt abbr{{font-size:13px;line-height:1.45}}
+.tabi .mini{{display:inline-block;font:600 11.5px/1.35 var(--san);padding:3px 6px;
  border-radius:3px;border:1px solid var(--tg);color:var(--tg);margin:0 4px 4px 0;
  white-space:normal;max-width:100%}}
 .tabi tr.det td{{padding-top:0;border-bottom:1px solid var(--hair)}}
@@ -1057,13 +1058,14 @@ def render(eds, permalink=False):
                 ARCHIVO_AP.append({"id": r["id"], "donde": "fila", "ord": i, "html": h})
         A('</tbody></table></div>'
           '<p class="vacio" id="vacio-t" hidden>Ninguna fila encaja con ese filtro.</p></div>')
-    A(f'<div class="col panel no-busca" style="background:var(--hair);margin-top:30px">'
+    A(f'<p class="col no-busca" id="bulos-f" hidden>Los bulos de la semana no se reparten por filtros: están todos en <a href="#extra" onclick="go(\'extra\');scrollTo(0,0);return false">Correcciones</a>.</p>'
+      f'<div class="col panel no-busca" id="bulos" style="background:var(--hair);margin-top:30px">'
       f'<span class="et" style="color:var(--ink3)">Bulos y trampas de fecha</span>'
       f'<p style="margin:0 0 15px;font-size:15px;color:var(--ink3)">Esto no es la papelera de '
       f'lo no confirmado, que ahora entra al registro con su etiqueta. Aquí solo lo que está '
       f'<b>comprobado y desmentido</b>, y lo que circula como actual sin serlo.</p>')
-    for t, rz in BULOS:
-        A(f'<p style="margin:0 0 13px"><b>{t}.</b> {rz}</p>')
+    for _i, (t, rz) in enumerate(BULOS):
+        A(utiles.bulo_html(t, rz, BULOS_TIT[_i] if _i < len(BULOS_TIT) else ""))
     A(f'</div><div class="col" style="margin-top:22px"><p class="warn">{LAGUNAS}</p></div></section>')
 
 
@@ -1144,9 +1146,9 @@ def render(eds, permalink=False):
       f'no ha cambiado.</p></div>'
       f'<div class="col panel" style="background:var(--hot-t)">'
       f'<span class="et" style="color:var(--hot)">Correcciones</span>')
-    for f_, t in BULOS:
+    for _i, (f_, t) in enumerate(BULOS):
         v = set()
-        A(f'<div class="bulo"><p class="f"><span>&#10007;</span>{f_}</p><p>{marcar(t, v)}</p></div>')
+        A(utiles.bulo_html(f_, t, BULOS_TIT[_i] if _i < len(BULOS_TIT) else "", lambda h: marcar(h, v)))
     A(f'</div><div class="col panel sil" style="background:var(--fin-t)">'
       f'<span class="et" style="color:var(--fin)">Comprobado y sin novedad</span>')
     for b, t in SILENCIO:
@@ -1263,6 +1265,8 @@ def render(eds, permalink=False):
       'const cu=document.getElementById("cuenta");'
       'if(cu)cu.innerHTML=n===TOT_INC?"<b>"+TOT_INC+"</b> incidentes"'
       ':"<b>"+n+"</b> de "+TOT_INC;'
+      'const bu=document.getElementById("bulos"),bf=document.getElementById("bulos-f");'
+      'if(bu){bu.hidden=!!(selS.size||selT.size||selV.size||selN.size||fD1||fD2);if(bf)bf.hidden=!bu.hidden;}'
       'const lp=document.getElementById("limpiar");'
       'if(lp)lp.hidden=!(selS.size||selT.size||selV.size||selN.size||fD1||fD2||fEd);'
       'if(typeof pintaDD==="function")pintaDD();}'

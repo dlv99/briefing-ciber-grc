@@ -46,6 +46,12 @@ haría que fuese degradándose.
 >    en el proyecto «Briefing GRC», con la herramienta Projects. Trae los movimientos de transposición y los
 >    incidentes de la semana con su fuente. Todo lo que contiene entra en la edición o se explica en el resumen
 >    por qué no. Sus comprobaciones sirven para `vigilancia.py` si son de los últimos tres días.
+> 12. **Estructura fija de fichas y bulos** (David, 31/12/2026; rige desde la 020 y `web.py` ABORTA si falta).
+>    El campo `sabe` de cada ficha nueva lleva estos seis títulos en negrita con dos puntos y por este orden:
+>    Hecho, Vía de entrada, Datos afectados, Alcance, Descartado, Sin aclarar. Si algo no consta, se escribe que no
+>    consta; nunca se deduce. Las fichas antiguas NO se reescriben. Cada bulo lleva su titular en `BULOS_TIT`
+>    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
+>    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
 
 ## Qué se reescribe cada semana
 

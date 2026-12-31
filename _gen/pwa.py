@@ -445,7 +445,7 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   if(cur.trim())out.push(cur.trim());
   return out;}
- function enPuntos(p){var fs=frases(p.innerHTML);if(fs.length<2||p.textContent.length<200)return null;
+ function enPuntos(p,min){var fs=frases(p.innerHTML);if(fs.length<2||p.textContent.length<(min||200))return null;
   var cab=null,tmp=document.createElement("div");tmp.innerHTML=fs[0];
   if(fs.length>2&&tmp.textContent.trim().length<48){cab=document.createElement("span");cab.className="bul-t";cab.innerHTML=fs.shift();}
   var ul=document.createElement("ul");ul.className="bul";
@@ -482,14 +482,16 @@ document.addEventListener("DOMContentLoaded",function(){
    bt.onclick=function(){var p=a.classList.toggle("plegado");bt.textContent=p?txtC:txtA;if(p)a.scrollIntoView({block:"start"}),window.scrollBy(0,-80);};
    a.classList.add("plegado");a.appendChild(bt);
   });
-  // ── fichas de incidentes: puntos con título y detalle, y plegado (solo en el móvil) ──
+ }
+ {
+  // ── fichas de incidentes: puntos con título y detalle en todas las pantallas; plegado, solo en el móvil ──
   // A la vista quedan la cabecera, el estado, las cifras y «¿Dónde está hoy?»; si el caso no
   // lo trae, los tres primeros puntos de «¿Qué se sabe?». Lo demás, tras «Leer la ficha entera».
   function fichaInc(f){
    if(f.getAttribute("data-pt"))return;f.setAttribute("data-pt","1");
    f.style.setProperty("--ac","#B71C1C");
-   [].forEach.call(f.querySelectorAll(".hoy > p, p.est, p.crono, dl dd > p:not(.fte)"),function(p){enPuntos(p);});
-   var dl=f.querySelector("dl");if(!dl)return;
+   [].forEach.call(f.querySelectorAll(".hoy > p, p.est, p.crono, dl dd > p:not(.fte)"),function(p){enPuntos(p,60);});
+   var dl=f.querySelector("dl");if(!dl||!window.matchMedia("(max-width:700px)").matches)return;
    var n=0;function oc(e){e.classList.add("resto");n++;}
    var cr=f.querySelector("p.crono");if(cr)oc(cr);
    var hoy=f.querySelector(":scope > .hoy"),vistoDd=false;
