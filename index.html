@@ -1367,4 +1367,36 @@ border:1.5px solid var(--oro);color:var(--oro);font:800 12px/1 var(--san)}
  d.forEach(function(e){var x=t("a","ed","");x.href="ed-"+e.iso+".html";if(e.iso===I)x.style.cssText="background:var(--es-t);border-color:var(--es)";
   x.appendChild(t("span","ed-n","Edición "+n3(e.n)));x.appendChild(t("span","ed-f",e.fecha));x.appendChild(t("span","ed-t",e.titular));
   x.appendChild(t("span","ed-m",e.asuntos+" asuntos · "+e.plazos+" plazos vivos · "+e.periodo));c.appendChild(x);});
-}).catch(function(){});})();</script></body></html>
+}).catch(function(){});})();</script><style id="ancho">
+@media screen and (min-width:1100px){
+main,.masthead,.nav-in,.busca{max-width:1800px;padding-left:44px;padding-right:44px}
+.col,footer{max-width:none}
+.col.izq>.entradilla,.col.izq>.tit{max-width:62em}.col.cab-n p{max-width:58em}
+.col.filtros{margin-top:22px}.hilos{margin-top:30px;margin-bottom:22px}
+#t-portada>.col:first-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:56px;align-items:start}
+#t-portada>.col:first-child>*{grid-column:2;min-width:0}
+#t-portada>.col:first-child>.ante,#t-portada>.col:first-child>.clave{grid-column:1/-1}
+#t-portada>.col:first-child>.tsum{grid-column:1;grid-row:2/5;margin-top:0}
+#t-portada>.col:first-child>.utiles{margin-top:0}
+#t-portada .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+article[data-sec],#t-portada .clave,.nota-n.col,.col.panel,#t-incidentes>.col:last-child>.warn{columns:2;column-gap:48px}
+article[data-sec]>.ante,article[data-sec]>.tit-w,.col.panel>.et{column-span:all}
+article[data-sec]>.tit-w{max-width:1180px}
+article[data-sec]>h4{break-after:avoid;margin-top:0}
+article[data-sec]>.hist,.bulo,article[data-sec]>.read,article[data-sec]>.warn{break-inside:avoid}
+article[data-sec] p{orphans:3;widows:3}
+.nota-n.col{max-width:none}
+#lista-inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#lista-inc>.inc{margin:0}
+#t-glosario>.col:last-child{columns:2;column-gap:56px}
+#t-glosario .gl{break-inside:avoid}#t-glosario .gcat{break-after:avoid}
+#t-archivo .col>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+#t-archivo .ed{margin:0}
+.mapa-w{grid-template-columns:minmax(0,1fr) 400px!important}
+.euromapa{max-height:900px}
+}
+@media screen and (min-width:1600px){
+article[data-sec],.nota-n.col,.col.panel,#t-incidentes>.col:last-child>.warn,#t-glosario>.col:last-child{columns:3}
+#lista-inc,#t-archivo .col>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style></body></html>

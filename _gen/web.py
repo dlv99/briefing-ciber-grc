@@ -1369,7 +1369,8 @@ def render(eds, permalink=False):
       'go(location.hash.slice(1)||"portada");'
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'
       '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '')
-      + (f'<script>{utiles.JS}</script>{utiles.medir(NUM)}' if UTIL else '') + utiles.hemeroteca(FECHA_ISO) + '</body></html>')
+      + (f'<script>{utiles.JS}</script>{utiles.medir(NUM)}' if UTIL else '') + utiles.hemeroteca(FECHA_ISO)
+      + (f'<style id="ancho">{utiles.ANCHO}</style>' if UTIL else '') + '</body></html>')
     return "".join(o)
 
 ARCHIVO_AP = []
