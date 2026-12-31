@@ -1,0 +1,299 @@
+{
+ "iso": "2026-12-31",
+ "fecha": "jueves 31 de diciembre de 2026",
+ "cierre": "07:55 CET",
+ "titular": "PaperCut confirma ataques dirigidos contra servidores expuestos y un encadenamiento de hasta cuatro fallos hasta ejecucion de codigo: cuatro de sus vulnerabilidades entran hoy en el catalogo de explotadas y dos de ellas ni siquiera son criticas. Trellix HX Console suma otras tres encadenadas, una de 10,0, en la consola del propio EDR. VMware vCenter entra explotada con un 7,2 del fabricante, que es la mejor prueba del mes de que la puntuacion no manda.",
+ "kpi": {
+  "explotadas": 8,
+  "criticas": 12,
+  "umbral": 69,
+  "plazos": 15,
+  "caidas": 3
+ },
+ "nota": "642 fichas revisadas del 30 y del 31 de diciembre. 69 nuevas pasan el umbral de 9,0: 12 incluidas y 57 descartadas por no tener base instalada real aqui. Otras 25 criticas del 30 ya las cogio el correo de ayer en la madrugada y no se cuentan dos veces. El catalogo publico 8 altas, su dia mas cargado de la serie.",
+ "grupos": [
+  {
+   "t": "Puesto y perimetro",
+   "ic": "puesto",
+   "e": [
+    ["impresion", "Gestion de impresion"],
+    ["endpoint", "Antivirus y EDR"],
+    ["red", "Red y perimetro"]
+   ]
+  },
+  {
+   "t": "Virtualizacion y sistemas",
+   "ic": "sistemas",
+   "e": [
+    ["virt", "Virtualizacion y VDI"],
+    ["ha", "Alta disponibilidad Linux"]
+   ]
+  },
+  {
+   "t": "Desarrollo y componentes",
+   "ic": "dev",
+   "e": [
+    ["comp", "Bibliotecas y componentes"]
+   ]
+  },
+  {
+   "t": "Identidad",
+   "ic": "identidad",
+   "e": [
+    ["sso", "SSO y proxy de autenticacion"]
+   ]
+  },
+  {
+   "t": "Industrial y control",
+   "ic": "industrial",
+   "e": [
+    ["ics", "SCADA y supervision"],
+    ["redot", "Red industrial"]
+   ]
+  },
+  {
+   "t": "Negocio y web",
+   "ic": "web",
+   "e": [
+    ["erp", "ERP / CRM"]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "PaperCut NG y PaperCut MF",
+   "ini": "PC",
+   "area": "Gestion de impresion corporativa",
+   "ic": "puesto",
+   "punt": "9,8",
+   "cves": "CVE-2026-94182, CVE-2026-160619, CVE-2026-160616, CVE-2026-160618 (4 CVE)",
+   "tags": ["impresion"],
+   "res": "<b>Subir a:</b> PaperCut NG/MF 26.0.8 en la rama 26.x o 25.0.15 en la rama 25.x, actualizando el servidor de aplicacion y todos los servidores de sitio a la vez. <b>Si vas por 24.x o anterior:</b> el fabricante dice que no hay correccion para esas ramas y que hay que migrar a 26.0.8. <b>Apano si hoy no puedes:</b> bloquear el acceso entrante desde internet, proxy inverso incluido, y revisar las restricciones por direccion IP en Options, Advanced, Security y en las direcciones permitidas de estaciones de liberacion.",
+   "apl": "<b>Producto y versiones:</b> PaperCut NG y MF por debajo de 26.0.8 y por debajo de 25.0.15. <b>Condicionante:</b> el fabricante situa los ataques contra servidores publicados en internet, no contra instalaciones internas. <b>Base instalada aqui:</b> es el gestor de impresion y de cuotas por defecto de universidades, hospitales, ayuntamientos y despachos espanoles, y se publica a menudo para que el personal libere trabajos desde fuera.",
+   "imp": "<b>Lo declara el propio fabricante, no solo CISA:</b> escribe que ha recibido avisos de ataques dirigidos contra servidores PaperCut expuestos y que ha confirmado que combinando varios fallos se puede ejecutar codigo en el servidor de aplicacion. <b>Encadenamiento dicho con todas las letras:</b> el boletin afirma que los ataques encadenaron hasta cuatro vulnerabilidades y varios pasos para llegar a la ejecucion remota. <b>Historial del producto, que es el peor del dia:</b> PaperCut acumula nueve entradas en el catalogo de explotadas y dos de ellas, las de 2023, figuran con uso conocido por grupos de ransomware.",
+   "fu": [
+    ["Boletin de PaperCut del 29 de diciembre de 2026", "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"],
+    ["Entrada en el catalogo de explotadas", "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"]
+   ],
+   "det": "<p><b>Las cuatro, por separado:</b> CVE-2026-94182 es autenticacion debil en la funcion XML-RPC de la estacion de liberacion, con token predecible y atributos de autorizacion que vienen del cliente, y permite a un atacante sin autenticar obtener un token valido durante la inicializacion. CVE-2026-160619 es deserializacion de datos no fiables en la integracion con dispositivos, y ejecuta codigo con los privilegios del servidor de aplicacion si el atacante consigue dejar un fichero en una ruta sensible. CVE-2026-160616 permite a un usuario autenticado sin privilegios cambiar configuracion restringida, es decir quitar controles de seguridad. CVE-2026-160618 deja escribir ficheros con contenido elegido en cualquier carpeta donde escriba la cuenta del servidor, a traves del destino de los trabajos de escaneo.</p><p><b>Por que importan las dos que no son criticas:</b> 160616 puntua 7,1 y 160618 puntua 5,9 en el baremo de su CNA. Por si solas no habrian entrado nunca en este correo. Estan aqui porque son eslabones del encadenamiento que el fabricante describe, y ese es justamente el argumento de este correo: el riesgo no esta en la cifra de cada pieza sino en la cadena.</p><p><b>Indicadores de compromiso que da el fabricante,</b> y pide revisarlos incluso si ya has actualizado: cuentas desconocidas o con nombres que imitan a los de un administrador, cuentas creadas y borradas enseguida, cambios inesperados en derechos de administracion, acciones de escaneo o servidores de sitio que nadie de tu equipo dio de alta, complementos inesperados con extension jar en la carpeta server/lib-ext del directorio de instalacion, que en la mayoria de instalaciones no contiene ninguno, un fichero server.log ausente, recortado o alterado, reinicios de servicio sin explicacion, y en los registros la linea que anuncia la creacion de una accion de escaneo llamada Scan to Archive.</p><p><b>Cronologia, porque explica el trabajo pendiente:</b> boletin del 10 de diciembre, aviso anticipado del 24 de diciembre pidiendo restringir el acceso y buscar indicios, publicacion de 26.0.8 y 25.0.15 el 29 de diciembre y entrada de las cuatro en el catalogo el 30. El fabricante advierte de que hay que instalar 26.0.8 aunque ya se siguiera el boletin del 10 de diciembre, y de que las estaciones de liberacion en equipos aparte dejan de conectar tras actualizar si no se hicieron antes los pasos de fortificacion de aquel boletin: eso es trabajo de campo, no solo un parche.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Trellix HX Console",
+   "ini": "TX",
+   "area": "Consola de deteccion y respuesta en el puesto",
+   "ic": "puesto",
+   "punt": "10,0",
+   "cves": "CVE-2026-13403, CVE-2026-107101, CVE-2026-107105 (3 CVE)",
+   "tags": ["endpoint"],
+   "res": "<b>Subir a:</b> una version posterior a HX Console 10.0.5, que es la ultima afectada segun el registro del fabricante. <b>Donde esta la nota de version:</b> el articulo 000015975 del soporte de Trellix, que es el unico enlace que el propio CNA aporta. <b>Apano si hoy no puedes:</b> sacar la consola de internet y dejarla solo accesible desde la red de administracion, porque los tres fallos se explotan por red y sin credenciales.",
+   "apl": "<b>Producto y versiones:</b> Trellix HX Console 10.0.5 y todas las anteriores, segun el campo de versiones afectadas del registro del CNA. <b>Que es:</b> la consola de gestion de la antigua linea FireEye HX, hoy Trellix, para deteccion y respuesta en el puesto. <b>Base instalada aqui:</b> banca, seguros, energia y administracion publica espanolas que vienen de FireEye, normalmente como anexo instalado en casa junto al resto de la plataforma.",
+   "imp": "<b>El catalogo declara el encadenamiento de las tres:</b> cada una de las tres fichas dice que puede encadenarse con las otras dos, y la combinacion lleva de ningun acceso a ejecucion de ordenes. <b>Lo que falla es la propia herramienta de seguridad:</b> una consola de EDR tiene agentes en todos los puestos y credenciales para hablar con ellos, asi que comprometerla da acceso privilegiado al parque entero. <b>Historial del fabricante:</b> Trellix no tenia ninguna entrada previa en el catalogo de explotadas, y estas tres son las primeras, asi que aqui no hay historial que invocar y se dice.",
+   "fu": [
+    ["Registro del CNA de Trellix para CVE-2026-13403", "https://cveawg.mitre.org/api/cve/CVE-2026-13403"],
+    ["Entrada en el catalogo de explotadas", "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"]
+   ],
+   "det": "<p><b>La cadena, en el orden que la describe CISA:</b> CVE-2026-107101 es una elusion de autenticacion por suplantacion, porque la consola no valida bien la cabecera Host, y permite a un atacante sin autenticar llegar a informacion protegida. CVE-2026-107105 es otra elusion, esta vez por via alternativa, y permite saltarse los controles de autorizacion y subir ficheros al directorio de actualizacion de contenido de seguridad. CVE-2026-13403 es una falsificacion de peticion en el servidor en un extremo de generacion de PDF que no pide autenticacion: acepta un parametro de consulta con codigo arbitrario, provoca peticiones desde el servidor y permite ejecutar ordenes.</p><p><b>Trampa de fecha, y de las claras:</b> las tres fichas se publicaron en el registro nacional el 14 de diciembre, hace diecisiete dias. Lo que ocurre hoy no es que sean nuevas, sino que entran en el catalogo de explotadas. El mensaje no es parchea ya una novedad, es revisa por que una elusion de autenticacion sin credenciales en la consola del EDR lleva dos semanas y media publicada sin entrar en el ciclo.</p><p><b>Y un detalle que conviene leer dos veces:</b> en CVE-2026-107101 la puntuacion del registro nacional es un 10,0 en el baremo antiguo, por encima del 9,2 que publica el propio fabricante en el nuevo. Es poco frecuente que el registro puntue mas alto que el CNA y esta recogido abajo como discrepancia.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "VMware vCenter",
+   "ini": "VM",
+   "area": "Virtualizacion, plano de gestion",
+   "ic": "sistemas",
+   "punt": "7,2",
+   "cves": "CVE-2026-149566",
+   "tags": ["virt"],
+   "res": "<b>Subir a:</b> vCenter 9.1.2.0100 en la rama 9.1.x y 8.0 U3n en la rama 8.0, segun la matriz de respuesta del aviso VMSA-2026-0012. <b>Si vas por la rama 9.0.x:</b> figura afectada en el registro del CNA sin version correctora propia en esa matriz, asi que abre el aviso y confirma el salto que te toca. <b>Mitigacion aplicable hoy:</b> el fabricante no publica ninguna, asi que lo unico que reduce exposicion es restringir quien llega al interfaz de administracion.",
+   "apl": "<b>Producto y versiones:</b> vCenter 9.1.x por debajo de 9.1.2.0100, 9.0.x y 8.0 por debajo de 8.0 U3n. <b>Tambien afecta:</b> al vCenter embebido en Cloud Foundation 5.x, en Telco Cloud Platform de la 3.0 a la 5.2 y en Telco Cloud Infrastructure 3.0, que es donde se suele olvidar. <b>Condicionante importante:</b> pide privilegios de administracion en vCenter, no es un fallo de acceso inicial.",
+   "imp": "<b>Esta es la ficha que justifica el orden de este correo:</b> puntua 7,2, el fabricante la califica de importante y no de critica, y sin embargo esta en el catalogo de explotadas. Una de 9,8 que nadie toca importa menos que esta. <b>Historial del producto, el peor del catalogo entero:</b> VMware acumula 37 entradas en el catalogo de explotadas y once de ellas figuran con uso conocido por grupos de ransomware; solo de vCenter hay una docena larga, y CVE-2026-59310, de agosto de este ano, es una de las marcadas con ransomware. <b>Tercera entrada de vCenter en seis semanas:</b> el 20 de noviembre, el 15 de diciembre y hoy.",
+   "fu": [
+    ["Aviso VMSA-2026-0012 de Broadcom", "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"],
+    ["Entrada en el catalogo de explotadas", "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"]
+   ],
+   "det": "<p><b>El fallo:</b> inyeccion de ordenes del sistema en el flujo de sendmail de vCenter. Un atacante con acceso de red y privilegios de administracion ejecuta ordenes arbitrarias sobre el propio vCenter, es decir pasa de administrar la plataforma a tener sistema operativo debajo.</p><p><b>El aviso trae trece y conviene leerlo entero, pero sin inventar cadenas:</b> VMSA-2026-0012 cubre de CVE-2026-149556 a CVE-2026-149568. Las tres de vCenter son esta, CVE-2026-149565, inyeccion de ordenes por el flujo SMB con 8,8 para quien pueda escribir en el repositorio de copias de seguridad basadas en fichero, y CVE-2026-149567, una falsificacion de peticion en el servidor SIN autenticar en la pasarela de API con 7,2. Que una sin autenticar y una que necesita administrador salgan el mismo dia y en el mismo aviso es el tipo de combinacion que preocupa, pero ninguna fuente oficial declara que se encadenen y aqui no lo resolvemos por nuestra cuenta: se da el dato y se deja apuntado.</p><p><b>Discrepancia recogida abajo:</b> CISA la da por explotada y Broadcom no menciona explotacion en su aviso y la mantiene en gravedad importante. Las dos cosas pueden ser ciertas a la vez y no arbitramos.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "eProsima Fast DDS",
+   "ini": "EP",
+   "area": "Middleware de comunicaciones, componente",
+   "ic": "dev",
+   "punt": "9,8",
+   "cves": "CVE-2026-162631, CVE-2026-162644 (y 11 mas del mismo lote)",
+   "tags": ["comp"],
+   "res": "<b>Subir a:</b> 2.6.13, 2.14.8, 3.2.6 o 3.6.3 segun la rama que tengas, que son las cuatro versiones correctoras del lote completo. <b>Mitigacion para CVE-2026-162631 sin tocar version:</b> desactivar el descubrimiento estatico de extremos, porque el desbordamiento solo se alcanza con esa funcion activada. <b>Si no controlas la version:</b> es un componente, asi que la pregunta es que producto tuyo lo lleva dentro y no que paquete instalaste tu.",
+   "apl": "<b>Producto y versiones:</b> Fast DDS por debajo de 2.6.13, de la 2.7.0 a la 2.14.8, de la 3.0.0 a la 3.2.6 y de la 3.3.0 a la 3.6.3. <b>Dentro de que viaja:</b> es la implementacion de DDS por defecto de ROS 2, y por esa via aparece en robotica movil, vehiculos autonomos, automatizacion de almacen y bancos de prueba industriales; tambien se integra suelto en sistemas de control distribuido y en simulacion. <b>Base instalada aqui:</b> el fabricante es espanol, eProsima, con sede en Madrid, y su middleware esta en centros de investigacion, fabricantes de robotica y proyectos de automatizacion espanoles y europeos.",
+   "imp": "<b>Por que va arriba aunque no este explotada:</b> es el componente del dia y el lote es grande, trece fichas el mismo dia, de las que dos pasan de 9,0 y otras cuatro rondan el 8,7. Un fallo en una pieza que viaja dentro de decenas de productos es el patron de Log4j, y lo caro no es el parche sino averiguar donde lo tienes. <b>Segundo dia consecutivo:</b> ayer este correo ya llevo CVE-2026-161321 del mismo producto, que era denegacion de servicio; las de hoy son escritura fuera de limites, es decir otra categoria. <b>Historial:</b> eProsima no tiene ninguna entrada en el catalogo de explotadas y se dice para no inflar el caso.",
+   "fu": [
+    ["Aviso GHSA-f5r5-m785-f5wg de eProsima", "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-f5r5-m785-f5wg"],
+    ["Registro del CNA para CVE-2026-162631", "https://cveawg.mitre.org/api/cve/CVE-2026-162631"]
+   ],
+   "det": "<p><b>Las dos que pasan el umbral:</b> CVE-2026-162631, con 9,8, es un desbordamiento de pila en EDPStatic::fromProperty que se alcanza con un paquete SPDP DATA(p) manipulado cuando el descubrimiento estatico de extremos esta activado, y el aviso lo califica de posible ejecucion remota de codigo. CVE-2026-162644, con 9,3 en el baremo nuevo, es un desbordamiento de monticulo de escritura en CacheChange_t::setFragmentSize durante el reensamblado de DATA_FRAG, es decir en el camino normal de fragmentacion y sin condiciones especiales.</p><p><b>Lo que hace falta para explotarlo:</b> en las dos, alcance de red al dominio DDS. En robotica y automatizacion ese dominio suele estar en una red plana sin autenticacion entre nodos, que es exactamente el supuesto del atacante.</p><p><b>El resto del lote,</b> por si haces inventario de una vez: CVE-2026-162629, CVE-2026-162645 y CVE-2026-162630 entre 8,2 y 8,7, y CVE-2026-162622, CVE-2026-162638, CVE-2026-162646 a CVE-2026-162649 y CVE-2026-162728 por debajo. Todas se corrigen con el mismo salto de version, asi que el esfuerzo es el mismo tanto si subes por una como por trece.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "COPA-DATA zenon",
+   "ini": "CD",
+   "area": "SCADA y supervision industrial",
+   "ic": "industrial",
+   "punt": "9,8",
+   "cves": "CVE-2026-162484, CVE-2026-162487 (y 162485 y 162486, de 8,7)",
+   "tags": ["ics"],
+   "res": "<b>Subir a:</b> zenon 16 build 714421 o posterior, que corrige las cuatro. <b>Mitigacion aplicable hoy sin tocar version:</b> cortar el acceso de red a los puertos TCP 1200, 1103 y 50779 y a la instancia SQL Server, dejandolos solo dentro del segmento de control; los cuatro fallos se explotan por red y sin credenciales. <b>Y lo primero de todo para CVE-2026-162487:</b> cambiar las credenciales por defecto de la cuenta zenOnSrv de la instancia ZENON_2022, que es el fallo mas barato de arreglar del dia.",
+   "apl": "<b>Producto y versiones:</b> zenon en todas las versiones anteriores a 16 build 714421. <b>Donde vive:</b> es la plataforma de supervision y automatizacion de COPA-DATA, muy implantada en automatizacion energetica, subestaciones, agua, farma y embotellado. <b>Base instalada aqui:</b> utilities, plantas de tratamiento de agua y fabricantes del sector farmaceutico y de bebidas espanoles la usan como SCADA, y en esos entornos la ventana de parada para actualizar se negocia con meses.",
+   "imp": "<b>Trampa de fecha bien documentada, y es el dato que cambia el mensaje:</b> la cronologia que publica el investigador dice que el 22 de septiembre de 2026 confirmo que el parche resolvia los fallos. Es decir, la correccion lleva mas de tres meses disponible y lo que es nuevo hoy es la ficha publica, no el arreglo. No es parchea ya, es revisa por que una build de septiembre no ha entrado en el ciclo de tu planta. <b>Por que corre de verdad:</b> dos de las cuatro llevan a escritura de ejecutables o a las bases de datos del producto sin autenticar, y en un SCADA eso es el proceso fisico. <b>Historial:</b> COPA-DATA no tiene ninguna entrada en el catalogo de explotadas.",
+   "fu": [
+    ["Aviso de investigacion TRA-2026-80 de Tenable", "https://www.tenable.com/security/research/tra-2026-80"],
+    ["Registro del CNA para CVE-2026-162484", "https://cveawg.mitre.org/api/cve/CVE-2026-162484"]
+   ],
+   "det": "<p><b>Las cuatro, con su puerto:</b> CVE-2026-162484, con 9,8, es un salto de directorio en STRATONRT.EXE, que escucha en el puerto TCP 1200 y no valida los nombres de fichero de las peticiones de operacion: un atacante sin autenticar lee y borra ficheros arbitrarios de la unidad y crea o sobrescribe ficheros, ejecutables incluidos, en cualquier punto del directorio raiz de su ruta de trabajo, y con el contexto de seguridad del usuario que ejecuta el servicio. CVE-2026-162487, tambien 9,8, son credenciales por defecto de la cuenta integrada zenOnSrv de la instancia ZENON_2022 de SQL Server, que dan acceso a las bases de datos del producto a cualquiera con alcance de red. CVE-2026-162485, con 8,7, es un desbordamiento de entero en zrsLicSrv.exe, en el puerto 50779, al procesar un mensaje de tipo 51, y termina el proceso. CVE-2026-162486, con 8,7, es deserializacion sin comprobacion de tipo en zenDBSrv.EXE, en el puerto 1103, que provoca la caida y donde el investigador considera posible la ejecucion de codigo si el atacante controla la tabla de funciones virtuales referenciada.</p><p><b>Dos baremos:</b> 9,8 en el antiguo y 9,3 en el nuevo para las dos de arriba. Se dan las dos cifras y no se sustituye una por otra.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "resource-agents, agente de Redis",
+   "ini": "RA",
+   "area": "Alta disponibilidad Linux, componente",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-162399",
+   "tags": ["ha"],
+   "res": "<b>Que hacer:</b> aplicar la errata de resource-agents de tu distribucion en cuanto salga, y mientras tanto comprobar quien puede hablar con el puerto de Redis o de Valkey del cluster. <b>Mitigacion aplicable hoy sin tocar version:</b> dejar la instancia accesible solo desde la red interna del cluster y exigirle autenticacion, porque el agente se fia de lo que le devuelve el servidor. <b>Estado del parche:</b> Red Hat tiene la ficha abierta con su numero de incidencia y, a esta hora, sin version correctora publicada en el aviso.",
+   "apl": "<b>Producto y versiones:</b> el agente de recurso de Redis del paquete resource-agents, declarado sobre Red Hat Enterprise Linux 9 y 10. <b>Dentro de que viaja:</b> resource-agents es el paquete de agentes de Pacemaker, asi que esta en todo cluster de alta disponibilidad Linux que gestione Redis o Valkey, tambien en las distribuciones derivadas y en SUSE, que usan los mismos agentes. <b>Condicionante:</b> solo aplica si el cluster gestiona efectivamente un recurso de Redis o de Valkey.",
+   "imp": "<b>Por que es mas grave de lo que parece:</b> el agente procesa la salida del mandato info de Redis y acaba ejecutando ordenes como root a partir de ella. Quien pueda escribir en esa salida ejecuta como root en el nodo del cluster, que por definicion es un nodo de base de datos en produccion. <b>Es un componente, no un producto:</b> nadie instala resource-agents a proposito, viene con el cluster, y por eso no suele estar en ningun inventario de aplicaciones. <b>Historial del fabricante:</b> Red Hat acumula nueve entradas en el catalogo de explotadas y cuatro figuran con uso conocido por grupos de ransomware, aunque ninguna de esas nueve es de resource-agents, asi que sirve para describir el perfil y no para subirle la prioridad a esta ficha.",
+   "fu": [
+    ["Ficha de Red Hat para CVE-2026-162399", "https://access.redhat.com/security/cve/CVE-2026-162399"],
+    ["Registro del CNA para CVE-2026-162399", "https://cveawg.mitre.org/api/cve/CVE-2026-162399"]
+   ],
+   "det": "<p><b>El fallo:</b> el agente de recurso que Pacemaker usa para arrancar, vigilar y promover instancias de Redis o Valkey toma la salida del mandato info del servidor y la interpola en mandatos de shell sin sanearla. Como el agente se ejecuta como root, cualquier valor controlado por el atacante dentro de esa salida se convierte en ejecucion como root en el nodo.</p><p><b>Quien puede llegar a eso:</b> cualquiera capaz de escribir claves o campos que terminen reflejados en la salida de info, o de ponerse en medio entre el agente y el servidor. En la mayoria de despliegues el puerto de Redis esta abierto a la red de aplicacion y sin contrasena, porque se da por hecho que es red de confianza.</p><p><b>Lo que no sabemos y se dice:</b> no hay exploit publico conocido ni explotacion observada declarada por ninguna fuente oficial. Entra por puntuacion y por ser componente, no por explotacion.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "OAuth2 Proxy",
+   "ini": "OP",
+   "area": "Proxy de autenticacion, componente",
+   "ic": "identidad",
+   "punt": "9,3",
+   "cves": "CVE-2026-162896",
+   "tags": ["sso"],
+   "res": "<b>Subir a:</b> OAuth2 Proxy 7.15.5. <b>Mitigacion aplicable hoy sin tocar version:</b> revisar todas las reglas skip-auth-route y skip-auth-regex y quitar las que no sean estrictamente necesarias, porque el fallo esta en como se comparan esas rutas. <b>Y comprobar despues:</b> que ninguna ruta que creias protegida responde sin sesion, probandola a mano.",
+   "apl": "<b>Producto y versiones:</b> de la 7.5.1 a la 7.15.5, que es un rango de mas de diez versiones menores. <b>Dentro de que viaja:</b> es el proxy que mas se usa para poner autenticacion delante de aplicaciones que no la traen, sobre todo en Kubernetes como ingress con autenticacion externa, y delante de paneles internos tipo Grafana, Prometheus, Kibana o Argo CD. <b>Base instalada aqui:</b> cualquier plataforma de contenedores de un cliente mediano lo tiene, normalmente desplegado por el equipo de plataforma y sin dueno claro en el inventario.",
+   "imp": "<b>La trampa de fecha mas grande del dia, con noventa y un dias:</b> el propio CNA fecha la divulgacion el 1 de octubre de 2026 y la ficha no aparece en el registro nacional hasta hoy, 31 de diciembre. El parche lleva tres meses publicado. No es parchea ya, es revisa por que esto no entro en el ciclo cuando salio. <b>Lo que concede el fallo:</b> llegar a recursos protegidos sin autenticarse, que en un proxy de autenticacion es el fallo total, no uno parcial. <b>Por que importa aqui:</b> todo lo que hay detras de ese proxy suele estar desnudo a proposito, confiando en que el proxy sea la puerta.",
+   "fu": [
+    ["Aviso GHSA-63jm-59jj-478j de OAuth2 Proxy", "https://github.com/oauth2-proxy/oauth2-proxy/security/advisories/GHSA-63jm-59jj-478j"],
+    ["Version 7.15.5", "https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.5"]
+   ],
+   "det": "<p><b>El fallo:</b> la comparacion de rutas exentas de autenticacion no se hace sobre la ruta ya normalizada, de modo que una peticion construida a proposito encaja con una regla de exencion y sin embargo se sirve contra un recurso distinto, protegido. El resultado es que un atacante sin autenticar alcanza recursos que el proxy deberia estar cubriendo.</p><p><b>Dos baremos:</b> 9,3 en el nuevo y 9,1 en el antiguo. Se dan los dos.</p><p><b>Que mirar en el inventario:</b> no basta con la version del binario. Hay que mirar tambien la configuracion, porque el impacto depende de cuantas rutas exentas tengas declaradas: un despliegue sin ninguna exencion no es alcanzable por esta via.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "Ubiquiti UniFi OS",
+   "ini": "UB",
+   "area": "Red y perimetro, consolas y grabadores",
+   "ic": "puesto",
+   "punt": "9,6",
+   "cves": "CVE-2026-162355, CVE-2026-162356, CVE-2026-162357 (y 7 mas del lote)",
+   "tags": ["red"],
+   "res": "<b>Subir a:</b> UniFi OS 6.1.13 o posterior en Cloud Key, grabadores de video en red y grabadores de empresa. <b>Mitigacion aplicable hoy sin tocar version:</b> quitar el interfaz de administracion de internet y revisar quien tiene cuenta con privilegios bajos, porque dos de las tres criticas parten precisamente de un usuario poco privilegiado. <b>Comprobacion util:</b> el acceso remoto por la nube de Ubiquiti esta activado por defecto en muchas instalaciones.",
+   "apl": "<b>Producto y versiones:</b> Cloud Key, Network Video Recorders y Enterprise Network Video Recorders con UniFi OS por debajo de 6.1.13. <b>Base instalada aqui:</b> UniFi es el equipamiento de red y de videovigilancia de referencia en pyme, hosteleria, retail, clinicas y oficinas espanolas, casi siempre instalado por un integrador que luego no vuelve. <b>Condicionante:</b> las tres criticas piden privilegios bajos o acceso de red, no son de acceso inicial desde cero.",
+   "imp": "<b>Historial del fabricante, y es el argumento de esta ficha:</b> Ubiquiti tiene cuatro entradas en el catalogo de explotadas y tres de ellas son precisamente de UniFi OS, de junio de este ano. Es decir, esta familia ya demostro que sus fallos acaban explotados, aunque ninguna de las cuatro figure con uso conocido por grupos de ransomware. <b>Lote amplio:</b> son diez fichas el mismo dia, tres por encima de 9,0 y otras cuatro entre 6,7 y 7,8, lo que suele indicar una revision de seguridad completa del producto y no un hallazgo suelto. <b>Donde duele:</b> un grabador de video comprometido es acceso a camaras, es decir un problema de datos personales ademas de uno de red.",
+   "fu": [
+    ["Boletin de seguridad 075 de Ubiquiti", "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6"],
+    ["Registro del CNA para CVE-2026-162355", "https://cveawg.mitre.org/api/cve/CVE-2026-162355"]
+   ],
+   "det": "<p><b>Las tres que pasan el umbral:</b> CVE-2026-162355, con 9,6, es control externo del nombre o la ruta de un fichero y permite a un atacante con red y privilegios bajos salir del ambito previsto. CVE-2026-162356, tambien 9,6, es falta de autorizacion y da acceso a informacion sensible en las mismas condiciones. CVE-2026-162357, con 9,0, es un fallo de aislamiento de sesion que, bajo ciertas condiciones, permite saltarse la autenticacion. Las tres tienen alcance cambiado en el vector, que es lo que las sube por encima de 9,0 pese a pedir credenciales.</p><p><b>El resto del lote:</b> CVE-2026-162358 con 7,8, CVE-2026-162359 a CVE-2026-162361 con 7,1, CVE-2026-162362 con 6,7, CVE-2026-162363 con 6,5 y CVE-2026-162364 con 5,4. Todas se cierran con el mismo salto a 6.1.13.</p><p><b>Fuente no alcanzada, y se dice:</b> el boletin 075 de la comunidad de Ubiquiti responde 200 pero devuelve una pagina vacia que se rellena con JavaScript, asi que las versiones y los productos afectados de esta ficha salen del registro del CNA y no del boletin. El enlace se deja igualmente porque es el aviso original.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Siemens RUGGEDCOM ROS",
+   "ini": "SI",
+   "area": "Conmutadores y enrutadores industriales",
+   "ic": "industrial",
+   "punt": "9,1",
+   "cves": "CVE-2026-68774 (y 137675 y 85112 del mismo aviso)",
+   "tags": ["redot"],
+   "res": "<b>Subir a:</b> ROS V5.10.0 o posterior para CVE-2026-68774, y a V5.11.0 o posterior si quieres cerrar tambien CVE-2026-137675, del mismo aviso. <b>Si vas por la familia V4.X:</b> Siemens dice que para varios modelos de esa rama todavia no hay version correctora y recomienda contramedidas, asi que ahi no hay parche que instalar hoy. <b>Apano mientras tanto:</b> el acceso de gestion de estos equipos solo desde la red de administracion, nunca desde la red de proceso ni desde internet.",
+   "apl": "<b>Producto y versiones:</b> familia RUGGEDCOM ROS V5.X por debajo de V5.10.0, en RMC8388, RS416Pv2, RS416v2, RS900 de 32M y el resto de la gama; y la familia V4.X, en la que varios modelos siguen sin correccion. <b>Donde vive:</b> son los conmutadores y enrutadores de entorno severo de Siemens, los de subestacion electrica, ferrocarril, tunel y planta. <b>Base instalada aqui:</b> distribucion electrica, ferrocarril y grandes infraestructuras espanolas, muchas de ellas dentro del perimetro de entidades criticas.",
+   "imp": "<b>Por que va en comprueba y no mas arriba:</b> el vector exige complejidad de ataque alta y, en el baremo antiguo, se queda en 7,4. No hay exploit publico conocido ni explotacion observada declarada. <b>Por que entra igualmente:</b> estos equipos viven diez y quince anos sin tocarse, el ciclo de parcheo en subestacion es anual en el mejor de los casos, y un conmutador de proceso comprometido es movimiento lateral dentro de la red industrial. <b>Historial del fabricante:</b> Siemens solo tiene dos entradas en el catalogo de explotadas, ninguna de RUGGEDCOM, asi que aqui el historial no aporta urgencia y se dice.",
+   "fu": [
+    ["Aviso SSA-096728 de Siemens ProductCERT", "https://cert-portal.siemens.com/productcert/html/ssa-096728.html"],
+    ["Registro del CNA para CVE-2026-68774", "https://cveawg.mitre.org/api/cve/CVE-2026-68774"]
+   ],
+   "det": "<p><b>Dos baremos y la diferencia es grande:</b> 9,1 en el baremo nuevo y 7,4 en el antiguo. La brecha viene de como cada version trata la complejidad de ataque alta y los requisitos previos. Entra en este correo por el baremo nuevo y no entraria por el antiguo; se dan las dos cifras y no se arbitra cual pesa mas, pero conviene saber que si tu proceso de gestion de vulnerabilidades sigue puntuando en el baremo antiguo, esta no te saltaria la alarma.</p><p><b>El aviso cubre tres:</b> ademas de CVE-2026-68774, lleva CVE-2026-137675 con 8,7, que se corrige en V5.11.0, y CVE-2026-85112 con 6,9, que afecta a la gama i800 a i802 desde la version V4.3. Si vas a abrir ventana de parada, cierra las tres de una vez.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Dolibarr ERP CRM",
+   "ini": "DO",
+   "area": "ERP y CRM de pyme",
+   "ic": "web",
+   "punt": "9,2",
+   "cves": "CVE-2026-162901",
+   "tags": ["erp"],
+   "res": "<b>Que hacer:</b> aplicar el cambio del pull request 44649 del proyecto o esperar a la version que lo incorpore, que a esta hora no esta publicada como numero de version en el registro del CNA. <b>Mitigacion aplicable hoy sin tocar version:</b> desactivar el modulo de OAuth de Google si no lo usas, que en la mayoria de instalaciones espanolas es el caso, porque el fallo esta exclusivamente en ese camino de entrada. <b>Si si lo usas:</b> revisa los accesos recientes buscando entradas con cuentas de correo que no correspondan a tu dominio.",
+   "apl": "<b>Producto y versiones:</b> Dolibarr de la 18.0.0 a la 24.0.4, un rango de siete versiones mayores. <b>Condicionante que lo cambia todo:</b> solo es explotable si el modulo de identificacion con Google esta activado; sin el, no hay camino. <b>Base instalada aqui:</b> Dolibarr es de los ERP y CRM libres mas instalados en la pyme espanola y en asesorias, normalmente autoalojado y publicado en internet para que el equipo entre desde fuera.",
+   "imp": "<b>Por que va en comprueba:</b> depende de una funcion que no todo el mundo tiene activada y el vector exige complejidad de ataque alta. <b>Por que entra igualmente:</b> si la tienes activada, la elusion da entrada como cualquier usuario, administrador incluido, y detras hay facturacion, clientes y nominas. <b>Trampa de fecha de segundo orden:</b> el CNA fecha la divulgacion el 20 de diciembre y la ficha aparece hoy, once dias despues; no es alarmante, pero explica por que no te sono antes. <b>Historial:</b> Dolibarr no tiene ninguna entrada en el catalogo de explotadas.",
+   "fu": [
+    ["Correccion en el pull request 44649 de Dolibarr", "https://github.com/Dolibarr/dolibarr/pull/44649"],
+    ["Registro del CNA para CVE-2026-162901", "https://cveawg.mitre.org/api/cve/CVE-2026-162901"]
+   ],
+   "det": "<p><b>El fallo:</b> el fichero google_oauthcallback.php lee la reclamacion de correo del id_token sin comprobar que venga verificada ni que corresponda al cliente que se esperaba, de modo que un atacante que presente un token con la direccion de correo de otro usuario entra como ese usuario.</p><p><b>Dos baremos, y aqui deciden si la ficha existe:</b> 9,2 en el nuevo y 8,1 en el antiguo. Es decir, con el baremo antiguo esta vulnerabilidad NO pasa el umbral de 9,0 de este correo y hoy no estarias leyendola. Es el ejemplo mas limpio del mes de por que el encargo prohibe filtrar por gravedad critica en el baremo antiguo.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "Ravada VDI",
+   "ini": "RV",
+   "area": "Virtualizacion de escritorios",
+   "ic": "sistemas",
+   "punt": "9,8",
+   "cves": "CVE-2026-162564",
+   "tags": ["virt"],
+   "res": "<b>Subir a:</b> Ravada 2.4.8, que es la version correctora que indica el propio registro del CNA. <b>Mitigacion aplicable hoy sin tocar version:</b> si no usas identificacion OpenID, cerrar el extremo /login_openid en el proxy inverso que tengas delante, que es por donde entra el fallo. <b>Y en cualquier caso:</b> sacar el interfaz web de internet, porque un portal de escritorios no necesita estar publicado para funcionar dentro.",
+   "apl": "<b>Producto y versiones:</b> Ravada de la 2.3.1 a la 2.4.7; la 2.4.8 ya esta corregida. <b>Que es:</b> la plataforma libre de escritorios virtuales desarrollada en la Universitat Politecnica de Catalunya. <b>Base instalada aqui:</b> es producto espanol y su base esta aqui, sobre todo en aulas de informatica de universidades e institutos y en algun laboratorio de formacion, que es justo el perfil que publica el portal en internet para que el alumnado entre desde casa.",
+   "imp": "<b>Hay exploit publico y eso no es explotacion observada:</b> el vector del fabricante lleva la madurez de explotacion en prueba de concepto, es decir que existe codigo publicado. Ninguna fuente oficial declara explotacion observada y lo decimos con esas palabras. <b>Por que entra aunque vaya en comprueba:</b> es ejecucion remota de codigo sin autenticar, de producto espanol y con base instalada espanola, y hoy es periodo de vacaciones academicas: nadie esta mirando los paneles. <b>Historial:</b> sin entradas en el catalogo de explotadas.",
+   "fu": [
+    ["Version 2.4.8 de Ravada", "https://github.com/UPC/ravada/releases/tag/v2.4.8"],
+    ["Registro del CNA para CVE-2026-162564", "https://cveawg.mitre.org/api/cve/CVE-2026-162564"]
+   ],
+   "det": "<p><b>El fallo:</b> el extremo /login_openid del interfaz web rvd_front se fia de cabeceras de identidad suministradas por el cliente, de modo que se pueden falsificar, y ademas hay una inyeccion por evaluacion en el tratamiento del idioma. La combinacion permite ejecutar codigo en el servidor sin autenticarse.</p><p><b>Dos baremos, y por una vez el nuevo puntua mas bajo:</b> 9,8 en el antiguo y 8,9 en el nuevo. Conviene entender por que: el 8,9 ya lleva incorporada la madurez de explotacion en prueba de concepto, asi que no son la misma magnitud y no se pueden comparar de frente. Se dan las dos y no se sustituye una por otra.</p><p><b>Fuente no alcanzada:</b> el aviso 182 de Orange Cyberdefense, que es el tercer enlace del registro, sigue devolviendo 403 a esta hora, como viene haciendo. La version correctora y los rangos salen del registro del CNA y de la nota de version.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCEN HOY 31/12",
+   "urgente": true,
+   "prod": "Rocket Terminal Emulator, Movable Type y SonicWall SMA1000",
+   "cve": "CVE-2026-155261, CVE-2026-139968, CVE-2026-152654",
+   "nota": "Vencen hoy. Entraron el 28 de diciembre y el correo de ayer ya las anuncio como vencimiento de hoy. SonicWall SMA1000 y Movable Type llevan ademas marcada la exigencia de comprobacion forense, que es trabajo aparte del parche."
+  },
+  {
+   "vence": "MANANA 01/01",
+   "urgente": true,
+   "prod": "Acronis Backup, CAREL boss, GLPI, Nu Html Checker y GenericObject",
+   "cve": "CVE-2026-152070, CVE-2026-152079, CVE-2026-149358, CVE-2020-15175, CVE-2026-161211, CVE-2026-52728",
+   "nota": "Seis plazos en un dia festivo. Las cuatro ultimas son las altas del 29 de diciembre que este correo llevo ayer, y las dos de Acronis entraron el 18. CAREL tiene parche desde el 10 de abril y GLPI desde octubre de 2020: ahi el plazo mide retraso acumulado, no urgencia nueva."
+  },
+  {
+   "vence": "02/01",
+   "urgente": true,
+   "prod": "VMware vCenter, PaperCut NG/MF y Trellix HX Console",
+   "cve": "CVE-2026-149566, CVE-2026-94182, CVE-2026-160619, CVE-2026-13403, CVE-2026-107101, CVE-2026-107105",
+   "nota": "Las seis altas de hoy con plazo mas corto: tres dias naturales, dos de ellos festivos. Ninguna de las seis figura con uso conocido por grupos de ransomware, pero VMware y PaperCut si lo tienen en otras entradas de sus mismos productos."
+  }
+ ],
+ "plazos_pie": "Quince plazos vencen entre hoy y el 7 de enero, agrupados aqui en tres filas. Las otras dos altas de PaperCut de hoy, CVE-2026-160616 y CVE-2026-160618, tienen plazo el 13 de enero y quedan fuera de esta ventana: CISA les da once dias mas que a las otras dos del mismo producto, lo que es coherente con que puntuen 7,1 y 5,9. La cola de vencidos dentro del regimen sube hoy a 248 sobre 265 entradas, que es exactamente lo que el registro de ayer previo para esta fecha.",
+ "discrepancias": {
+  "entrada": "Seis discrepancias y las recogemos sin arbitrar, que es la norma de este correo. Hay de los tres tipos que se dan: fabricante contra catalogo, dos baremos sobre la misma vulnerabilidad, y un caso poco frecuente en el que el registro nacional puntua por encima del propio fabricante.",
+  "filas": [
+   ["CVE-2026-149566", "CISA la incluye en el catalogo de explotadas, con plazo el 2 de enero", "Broadcom la califica de gravedad importante, con 7,2, y no menciona explotacion en VMSA-2026-0012", "Es la discrepancia mas util del dia porque cambia la decision: por puntuacion no la parcheas esta semana y por explotacion si. Damos las dos lecturas y no arbitramos."],
+   ["CVE-2026-107101", "El registro nacional publica 10,0 en el baremo antiguo", "El propio Trellix publica 9,2 en el baremo nuevo", "Lo habitual es que el CNA puntue igual o mas alto que el registro. Aqui es al reves y por ocho decimas. Damos las dos cifras."],
+   ["CVE-2026-160616 y CVE-2026-160618", "Las dos estan en el catalogo de explotadas", "Sus propias puntuaciones son 7,1 y 5,9, es decir ninguna es critica, y una no llega ni a alta", "No es un error de nadie: estan ahi como eslabones de la cadena que el fabricante describe. Es la mejor ilustracion del mes de que el criterio de explotacion y el de puntuacion miden cosas distintas."],
+   ["CVE-2026-68774", "9,1 en el baremo nuevo, que es lo que la mete en este correo", "7,4 en el baremo antiguo, que la dejaria fuera", "Diecisiete decimas de diferencia por el tratamiento de la complejidad de ataque alta. Si tu proceso puntua en el baremo antiguo, esta no te salta."],
+   ["CVE-2026-162564", "9,8 en el baremo antiguo", "8,9 en el baremo nuevo, que ya incorpora madurez de explotacion en prueba de concepto", "Por una vez el baremo nuevo puntua mas bajo, y es porque no mide lo mismo: una cifra es base y la otra lleva amenaza dentro. No son comparables de frente y no sustituimos una por otra."],
+   ["CVE-2026-162901", "9,2 en el baremo nuevo", "8,1 en el baremo antiguo", "Con el baremo antiguo esta ficha no pasaria el umbral de 9,0 y no estaria en este correo. Es el ejemplo del dia de por que el barrido se hace sin filtro de gravedad."]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no haya nada: tres huecos declarados. Primero, las dos paginas de aviso de Trellix que CISA enlaza desde la entrada del catalogo no responden, ni con protocolo HTTP/2, donde la conexion se corta, ni con HTTP/1.1, donde agota el tiempo de espera; y el articulo 000015975 del soporte de Trellix, que es el unico enlace del propio CNA, devuelve 200 con una pagina vacia que se rellena con JavaScript. Toda la ficha de Trellix sale del registro del CNA. Segundo, el boletin 075 de la comunidad de Ubiquiti devuelve 200 con 2.809 bytes y el texto cargando: las versiones de esa ficha salen del registro del CNA. Tercero, los avisos de seguridad de GitHub siguen en 403 por via directa, lo que afecta hoy a eProsima Fast DDS y a OAuth2 Proxy, y el aviso 182 de Orange Cyberdefense citado en la ficha de Ravada tambien. Los seis se cerraron por la via del registro del CNA, que hoy fue de nuevo la fuente que sostiene el correo.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, version 2026.12.30, 1.882 entradas, cabecera last-modified del 30 de diciembre a las 15:51:05 GMT, comprobada con curl). Interfaz de programacion del registro nacional de vulnerabilidades del NIST, barrido completo del 30 y del 31 de diciembre sin filtro de gravedad, 642 fichas. Registro del CNA en cveawg.mitre.org para catorce identificadores. Boletines de PaperCut del 29 de diciembre y de diciembre de 2026. Aviso VMSA-2026-0012 de Broadcom. Aviso de investigacion TRA-2026-80 de Tenable para COPA-DATA zenon. Aviso SSA-096728 de Siemens ProductCERT. Ficha de Red Hat para el agente de Redis."
+}
