@@ -898,7 +898,8 @@ def render(eds, permalink=False):
       f'<label for="d1">Desde <input type="date" id="d1" min="{CMIN}" max="{CMAX}"></label>'
       f'<label for="d2">Hasta <input type="date" id="d2" min="{CMIN}" max="{CMAX}"></label>'
       f'</div></div></div>'
-      f'</div></div>{utiles.lista_hilos(INCIDENTES) if UTIL else ""}<div class="col" id="lista-inc">')
+      f'</div></div>{utiles.calendario_inc(INCIDENTES, FECHA_ISO, SECTORES) if UTIL else ""}'
+      f'{utiles.lista_hilos(INCIDENTES) if UTIL else ""}<div class="col" id="lista-inc">')
     # ── Registro aparte (07/12/2026, decision de David) ──────────────────
     # El HTML lleva inline solo los incidentes VIVOS de esta edicion. El resto
     # del registro se escribe en un fichero de datos aparte, que el navegador
@@ -1370,7 +1371,7 @@ def render(eds, permalink=False):
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'
       '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '')
       + (f'<script>{utiles.JS}</script>{utiles.medir(NUM)}' if UTIL else '') + utiles.hemeroteca(FECHA_ISO)
-      + (f'<style id="ancho">{utiles.ANCHO}</style>' if UTIL else '') + '</body></html>')
+      + (f'<style id="ancho">{utiles.ANCHO}{utiles.CAL_CSS}</style><script id="ci-js">{utiles.CAL_JS}</script>{utiles.NUEVA}' if UTIL else '') + '</body></html>')
     return "".join(o)
 
 ARCHIVO_AP = []

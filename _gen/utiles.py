@@ -277,3 +277,110 @@ article[data-sec],.nota-n.col,.col.panel,#t-incidentes>.col:last-child>.warn,#t-
 #lista-inc,#t-archivo .col>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 """
+
+
+# Calendario de incidentes (31/12/2026, pedido por David). El dia es `conf`, cuando SE CONOCIO
+# el caso, no cuando ocurrio, y asi se rotula. Los 318 van en un resumen minimo dentro de la
+# pagina, de modo que los recuentos obedecen a los filtros sin pedir el registro entero.
+def calendario_inc(incidentes, fecha_iso, sectores):
+    import json, re, html
+    limpio = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
+    datos = [[r["conf"], r["id"], limpio(r["ent"]), r["sec"], ",".join(r["tips"]), ",".join(r["vec"]),
+              r["hecho"], 1 if r.get("conf_aprox") else 0] for r in incidentes if r.get("conf")]
+    j = json.dumps({"hoy": fecha_iso, "sec": {k: v[0] for k, v in sectores.items()}, "inc": datos},
+                   ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return ('<div class="col calinc no-busca" id="calinc"><div class="ci-h"><span class="et">Calendario de incidentes</span>'
+            '<span class="ci-n"><button type="button" id="ci-a" aria-label="Meses anteriores">&#8249;</button>'
+            '<button type="button" id="ci-s" aria-label="Meses siguientes">&#8250;</button></span></div>'
+            '<div class="ci-c"><div class="ci-m" id="ci-m"></div><div class="ci-d" id="ci-d" aria-live="polite"></div></div>'
+            '<p class="ci-p">Cada caso está en el día en que <b>se conoció</b>, que no siempre es el día en que ocurrió. '
+            'El número es la cantidad de casos y cambia con los filtros.</p>'
+            f'<script type="application/json" id="ci-j">{j}</script></div>')
+
+
+CAL_CSS = """
+.calinc{margin-top:26px;margin-bottom:22px}
+.ci-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ci-n{display:flex;gap:8px}
+.ci-n button{width:44px;height:44px;font-size:24px;line-height:1;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}
+.ci-n button:disabled{opacity:.35;cursor:default}
+.ci-c,.ci-m{display:grid;gap:22px;align-items:start}
+.ci-mes h3{font:600 15px/1.3 Inter,system-ui,sans-serif;margin:0 0 8px;color:var(--ink)}
+.ci-mes h3 span{font-weight:400;color:var(--ink3)}
+.ci-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-family:Inter,system-ui,sans-serif}
+.ci-g i{font:600 11px/20px Inter,system-ui,sans-serif;text-align:center;color:var(--ink3)}
+.ci-g>span,.ci-g>button{height:46px;border-radius:5px;padding:4px 6px;box-sizing:border-box;font:400 12px/1.2 Inter,system-ui,sans-serif;color:var(--ink3);text-align:left}
+.ci-g>button{border:1px solid transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.ci-g>button b{font-size:15px;line-height:1;align-self:flex-end}
+.ci-g .n1{background:#F6D9D5;color:#5A1212}.ci-g .n2{background:#E9A49C;color:#4A0D0D}
+.ci-g .n3{background:#C2362F;color:#fff}.ci-g .n4{background:#8E1414;color:#fff}
+.ci-g>button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.ci-d{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--ink3)}
+.ci-d h3{font:600 15px/1.3 Inter,system-ui,sans-serif;margin:0 0 8px;color:var(--ink)}
+.ci-d ul{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.ci-d li{margin:0;padding:0;border-top:1px solid var(--rule)}
+.ci-d li button{display:block;width:100%;min-height:44px;text-align:left;background:none;border:0;padding:8px 2px;font:600 14px/1.35 Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.ci-d li button:hover{text-decoration:underline}
+.ci-d li small{display:block;font-weight:400;font-size:12.5px;color:var(--ink3)}
+.ci-d .ci-q{margin-top:10px;min-height:44px;background:none;border:0;padding:0;font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
+.ci-p{font:400 13px/1.5 Inter,system-ui,sans-serif;color:var(--ink3);margin:14px 0 0}
+@media screen and (min-width:1100px){.ci-c{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px}.ci-m{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media screen and (min-width:1600px){.ci-c{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}.ci-m{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.calinc{display:none}}
+"""
+
+CAL_JS = r"""(function(){
+var E=function(i){return document.getElementById(i);},j=E("ci-j");if(!j||typeof filtra!=="function")return;
+var D=JSON.parse(j.textContent),M="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "),
+ fin=D.hoy.slice(0,7),ini=D.inc.reduce(function(a,x){return x[0]<a?x[0]:a;},D.hoy).slice(0,7),cab=fin,dia="";
+function mas(m,n){var a=+m.slice(0,4)*12+ +m.slice(5)-1+n;return Math.floor(a/12)+"-"+("0"+(a%12+1)).slice(-2);}
+function cuantos(){return innerWidth>=1600?3:innerWidth>=1100?2:1;}
+function el(g,c,x){var e=document.createElement(g);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function largo(d){return +d.slice(8)+" de "+M[+d.slice(5,7)-1]+" de "+d.slice(0,4);}
+function casos(n){return n===1?"1 caso":n+" casos";}
+function alguno(s,v){return !s.size||v.split(",").some(function(t){return s.has(t);});}
+function pasa(x){return (!selS.size||selS.has(x[3]))&&alguno(selT,x[4])&&alguno(selV,x[5])&&(!selN.size||selN.has(x[6]));}
+function pinta(){var por={},k=cuantos(),c=E("ci-m");
+ D.inc.filter(pasa).forEach(function(x){(por[x[0]]=por[x[0]]||[]).push(x);});c.textContent="";
+ for(var i=k-1;i>=0;i--){var m=mas(cab,-i),b=el("div","ci-mes"),g=el("div","ci-g"),t=0,a=+m.slice(0,4),n=+m.slice(5);
+  "LMXJVSD".split("").forEach(function(l){g.appendChild(el("i","",l));});
+  var h=(new Date(Date.UTC(a,n-1,1)).getUTCDay()+6)%7,u=new Date(Date.UTC(a,n,0)).getUTCDate();
+  for(var q=0;q<h;q++)g.appendChild(el("span"));
+  for(var d=1;d<=u;d++){var f=m+"-"+("0"+d).slice(-2),r=por[f];
+   if(!r){g.appendChild(el("span","",d));continue;}
+   t+=r.length;var z=el("button",r.length>8?"n4":r.length>4?"n3":r.length>1?"n2":"n1");z.type="button";z.dataset.d=f;
+   z.setAttribute("aria-label",largo(f)+", "+casos(r.length));z.setAttribute("aria-pressed",f===dia);
+   z.appendChild(el("span","",d));z.appendChild(el("b","",r.length));g.appendChild(z);}
+  var y=el("h3","",M[n-1].charAt(0).toUpperCase()+M[n-1].slice(1)+" "+a+" ");y.appendChild(el("span","",t?casos(t):"sin casos"));
+  b.appendChild(y);b.appendChild(g);c.appendChild(b);}
+ E("ci-s").disabled=cab>=fin;E("ci-a").disabled=mas(cab,1-k)<=ini;lista(por[dia]||[]);}
+function lista(r){var c=E("ci-d");c.textContent="";
+ if(!dia){c.appendChild(el("p","","Pulsa un día para ver sus casos."));return;}
+ c.appendChild(el("h3","",largo(dia)+": "+(r.length?casos(r.length):"ningún caso con estos filtros")));var l=el("ul");
+ r.forEach(function(x){var i=el("li"),b=el("button","",x[2]);b.type="button";b.dataset.i=x[1];
+  b.appendChild(el("small","",(D.sec[x[3]]||"")+(x[7]?" · fecha aproximada":"")));i.appendChild(b);l.appendChild(i);});
+ c.appendChild(l);var q=el("button","ci-q","Quitar el día");q.type="button";q.onclick=function(){dia="";ponPer("ed");};c.appendChild(q);}
+function elige(d){dia=d;fEd=false;fD1=fD2=d;if(inD1)inD1.value=d;if(inD2)inD2.value=d;marcaPer("");filtra();return hidrata().then(function(){filtra();});}
+function mueve(n){cab=mas(cab,n);if(cab>fin)cab=fin;pinta();}
+E("ci-a").onclick=function(){mueve(-1);};E("ci-s").onclick=function(){mueve(1);};
+E("ci-m").onclick=function(e){var b=e.target.closest("button[data-d]");if(!b)return;var d=b.dataset.d;
+ if(d===dia){dia="";ponPer("ed");}else elige(d);var v=E("ci-m").querySelector('[data-d="'+d+'"]');if(v)v.focus({preventScroll:true});};
+E("ci-d").onclick=function(e){var b=e.target.closest("button[data-i]");if(!b)return;
+ elige(dia).then(function(){var x=document.querySelector('[data-inc][data-id="'+b.dataset.i+'"]');if(!x)return;
+  var p=x.closest("details");if(p)p.open=true;if(x.tagName==="TR"){var t=document.querySelector('tr.det[data-det="'+b.dataset.i+'"] details');if(t)t.open=true;}
+  x.scrollIntoView({block:"start"});scrollBy(0,-90);});};
+var base=filtra;filtra=function(){base();if(!(fD1&&fD1===fD2))dia="";else dia=fD1;pinta();};
+var an=cuantos();addEventListener("resize",function(){if(cuantos()!==an){an=cuantos();pinta();}});pinta();
+})();"""
+
+
+# Aviso de version nueva (31/12/2026): la ventana de la aplicacion instalada puede quedarse
+# abierta dias con la pagina vieja y no tiene boton de recargar. Al volver a ella, y cada diez
+# minutos, se compara la etiqueta del servidor con la de la carga. Nunca recarga sin permiso.
+NUEVA = r"""<style>#nueva{position:fixed;z-index:99;top:64px;left:50%;transform:translateX(-50%);min-height:44px;padding:10px 20px;border:1px solid #d5a94e;border-radius:24px;background:#0f2b46;color:#fff;font:600 15px/1.3 Helvetica,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}@media print{#nueva{display:none}}</style><script id="nueva-js">(function(){
+if(!/^http/.test(location.protocol))return;var v0=null,ult=0;
+function mira(){if(document.hidden||document.getElementById("nueva")||(v0&&Date.now()-ult<15000))return;ult=Date.now();
+ fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var v=r.ok&&(r.headers.get("etag")||r.headers.get("last-modified")||"").replace(/^W\//,"");if(!v)return;
+  if(!v0){v0=v;return;}if(v===v0)return;var b=document.createElement("button");b.id="nueva";b.type="button";b.textContent="Hay una versión nueva. Actualizar";
+  b.onclick=function(){location.reload();};document.body.appendChild(b);}).catch(function(){});}
+mira();document.addEventListener("visibilitychange",mira);addEventListener("focus",mira);setInterval(mira,600000);})();</script>"""
