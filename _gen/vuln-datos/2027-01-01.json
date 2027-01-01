@@ -1,0 +1,303 @@
+{
+ "iso": "2027-01-01",
+ "fecha": "viernes 1 de enero de 2027",
+ "cierre": "08:05 CET",
+ "titular": "HaloPSA entra en el catalogo de explotadas y es lo unico que publico ayer el catalogo: el fabricante y Huntress declaran por separado explotacion observada sobre servidores autoalojados, y el exploit publico Halo2Shell llega a SYSTEM sin credencial ninguna. ICP DAS publica diecisiete fallos en su modulo de entradas y salidas OPC UA de campo, dieciseis de ellos de 10,0 y ninguno con el baremo antiguo. Dolibarr suma su segundo salto de autenticacion en dos dias, ahora por contrasena vacia contra LDAP, y sigue sin version corregida. Craft CMS corrige una ejecucion remota sin autenticar por GraphQL y su propia ficha se contradice sobre a que version hay que subir.",
+ "kpi": {
+  "explotadas": "1",
+  "criticas": "6",
+  "umbral": "38",
+  "plazos": "13",
+  "caidas": "4"
+ },
+ "nota": "682 fichas revisadas del 31 de diciembre completo y del 1 de enero hasta las 07:00 UTC. 55 rechazadas, 39 sin metrica publicada y 588 con puntuacion. 38 nuevas pasan el umbral de 9,0: 22 incluidas y 16 descartadas. 128 fichas del 31 ya las cogio el correo de ayer y se descuentan aqui, 18 de ellas por encima de 9,0. El catalogo de explotadas publico una sola alta, la primera de ese fabricante. Una septima ficha, ShortPixel, se recupera de los pendientes de ayer y por eso no cuenta en esa aritmetica.",
+ "grupos": [
+  {
+   "t": "Servicio y soporte",
+   "ic": "puesto",
+   "e": [
+    [
+     "psa",
+     "Mesa de servicio y PSA"
+    ]
+   ]
+  },
+  {
+   "t": "Negocio y web",
+   "ic": "web",
+   "e": [
+    [
+     "erp",
+     "ERP / CRM"
+    ],
+    [
+     "cms",
+     "Gestores de contenidos"
+    ]
+   ]
+  },
+  {
+   "t": "Industrial y control",
+   "ic": "industrial",
+   "e": [
+    [
+     "ics",
+     "Modulos de campo y OPC UA"
+    ],
+    [
+     "redot",
+     "Routers industriales"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "p": "hoy",
+   "prod": "HaloPSA de Halo Service Solutions",
+   "ini": "HA",
+   "area": "Mesa de servicio y PSA, autoalojado",
+   "ic": "puesto",
+   "punt": "9,8",
+   "cves": "CVE-2026-160777 en el catalogo, y CVE-2026-160778 con el mismo parche (2 CVE)",
+   "tags": [
+    "psa"
+   ],
+   "res": "<b>Subir a:</b> HaloPSA 2.250.115 en la rama estable o 2.264.9 en la beta; toda version anterior, estable o beta, esta afectada. <b>Si no puedes actualizar hoy:</b> el fabricante da cuatro reglas de cortafuegos de aplicacion, y si no tienes uno pide bajar la instancia hasta actualizar. <b>Y ademas, aunque ya estes parcheado:</b> pasar la lista de comprobacion de compromiso del fabricante, porque actualizar no echa a quien ya entro.",
+   "apl": "<b>Producto y versiones:</b> HaloPSA por debajo de 2.250.115, y las beta por debajo de 2.264.9. <b>Condicionante que lo decide todo:</b> solo estan en riesgo las instancias autoalojadas; el fabricante parcheo todas las suyas alojadas el 28 de diciembre y no ha visto compromiso en ninguna. <b>Base instalada aqui:</b> es la herramienta de tiques y facturacion de muchos proveedores de servicios gestionados espanoles, y tambien de departamentos de sistemas que la montan en casa.",
+   "imp": "<b>Explotacion declarada por dos fuentes independientes:</b> el fabricante escribe que se ha observado explotacion en instancias autoalojadas sin parchear, y Huntress la vio en su telemetria desde el 28 de diciembre a las 08:47 UTC, con 223 peticiones desde tres direcciones contra una organizacion. <b>Por que importa aunque no uses HaloPSA:</b> si tu soporte informatico esta subcontratado, el servidor de tu proveedor guarda tu inventario, tu historial y a menudo las credenciales con las que administra tus sistemas, asi que esto es riesgo de tercero puro y es pregunta de articulo 21 de NIS2 y de DORA. <b>La cadena:</b> una peticion anonima se cuela como importacion de Slack, se fabrica una clave de API de administrador y desde ahi se escriben y ejecutan ficheros hasta SYSTEM.",
+   "fu": [
+    [
+     "Comprobaciones e indicadores de compromiso del fabricante",
+     "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+    ],
+    [
+     "Pagina de incidencia de Halo Service Solutions",
+     "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+    ],
+    [
+     "Analisis de Huntress sobre Halo2Shell",
+     "https://www.huntress.com/blog/halo2shell-halopsa"
+    ],
+    [
+     "Entrada en el catalogo de explotadas",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+    ]
+   ],
+   "det": "<p><b>No es una vulnerabilidad nueva, entra en el catalogo:</b> la ficha es del 28 de diciembre y el exploit se publico el 27 a las 20:35 UTC. Lo que cambia hoy es que CISA la da por explotada, con fecha limite el 3 de enero, y que marca ademas la exigencia de comprobacion forense, que es trabajo aparte del parche.</p><p><b>Las dos piezas:</b> CVE-2026-160777 es el salto de autenticacion del extremo /api/Tickets, donde poner las banderas de importacion de Slack (_isimport y _importtype a slack) hace que una peticion anonima se trate como importacion de confianza; desde ahi se anidan acciones extra con campos personalizados cuyo valor sqllookup ejecuta SQL arbitrario con el usuario de base de datos de HaloPSA. CVE-2026-160778 es la segunda puerta, en el extremo anonimo /api/kbarticle/vote, donde el tique que nace de una valoracion negativa de un articulo acepta acciones adicionales y las procesa saltandose las comprobaciones de permisos. Esta segunda no esta en el catalogo, pero la corrige la misma version y las reglas del cortafuegos del fabricante la cubren tambien.</p><p><b>Indicadores de compromiso utilizables tal cual:</b> en los registros de IIS, varias peticiones POST /api/Tickets en segundos desde una misma direccion respondidas 200 o 201, seguidas de POST /api/EmailStore y POST /api/EmailTemplate/preview desde un cliente que no es navegador; cualquier ruta que contenga /Attachments/SentItems/, que el uso normal de Halo no pide nunca; los agentes de usuario Halo2Shell/1.0 y Halo2Shell-probe/1.0. En disco, ficheros w-, h- y r- seguidos de hexadecimal con extensiones .js, .exe y .ps1 dentro de carpetas Attachments\\SentItems\\, y cualquier web.config dentro de una de esas carpetas. En la aplicacion, una aplicacion de API que nadie creo, por defecto llamada HALOPSA operator temporary API key, activos con numero de inventario que empieza por HALOPSA-OP-, y correos o plantillas cuyo nombre empieza por RAVEN-WKHTML-. En el sistema, cmd.exe o powershell.exe lanzados por w3wp.exe o por wkhtmltoimage.exe, y conexiones salientes al puerto TCP 4444. El fabricante avisa de que la herramienta borra lo que crea, asi que un resultado limpio no exculpa el servidor.</p><p><b>Endurecimiento que conviene hacer de paso:</b> el fabricante pide revisar que la cuenta de SQL Server que usa Halo no tenga el rol sysadmin y que xp_cmdshell este desactivado, y mantener desactivada la funcionalidad anonima y sin autenticar. En el portal de autoservicio, exigir inicio de sesion para el portal, para la base de conocimiento y para aprobar presupuestos. Las instancias de prueba siguen fuera de servicio por precaucion hasta al menos el 5 de enero, y el fabricante espera publicar un analisis de causa raiz en los proximos siete dias.</p><p><b>Contexto del sector:</b> Huntress senala que lo publico el mismo investigador que saco Able2Shell contra N-able N-central en noviembre de 2026, y que NinjaOne ha desactivado su integracion con HaloPSA en todo el mundo por precaucion. Son dos cadenas publicas y sin autenticar contra plataformas centrales de proveedores de servicios en dos meses. Es la primera entrada de este fabricante en el catalogo, asi que no hay historial previo ni uso conocido por grupos de ransomware, y lo decimos para no inflar el argumento.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Craft CMS",
+   "ini": "CC",
+   "area": "Gestor de contenidos, interfaz GraphQL",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-163604 (1 CVE)",
+   "tags": [
+    "cms"
+   ],
+   "res": "<b>Subir a:</b> Craft CMS 5.12.9 o posterior en la rama 5, o 6.0.0-beta.7 en la rama 6; la ultima publicada de la rama 5 es la 5.12.10. <b>Mitigacion aplicable hoy sin tocar version:</b> apagar el esquema publico de GraphQL, o quitarle el permiso de lectura sobre las secciones, lo que corta el uso anonimo. <b>Ojo con esa mitigacion:</b> no basta del todo, porque un token cuyo esquema pueda leer una seccion sigue llegando.",
+   "apl": "<b>Producto y versiones:</b> Craft CMS 5.12.8 y 6.0.0-beta.6, segun el informe del investigador y la propia nota de solucion del registro. <b>Condicionantes, y son los de produccion por defecto:</b> que el modo de desarrollo este apagado, que es el valor normal en produccion, y que el esquema de GraphQL en uso, tipicamente el publico, pueda leer al menos una seccion con una entrada. <b>Base instalada aqui:</b> es el gestor de contenidos de muchas webs corporativas y de agencias en Espana y en Europa, sobre todo en montajes sin interfaz donde GraphQL es justamente la via de servicio.",
+   "imp": "<b>Ejecucion remota sin autenticar y sin interaccion:</b> una peticion a /actions/graphql/api llega a llamar andWhere() con SQL en crudo, o attachBehaviors() con configuracion de objeto arbitraria, que es lo que convierte la inyeccion en ejecucion de codigo. <b>El propio CNA la marca en rojo:</b> su vector de CVSS 4.0 lleva U:Red, el nivel maximo de urgencia que puede poner el que publica. <b>Historial del producto, y aqui si pesa:</b> Craft CMS tiene cuatro entradas previas en el catalogo de explotadas, la ultima en marzo de 2026, asi que es un producto al que los atacantes ya vuelven. Ninguna con uso conocido por grupos de ransomware.",
+   "fu": [
+    [
+     "Informe del investigador en Hackrate",
+     "https://www.hckrt.com/hacktivity/HCKRT-WDKKQE"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-163604"
+    ]
+   ],
+   "det": "<p><b>El fallo, en detalle:</b> RelationArgumentHandler::getIds() pasa los criterios de los argumentos relatedToEntries, relatedToAssets, relatedToCategories, relatedToTags y relatedToUsers al resolvedor del tipo de elemento, que llama a un metodo de consulta por cada clave del criterio. Con el modo de desarrollo apagado, Craft no rechaza los campos que el tipo sobre el que se seleccionan no define, asi que ni esos argumentos ni los de los campos que contienen se validan, pero la carga anticipada se los pasa igualmente a esos manejadores y a las consultas.</p><p><b>La discrepancia, y es de las que cambian la accion:</b> el bloque de versiones afectadas de la propia ficha dice que esta afectado todo lo anterior a 5.12.8, lo que dejaria la 5.12.8 a salvo. Su descripcion dice literalmente que el fallo esta en la 5.12.8, su apartado de solucion manda subir a la 5.12.9, y el informe del investigador acota el rango como mayor o igual que 5.12.8 y menor que 5.12.9. Tres partes del mismo registro contra una. No lo arbitramos: si estas en 5.12.8, dala por afectada y sube, porque es lo que dicen la descripcion, la solucion y el investigador. Hemos comprobado en el indice de paquetes que la 5.12.9 y la 5.12.10 existen y estan publicadas, asi que subir no tiene impedimento.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "Dolibarr ERP CRM",
+   "ini": "DO",
+   "area": "ERP y CRM, inicio de sesion contra LDAP",
+   "ic": "web",
+   "punt": "9,8",
+   "cves": "CVE-2026-163740 (1 CVE)",
+   "tags": [
+    "erp"
+   ],
+   "res": "<b>No hay version corregida a esta hora:</b> el tag mas reciente publicado sigue siendo el 24.0.4, que es justo el tope del rango afectado. <b>Lo que hay que hacer hoy:</b> mirar si el modo de autenticacion incluye ldap; si no lo usas, no te afecta y se acaba aqui. <b>Si lo usas:</b> el arreglo esta en el repositorio, en el pull request 44939 y su commit, para aplicarlo a mano, y mientras tanto conviene pasar el inicio de sesion a la base de datos propia.",
+   "apl": "<b>Producto y versiones:</b> Dolibarr ERP CRM de la 8.0.0 a la 24.0.4 inclusive, es decir practicamente todas las ramas vivas y muchas que ya no lo estan. <b>Condicionante:</b> solo afecta a las instalaciones que autentican contra LDAP o directorio activo, porque el fallo esta en check_user_password_ldap(). <b>Base instalada aqui:</b> es el ERP libre mas extendido en la pyme espanola, y la autenticacion contra el directorio es justo lo que montan las que tienen dominio.",
+   "imp": "<b>Entrar con la contrasena en blanco:</b> basta conocer un nombre de usuario y enviar la contrasena vacia para que el enlace anonimo contra LDAP se de por valido. No hace falta ni fuerza bruta ni credencial robada. <b>Segundo salto de autenticacion en dos dias:</b> ayer entro en este correo CVE-2026-162901, por el OAuth de Google, y hoy este por LDAP. Los dos estan en los modulos de autenticacion externa, que es donde conviene mirar ahora. <b>Lo que matiza la prisa:</b> el fabricante no tiene ninguna entrada en el catalogo de explotadas y nadie declara explotacion, asi que esto es urgencia por facilidad y por alcance, no por ataque observado.",
+   "fu": [
+    [
+     "Correccion en el repositorio de Dolibarr",
+     "https://github.com/Dolibarr/dolibarr/pull/44939"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-163740"
+    ]
+   ],
+   "det": "<p><b>Donde esta:</b> en htdocs/core/login/functions_ldap.php, en el tramo que hace el enlace contra el directorio. Un enlace LDAP con contrasena vacia es, en la mayoria de directorios, un enlace anonimo que el servidor acepta, y el codigo lo interpretaba como autenticacion correcta en lugar de rechazarlo. El registro da 9,8 con el baremo antiguo y 9,3 con el nuevo; pasa el umbral con los dos, asi que aqui la diferencia de baremo no cambia nada.</p><p><b>Trampa de fecha, pequena pero la hay:</b> la fecha de divulgacion del CNA es del 29 de diciembre y la ficha aparece en el registro el 1 de enero, tres dias despues. No es de las graves, pero conviene saber que el arreglo lleva ya unos dias en el repositorio sin llegar a version publicada.</p>"
+  },
+  {
+   "p": "hoy",
+   "prod": "ICP DAS U-7526M",
+   "ini": "IC",
+   "area": "Modulo de entradas y salidas OPC UA, equipo de campo",
+   "ic": "industrial",
+   "punt": "10,0",
+   "cves": "CVE-2026-128800 a CVE-2026-128816 (17 CVE)",
+   "tags": [
+    "ics"
+   ],
+   "res": "<b>Subir a:</b> firmware 16.0.3.0, que es la primera version no afectada segun el registro del CNA; hay que bajarlo del area de descargas del producto. <b>Mitigacion aplicable hoy sin tocar firmware:</b> cerrar el acceso a la API REST por HTTP y HTTPS desde cualquier red que no sea la de gestion, y comprobar que ninguno de estos modulos responde desde fuera de la planta. <b>Y el apano si no hay ventana de parada:</b> segmentar el modulo detras del cortafuegos de celda, porque el fallo no tiene mitigacion dentro del propio equipo.",
+   "apl": "<b>Producto y versiones:</b> firmware del ICP DAS U-7526M anterior a 16.0.3.0. Es el modulo con dos entradas y dos salidas digitales, seis entradas y dos salidas analogicas y conmutador Ethernet de dos puertos, con servidor y cliente OPC UA y cliente MQTT. <b>Donde estan los fallos:</b> en la API REST por HTTP y HTTPS que el propio fabricante anuncia como caracteristica, que es el extremo que da dieciseis de los diecisiete. <b>Base instalada aqui:</b> ICP DAS vende en Europa por distribucion y por filial alemana, y este tipo de modulo de campo con OPC UA esta en automatizacion industrial, agua y energia. Suele vivir en red plana de planta, que es lo que lo hace alcanzable.",
+   "imp": "<b>Dieciseis de 10,0, todas sin autenticar y con root:</b> son inyecciones de orden del sistema repartidas por dieciseis extremos distintos de la misma API, mas una de 9,3 que es directamente falta de autenticacion en la API de administracion. Una sola ya basta. <b>Y es el caso de libro del filtro prohibido:</b> las diecisiete solo publican CVSS 4.0, ninguna publica 3.1, asi que el filtro de criticas por el baremo antiguo se las habria comido enteras. Diecisiete fallos invisibles, dieciseis de ellos de 10,0. <b>Lo que matiza la prisa:</b> ICP DAS no tiene ninguna entrada en el catalogo de explotadas y nadie declara explotacion ni exploit publico. El peso aqui lo pone la puntuacion, el numero y el hecho de que es equipo de campo que se parchea con parada.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-128801"
+    ],
+    [
+     "Pagina de producto del fabricante",
+     "https://www.icpdas.com/en/product/U-7526M"
+    ]
+   ],
+   "det": "<p><b>El reparto, extremo por extremo:</b> CVE-2026-128800 es falta de autenticacion en la API de gestion web, que permite invocar funciones administrativas con peticiones preparadas, y puntua 9,3. Las dieciseis restantes son inyeccion de orden del sistema con privilegio de root, cada una en un extremo distinto: Tools (128801), Ping (128802), SetHostname (128803), SetTime (128804), TestEmail (128805), TestTelegram (128806), SetAIEnable (128807), VariableInformation (128808), operaciones de fichero (128809), operaciones de archivo comprimido (128810), Curl (128811), MqttConnectionTest (128812), GenerateHttpsCertificate (128813), ReadRuntimeData y WriteRuntimeData (128814), TestLine (128815) y WebAllCommandSh (128816).</p><p><b>Por que salen 10,0 y no 9,8:</b> el vector de CVSS 4.0 es AV:N/AC:L/AT:N/PR:N/UI:N con impacto alto en confidencialidad, integridad y disponibilidad tanto del propio sistema como de los sistemas subsiguientes (SC:H/SI:H/SA:H). Ese impacto subsiguiente es lo que lo sube al maximo, y es justo lo que el baremo antiguo no sabe expresar. Para un modulo que habla OPC UA contra el resto de la planta, ese impacto subsiguiente no es teorico.</p><p><b>Hueco de fuente que hay que decir:</b> la unica referencia que da el CNA para las diecisiete es el indice de avisos de ZUSO, que abre con 200 pero no contiene ninguna entrada de ICP DAS, sino las de otros fabricantes. Tampoco hemos encontrado aviso ICSA de CISA ni nota del fabricante. Las diecisiete fichas descansan por entero en el registro del CNA, y conviene saberlo antes de abrir una ventana de parada.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "ICP DAS UA-2200 y UA-5200",
+   "ini": "IC",
+   "area": "Pasarelas de comunicacion industrial",
+   "ic": "industrial",
+   "punt": "10,0",
+   "cves": "CVE-2026-162739, CVE-2026-162740 (2 CVE)",
+   "tags": [
+    "ics"
+   ],
+   "res": "<b>Sin version corregida a esta hora:</b> el registro lista las versiones afectadas y no da ninguna como corregida, y no hay aviso del fabricante. <b>Lo que se puede hacer hoy:</b> cortar el acceso al servidor web de la pasarela desde cualquier red que no sea la de gestion, porque los dos fallos estan en su interfaz web. <b>Y de paso:</b> si tienes U-7526M del mismo fabricante, mira esa ficha, porque esa si tiene firmware correctivo.",
+   "apl": "<b>Producto y versiones:</b> ICP DAS UA-2200 en 1.5.6.5 y 1.5.9.2, y UA-5200 en 1.5.6.5 y 1.5.8.7. <b>Donde estan:</b> en el fichero /app/Web/Server/ArmAngstromInstructionSet.js, en la funcion de IP estatica de la interfaz LAN en el caso del UA-2200 y en la interfaz CGI del servidor web en el del UA-5200. <b>Base instalada aqui:</b> misma familia de distribucion europea que el modulo anterior. Son pasarelas de comunicacion, asi que se instalan en el punto donde la planta se conecta con los sistemas de gestion.",
+   "imp": "<b>10,0 por los dos baremos:</b> es de las pocas que puntuan el maximo tanto en CVSS 4.0 como en 3.1 y en 3.0, con inyeccion de orden del sistema y alcance cambiado. <b>Hay prueba de concepto publica, que no es lo mismo que explotacion observada:</b> los dos vectores llevan E:P, que indica prueba de concepto disponible. Ninguna fuente oficial declara explotacion observada, y lo decimos con esas palabras. <b>Por que va debajo del U-7526M:</b> porque alli hay firmware al que subir y aqui no, asi que la accion de esta semana es de contencion de red y de abrir incidencia con el fabricante.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-162739"
+    ],
+    [
+     "Ficha del registro nacional de la segunda",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-162740"
+    ]
+   ],
+   "det": "<p><b>Las dos, por separado:</b> CVE-2026-162739 esta en las funciones Lan1_SetIpv4StaticIp y Lan2_SetIpv4StaticIp del componente de configuracion LAN del UA-2200, y CVE-2026-162740 en la funcion _GetWebAllLink_ de la interfaz CGI del servidor web del UA-5200. Las dos llegan a ejecucion de orden del sistema sin autenticar.</p><p><b>El CNA aqui es VulDB</b>, que publica los cuatro baremos a la vez y suele adelantarse al fabricante. Eso explica que haya puntuacion abundante y ninguna nota de fabricante: es un patron que ya conocemos de esta serie y conviene no leerlo como silencio del fabricante sino como publicacion anticipada.</p>"
+  },
+  {
+   "p": "semana",
+   "prod": "ShortPixel Image Optimizer para WordPress",
+   "ini": "SP",
+   "area": "Complemento de WordPress de uso masivo",
+   "ic": "web",
+   "punt": "9,9",
+   "cves": "CVE-2026-159389 (1 CVE)",
+   "tags": [
+    "cms"
+   ],
+   "res": "<b>Subir a:</b> ShortPixel Image Optimizer 6.6.4 o posterior; la 6.6.3 y todas las anteriores estan afectadas. <b>Mitigacion aplicable hoy sin tocar version:</b> desactivar el complemento, que en este caso no rompe el sitio sino solo la optimizacion de imagenes nuevas. <b>Y la de fondo:</b> revisar si el sitio permite registro abierto, porque es lo que convierte el requisito de credencial en nada.",
+   "apl": "<b>Producto y versiones:</b> ShortPixel Image Optimizer hasta la 6.6.3 incluida, corregido en 6.6.4. <b>Condicionante:</b> el vector pide privilegios bajos (PR:L), es decir una cuenta cualquiera, no un administrador. En un sitio con registro cerrado eso es una barrera de verdad; en uno con WooCommerce, con suscriptores o con registro abierto, no es barrera ninguna. <b>Base instalada aqui:</b> es uno de los complementos de optimizacion de imagen mas instalados del mundo, y esta en una proporcion muy alta de las webs corporativas sobre WordPress que se ven en Espana.",
+   "imp": "<b>Por que entra hoy, dicho en primera persona:</b> la descartamos ayer por falta de sitio en el correo, no por criterio, y quedo anotada como el descarte mas discutible del dia. Hoy hay sitio y entra. <b>Ejecucion remota con alcance cambiado:</b> puntua 9,9 con el baremo antiguo precisamente porque el alcance cambia, es decir que desde el complemento se sale al resto del sistema. <b>Lo que matiza la prisa:</b> nadie declara explotacion y el fabricante no tiene entradas en el catalogo, aunque WordPress como plataforma si acumula ocho, una de ellas con uso conocido por grupos de ransomware. Ese historial describe el perfil de la plataforma y no sube la prioridad de este complemento.",
+   "fu": [
+    [
+     "Aviso de Patchstack",
+     "https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-3-remote-code-execution-rce-vulnerability"
+    ],
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-159389"
+    ]
+   ],
+   "det": "<p><b>Trampa de fecha, de las leves:</b> la fecha de divulgacion del CNA es del 28 de diciembre y la ficha entro en el registro el 30, asi que el parche lleva ya unos dias disponible. No es de las de meses, pero si lleva suficiente como para que quien tenga actualizacion automatica de complementos probablemente ya este cubierto.</p><p><b>Regla que aplicamos aqui:</b> el encargo manda dejar fuera los complementos marginales de gestores de contenidos, y este no lo es. El criterio no es que sea un complemento sino cuanta base instalada tiene, y por eso entra mientras los otros diecisiete complementos criticos de estos dos dias se quedan fuera.</p>"
+  },
+  {
+   "p": "comprueba",
+   "prod": "InHand Networks IR302",
+   "ini": "IN",
+   "area": "Router celular industrial",
+   "ic": "industrial",
+   "punt": "9,9",
+   "cves": "CVE-2026-162750 (1 CVE)",
+   "tags": [
+    "redot"
+   ],
+   "res": "<b>Subir a:</b> firmware 3.5.120, que el registro da expresamente como no afectada frente a la 3.5.119 y anteriores. <b>Mitigacion aplicable hoy sin tocar firmware:</b> quitar el acceso a la interfaz de administracion desde la interfaz WAN y cambiar las credenciales por defecto, porque el fallo necesita una cuenta. <b>Si esta en campo y sin ventana:</b> al menos comprobar que no responde por la direccion publica de la tarjeta SIM.",
+   "apl": "<b>Producto y versiones:</b> InHand Networks IR302 hasta la 3.5.119, corregido en la 3.5.120. <b>Donde esta:</b> en tcpdump.cgi, manipulando el argumento iface, que llega a inyeccion de orden del sistema. <b>Base instalada aqui:</b> router celular industrial de los que se ponen en instalaciones remotas, depuradoras, fotovoltaicas y puntos de recarga. Es la categoria que venimos anotando desde el Robustel M1200 de anteayer, y por eso la subimos hoy a ficha.",
+   "imp": "<b>Por que va en comprobar y no mas arriba:</b> necesita credencial, aunque sea de bajo privilegio (PR:L), y el equipo tiene firmware correctivo publicado. <b>Prueba de concepto publica, no explotacion observada:</b> el vector lleva E:P. Ninguna fuente oficial la declara explotada y lo decimos con esas palabras. <b>Lo que la hace interesante igualmente:</b> estos equipos se instalan y se olvidan, suelen quedarse con la credencial de fabrica y son la unica via de entrada a una instalacion sin personal. El inventario aqui vale mas que el parche.",
+   "fu": [
+    [
+     "Ficha del registro nacional",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-162750"
+    ]
+   ],
+   "det": "<p><b>Los dos baremos:</b> 9,9 con CVSS 3.1 y 9,4 con CVSS 4.0, los dos del mismo CNA, que es VulDB. Pasa el umbral por los dos, asi que la diferencia no cambia la decision, pero damos las dos cifras porque es la norma de este correo. El de 3.1 sube a 9,9 por alcance cambiado y el de 4.0 se queda en 9,4 pese a marcar impacto alto en los sistemas subsiguientes.</p><p><b>InHand Networks no tiene ninguna entrada en el catalogo de explotadas</b>, y lo decimos para no inflar el argumento. Tampoco la tiene Robustel. La categoria de router industrial en campo no ha dado todavia ninguna entrada al catalogo, lo que no la hace segura sino poco mirada.</p>"
+  }
+ ],
+ "plazos": [
+  {
+   "vence": "VENCEN HOY 01/01",
+   "urgente": true,
+   "prod": "Nu.Validator, GLPI y su complemento GenericObject, CAREL boss Supervisors y dos de Acronis Backup",
+   "cve": "CVE-2026-161211, CVE-2026-52728, CVE-2020-15175, CVE-2026-149358, CVE-2026-152070, CVE-2026-152079",
+   "nota": "Seis, y vencen hoy mismo. El correo de ayer ya las anuncio como vencimiento de hoy, asi que no deberia haber sorpresa. La de GLPI es de 2020, que da idea de cuanto tiempo lleva esa en el catalogo."
+  },
+  {
+   "vence": "Manana 02/01",
+   "urgente": false,
+   "prod": "Trellix HX Console con tres, VMware vCenter y dos de PaperCut NG y MF",
+   "cve": "CVE-2026-13403, CVE-2026-107101, CVE-2026-107105, CVE-2026-149566, CVE-2026-94182, CVE-2026-160619",
+   "nota": "Las seis altas del 30 de diciembre con plazo corto. Son las del correo de ayer, donde van con ficha completa. Si alguna de estas sigue sin tocar, manana pasa a la cola de vencidos."
+  },
+  {
+   "vence": "Pasado manana 03/01",
+   "urgente": false,
+   "prod": "HaloPSA",
+   "cve": "CVE-2026-160777",
+   "nota": "La alta de hoy, y lleva ademas marcada la exigencia de comprobacion forense, que es trabajo aparte del parche y no se cierra instalando la version."
+  }
+ ],
+ "plazos_pie": "Trece plazos vencen entre hoy y el 8 de enero, agrupados aqui en tres filas. Las otras dos altas de PaperCut, CVE-2026-160616 y CVE-2026-160618, tienen plazo el 13 de enero y por eso no salen aqui: ayer quedo anotado vigilar si cambiaban de plazo y no han cambiado, asi que ese pendiente se cierra en negativo. La cola de vencidos esta hoy en 251 entradas sobre las 266 del regimen BOD 26-04, exactamente la cifra que el correo de ayer previo para hoy.",
+ "discrepancias": {
+  "entrada": "Cinco discrepancias, y las recogemos sin arbitrar, que es la norma de este correo. Hoy hay dos de un tipo que no habiamos visto tan claro: fuentes que se contradicen consigo mismas dentro del mismo documento. La primera de ellas es ademas la unica del dia que cambia lo que hay que hacer.",
+  "filas": [
+   [
+    "CVE-2026-163604",
+    "El bloque de versiones afectadas de la ficha dice que esta afectado todo lo anterior a 5.12.8, lo que dejaria la 5.12.8 fuera de peligro",
+    "La descripcion de esa misma ficha dice que el fallo esta en la 5.12.8, su apartado de solucion manda subir a la 5.12.9, y el informe del investigador acota el rango como mayor o igual que 5.12.8 y menor que 5.12.9",
+    "Es la unica del dia que cambia la accion: decide si el que esta en 5.12.8 tiene que mover ficha o no. Tres partes del registro y el investigador dicen que si y una sola que no. No arbitramos, pero damos las dos lecturas para que se decida con el dato delante."
+   ],
+   [
+    "CVE-2026-160777",
+    "El analisis de Huntress dice que su centro de operaciones vio explotacion activa desde el 28 de diciembre a las 08:47 UTC y que una organizacion resulto afectada",
+    "Ese mismo analisis dice, en otro punto del mismo texto, que a fecha de publicacion no ha observado explotacion de Halo2Shell en los entornos de sus socios",
+    "Contradiccion dentro de una misma fuente, probablemente por secciones redactadas en momentos distintos o por distinguir entre clientes directos y socios. No la resolvemos. Lo que no esta en duda es la explotacion, porque la declaran ademas el fabricante y el catalogo."
+   ],
+   [
+    "CVE-2026-160777",
+    "El fabricante dice haber visto cuatro direcciones ejecutando la herramienta o rastreando servidores en version afectada el 28 de diciembre",
+    "Huntress observa tres direcciones y 223 peticiones de explotacion contra una sola organizacion",
+    "No se contradicen: son dos puntos de observacion distintos, el del fabricante sobre su propia plataforma y el de Huntress sobre su flota de agentes. Damos las dos cifras porque juntas dan mejor idea del volumen real, que es bajo."
+   ],
+   [
+    "CVE-2026-160777",
+    "9,8 con el baremo CVSS 3.1",
+    "9,3 con el baremo CVSS 4.0, publicado por el mismo CNA",
+    "Los dos del mismo publicador y los dos por encima del umbral, asi que la diferencia no cambia la decision. La recogemos porque es la norma y porque el que lea solo una de las dos cifras vera una gravedad distinta."
+   ],
+   [
+    "CVE-2026-163740",
+    "9,8 con el baremo CVSS 3.1",
+    "9,3 con el baremo CVSS 4.0, publicado por el mismo CNA",
+    "Igual que la anterior: pasa el umbral por los dos caminos. Lo que si cambia segun el baremo son las diecisiete de ICP DAS, que solo publican 4.0 y serian invisibles con el filtro antiguo."
+   ]
+  ]
+ },
+ "caidas": "Para que quede claro que no es lo mismo que no haya nada: cuatro huecos declarados. Primero, y es el que mas pesa, el indice de avisos de ZUSO (zuso.ai/cve-advisory/advisory), que es la unica referencia que el CNA da para los diecisiete fallos de ICP DAS, abre con 200 pero no contiene ninguna entrada de ICP DAS, sino las de otros fabricantes. No hay aviso ICSA de CISA ni nota del fabricante, asi que esas diecisiete fichas descansan por entero en el registro del CNA y conviene saberlo antes de abrir una ventana de parada en planta. Segundo, los avisos de VulnCheck para HaloPSA y para Dolibarr, enlazados por el propio CNA en las dos fichas, devuelven 404. Tercero, el aviso GHSA de GitHub para Craft CMS (GHSA-846q-854f-jh7g) devuelve 403, como todos los dias; el dato salio del informe del investigador en Hackrate, que si abre y es mas concreto. Cuarto, el repositorio de Dolibarr no es alcanzable desde esta sesion, que solo tiene permiso sobre el repositorio del briefing, asi que no hemos podido confirmar el estado del pull request 44939; las versiones publicadas se comprobaron por el indice de paquetes, que da 24.0.4 como el tag mas reciente.",
+ "fuentes_pie": "Catalogo de vulnerabilidades explotadas conocidas de CISA (JSON, version 2026.12.31, 1.883 entradas, cabecera last-modified del 31 de diciembre a las 16:00:17 GMT, comprobada con curl -D). Registro nacional estadounidense de vulnerabilidades, barrido del 31 de diciembre completo y del 1 de enero hasta las 07:00 UTC, sin filtro de severidad. Registro del CNA en cveawg.mitre.org para diez identificadores. Paginas de fabricante y de investigacion que abrieron con 200 y contenido util: usehalo.com, la pagina de incidencia de Halo Service Solutions, huntress.com, hckrt.com, patchstack.com, icpdas.com y el boletin de PaperCut del 29 de diciembre, reabierto hoy. Indice de paquetes para confirmar versiones publicadas de Craft CMS y de Dolibarr."
+}

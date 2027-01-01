@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2027-01-01",
+  "fecha": "viernes 1 de enero de 2027",
+  "titular": "HaloPSA entra en el catalogo de explotadas y es lo unico que publico ayer el catalogo: el fabricante y Huntress declaran por separado explotacion observada sobre servidores autoalojados, y el exploit publico Halo2Shell llega a SYSTEM sin credencial ninguna. ICP DAS publica diecisiete fallos en su modulo de entradas y salidas OPC UA de campo, dieciseis de ellos de 10,0 y ninguno con el baremo antiguo. Dolibarr suma su segundo salto de autenticacion en dos dias, ahora por contrasena vacia contra LDAP, y sigue sin version corregida. Craft CMS corrige una ejecucion remota sin autenticar por GraphQL y su propia ficha se contradice sobre a que version hay que subir.",
+  "explotadas": "1",
+  "criticas": "6",
+  "umbral": "38",
+  "plazos": "13",
+  "incluidas": 7
+ },
+ {
   "iso": "2026-12-31",
   "fecha": "jueves 31 de diciembre de 2026",
   "titular": "PaperCut confirma ataques dirigidos contra servidores expuestos y un encadenamiento de hasta cuatro fallos hasta ejecucion de codigo: cuatro de sus vulnerabilidades entran hoy en el catalogo de explotadas y dos de ellas ni siquiera son criticas. Trellix HX Console suma otras tres encadenadas, una de 10,0, en la consola del propio EDR. VMware vCenter entra explotada con un 7,2 del fabricante, que es la mejor prueba del mes de que la puntuacion no manda.",
