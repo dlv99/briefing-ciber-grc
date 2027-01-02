@@ -385,6 +385,7 @@ document.addEventListener("DOMContentLoaded",function(){
    +'<div class="fila-p"><div>Guardados<small>'+fs+' en este móvil</small></div>'+(fs?'<button type="button" class="bt sec" id="p-vac">Vaciar</button>':'')+'</div>'
    +'<p class="hoja-st">Sobre el Briefing</p><p class="vacio-p">Briefing Ciber-GRC · España y UE. La edición semanal sale los lunes y las vulnerabilidades críticas, cada día a las 07:23. Lo que guardas y marcas se queda solo en este móvil.</p>';
   abre("perfil","Perfil",h);
+  if(window.briefingCuenta)window.briefingCuenta.fila(hoja.querySelector(".hoja-b"));
   document.getElementById("p-sec-c").onclick=function(){cierra();var c=document.querySelector(".cli");if(!c){location.href=R+"/";return;}irTab("portada");setTimeout(function(){c.scrollIntoView({block:"center"});},120);};
   document.getElementById("p-tec").onclick=function(){cierra();if(enVuln)abreFiltros();else location.href=R+"/vulnerabilidades#filtros";};
   var av=document.getElementById("p-av"),avt=document.getElementById("p-av-t");
