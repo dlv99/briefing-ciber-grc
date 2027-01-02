@@ -7,7 +7,7 @@ from contenido import (SEC, SEC_DARK, HOT, HOTBG, ITEMS, PLAZOS, BULOS,
                        SILENCIO, TITULAR, TITULAR_TXT, ENTRADA, CLAVE_1, CLAVE_2, counts,
                        NUM, FECHA_ISO, FECHA_TXT, PERIODO, TITS)
 from glosario import entradas as GLOS, CATS as GCATS
-from mapa import EST, REJILLA, PAIS, NORMAS, D as MAPA
+from mapa import EST, ETIQ, CLARO, REJILLA, PAIS, NORMAS, D as MAPA
 from incidentes import (INCIDENTES, FICHAS, TABLA, BULOS, BULOS_TIT, LAGUNAS,
                         SECTORES, TIPOS, VECTORES,
                         NIVELES_HECHO, NIVELES_CAUSA, ORIGENES)
@@ -1091,7 +1091,7 @@ def render(eds, permalink=False):
         A(f'<button class="norm" data-n="{nid}" aria-pressed="{"true" if i2==0 else "false"}">'
           f'{nom}<small>{ref}</small></button>')
     A('</div><div class="col cab-n"><span class="tipo-b" id="tipoB"></span>'
-      '<p id="explN" style="margin:0"></p></div>'
+      '<p id="explN" style="margin:0"></p><div class="llano" id="claroN" style="flex-basis:100%"></div></div>'
       f'<div class="col mapa-w"><div class="mapa-c">'
       f'<svg viewBox="0 0 {geo["w"]} {geo["h"]}" class="euromapa" role="img" '
       f'aria-label="Mapa de la Unión Europea por estado de la norma seleccionada">'
@@ -1120,7 +1120,7 @@ def render(eds, permalink=False):
     A('<script>const GEO=' + _j.dumps({
         "est": {k: {"l": v[0], "c": v[1], "s": v[2], "r": v[3]} for k, v in EST.items()},
         "pais": PAIS,
-        "norm": {n[0]: {"nom": n[1], "tipo": n[3], "expl": n[4], "nota": n[5]} for n in NORMAS},
+        "norm": {n[0]: {"nom": n[1], "tipo": n[3], "expl": n[4], "nota": n[5], "claro": CLARO[n[0]], "et": ETIQ[n[0]]} for n in NORMAS},
         "dat": {n[0]: {c: list(MAPA[n[0]][c]) for c in PAIS} for n in NORMAS},
       }, ensure_ascii=False, separators=(",", ":")) + ';</script></section>')
 
@@ -1338,12 +1338,12 @@ def render(eds, permalink=False):
       'res.textContent=n===0?"sin resultados":n===1?"1 resultado":n+" resultados";});'
       'q.addEventListener("keydown",e=>{if(e.key==="Escape"){q.value="";q.dispatchEvent(new Event("input"));}});'
       'const F=c=>"https://flagcdn.com/"+c.toLowerCase()+".svg";'
-      'let normaAct="nis2";'
+      'const pts=t=>{const f=t.split(/<br>(?=<[bi]>)/);if(f.length<3||f.some(x=>x.length>900)||!f.slice(0,2).every(x=>/^<b>/.test(x)))return t;const M=s=>s.charAt(0).toUpperCase()+s.slice(1);return "<ul class=bul>"+f.map(x=>{const m=x.match(/^<b>([^<]+?):<\\/b> *([^]+)$/);return m?"<li class=td><span class=pt>"+m[1]+"</span><span class=pd>"+M(m[2])+"</span></li>":"<li>"+x+"</li>";}).join("")+"</ul>";};let normaAct="nis2";const eti=(n,k)=>Object.assign({},GEO.est[k],{l:GEO.norm[n].et[k]||GEO.est[k].l});'
       'function pinta(n){normaAct=n;const N=GEO.norm[n],D=GEO.dat[n];'
       'document.getElementById("tipoB").textContent=N.tipo;'
       'document.getElementById("tipoB").style.background=N.tipo==="directiva"?"#6A1B9A":"#1565C0";'
-      'document.getElementById("explN").innerHTML=N.expl;'
-      'document.getElementById("notaN").innerHTML="<b>Lo que hay detrás.</b> "+N.nota;'
+      'document.getElementById("explN").innerHTML=N.expl;document.getElementById("claroN").innerHTML="<b>En claro:</b> "+N.claro;'
+      '{const x=document.getElementById("notaN"),y=x.nextElementSibling;x.classList.remove("con-bul","abierto","corto");if(y&&y.matches("button.mas"))y.remove();}document.getElementById("notaN").innerHTML=(pts(N.nota)===N.nota?"<b>Lo que hay detrás.</b> ":"<span class=bul-t>Lo que hay detrás</span>")+pts(N.nota);'
       'const cont={};'
       'for(const c in D){const e=D[c][0];cont[e]=(cont[e]||0)+1;'
       'const E=GEO.est[e];["p-","m-"].forEach(pre=>{const el=document.getElementById(pre+c);'
@@ -1351,7 +1351,7 @@ def render(eds, permalink=False):
       'el.setAttribute("stroke",E.c);el.classList.toggle("ray",E.r==="rayado");el.classList.toggle("sol",E.r==="solido");});}'
       'const orden=["completa","parcial","ninguna","tjue","desc"];'
       'document.getElementById("leg").innerHTML=orden.filter(k=>cont[k]).map(k=>{'
-      'const E=GEO.est[k];const sw=E.r==="solido"?"background:"+E.c+";color:#fff"'
+      'const E=eti(n,k);const sw=E.r==="solido"?"background:"+E.c+";color:#fff"'
       ':"border-color:"+E.c+";color:"+E.c;'
       'return "<div class=lg data-f=\'"+k+"\'><span class=sw style=\'"+sw+"\'>"+E.s'
       '+"</span><span class=tx>"+E.l+"</span><span class=nu>"+cont[k]'
@@ -1359,14 +1359,14 @@ def render(eds, permalink=False):
       'document.getElementById("bar").innerHTML=orden.filter(k=>cont[k]).map(k=>'
       '"<i style=\'background:"+GEO.est[k].c+";flex:"+cont[k]+"\'></i>").join("");'
       'const cods=Object.keys(GEO.pais).sort((a,b)=>GEO.pais[a].localeCompare(GEO.pais[b],"es"));'
-      'document.getElementById("tbody").innerHTML=cods.map(c=>{const E=GEO.est[D[c][0]];'
+      'document.getElementById("tbody").innerHTML=cods.map(c=>{const E=eti(n,D[c][0]);'
       'return "<tr><td><img class=bnd src=\'"+F(c)+"\' alt=\'\' loading=lazy onerror=this.remove()></td>"'
       '+"<td class=p>"+GEO.pais[c]+"</td><td class=p style=\'color:"+E.c+"\'>"+E.s+" "+E.l'
       '+"</td><td style=font-size:15px>"+D[c][1]+"</td></tr>";}).join("");}'
-      'function ficha(c){const D=GEO.dat[normaAct][c],E=GEO.est[D[0]];'
+      'function ficha(c){const D=GEO.dat[normaAct][c],E=eti(normaAct,D[0]);'
       'document.getElementById("ficha").innerHTML="<div class=ficha-h><img class=bnd-g src=\'"'
       '+F(c)+"\' alt=\'\' onerror=this.remove()><div><b>"+GEO.pais[c]+"</b><span class=st style=\'background:"'
-      '+E.c+"\'>"+E.s+" "+E.l+"</span></div></div><p>"+D[1]+"</p>";}'
+      '+E.c+"\'>"+E.s+" "+E.l+"</span></div></div><p>"+pts(D[1])+"</p>";}'
       'let cVis="",cFij="";const fEl=document.getElementById("ficha"),mEl=document.querySelector(".euromapa");'
       'function muestra(c){cVis=c;ficha(c);document.querySelectorAll(".act").forEach(x=>x.classList.remove("act"));'
       'document.querySelectorAll("#p-"+c+",#m-"+c).forEach(x=>x.classList.add("act"));'

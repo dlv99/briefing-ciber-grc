@@ -53,6 +53,16 @@ haría que fuese degradándose.
 >    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
 >    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
 >    En toda la edición, un párrafo con «<b>Título:</b> detalle» sale en puntos: escribe un título por idea.
+> 16. **Censo NANDO: se consulta en su web pública, con el navegador y sin clave** (02/01/2027). Deja sin efecto lo
+>    escrito más abajo sobre la clave y la autorización. Autoridades del CRA:
+>    https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifying-authorities?filter=legislationId:167953
+>    (IA: 168380). Laboratorios: `notified-body-list` con el mismo filtro. A 02/01/2027: 16 autoridades de 16 países
+>    (sin Bélgica; con Eslovenia y Letonia) y 0 laboratorios. Se abre en cada edición.
+> 15. **Mapa: cada norma con su etiqueta y su «En claro»** (02/01/2027). En `mapa.py`, `ETIQ` dice qué significa cada
+>    color en cada norma y `CLARO` lo explica para quien no es del oficio; si cambia un recuento, se revisan los dos.
+>    `desc` («Sin dato público») solo vale si de verdad no se sabe: un país buscado en el censo y que no está es
+>    `ninguna`, y España no va en grupo aparte si está igual que otros. Notas: `<b>Título:</b> detalle` separadas por
+>    `<br>`, cada una de menos de 900 caracteres, y salen en puntos.
 > 14. **Vías de acceso comprobadas el 02/01/2027.** Antes de escribir que una fuente «no se pudo abrir», prueba la suya:
 >    AEPD, `curl -sL https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa` (abre). Catálogo de CISA, su JSON oficial
 >    `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` o el repositorio `cisagov/kev-data`.
