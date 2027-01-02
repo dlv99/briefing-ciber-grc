@@ -58,7 +58,11 @@ haría que fuese degradándose.
 >    `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` o el repositorio `cisagov/kev-data`.
 >    Texto íntegro de la Unión, `https://publications.europa.eu/resource/celex/32022L2555` con cabeceras `Accept:
 >    application/xhtml+xml` y `Accept-Language: es`. Norma europea en español, también en el BOE: `boe.es/buscar/doc.php?id=DOUE-L-...`.
->    CCN-CERT e INCIBE bloquean la lectura automática: no se les da esquinazo; se cita a quien los reproduzca y se dice.
+>    INCIBE-CERT: desde el 02/01/2027 sus boletines (Avisos, Avisos SCI y Vulnerabilidades) llegan al Gmail de David. Con el
+>    conector de Gmail, `from:incibe.es newer_than:8d`; solo esos correos, solo lectura y sin abrir sus enlaces de baja.
+>    Se cita el enlace público del aviso, nunca el correo. CCN-CERT: no tiene alta por correo conocida; su lista abre en el Chrome
+>    de David (`https://www.ccn-cert.cni.es/es/seguridad-al-dia/avisos-ccn-cert.html`), y publica menos de diez avisos al año.
+>    Si no hay Chrome, se cita a quien los reproduzca y se dice. No se rodea ningún bloqueo.
 > 13. **Lectores técnicos y no técnicos** (David, 02/01/2027; rige desde la 020). Todo se tiene que entender sin saber de
 >    ciberseguridad ni de Derecho, sin perder el dato exacto. En concreto: (a) un artículo se cita SIEMPRE con su norma al lado
 >    («artículo 33 del RGPD») y si no está en `_gen/articulos.py` se añade leyendo el texto oficial; (b) cada plazo de
