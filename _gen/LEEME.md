@@ -361,6 +361,10 @@ Las pone `utiles.py`. Con `NUM < 19` no sale nada: la 018 se regenera idéntica.
   o tres columnas. Está en `utiles.ANCHO`; en el móvil no cambia nada. Cada renglón sigue siendo corto a propósito.
 - **Calendario de incidentes** (31/12/2026). `utiles.calendario_inc`. Automático desde `banco.json`: cada caso va en
   el día de `conf`, cuando se conoció, y los recuentos obedecen a los filtros.
+- **Filtro por país** (02/01/2027). Automático desde `pais`, que `utiles.paises` reduce a códigos. Un país nuevo que salga en
+  «Varios o sin determinar» se añade a `utiles.PAISES`.
+- **Logos** (02/01/2027). `logos.json`, en la raíz: VA EN EL COMMIT. Por cada entidad nueva con web oficial inequívoca:
+  `python3 _gen/logos.py id=dominio`, y MIRAR el icono antes de publicar. Sin logo sale la inicial.
 - **Aviso de versión nueva** (31/12/2026). `utiles.NUEVA`. Si la página cambia en el servidor con la aplicación
   abierta, sale un botón «Actualizar». Nunca recarga sola.
 - **Filtro por cliente.** Cada asunto lleva en su noveno campo `"cli"`, una lista con `fin` (banca y

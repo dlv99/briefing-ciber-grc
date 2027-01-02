@@ -280,6 +280,46 @@ article[data-sec],.nota-n.col,.col.panel,#t-incidentes>.col:last-child>.warn,#t-
 """
 
 
+# Filtro por pais (02/01/2027, pedido por David). El campo `pais` es texto libre y mezcla nombres y codigos:
+# aqui se reduce a codigos. Un caso con dos paises sale en los dos; lo que no se reconoce va a ZZ.
+PAISES = {
+ "ES": "España", "AD": "Andorra", "AT": "Austria", "AU": "Australia", "BE": "Bélgica", "BG": "Bulgaria", "BR": "Brasil",
+ "CA": "Canadá", "CH": "Suiza", "CY": "Chipre", "CZ": "Chequia", "DE": "Alemania", "DK": "Dinamarca", "EE": "Estonia",
+ "EU": "Unión Europea", "FI": "Finlandia", "FR": "Francia", "GB": "Reino Unido", "GR": "Grecia", "HK": "Hong Kong",
+ "HR": "Croacia", "HU": "Hungría", "IE": "Irlanda", "IL": "Israel", "IN": "India", "IT": "Italia", "JP": "Japón",
+ "KR": "Corea del Sur", "LT": "Lituania", "LU": "Luxemburgo", "LV": "Letonia", "MT": "Malta", "MX": "México",
+ "NL": "Países Bajos", "NO": "Noruega", "NZ": "Nueva Zelanda", "PL": "Polonia", "PT": "Portugal", "RO": "Rumanía",
+ "SE": "Suecia", "SG": "Singapur", "SI": "Eslovenia", "SK": "Eslovaquia", "TT": "Trinidad y Tobago", "TW": "Taiwán",
+ "US": "Estados Unidos", "ZA": "Sudáfrica", "ZZ": "Varios o sin determinar",
+}
+
+
+def paises(r):
+    import unicodedata
+    lla = lambda t: "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+    t = (r.get("pais") or "").strip()
+    if t.upper() in PAISES:
+        return [t.upper()]
+    # «con clientes en...» y «con alcance en...» no son el pais del caso
+    t = lla(t).split(", con ")[0]
+    hay = sorted((t.find(lla(n)), c) for c, n in PAISES.items() if c != "ZZ" and lla(n) in t)
+    return [c for _, c in hay] or ["ZZ"]
+
+
+def filtro_pais(incidentes, lupa, chev, check):
+    from collections import Counter
+    c = Counter(k for r in incidentes for k in paises(r))
+    fila = "".join(
+        f'<button class="opt" data-f="pais" data-v="{k}" aria-pressed="false" style="--cc:#0f2b46"><span class="ok">{check}</span>'
+        + ('<span class="oi"></span>' if k == "ZZ" else
+           f'<span class="oi"><img class="bd" src="https://flagcdn.com/{k.lower()}.svg" alt="" loading="lazy" onerror="this.remove()"></span>')
+        + f'<span class="on">{PAISES[k]}</span><b>{n}</b></button>'
+        for k, n in sorted(c.items(), key=lambda x: (x[0] == "ZZ", -x[1], PAISES[x[0]])))
+    return (f'<div class="dd" id="dd-pai"><button class="ddb" id="b-pai" aria-expanded="false" aria-controls="p-pai">{lupa}'
+            f'<span>País</span><span class="ddn" id="n-pai" hidden></span>{chev}</button>'
+            f'<div class="pop" id="p-pai" role="group" aria-labelledby="b-pai" hidden>{fila}</div></div>')
+
+
 # Calendario de incidentes (31/12/2026, pedido por David). El dia es `conf`, cuando SE CONOCIO
 # el caso, no cuando ocurrio, y asi se rotula. Los 318 van en un resumen minimo dentro de la
 # pagina, de modo que los recuentos obedecen a los filtros sin pedir el registro entero.
@@ -287,8 +327,8 @@ def calendario_inc(incidentes, fecha_iso, sectores):
     import json, re, html
     limpio = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
     datos = [[r["conf"], r["id"], limpio(r["ent"]), r["sec"], ",".join(r["tips"]), ",".join(r["vec"]),
-              r["hecho"], 1 if r.get("conf_aprox") else 0] for r in incidentes if r.get("conf")]
-    j = json.dumps({"hoy": fecha_iso, "sec": {k: v[0] for k, v in sectores.items()}, "inc": datos},
+              r["hecho"], 1 if r.get("conf_aprox") else 0, ",".join(paises(r))] for r in incidentes if r.get("conf")]
+    j = json.dumps({"hoy": fecha_iso, "sec": {k: v[0] for k, v in sectores.items()}, "pai": PAISES, "inc": datos},
                    ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return ('<div class="col calinc no-busca" id="calinc"><div class="ci-h"><span class="et">Calendario de incidentes</span>'
             '<span class="ci-n"><button type="button" id="ci-a" aria-label="Meses anteriores">&#8249;</button>'
@@ -300,6 +340,21 @@ def calendario_inc(incidentes, fecha_iso, sectores):
 
 
 CAL_CSS = """
+.lgo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:7px;background:#E4E0D8;color:#4A5561;font:700 16px/1 Inter,system-ui,sans-serif;overflow:hidden}
+.lgo.con{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.lgo img{width:28px;height:28px;object-fit:contain;display:block}
+.inc>h4[data-lg]{display:flex!important;align-items:center;gap:11px}.lgo-t{min-width:0}
+.tabi td.ent[data-lg] .lgo{float:left;margin:2px 10px 4px 0}.tabi td.ent[data-lg] .lgo-t{display:block;overflow:hidden}
+.ci-d li button{display:grid!important;grid-template-columns:36px minmax(0,1fr);column-gap:11px;align-items:center}.ci-d li button .lgo{grid-row:1/3}.ci-d li button small{grid-column:2}
+#p-pai{max-height:56vh;overflow:auto}#p-pai .bd{width:20px;height:14px;object-fit:cover;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+
+@media screen and (min-width:701px){.hst-c,.hst-a{margin-top:14px;text-align:justify;hyphens:auto}
+.hst h4{margin:0 0 8px;font:700 15px/1.35 var(--ser);color:var(--es);text-align:left;break-after:avoid}
+.hst-b{margin-bottom:20px}.hst .hst-b p,.hst .hst-a p{max-width:none;margin:0 0 8px;padding:0;border:0;font-size:14.5px;line-height:1.55;text-align:justify}
+.hst .bul,.hst .bul li{text-align:justify!important}.hst .bul li{font-size:14.5px;margin-bottom:8px}.hst .bul li.td .pt{font-size:14px;text-align:left}
+.hst-a{padding-top:12px;border-top:1px solid var(--rule)}.hst-a p{break-inside:avoid}}
+@media screen and (min-width:1100px){.hst-c,.hst-a{columns:2;column-gap:44px}.hst-a h4{column-span:all}}
+@media screen and (min-width:1600px){.hst-c,.hst-a{columns:3}}
+
 @media screen and (min-width:701px){.bul{list-style:none;margin:6px 0 0;padding:0}.bul li{position:relative;padding:0 0 0 18px;margin:0 0 10px;font-size:16px;line-height:1.5}
 .bul li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--ac,#B71C1C)}
 .bul li.td .pt{display:block;font:700 15px/1.35 Inter,system-ui,sans-serif;color:var(--ink);margin-bottom:2px}.bul li.td .pd{display:block;color:var(--ink2)}
@@ -360,7 +415,17 @@ function el(g,c,x){var e=document.createElement(g);if(c)e.className=c;if(x!=null
 function largo(d){return +d.slice(8)+" de "+M[+d.slice(5,7)-1]+" de "+d.slice(0,4);}
 function casos(n){return n===1?"1 caso":n+" casos";}
 function alguno(s,v){return !s.size||v.split(",").some(function(t){return s.has(t);});}
-function pasa(x){return (!selS.size||selS.has(x[3]))&&alguno(selT,x[4])&&alguno(selV,x[5])&&(!selN.size||selN.has(x[6]));}
+function pasa(x){return (!selS.size||selS.has(x[3]))&&alguno(selT,x[4])&&alguno(selV,x[5])&&(!selN.size||selN.has(x[6]))&&alguno(selP,x[8]);}
+// logos: fichero propio, se pide al entrar en Incidentes; sin logo, la inicial
+var LG=null,pid=false;
+function pon(t){var d=LG&&LG.i[t.dataset.l];if(!d||t.firstElementChild)return;var g=new Image();g.alt="";g.src=LG.l[d];t.textContent="";t.classList.add("con");t.appendChild(g);}
+function logo(id,n){var t=el("span","lgo",(n.match(/[A-Za-zÀ-ÿ0-9]/)||["?"])[0].toUpperCase());t.dataset.l=id;t.setAttribute("aria-hidden","true");pon(t);return t;}
+function viste(){document.querySelectorAll(".inc[data-id]>h4:not([data-lg]),tr[data-inc]>td.ent:not([data-lg])").forEach(function(h){h.dataset.lg="1";
+ var id=h.parentNode.dataset.id,b=el("span","lgo-t");while(h.firstChild)b.appendChild(h.firstChild);var w=h.tagName==="TD"?h.querySelector("em"):h.parentNode.querySelector(".meta>b:first-child"); 
+ var q=w||b.querySelector("em");if(q&&q.firstChild&&q.firstChild.nodeType===3){var k=q.firstChild.nodeValue.trim();if(D.pai[k])q.firstChild.nodeValue=D.pai[k];}
+ h.appendChild(logo(id,b.querySelector("em")?b.firstChild.textContent:b.textContent));h.appendChild(b);});}
+function pide(){if(pid)return;pid=true;fetch("logos.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){LG=j;document.querySelectorAll(".lgo").forEach(pon);}).catch(function(){pid=false;});}
+var ti=E("t-incidentes");if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting;})){o.disconnect();pide();}}).observe(ti);else pide();
 function pinta(){var por={},k=cuantos(),c=E("ci-m");
  D.inc.filter(pasa).forEach(function(x){(por[x[0]]=por[x[0]]||[]).push(x);});c.textContent="";
  for(var i=k-1;i>=0;i--){var m=mas(cab,-i),b=el("div","ci-mes"),g=el("div","ci-g"),t=0,a=+m.slice(0,4),n=+m.slice(5);
@@ -378,8 +443,8 @@ function pinta(){var por={},k=cuantos(),c=E("ci-m");
 function lista(r){var c=E("ci-d");c.textContent="";
  if(!dia){c.appendChild(el("p","","Pulsa un día para ver sus casos."));return;}
  c.appendChild(el("h3","",largo(dia)+": "+(r.length?casos(r.length):"ningún caso con estos filtros")));var l=el("ul");
- r.forEach(function(x){var i=el("li"),b=el("button","",x[2]);b.type="button";b.dataset.i=x[1];
-  b.appendChild(el("small","",(D.sec[x[3]]||"")+(x[7]?" · fecha aproximada":"")));i.appendChild(b);l.appendChild(i);});
+ r.forEach(function(x){var i=el("li"),b=el("button");b.type="button";b.dataset.i=x[1];b.appendChild(logo(x[1],x[2]));b.appendChild(el("span","",x[2]));
+  b.appendChild(el("small","",(D.sec[x[3]]||"")+" · "+x[8].split(",").map(function(k){return D.pai[k];}).join(", ")+(x[7]?" · fecha aproximada":"")));i.appendChild(b);l.appendChild(i);});
  c.appendChild(l);var q=el("button","ci-q","Quitar el día");q.type="button";q.onclick=function(){dia="";ponPer("ed");};c.appendChild(q);}
 function elige(d){dia=d;fEd=false;fD1=fD2=d;if(inD1)inD1.value=d;if(inD2)inD2.value=d;marcaPer("");filtra();return hidrata().then(function(){filtra();});}
 function mueve(n){cab=mas(cab,n);if(cab>fin)cab=fin;pinta();}
@@ -390,8 +455,8 @@ E("ci-d").onclick=function(e){var b=e.target.closest("button[data-i]");if(!b)ret
  elige(dia).then(function(){var x=document.querySelector('[data-inc][data-id="'+b.dataset.i+'"]');if(!x)return;
   var p=x.closest("details");if(p)p.open=true;if(x.tagName==="TR"){var t=document.querySelector('tr.det[data-det="'+b.dataset.i+'"] details');if(t)t.open=true;}
   x.scrollIntoView({block:"start"});scrollBy(0,-90);});};
-var base=filtra;filtra=function(){base();if(!(fD1&&fD1===fD2))dia="";else dia=fD1;pinta();};
-var an=cuantos();addEventListener("resize",function(){if(cuantos()!==an){an=cuantos();pinta();}});pinta();
+var base=filtra;filtra=function(){base();viste();if(!(fD1&&fD1===fD2))dia="";else dia=fD1;pinta();};
+var an=cuantos();addEventListener("resize",function(){if(cuantos()!==an){an=cuantos();pinta();}});viste();pinta();
 })();"""
 
 

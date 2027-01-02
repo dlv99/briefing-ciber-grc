@@ -554,6 +554,18 @@ document.addEventListener("DOMContentLoaded",function(){
    var n=[].filter.call(p.querySelectorAll("b"),function(b){return /:\s*$/.test(b.textContent)||/^\s*:/.test((b.nextSibling||{}).nodeValue||"");}).length;
    if(n>1||(n===1&&/^<b>[^<]*:<\/b>/.test(p.innerHTML.trim())))enPuntos(p,60);};
   [].forEach.call(document.querySelectorAll("main p"),rot);
+  // ── detalle de la tabla de incidentes: apartados en columnas y en puntos, al abrirlo ──
+  document.addEventListener("toggle",function(e){var d=e.target;if(!d.open||!d.classList||!d.classList.contains("hst")||d.dataset.col)return;d.dataset.col="1";
+   var c=document.createElement("div"),u=document.createElement("div");c.className="hst-c";u.className="hst-a";
+   [].slice.call(d.querySelectorAll(":scope > p")).forEach(function(p){
+    if(p.querySelector("time")){u.appendChild(p);return;}
+    var m=p.innerHTML.match(/^\s*<b>([^<]{4,60})\.<\/b>\s*([\s\S]+)$/);
+    if(!m){c.appendChild(p);return;}
+    var b=document.createElement("div"),h=document.createElement("h4");b.className="hst-b";h.textContent=/^(Qué|Quién|Cómo|Cuándo|Dónde)/.test(m[1])?"¿"+m[1]+"?":m[1];
+    p.innerHTML=m[2];b.appendChild(h);b.appendChild(p);c.appendChild(b);enPuntos(p,60);});
+   if(c.firstChild)d.appendChild(c);
+   if(u.firstChild){var t=document.createElement("h4");t.textContent=u.children.length>1?"Actualizaciones":"Actualización";u.insertBefore(t,u.firstChild);d.appendChild(u);}
+  },true);
   var fm=document.getElementById("ficha");if(fm&&window.MutationObserver)new MutationObserver(function(){[].forEach.call(fm.querySelectorAll("p"),rot);}).observe(fm,{childList:true});
   if(window.MutationObserver)[].forEach.call(document.querySelectorAll("#notaN,#explN"),function(el){new MutationObserver(function(){rot(el);}).observe(el,{childList:true});});
  }
