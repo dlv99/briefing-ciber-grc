@@ -256,7 +256,7 @@ main,.masthead,.nav-in,.busca{max-width:1800px;padding-left:44px;padding-right:4
 #t-portada>.col:first-child>.tsum{grid-column:1;grid-row:2/5;margin-top:0}
 #t-portada>.col:first-child>.utiles{margin-top:0}
 #t-portada .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-article[data-sec],#t-portada .clave,.nota-n.col,.col.panel,#t-incidentes>.col:last-child>.warn{columns:2;column-gap:48px}
+article[data-sec],#t-portada .clave,.nota-n.col,.col.panel,#t-incidentes>.col:last-child .warn{columns:2;column-gap:48px}
 article[data-sec]>.ante,article[data-sec]>.tit-w,.col.panel>.et{column-span:all}
 article[data-sec]>.tit-w,article[data-sec]>.tit-w>*{max-width:none}article[data-sec]>.tit-w>:first-child{flex:1;text-wrap:wrap}
 .bul li{break-inside:avoid}
@@ -274,7 +274,7 @@ article[data-sec] p{orphans:3;widows:3}
 .euromapa{max-height:900px}
 }
 @media screen and (min-width:1600px){
-article[data-sec],.nota-n.col,.col.panel,#t-incidentes>.col:last-child>.warn,#t-glosario>.col:last-child{columns:3}
+article[data-sec],.nota-n.col,.col.panel,#t-incidentes>.col:last-child .warn,#t-glosario>.col:last-child{columns:3}
 #lista-inc,#t-archivo .col>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 """

@@ -25,7 +25,7 @@ PENDIENTES = {
  ("cer", "BG"): {"rev": "2026-12-29", "fuente": "https://www.gov.bg/bg/prestsentar/zasedaniya-na-ms/dneven-red-na-zasedanie-na-ministerskiya-savet-na-23-12-2026-g", "visto": "Proyecto aprobado por el Consejo de Ministros el 23/12, punto 49. Pasa a la Asamblea.", "hito": None},
  ("nis2", "ES"): {"rev": "2026-12-28", "fuente": "BOE y Congreso, comprobado en la edición 019", "visto": "Sin proyecto. Cortes constituidas el 23/12, Gobierno en funciones.", "hito": None},
  ("cer", "ES"): {"rev": "2026-12-28", "fuente": "BOE y Congreso, comprobado en la edición 019", "visto": "121/000088 caducado.", "hito": None},
- ("dora", "ES"): {"rev": "2027-01-02", "fuente": "ficha del Congreso 121/000105 y BOCG A 106-1", "visto": "Proyecto caducado el 06/10/2026. Sin ley de multas. INFR(2026)2141 en emplazamiento.", "hito": None},
+ ("dora", "ES"): {"rev": "2027-01-02", "fuente": "ficha del Congreso 121/000105 y BOCG A 106-1", "visto": "Proyecto caducado el 06/10/2026. Multas de DORA vigentes: ley 6/2023 (arts. 308 y 324, CNMV) y RDL 8/2023 (art. 4, pagos). Bancos, cláusula general de la 10/2014 (art. 92.f). INFR(2026)2141 en emplazamiento.", "hito": None},
  ("dora", "LV"): {"rev": "2026-11-09", "fuente": "paquetes de infracción de la Comisión", "visto": "En fase de emplazamiento, INFR(2026)2144.", "hito": None},
 }
 

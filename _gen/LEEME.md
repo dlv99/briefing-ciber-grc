@@ -53,6 +53,11 @@ haría que fuese degradándose.
 >    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
 >    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
 >    En toda la edición, un párrafo con «<b>Título:</b> detalle» sale en puntos: escribe un título por idea.
+> 17. **DORA en España: sí hay multas para una parte del sector** (leído en el BOE el 02/01/2027). Ley 6/2023, arts. 308 y
+>    324: lista y multas propias, CNMV. RDL 8/2023, art. 4: procesadores y sistemas de pago, solo capítulo II, Banco de
+>    España. Ley 10/2014, arts. 92.f y 93.d: cláusula general sobre reglamentos de la Unión, sin nombrar DORA. Ley 20/2015:
+>    no lo nombra. Nunca escribir «España no tiene sanciones de DORA»: lo que falta es la lista común y comunicarla.
+>    Además, `LAGUNAS` sale plegado al final de Incidentes: lo que el lector necesite saber no puede ir solo ahí.
 > 16. **Censo NANDO: se consulta en su web pública, con el navegador y sin clave** (02/01/2027). Deja sin efecto lo
 >    escrito más abajo sobre la clave y la autorización. Autoridades del CRA:
 >    https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifying-authorities?filter=legislationId:167953

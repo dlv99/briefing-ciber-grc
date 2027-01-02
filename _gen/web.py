@@ -1073,7 +1073,7 @@ def render(eds, permalink=False):
       f'<b>comprobado y desmentido</b>, y lo que circula como actual sin serlo.</p>')
     for _i, (t, rz) in enumerate(BULOS):
         A(utiles.bulo_html(t, rz, BULOS_TIT[_i] if _i < len(BULOS_TIT) else ""))
-    A(f'</div><div class="col" style="margin-top:22px"><p class="warn">{LAGUNAS}</p></div></section>')
+    A(f'</div><div class="col" style="margin-top:22px"><details class="tabla-v" id="lagunas"><summary>Notas de método y lagunas de esta edición</summary><p class="warn">{LAGUNAS}</p></details></div></section>')
 
 
     # ── MAPA UE, geometria real ──
