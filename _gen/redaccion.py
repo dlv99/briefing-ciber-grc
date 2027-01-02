@@ -194,6 +194,13 @@ def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1=
     # Estructuras fijas desde la 020 (David, 31/12/2026): todas las fichas y todos los bulos se cuentan igual
     if num >= 20:
         try:
+            from contenido import PLAZOS as _pz
+        except ImportError:
+            _pz = []
+        for q in _pz:
+            if len(q) < 7 or not q[6]:
+                err.append("Plazo «%s»: faltan al final el código de país («» si es mundial) y la explicación en claro." % texto(q[2])[:50])
+        try:
             from incidentes import BULOS_TIT as _bt
         except ImportError:
             _bt = []

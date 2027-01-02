@@ -497,3 +497,15 @@ def bulo_html(frase, texto, titular="", marca=lambda t: t):
             + f'<p class="bu-l bu-n"><b>Se dice</b>{frase}</p>'
             + (f'<p class="bu-l bu-s"><b>Veredicto</b>{marca(ver)}</p>' if ver else "")
             + (f'<ul class="bul">{li}</ul>' if li else "") + "</div>")
+
+
+# Plazos en claro (David, 02/01/2027): de quien es cada fecha, con bandera, y que significa para quien no es tecnico
+def plazo_pais(k):
+    if not k:
+        return '<span class="pz-p">Mundial</span>'
+    return (f'<span class="pz-p"><img class="bdr" src="https://flagcdn.com/{k.lower()}.svg" alt="" loading="lazy" '
+            f'onerror="this.remove()">{PAISES[k]}</span>')
+
+
+def plazo_claro(t):
+    return f'<p class="llano"><b>En claro:</b> {t}</p>' if t else ""

@@ -15,6 +15,7 @@ from incidentes import (INCIDENTES, FICHAS, TABLA, BULOS, BULOS_TIT, LAGUNAS,
 # Plazos vivos: los marcados como tales, no todos. Se cuenta, no se escribe a mano.
 # Un plazo puede llevar un quinto campo con los perfiles de cliente (utiles.py).
 PLAZOS_CLI = [(_p[4] if len(_p) > 4 else None) for _p in PLAZOS]
+PLAZOS_LL = [(tuple(_p[5:7]) if len(_p) > 6 else ("", "")) for _p in PLAZOS]  # bandera y «en claro»
 PLAZOS = [tuple(_p[:4]) for _p in PLAZOS]
 VIVOS = sum(1 for _p in PLAZOS if _p[1])
 import unicodedata, datetime
@@ -23,6 +24,7 @@ from silabas import blandear
 import redaccion  # [reglas-2026-12-25]
 import grafico
 import utiles
+import articulos
 import vigilancia
 import contenido as _cont
 try:
@@ -723,13 +725,13 @@ def render(eds, permalink=False):
       f'son los que vencen antes. La cuenta atrás de cada uno se calcula al abrir la página.</p>'
       f'</div><div class="tabla">'
       f'<table><thead><tr><th>Fecha</th><th>Qué vence</th><th>A quién obliga</th></tr></thead><tbody>')
-    for (f_, urg, q, a), _pc in zip(PLAZOS, PLAZOS_CLI):
+    for (f_, urg, q, a), _pc, (_bd, _ll) in zip(PLAZOS, PLAZOS_CLI, PLAZOS_LL):
         v = set()
         _cal = utiles.calendario(iso(f_), q) if UTIL and iso(f_) else ''
         _dc = utiles.perfiles(_pc, f_) if UTIL else ''
         A(f'<tr class="{"u" if urg else ""}"{_dc}><td class="f">{f_}'
           f'<span class="cd" data-venc="{iso(f_)}"></span>{_cal}</td>'
-          f'<td>{marcar(q, v)}</td><td class="a">{marcar(a, v)}</td></tr>')
+          f'<td>{utiles.plazo_pais(_bd) if _ll else ""}{marcar(q, v)}{utiles.plazo_claro(_ll)}</td><td class="a">{marcar(a, v)}</td></tr>')
     A('</tbody></table></div></section>')
 
     # ── SECCIONES ──
@@ -1183,9 +1185,8 @@ def render(eds, permalink=False):
       'ccn.cni.es, BOE, Congreso de los Diputados, iso.org y csrc.nist.gov. Los incidentes solo se '
       'admiten con confirmación de la entidad afectada, de un regulador o de un CERT oficial. '
       'Cada plazo se ha reverificado de forma independiente contra su fuente primaria.</p>'
-      '<p><b>Limitaciones de acceso.</b> <code>ccn-cert.cni.es</code>, <code>aepd.es</code>, '
-      '<code>incibe.es</code> y <code>cisa.gov</code> bloquean el acceso automatizado, y el texto '
-      'completo de EUR-Lex falla con frecuencia. Los asuntos afectados llevan advertencia explícita.</p>'
+      '<p><b>Limitaciones de acceso.</b> Las webs de <b>CCN-CERT</b> e <b>INCIBE</b> bloquean la lectura '
+      'automática, así que a veces no se puede abrir su aviso original. El asunto afectado lo advierte.</p>'
       f'<p><b>Próxima edición</b> {PROXIMA}.</p>{utiles.NOTA_MEDIR if UTIL else ""}</footer></main>'
       '<script>'
       'const tabs=[...document.querySelectorAll("nav button")];'
@@ -1390,7 +1391,7 @@ def render(eds, permalink=False):
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'
       '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '')
       + (f'<script>{utiles.JS}</script>{utiles.medir(NUM)}' if UTIL else '') + utiles.hemeroteca(FECHA_ISO)
-      + (f'<style id="ancho">{utiles.ANCHO}{utiles.CAL_CSS}</style><script id="ci-js">{utiles.CAL_JS}</script>{utiles.NUEVA}' if UTIL else '') + '</body></html>')
+      + (f'<style id="ancho">{utiles.ANCHO}{utiles.CAL_CSS}</style><script id="ci-js">{utiles.CAL_JS}</script>{utiles.NUEVA}{articulos.bloque()}' if UTIL else '') + '</body></html>')
     return "".join(o)
 
 ARCHIVO_AP = []

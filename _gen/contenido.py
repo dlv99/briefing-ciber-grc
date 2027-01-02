@@ -163,91 +163,20 @@ CLAVE_2 = ("<b>Corrección a la edición 018, y es de precisión sobre personas 
 # «Vivo» es sesenta días o menos desde la fecha de la edición. El texto acaba en
 # la agenda del lector, así que lleva la fecha escrita y nunca «mañana».
 PLAZOS = [
- ("28 dic 2026", True,
-  "Vence el plazo de <b>cinco días</b> desde la sesión constitutiva para que los diputados de la XVI "
-  "Legislatura <b>constituyan grupo parlamentario</b> en el Congreso",
-  "Quien espere cualquier iniciativa legislativa española. <b>Sin grupos constituidos no hay Junta de "
-  "Portavoces, no se fija orden del día del Pleno y no se pueden presentar enmiendas</b>",
-  "todos"),
- ("30 dic 2026", True,
-  "Vence el plazo del catálogo estadounidense de vulnerabilidades explotadas para <b>CVE-2024-25608</b> en "
-  "Liferay Portal y DXP, <b>CVE-2024-3157</b> en Chromium, <b>CVE-2025-4123</b> en Grafana y "
-  "<b>CVE-2025-54249</b> en Adobe Experience Manager",
-  "Quien tenga portal corporativo, cuadros de mando de observabilidad o gestor de contenidos de ese "
-  "fabricante. <b>Las cuatro se dieron de alta el 16 de diciembre</b>",
-  ["tic", "adm", "fin"]),
- ("1 ene 2027", True,
-  "Vence el plazo del catálogo de explotadas para <b>CVE-2026-152070</b> y <b>CVE-2026-152079</b> en "
-  "<b>Acronis Backup</b>",
-  "Quien tenga ese producto de copias de seguridad. <b>Es la herramienta con la que se recupera un "
-  "incidente</b>, de modo que comprometerla quita la red de seguridad",
-  "todos"),
- ("1 ene 2027", True,
-  "Entra en vigor la <b>ley sueca de entidades críticas</b>, notificada a la Comisión el 9 de diciembre de 2026 "
-  "con seis medidas",
-  "Clientes con filial o actividad en Suecia. <b>Su diseño mete automáticamente en NIS2, y en la categoría "
-  "esencial, a quien sea designado entidad crítica</b>, cosa que el perímetro español no hace",
-  "todos"),
- ("11 ene 2027", True,
-  "Entra en vigor la <b>Directiva (UE) 2026/2824</b>, que modifica la directiva de entidades críticas y crea la "
-  "categoría de <b>pequeña empresa de mediana capitalización</b>",
-  "Empresas designables como entidad crítica que no sean pyme pero tengan menos de 1.000 personas. <b>La "
-  "transposición no vence hasta el 12 de abril de 2028</b>, así que lo de enero es la vigencia del acto, no la "
-  "obligación nacional",
-  ["ene", "adm", "fin"]),
- ("12 ene 2027", True,
-  "Entra en vigor el <b>Real Decreto 1111/2026</b>, de seguridad general de los productos, que organiza la "
-  "vigilancia del mercado en España y deroga el Real Decreto 1801/2003",
-  "Fabricantes, importadores y distribuidores de producto. <b>Es la maquinaria de inspección que acabará "
-  "aplicando el Reglamento de Ciberresiliencia</b>, aunque el real decreto no nombre la ciberseguridad",
-  ["ene", "tic"]),
- ("13 ene 2027", True,
-  "Primer <b>día de parches de SAP</b> de 2027, tras el del 8 de diciembre",
-  "Clientes con sistemas de ese fabricante. <b>Entre medias hay cinco semanas sin boletín ordinario</b>, que es "
-  "la ventana más larga del año",
-  ["ene", "fin", "tic"]),
- ("15 ene 2027", True,
-  "Vence el plazo para que los cuatro designados el 14 de diciembre pidan al <b>Consejo</b> que reconsidere su "
-  "inclusión en la lista de sanciones por ciberataques",
-  "Nadie en concreto por obligación propia. <b>Se publica porque una retirada cambiaría las listas de cribado</b> "
-  "que las entidades obligadas tienen que mantener al día",
-  ["fin"]),
- ("21 ene 2027", True,
-  "Cierra la <b>consulta pública de la agencia europea de ciberseguridad</b> sobre su documento técnico de "
-  "defensa frente a amenazas potenciadas con inteligencia artificial",
-  "Quien quiera influir en el criterio técnico europeo. <b>Es la única consulta viva de esa agencia</b> a día de "
-  "hoy",
-  "todos"),
- ("21 ene 2027", True,
-  "Vence el plazo de <b>treinta días</b> para convalidar los <b>Reales Decretos-leyes 47, 48 y 49/2026</b>, "
-  "publicados el 22 de diciembre y pendientes de la Cámara nueva",
-  "Nadie por ciberseguridad, porque <b>ninguno de los tres lo es</b>. Se publica para dejar constancia de que el "
-  "vehículo normativo rápido siguió existiendo y no se usó para transponer",
-  "todos"),
- ("8 mar 2027", False,
-  "Fecha indicativa de pleno del Parlamento Europeo para el expediente <b>2026/0012(COD)</b>, la directiva que "
-  "modifica NIS2 por simplificación y para alinearla con el Reglamento de Ciberseguridad 2",
-  "Quien esté montando su cumplimiento de NIS2 sobre el texto de 2022. <b>La propuesta es la COM(2026) 13, de 14 "
-  "de enero de 2026</b>, y sigue en espera de decisión de comisión",
-  "todos"),
- ("18 may 2027", False,
-  "Vencen las medidas del <b>régimen europeo de sanciones por ciberataques</b> si el Consejo no las prorroga",
-  "Entidades obligadas a cribar sanciones. <b>El Consejo las viene prorrogando cada mayo</b>, así que lo probable "
-  "es la prórroga y no la caída",
-  ["fin"]),
- ("11 dic 2027", False,
-  "Aplicación general del <b>Reglamento (UE) 2024/2847</b> de Ciberresiliencia, con el <b>artículo 69.3</b> "
-  "alcanzando también a los productos comercializados antes de esa fecha",
-  "Quien fabrique, importe o distribuya producto con elementos digitales. <b>A 28 de diciembre no consta ni un "
-  "organismo notificado</b> en los veintisiete, y el hito de medios del artículo 35.2 venció el 11 de diciembre "
-  "de 2026",
-  ["ene", "tic"]),
- ("12 abr 2028", False,
-  "Vence la transposición de la <b>Directiva (UE) 2026/2824</b>, con aplicación desde el <b>13 de abril de "
-  "2028</b>",
-  "Estados miembros, y por arrastre las empresas designadas entidad crítica. <b>España todavía no ha transpuesto "
-  "la directiva base de 2022</b>, de modo que acumula dos plazos a la vez",
-  ["ene", "adm", "fin"]),
+    ('28 dic 2026', True, 'Vence el plazo de <b>cinco días</b> desde la sesión constitutiva para que los diputados de la XVI Legislatura <b>constituyan grupo parlamentario</b> en el Congreso', 'Quien espere cualquier iniciativa legislativa española. <b>Sin grupos constituidos no hay Junta de Portavoces, no se fija orden del día del Pleno y no se pueden presentar enmiendas</b>', 'todos', 'ES', 'Para que España tenga leyes de NIS2 y de entidades críticas, el Congreso tiene que ponerse en marcha, y los grupos parlamentarios son el primer paso. Sin ellos no se tramita ninguna ley. A ti no te obliga a nada: sirve para calcular cuándo puede llegar la norma.'),
+    ('30 dic 2026', True, 'Vence el plazo del catálogo estadounidense de vulnerabilidades explotadas para <b>CVE-2024-25608</b> en Liferay Portal y DXP, <b>CVE-2024-3157</b> en Chromium, <b>CVE-2025-4123</b> en Grafana y <b>CVE-2025-54249</b> en Adobe Experience Manager', 'Quien tenga portal corporativo, cuadros de mando de observabilidad o gestor de contenidos de ese fabricante. <b>Las cuatro se dieron de alta el 16 de diciembre</b>', ['tic', 'adm', 'fin'], 'US', 'La agencia de ciberseguridad de Estados Unidos mantiene una lista de fallos que ya se usan en ataques reales y da a sus organismos una fecha para corregirlos. A una empresa española no la obliga, pero le dice qué arreglar primero.'),
+    ('1 ene 2027', True, 'Vence el plazo del catálogo de explotadas para <b>CVE-2026-152070</b> y <b>CVE-2026-152079</b> en <b>Acronis Backup</b>', 'Quien tenga ese producto de copias de seguridad. <b>Es la herramienta con la que se recupera un incidente</b>, de modo que comprometerla quita la red de seguridad', 'todos', 'US', 'Misma lista estadounidense de fallos ya usados en ataques. Importa más de lo normal porque afecta a las copias de seguridad, lo que te salva si cifran tus sistemas.'),
+    ('1 ene 2027', True, 'Entra en vigor la <b>ley sueca de entidades críticas</b>, notificada a la Comisión el 9 de diciembre de 2026 con seis medidas', 'Clientes con filial o actividad en Suecia. <b>Su diseño mete automáticamente en NIS2, y en la categoría esencial, a quien sea designado entidad crítica</b>, cosa que el perímetro español no hace', 'todos', 'SE', 'Suecia ya tiene la ley que España tiene pendiente para proteger servicios esenciales como la energía, el agua o el transporte. Solo te afecta si operas allí.'),
+    ('11 ene 2027', True, 'Entra en vigor la <b>Directiva (UE) 2026/2824</b>, que modifica la directiva de entidades críticas y crea la categoría de <b>pequeña empresa de mediana capitalización</b>', 'Empresas designables como entidad crítica que no sean pyme pero tengan menos de 1.000 personas. <b>La transposición no vence hasta el 12 de abril de 2028</b>, así que lo de enero es la vigencia del acto, no la obligación nacional', ['ene', 'adm', 'fin'], 'EU', 'Europa retoca las reglas de las entidades críticas para tener en cuenta a empresas medianas que ya no son pymes. Empieza a existir como norma europea, pero cada país tiene hasta 2028 para aplicarla.'),
+    ('12 ene 2027', True, 'Entra en vigor el <b>Real Decreto 1111/2026</b>, de seguridad general de los productos, que organiza la vigilancia del mercado en España y deroga el Real Decreto 1801/2003', 'Fabricantes, importadores y distribuidores de producto. <b>Es la maquinaria de inspección que acabará aplicando el Reglamento de Ciberresiliencia</b>, aunque el real decreto no nombre la ciberseguridad', ['ene', 'tic'], 'ES', 'España actualiza cómo se vigila que los productos a la venta sean seguros. Esa misma maquinaria de inspección servirá más adelante para los requisitos de ciberseguridad de los productos conectados.'),
+    ('13 ene 2027', True, 'Primer <b>día de parches de SAP</b> de 2027, tras el del 8 de diciembre', 'Clientes con sistemas de ese fabricante. <b>Entre medias hay cinco semanas sin boletín ordinario</b>, que es la ventana más larga del año', ['ene', 'fin', 'tic'], '', 'SAP, el programa con el que muchas empresas llevan su contabilidad y sus compras, publica sus arreglos de seguridad un día fijo al mes. Ese día toca revisar y actualizar.'),
+    ('15 ene 2027', True, 'Vence el plazo para que los cuatro designados el 14 de diciembre pidan al <b>Consejo</b> que reconsidere su inclusión en la lista de sanciones por ciberataques', 'Nadie en concreto por obligación propia. <b>Se publica porque una retirada cambiaría las listas de cribado</b> que las entidades obligadas tienen que mantener al día', ['fin'], 'EU', 'La Unión sancionó a una unidad iraní y a tres personas por ciberataques. Tienen derecho a pedir que se revise. Si alguno saliera de la lista, los bancos tendrían que actualizar sus controles.'),
+    ('21 ene 2027', True, 'Cierra la <b>consulta pública de la agencia europea de ciberseguridad</b> sobre su documento técnico de defensa frente a amenazas potenciadas con inteligencia artificial', 'Quien quiera influir en el criterio técnico europeo. <b>Es la única consulta viva de esa agencia</b> a día de hoy', 'todos', 'EU', 'La agencia europea de ciberseguridad pide opiniones sobre cómo defenderse de ataques hechos con inteligencia artificial. Participar es voluntario.'),
+    ('21 ene 2027', True, 'Vence el plazo de <b>treinta días</b> para convalidar los <b>Reales Decretos-leyes 47, 48 y 49/2026</b>, publicados el 22 de diciembre y pendientes de la Cámara nueva', 'Nadie por ciberseguridad, porque <b>ninguno de los tres lo es</b>. Se publica para dejar constancia de que el vehículo normativo rápido siguió existiendo y no se usó para transponer', 'todos', 'ES', 'El Gobierno puede aprobar leyes urgentes que el Congreso confirma o tumba en 30 días. Ninguna de estas tres trata de ciberseguridad. Se recogen porque esa vía rápida podría haberse usado para NIS2 y no se usó.'),
+    ('8 mar 2027', False, 'Fecha indicativa de pleno del Parlamento Europeo para el expediente <b>2026/0012(COD)</b>, la directiva que modifica NIS2 por simplificación y para alinearla con el Reglamento de Ciberseguridad 2', 'Quien esté montando su cumplimiento de NIS2 sobre el texto de 2022. <b>La propuesta es la COM(2026) 13, de 14 de enero de 2026</b>, y sigue en espera de decisión de comisión', 'todos', 'EU', 'Europa quiere simplificar NIS2 cuando España aún no la ha aplicado. Si preparas tu cumplimiento, conviene saber que el texto puede cambiar.'),
+    ('18 may 2027', False, 'Vencen las medidas del <b>régimen europeo de sanciones por ciberataques</b> si el Consejo no las prorroga', 'Entidades obligadas a cribar sanciones. <b>El Consejo las viene prorrogando cada mayo</b>, así que lo probable es la prórroga y no la caída', ['fin'], 'EU', 'La lista europea de sancionados por ciberataques caduca cada año si no se renueva. Lo habitual es que se renueve.'),
+    ('11 dic 2027', False, 'Aplicación general del <b>Reglamento (UE) 2024/2847</b> de Ciberresiliencia, con el <b>artículo 69.3</b> alcanzando también a los productos comercializados antes de esa fecha', 'Quien fabrique, importe o distribuya producto con elementos digitales. <b>A 28 de diciembre no consta ni un organismo notificado</b> en los veintisiete, y el hito de medios del artículo 35.2 venció el 11 de diciembre de 2026', ['ene', 'tic'], 'EU', 'Desde ese día, cualquier producto con software o conexión que se venda en la Unión tiene que cumplir requisitos de ciberseguridad, desde una cámara hasta un programa.'),
+    ('12 abr 2028', False, 'Vence la transposición de la <b>Directiva (UE) 2026/2824</b>, con aplicación desde el <b>13 de abril de 2028</b>', 'Estados miembros, y por arrastre las empresas designadas entidad crítica. <b>España todavía no ha transpuesto la directiva base de 2022</b>, de modo que acumula dos plazos a la vez', ['ene', 'adm', 'fin'], 'EU', 'Fecha límite para que cada país pase a su ley los cambios sobre entidades críticas. España llega con la norma anterior todavía sin aplicar.'),
 ]
 
 # ══════════ TITULARES DE LAS TARJETAS DE PORTADA ══════════
@@ -411,8 +340,8 @@ ITEMS += [
 
 # ── Bloque fijo del contador ───────────────────────────────────────────────
 ("es", f"Seguimiento del incumplimiento · a {FECHA_TXT}", True,
- f"España cierra el año con <b>{CER_DIAS} días</b> de incumplimiento, <b>{DOS_EUR} euros</b> pedidos entre sus "
- f"dos asuntos de Luxemburgo y <b>dos recursos más la misma semana</b> con idéntico baremo diario",
+ f"España cierra el año con <b>{CER_DIAS} días</b> de incumplimiento, <b>{DOS_EUR} euros</b> pedidos en sus "
+ f"dos demandas europeas, la de NIS2 y la de entidades críticas",
 
  f"<b>Carácter del bloque:</b> va todas las semanas, se haya movido algo o no, porque la cifra sube sola y es el "
  f"mejor argumento disponible para explicar por qué un real decreto-ley es probable. "

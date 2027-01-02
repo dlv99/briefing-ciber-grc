@@ -53,6 +53,18 @@ haría que fuese degradándose.
 >    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
 >    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
 >    En toda la edición, un párrafo con «<b>Título:</b> detalle» sale en puntos: escribe un título por idea.
+> 14. **Vías de acceso comprobadas el 02/01/2027.** Antes de escribir que una fuente «no se pudo abrir», prueba la suya:
+>    AEPD, `curl -sL https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa` (abre). Catálogo de CISA, su JSON oficial
+>    `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` o el repositorio `cisagov/kev-data`.
+>    Texto íntegro de la Unión, `https://publications.europa.eu/resource/celex/32022L2555` con cabeceras `Accept:
+>    application/xhtml+xml` y `Accept-Language: es`. Norma europea en español, también en el BOE: `boe.es/buscar/doc.php?id=DOUE-L-...`.
+>    CCN-CERT e INCIBE bloquean la lectura automática: no se les da esquinazo; se cita a quien los reproduzca y se dice.
+> 13. **Lectores técnicos y no técnicos** (David, 02/01/2027; rige desde la 020). Todo se tiene que entender sin saber de
+>    ciberseguridad ni de Derecho, sin perder el dato exacto. En concreto: (a) un artículo se cita SIEMPRE con su norma al lado
+>    («artículo 33 del RGPD») y si no está en `_gen/articulos.py` se añade leyendo el texto oficial; (b) cada plazo de
+>    `PLAZOS` lleva dos campos más al final, código de país y explicación en claro (`web.py` ABORTA si faltan); (c) un
+>    titular no deja nada sin explicar: si dice «dos recursos más», dice de qué son; lo que no sea ciber no va en un titular;
+>    (d) el antetítulo de cada asunto nombra el país, que es de donde sale la bandera.
 
 ## Qué se reescribe cada semana
 
