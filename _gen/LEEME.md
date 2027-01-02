@@ -67,6 +67,10 @@ haría que fuese degradándose.
 >    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
 >    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
 >    En toda la edición, un párrafo con «<b>Título:</b> detalle» sale en puntos: escribe un título por idea.
+> 20. **Cuenta con Google** (David, 02/01/2027): `_gen/cuenta.py`, activa. Guarda sectores, tecnologías y guardados en la tabla
+>    `briefing_preferencias` del Supabase de CyberStudio, con RLS. Solo entran los correos de `allowed_emails`: no se abre a
+>    nadie más sin que lo pida David. `privacidad.html` sale de ese fichero y va en el commit si cambia; si se guarda un dato
+>    nuevo, se dice ahí antes. La dirección de vuelta permitida es solo la de Cloudflare.
 > 19. **Los fallos técnicos nuestros no se cuentan al lector: se resuelven** (David, 02/01/2027: «esto no podemos ponerlo,
 >    hay que solucionarlo»). Si una fuente falla, se busca otra oficial; si no aparece, se dice solo qué dato falta.
 >    `redaccion.py` aborta desde la 020 con «error de servidor», «N intentos» y similares, y con «de esta casa».

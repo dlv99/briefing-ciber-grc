@@ -415,7 +415,8 @@ tabs.forEach(function(b){b.onclick=function(){go(b.dataset.t);};});
 if(["hoy","plazos","discr","archivo"].indexOf(location.hash.slice(1))>-1)go(location.hash.slice(1));
 pintaGrupos();pinta();
 """)
-    A.append('</script></body></html>')
+    import cuenta
+    A.append('</script>' + cuenta.bloque() + '</body></html>')
     return "".join(A)
 
 

@@ -6,7 +6,7 @@ Sin libreria: OAuth con PKCE contra el Supabase de CyberStudio. Solo entran los 
 ACTIVA se pone a True cuando la direccion de vuelta este permitida en Supabase y David haya dado el visto bueno al
 aviso de privacidad. Solo funciona en briefing-ciber-grc.pages.dev.
 """
-ACTIVA = False
+ACTIVA = True
 
 CSS = """.cta{margin:16px 0 0;font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink2)}
 .cta button{all:unset;cursor:pointer;box-sizing:border-box}.cta button:focus-visible{outline:2px solid #1565C0;outline-offset:2px}
@@ -94,7 +94,7 @@ h1{font-size:32px;line-height:1.15;margin:18px 0}h2{font:700 17px/1.3 system-ui,
 <h2>¿Qué derechos tienes?</h2><p>Ver tus datos, corregirlos, borrarlos, llevártelos u oponerte a su uso. Pídelo por el contacto de arriba. Si crees que no te hemos atendido bien, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
 <h2>¿Y las cookies?</h2><p>No usamos. Tu sesión y tus preferencias se guardan en tu navegador, solo para que esto funcione.</p>
 <p><small>Última actualización: 2 de enero de 2027.</small></p></main></body></html>"""
-RESPONSABLE = ""   # lo decide David; sin esto no se publica
+RESPONSABLE = "David Lara, autor del Briefing. Para cualquier petición, responde al correo semanal que recibes."   # aprobado por David, 02/01/2027
 
 
 def privacidad():
