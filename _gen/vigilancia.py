@@ -21,7 +21,7 @@ PENDIENTES = {
  ("nis2", "FR"): {"rev": "2026-12-29", "fuente": _FR, "visto": "Ley 2026-1234 publicada el 24/12. Faltan decretos y notificación.", "hito": None},
  ("cer", "FR"): {"rev": "2026-12-29", "fuente": _FR, "visto": "Misma ley. Entra en vigor por decreto (art. 4).", "hito": "2027-12-23"},
  ("dora", "FR"): {"rev": "2027-01-02", "fuente": "https://www.senat.fr/leg/tas26-045.html", "visto": "Título III en vigor desde el 24/12 sin régimen de multas de DORA. Falta mirar los poderes generales de sus supervisores.", "hito": None},
- ("nis2", "IE"): {"rev": "2026-12-29", "fuente": "https://www.matheson.com/insights/irelands-national-cyber-security-bill-2026-what-has-changed/", "visto": "NO ALCANZADA la ficha oficial (oireachtas.ie/en/bills/bill/2026/120/). Según despacho, proyecto 120 de 2026 en segunda lectura en el Dáil.", "hito": None},
+ ("nis2", "IE"): {"rev": "2027-01-02", "fuente": "https://www.oireachtas.ie/en/bills/bill/2026/120/", "visto": "Abre con normalidad; el 29/12 no se logró y no se anotó por qué. Primera fase terminada el 11/12; la segunda, sin terminar. Ficha actualizada el 17/12.", "hito": None},
  ("cer", "BG"): {"rev": "2026-12-29", "fuente": "https://www.gov.bg/bg/prestsentar/zasedaniya-na-ms/dneven-red-na-zasedanie-na-ministerskiya-savet-na-23-12-2026-g", "visto": "Proyecto aprobado por el Consejo de Ministros el 23/12, punto 49. Pasa a la Asamblea.", "hito": None},
  ("nis2", "ES"): {"rev": "2026-12-28", "fuente": "BOE y Congreso, comprobado en la edición 019", "visto": "Sin proyecto. Cortes constituidas el 23/12, Gobierno en funciones.", "hito": None},
  ("cer", "ES"): {"rev": "2026-12-28", "fuente": "BOE y Congreso, comprobado en la edición 019", "visto": "121/000088 caducado.", "hito": None},
