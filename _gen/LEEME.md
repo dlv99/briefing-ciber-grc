@@ -53,6 +53,11 @@ haría que fuese degradándose.
 >    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
 >    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
 >    En toda la edición, un párrafo con «<b>Título:</b> detalle» sale en puntos: escribe un título por idea.
+> 19. **Los fallos técnicos nuestros no se cuentan al lector: se resuelven** (David, 02/01/2027: «esto no podemos ponerlo,
+>    hay que solucionarlo»). Si una fuente falla, se busca otra oficial; si no aparece, se dice solo qué dato falta.
+>    `redaccion.py` aborta desde la 020 con «error de servidor», «N intentos» y similares, y con «de esta casa».
+>    Normas de IA: la lista de CEN-CENELEC (205:22) sigue dando 500, pero el comité publica lo mismo en su web:
+>    https://jtc21.eu/jtc21-blog/ (abre con curl). Ojo: numeración nueva desde el 18/11/2026 (serie EN 18229-1 a -8).
 > 18. **Sin párrafo de «Limitaciones de acceso» en el pie** (David, 02/01/2027). Si una fuente no se abre, se dice en el
 >    asunto afectado y en ningún otro sitio. No volver a ponerlo.
 > 17. **DORA en España: sí hay multas para una parte del sector** (leído en el BOE el 02/01/2027). Ley 6/2023, arts. 308 y

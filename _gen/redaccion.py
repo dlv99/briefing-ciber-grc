@@ -179,6 +179,23 @@ def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1=
                          ("¿Qué ha cambiado?", cambio), ("¿Por qué te importa?", porque),
                          ("¿Qué hago con esto?", extra.get("hacer", "")), ("nota", aviso or "")):
             revisa_texto(h, "%s, %s" % (nom, campo), err, avi, _sig, vistas)
+    if num >= 20:   # David, 02/01/2027: lo que el lector no entiende o no le sirve
+        def _vet(nombre, h):
+            pl = texto(h or "")
+            if "de esta casa" in pl:
+                err.append("%s: «de esta casa» no se entiende. Escribe «nuestro» o «Nos equivocamos»." % nombre)
+            m = _re.search(r"error de servidor|código 200|\bHTTP \d|guion de navegador|(?:dos|tres|cuatro|cinco|\w+ce) intentos", pl)
+            if m:
+                err.append("%s: cuenta un fallo técnico nuestro («%s»). Busca el dato por otra vía oficial; si no "
+                           "aparece, di solo qué dato falta." % (nombre, m.group(0)))
+        for it in items:
+            q = partes(it)
+            for h in (q[3], q[4], q[5], q[7], q[8].get("viene", ""), q[8].get("hacer", "")):
+                _vet("Asunto «%s...»" % texto(q[3])[:48], h)
+        for b in bulos:
+            for h in b:
+                if isinstance(h, str):
+                    _vet("Bulo «%s...»" % texto(b[0])[:48], h)
     for nombre, h in (("Entradilla", entrada), ("Clave 1", clave_1), ("Clave 2", clave_2),
                       ("Lagunas del registro", lagunas)):
         revisa_texto(h, nombre, err, avi, exige_titulo=False)

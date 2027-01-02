@@ -479,7 +479,7 @@ def bulo_html(frase, texto, titular="", marca=lambda t: t):
     m = re.match(r"\s*<b>(.+?)</b>\s*(.*)$", texto, re.S)
     ver, resto = (m.group(1), m.group(2)) if m else ("", texto)
     tipo = ("Trampa de fecha" if ver.startswith("Trampa de fecha") else
-            "Error nuestro" if ver.startswith("Corrección de esta casa") else
+            "Error nuestro" if ver.startswith(("Nos equivocamos", "Corrección de esta casa")) else
             "Sin confirmar" if ver.startswith("No es publicable") else "Falso")
     li = ""
     for tr in re.split(r"(?=<b>[^<:]{3,80}:</b>)", resto):

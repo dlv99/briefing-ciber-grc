@@ -786,7 +786,7 @@ ITEMS += [
 # ── Paquete de infracción ──────────────────────────────────────────────────
 ("eu", "Procedimiento de infracción · Diciembre · Unión Europea", False,
  "El paquete de infracción de diciembre <b>no trae ni un expediente de ciberseguridad</b>, y de paso corrige una "
- "cuenta de esta casa: los paquetes de 2026 fueron <b>ocho</b>, no siete",
+ "cuenta nuestra: los paquetes de 2026 fueron <b>ocho</b>, no siete",
 
  "<b>Paquete localizado:</b> el <b>INF/26/2491</b>, de <b>16 de diciembre de 2026</b>, que es el de diciembre y "
  "<b>cae cinco días antes</b> de la ventana de esta edición. "
@@ -1053,7 +1053,7 @@ ITEMS += [
 
  "<b>Acto que la publica:</b> la <b>Decisión de Ejecución (UE) 2026/2274</b> de la Comisión, de <b>12 de octubre "
  "de 2026</b>, publicada en el Diario Oficial serie L el <b>14 de octubre de 2026</b>. "
- "<b>Norma citada en su anexo:</b> la <b>EN 18286:2026</b>, «Inteligencia artificial, sistema de gestión de la "
+ "<b>Norma citada en su anexo:</b> la <a href=\"https://jtc21.eu/en-18286-becomes-the-first-harmonised-standard-under-the-eu-ai-act/\" target=\"_blank\" rel=\"noopener\"><b>EN 18286:2026</b></a>, «Inteligencia artificial, sistema de gestión de la "
  "calidad para los fines reglamentarios de la Ley de IA de la Unión». "
  "<b>Texto del artículo 1:</b> que la referencia de esa norma armonizada, elaborada en apoyo del Reglamento "
  "(UE) 2024/1689, <b>se publica en el Diario Oficial</b>. "
@@ -1066,32 +1066,33 @@ ITEMS += [
  "<b>Base de la decisión:</b> el artículo 10, apartado 6, del Reglamento (UE) 1025/2012 de normalización "
  "europea.",
 
- "<b>Respuesta que cambia para un cliente con sistema de alto riesgo:</b> ya existe <b>una vía de presunción de "
- "conformidad</b>, y es la del sistema de gestión de la calidad, que es la obligación del artículo 17. "
- "<b>Acción sobre un expediente en curso:</b> alinear el sistema de gestión con esa norma en lugar de inventar "
- "un marco propio, porque el marco propio no da presunción. "
- "<b>Lo que la presunción NO cubre:</b> solo alcanza a lo que la norma cubre, de modo que gestión de riesgos, "
- "datos, supervisión humana y evaluación de impacto <b>siguen sin norma armonizada publicada</b>. "
- "<b>Corrección de esta casa, y es la más gruesa de la semana:</b> la edición 018 publicó el 21 de diciembre que "
- "<b>ninguna norma armonizada del Reglamento de IA había llegado al Diario Oficial</b>. "
- "<b>Había llegado, y hacía dos meses y medio:</b> el acto es del 12 de octubre y la publicación del 14, de modo "
- "que la afirmación era falsa cuando se escribió. "
- "<b>Método de detección:</b> buscando en el índice tipado del propio Diario Oficial los actos de 2026 que citan el "
- "Reglamento (UE) 2024/1689, que devuelve cinco y este entre ellos. "
- "<b>Lección de método, que es peor que el error:</b> un cero sobre normas armonizadas <b>no se puede dar</b> sin "
- "barrer los actos que citan el reglamento, y así se hará a partir de ahora.",
+ "<b>Presunción de conformidad, en claro:</b> si sigues esta norma, se da por hecho que cumples esa parte de la ley. "
+ "Quien diga lo contrario tiene que demostrarlo. Se parece a pasar la ITV. "
+ "<b>Lo que no es:</b> inmunidad. Si aparece un fallo real, te pueden sancionar igual. "
+ "<b>Si fabricas una IA de alto riesgo:</b> monta tu sistema de calidad, el del artículo 17, con esta norma. Puedes usar "
+ "otro, pero entonces te toca a ti demostrar que vale. "
+ "<b>Si ya tienes ISO 9001 o ISO/IEC 42001:</b> no empiezas de cero. La norma trae tablas que la comparan con las dos. "
+ "<b>Lo que no cubre:</b> riesgos, datos, supervisión humana y ciberseguridad. Para esas partes <b>todavía no hay "
+ "norma reconocida</b>. "
+ "<b>Nos equivocamos en la edición 018:</b> dijimos el 21 de diciembre que no había ninguna norma de este tipo en el "
+ "Diario Oficial. Llevaba allí desde el 14 de octubre.",
 
  'La <a href="https://publications.europa.eu/resource/celex/32026D2274" @L>Decisión de Ejecución (UE) '
  '2026/2274</a> en español, con su anexo y su considerando 6, que es donde está el efecto jurídico. El '
  '<a href="https://publications.europa.eu/resource/celex/32024R1689" @L>Reglamento (UE) 2024/1689</a>, para leer '
  'los artículos 17 y 40. Y el '
  '<a href="https://publications.europa.eu/resource/celex/32012R1025" @L>Reglamento (UE) 1025/2012</a>, el de la '
- 'normalización europea.',
+ 'normalización europea. El comité que la hizo la explica gratis, en inglés: '
+ '<a href="https://jtc21.eu/en-18286-becomes-the-first-harmonised-standard-under-the-eu-ai-act/" @L>qué cubre la '
+ 'EN 18286</a>. El texto de la norma es de pago.',
 
  "<b>Cuidado con el nombre:</b> es una norma <b>EN</b> del sistema europeo de normalización, no una ISO, y no "
  "tiene equivalente ISO publicado con ese número. "
- "<b>Laguna que sigue abierta:</b> el programa de trabajo del comité europeo que la elabora lleva <b>tres meses "
- "devolviendo error de servidor</b>, con doce intentos, de modo que no se puede enumerar qué más tiene en curso.",
+ "<b>Normas que vienen detrás:</b> el comité europeo JTC 21 prepara las de gestión de riesgos, evaluación de la "
+ "conformidad, datos, sesgos, registro de actividad, transparencia, supervisión humana, exactitud, robustez y "
+ "ciberseguridad. Varias se están rehaciendo tras la consulta pública. "
+ "<b>Números nuevos:</b> en noviembre cambió la numeración. Ciberseguridad, por ejemplo, pasa a ser la EN 18229-8. "
+ "Si ves otra lista, mira su fecha.",
 
  {"cli": ["tic", "adm", "san"],
   "viene":

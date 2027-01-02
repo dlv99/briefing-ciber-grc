@@ -298,7 +298,7 @@ BULOS = [
   "fuente con nombre las sostiene."),
  ('«Ninguna norma armonizada del Reglamento de IA ha llegado al Diario Oficial.» (lo publicó este boletín el 21 '
   'de diciembre de 2026)',
-  "<b>Corrección de esta casa, y es la más gruesa de la semana: sí había llegado, y hacía dos meses y medio.</b> "
+  "<b>Nos equivocamos: sí había llegado, y hacía más de dos meses.</b> "
   "<b>Lo publicado:</b> que ninguna norma armonizada del Reglamento de IA había llegado al Diario Oficial. "
   "<b>La realidad:</b> la <b>EN 18286:2026</b>, de sistema de gestión de la calidad para los fines "
   "reglamentarios de la Ley de IA, citada en el anexo de la <b>Decisión de Ejecución (UE) 2026/2274, de 12 de "
@@ -311,7 +311,7 @@ BULOS = [
   "barrer los actos que citan el reglamento, y así se hará a partir de ahora."),
  ('«La Unión sancionó a la unidad Shahid Kaveh y a tres personas que la dirigen.» (lo publicó este boletín el 21 '
   'de diciembre de 2026)',
-  "<b>Corrección de esta casa: dos la dirigen y el tercero la supervisa, y en un acto sancionador el cargo es "
+  "<b>Nos equivocamos: dos la dirigen y el tercero la supervisa, y en un acto sancionador el cargo es "
   "parte del motivo.</b> "
   "<b>Texto del anexo:</b> que <b>Mahdi Lashgarian y Reza Salarvand</b> dirigen la unidad, y que <b>Hamid Reza "
   "Lashgarian</b> es jefe del mando ciberelectrónico de la Guardia Revolucionaria iraní, el órgano del que la "
