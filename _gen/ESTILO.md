@@ -43,3 +43,8 @@ que hacer, la noticia lleva además una línea. Los bulos son cosas falsas que d
 ## 6. Antes de publicar
 Última lectura de cada noticia desarrollada contra su fuente: nombres, cargos, cifras, fechas y quién lo dice. Y una prueba: leer en
 voz alta titular y entradilla. Si hay que explicarlos, se reescriben.
+
+## 7. A quién afecta (`cli`)
+Desde el 02/01/2027 el lector elige uno o varios sectores en la portada y ve solo lo suyo. El filtro sirve si se etiqueta con
+criterio: uno o dos sectores por noticia, los que tienen que **hacer o decidir** algo. «todos» solo cuando de verdad alcanza a
+cualquier empresa. «Le puede interesar» no basta. Iconos y colores, en `ICO_CLI` de `utiles.py`.

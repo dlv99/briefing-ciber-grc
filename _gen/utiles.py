@@ -22,6 +22,22 @@ PERFILES = {"fin": "Banca y seguros", "ene": "Energía e industria", "san": "San
             "adm": "Administración pública", "tic": "Proveedor TIC"}
 
 
+# Icono y color de cada perfil (David, 02/01/2027). Mismo trazo y mismos tonos que el filtro de incidentes.
+ICO_CLI = {
+ "": ("var(--ink3)", '<rect x="2.4" y="2.4" width="4.6" height="4.6" rx="1"/><rect x="9" y="2.4" width="4.6" height="4.6" rx="1"/><rect x="2.4" y="9" width="4.6" height="4.6" rx="1"/><rect x="9" y="9" width="4.6" height="4.6" rx="1"/>'),
+ "fin": ("#00796B", '<path d="M2.2 6.4L8 3.2l5.8 3.2"/><path d="M4 7.4v4.4M6.6 7.4v4.4M9.4 7.4v4.4M12 7.4v4.4"/><path d="M2.4 13.4h11.2"/>'),
+ "ene": ("#E65100", '<path d="M9 1.8L3.6 9h3.6l-.6 5.2L12.4 7H8.8z"/>'),
+ "san": ("#AD1457", '<path d="M2 8.4h3l1.4-3 2.4 6 1.4-3H14"/>'),
+ "adm": ("#C62828", '<path d="M2.6 13.6h10.8"/><path d="M3.8 13.6V7h8.4v6.6"/><path d="M8 1.8v2.4M8 2.4h3.4v2H8"/><path d="M3.2 7l4.8-2.8L12.8 7"/>'),
+ "tic": ("#1565C0", '<rect x="2.4" y="2.8" width="11.2" height="4.2" rx="1"/><rect x="2.4" y="9" width="11.2" height="4.2" rx="1"/><path d="M5 4.9v.01M5 11.1v.01M8 4.9h3M8 11.1h3"/>'),
+}
+
+
+def _ici(k):
+    return ('<svg class="ci" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true">%s</svg>' % ICO_CLI[k][1])
+
+
 def _plano(s):
     return _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", "", s or ""))).strip()
 
@@ -53,16 +69,16 @@ def calendario(iso, que):
 
 def barra(guion):
     """Selector de cliente y boton de audio, en la portada."""
-    ops = "".join('<button type="button" data-c="%s">%s</button>' % kv for kv in PERFILES.items())
+    ops = "".join('<button type="button" data-c="%s" style="--cc:%s">%s%s</button>' % (k, ICO_CLI[k][0], _ici(k), n) for k, n in PERFILES.items())
     au = ""
     if guion.strip():
         t = _plano(guion)
         m = max(1, round(len(t.split()) / 150))
         au = ('<div class="audio" hidden><button type="button" id="oir" aria-pressed="false">Escuchar el resumen</button>'
               '<span>%d min, con la voz de tu dispositivo</span><script type="text/plain" id="guion">%s</script></div>' % (m, t.replace("<", "")))
-    return ('<div class="utiles">%s<div class="cli" hidden><span class="et">¿Para qué cliente lo lees?</span>'
-            '<div class="cli-b"><button type="button" data-c="">Todos</button>%s</div>'
-            '<p id="cli-n" aria-live="polite"></p></div></div>' % (au, ops))
+    return ('<div class="utiles">%s<div class="cli" hidden><span class="et">¿Qué sectores te interesan?</span>'
+            '<div class="cli-b"><button type="button" data-c="">%s</button>%s</div>'
+            '<p id="cli-n" aria-live="polite"></p></div></div>' % (au, _ici("") + "Todos", ops))
 
 
 def con_hilo(incidentes):
@@ -165,6 +181,7 @@ CSS = """
 #oir{padding:11px 18px;border:0;border-radius:99px;background:#0f2b46;color:#fff;font:700 14px var(--san);cursor:pointer}
 .cli-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
 .cli-b button,.cli-b a{padding:8px 13px;border-radius:99px;border:1px solid var(--ink3);background:transparent;color:var(--ink);font:600 13px var(--san);text-decoration:none;cursor:pointer}
+.cli-b button{display:inline-flex;align-items:center;gap:8px}.cli-b .ci{width:18px;height:18px;flex:none;color:var(--cc,var(--ink3))}.cli-b button.sel .ci{color:#d4af6a}
 .cli-b button.sel{background:#0f2b46;border-color:#0f2b46;color:#fff}.cli-b a i{font-style:normal;color:var(--ink3);margin-left:4px}
 #cli-n{font:13px var(--san);color:var(--ink2);margin:9px 0 0}.fuera-cli{display:none!important}
 .hilos details{width:100%;font:600 13px var(--san)}.hilos summary{cursor:pointer;padding:6px 0}
@@ -179,16 +196,17 @@ CSS = """
 JS = r"""
 (function(){
  var K="briefing-cliente",cli=document.querySelector(".cli"),n=document.getElementById("cli-n");
- function pon(c){var t=0,v=0;
-  [].forEach.call(document.querySelectorAll("article[data-sec],#t-plazos tbody tr"),function(e){
-   var d=e.getAttribute("data-cli"),ok=!c||!d||d.split(" ").indexOf(c)>=0;e.classList.toggle("fuera-cli",!ok);
+ function pon(c){var t=0,v=0,L=c.split(" ");
+  [].forEach.call(document.querySelectorAll("article[data-sec],article[data-breve],#t-plazos tbody tr"),function(e){
+   var d=e.getAttribute("data-cli"),ok=!c||!d||d.split(" ").some(function(x){return L.indexOf(x)>=0;});e.classList.toggle("fuera-cli",!ok);
    if(e.tagName==="ARTICLE"){t++;if(ok)v++;}});
-  [].forEach.call(cli.querySelectorAll("button"),function(b){var s=b.dataset.c===c;b.classList.toggle("sel",s);b.setAttribute("aria-pressed",s);});
-  n.textContent=c?v+" de "+t+" asuntos le afectan. Los plazos también quedan filtrados.":"";
+  [].forEach.call(cli.querySelectorAll("button"),function(b){var s=b.dataset.c?L.indexOf(b.dataset.c)>=0:!c;b.classList.toggle("sel",s);b.setAttribute("aria-pressed",s);});
+  n.textContent=c?v+" de "+t+" noticias son para ti. Los plazos también quedan filtrados. Lo recordamos en este dispositivo.":"Elige uno o varios y verás solo lo que les afecta.";
   try{localStorage.setItem(K,c);}catch(e){}}
  if(cli){cli.hidden=false;var c0="";try{c0=localStorage.getItem(K)||"";}catch(e){}
-  if(!cli.querySelector('button[data-c="'+c0+'"]'))c0="";pon(c0);
-  cli.addEventListener("click",function(e){var b=e.target.closest("button");if(b)pon(b.dataset.c);});}
+  c0=c0.split(" ").filter(function(x){return x&&cli.querySelector('button[data-c="'+x+'"]');}).join(" ");pon(c0);
+  cli.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.c,L=(localStorage_c()||"").split(" ").filter(Boolean),i=L.indexOf(k);if(!k)L=[];else if(i>=0)L.splice(i,1);else L.push(k);pon(L.join(" "));});
+  function localStorage_c(){return [].filter.call(cli.querySelectorAll("button.sel"),function(b){return b.dataset.c;}).map(function(b){return b.dataset.c;}).join(" ");}}
  // un enlace directo a un asunto oculto por el filtro lo quita, en vez de no llevar a ningun sitio
  function hash(){var e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(cli&&e&&e.classList.contains("fuera-cli")){pon("");e.scrollIntoView();}}
  addEventListener("hashchange",hash);hash();

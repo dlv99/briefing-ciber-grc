@@ -377,13 +377,15 @@ document.addEventListener("DOMContentLoaded",function(){
  function perfil(){var tec=lee(KT,[]).length,z=lee(KZ,1),fs=lee(KF,[]).length;
   var inst=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
   var perm=("Notification" in window)?Notification.permission:"no";
-  var h='<div class="fila-p"><div>Mis tecnologías<small>'+(tec?tec+" marcadas: la página diaria te enseña solo lo tuyo":"Aún no has marcado ninguna")+'</small></div><button type="button" class="bt" id="p-tec">Elegir</button></div>'
+  var sc="";try{sc=localStorage.getItem("briefing-cliente")||"";}catch(e){}sc=sc.split(" ").filter(Boolean);var SN={fin:"Banca y seguros",ene:"Energía e industria",san:"Sanidad",adm:"Administración pública",tic:"Proveedor TIC"};
+  var h='<div class="fila-p"><div>Mis sectores<small>'+(sc.length?sc.map(function(x){return SN[x]||"";}).filter(Boolean).join(", "):"Todos: ves la edición entera")+'</small></div><button type="button" class="bt" id="p-sec-c">Elegir</button></div><div class="fila-p"><div>Mis tecnologías<small>'+(tec?tec+" marcadas: la página diaria te enseña solo lo tuyo":"Aún no has marcado ninguna")+'</small></div><button type="button" class="bt" id="p-tec">Elegir</button></div>'
    +'<div class="fila-p"><div>Avisos en el móvil<small id="p-av-t">'+(perm==="granted"?"Comprobando…":perm==="denied"?"Bloqueados en los ajustes del móvil":"Desactivados")+'</small></div><button type="button" class="bt" id="p-av">Activar</button></div>'
    +'<div class="fila-p"><div>Aplicación<small>'+(inst?"Instalada en este móvil":"Aún no instalada")+'</small></div>'+(inst?'':'<button type="button" class="bt" id="p-in">Instalar</button>')+'</div>'
    +'<div class="fila-p"><div>Tamaño del texto<small>'+Math.round(z*100)+' %</small></div><div class="letra"><button type="button" class="bt sec" data-z="-1" aria-label="Más pequeño">A−</button><button type="button" class="bt sec" data-z="1" aria-label="Más grande">A+</button></div></div>'
    +'<div class="fila-p"><div>Guardados<small>'+fs+' en este móvil</small></div>'+(fs?'<button type="button" class="bt sec" id="p-vac">Vaciar</button>':'')+'</div>'
    +'<p class="hoja-st">Sobre el Briefing</p><p class="vacio-p">Briefing Ciber-GRC · España y UE. La edición semanal sale los lunes y las vulnerabilidades críticas, cada día a las 07:23. Lo que guardas y marcas se queda solo en este móvil.</p>';
   abre("perfil","Perfil",h);
+  document.getElementById("p-sec-c").onclick=function(){cierra();var c=document.querySelector(".cli");if(!c){location.href=R+"/";return;}irTab("portada");setTimeout(function(){c.scrollIntoView({block:"center"});},120);};
   document.getElementById("p-tec").onclick=function(){cierra();if(enVuln)abreFiltros();else location.href=R+"/vulnerabilidades#filtros";};
   var av=document.getElementById("p-av"),avt=document.getElementById("p-av-t");
   if(perm==="denied"||perm==="no"||!aqui)av.remove();
