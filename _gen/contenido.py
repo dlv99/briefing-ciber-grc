@@ -1053,7 +1053,7 @@ ITEMS += [
 
  "<b>Acto que la publica:</b> la <b>Decisión de Ejecución (UE) 2026/2274</b> de la Comisión, de <b>12 de octubre "
  "de 2026</b>, publicada en el Diario Oficial serie L el <b>14 de octubre de 2026</b>. "
- "<b>Norma citada en su anexo:</b> la <a href=\"https://jtc21.eu/en-18286-becomes-the-first-harmonised-standard-under-the-eu-ai-act/\" target=\"_blank\" rel=\"noopener\"><b>EN 18286:2026</b></a>, «Inteligencia artificial, sistema de gestión de la "
+ "<b>Norma citada en su anexo:</b> la <a href=\"https://jtc21.eu/en-18286-becomes-the-first-harmonised-standard-under-the-eu-ai-act/\"><b>EN 18286:2026</b></a>, «Inteligencia artificial, sistema de gestión de la "
  "calidad para los fines reglamentarios de la Ley de IA de la Unión». "
  "<b>Texto del artículo 1:</b> que la referencia de esa norma armonizada, elaborada en apoyo del Reglamento "
  "(UE) 2024/1689, <b>se publica en el Diario Oficial</b>. "
