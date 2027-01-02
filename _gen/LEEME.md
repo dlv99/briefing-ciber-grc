@@ -63,6 +63,9 @@ haría que fuese degradándose.
 >    `desc` («Sin dato público») solo vale si de verdad no se sabe: un país buscado en el censo y que no está es
 >    `ninguna`, y España no va en grupo aparte si está igual que otros. Notas: `<b>Título:</b> detalle` separadas por
 >    `<br>`, cada una de menos de 900 caracteres, y salen en puntos.
+>    **Sin tochos** (David, 02/01/2027): nota de norma, como mucho 10 puntos y 1.700 caracteres; cada punto, una pregunta
+>    y dos o tres frases cortas. El método, los recuentos y las trampas de consulta van en este LEEME, nunca en la web.
+>    Lo nuevo sustituye a lo viejo; no se añade debajo. La fecha de revisión es la del día en que se abrió la fuente.
 > 14. **Vías de acceso comprobadas el 02/01/2027.** Antes de escribir que una fuente «no se pudo abrir», prueba la suya:
 >    AEPD, `curl -sL https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa` (abre). Catálogo de CISA, su JSON oficial
 >    `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` o el repositorio `cisagov/kev-data`.
