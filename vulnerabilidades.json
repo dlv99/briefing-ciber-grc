@@ -1,5 +1,15 @@
 [
  {
+  "iso": "2027-01-02",
+  "fecha": "sabado 2 de enero de 2027",
+  "titular": "CAREL boss: el fabricante y la autoridad italiana declaran explotacion observada desde noviembre en los supervisores de frio y climatizacion, y el parche lleva nueve meses publicado. El catalogo de explotadas no ha publicado ni el 1 ni el 2 de enero. Pexip Infinity: ejecucion remota sin autenticar en el nodo de videoconferencia y el fabricante dice que no hay mitigacion. Dolibarr: ya existe la version 24.0.5 que ayer no existia.",
+  "explotadas": 0,
+  "criticas": 3,
+  "umbral": 19,
+  "plazos": 7,
+  "incluidas": 5
+ },
+ {
   "iso": "2027-01-01",
   "fecha": "viernes 1 de enero de 2027",
   "titular": "HaloPSA entra en el catalogo de explotadas y es lo unico que publico ayer el catalogo: el fabricante y Huntress declaran por separado explotacion observada sobre servidores autoalojados, y el exploit publico Halo2Shell llega a SYSTEM sin credencial ninguna. ICP DAS publica diecisiete fallos en su modulo de entradas y salidas OPC UA de campo, dieciseis de ellos de 10,0 y ninguno con el baremo antiguo. Dolibarr suma su segundo salto de autenticacion en dos dias, ahora por contrasena vacia contra LDAP, y sigue sin version corregida. Craft CMS corrige una ejecucion remota sin autenticar por GraphQL y su propia ficha se contradice sobre a que version hay que subir.",
