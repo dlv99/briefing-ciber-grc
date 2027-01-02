@@ -509,3 +509,23 @@ def plazo_pais(k):
 
 def plazo_claro(t):
     return f'<p class="llano"><b>En claro:</b> {t}</p>' if t else ""
+
+
+# Libro de estilo (David, 02/01/2027): entradilla, analisis, breves y fe de errores. Solo desde la 020.
+PERIODICO = """<style id="periodico">
+.sumario{margin:2px 0 18px;font:400 20px/1.5 var(--ser,Georgia,serif);color:var(--ink2);text-align:left;hyphens:manual;text-wrap:pretty}
+.analisis{margin:16px 0 18px;padding:13px 16px;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:4px;break-inside:avoid}
+.analisis .ladillo{margin:0 0 6px;color:var(--ink3);font-style:normal}
+.analisis p{margin:0;font-style:italic;font-size:17px;line-height:1.5;text-align:left!important}
+.breves-h{margin:34px 0 4px;padding-top:14px;border-top:2px solid currentColor;font:700 20px/1.2 Inter,system-ui,sans-serif}
+.breves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 30px}
+.breves article{padding:16px 0;margin:0;border:0;border-bottom:1px solid var(--line,rgba(128,128,128,.35));columns:auto}
+.breve-t{margin:4px 0 6px;font:700 19px/1.28 var(--ser,Georgia,serif);color:var(--ink);text-wrap:pretty}
+.breve-p{font:400 16px/1.5 var(--ser,Georgia,serif);color:var(--ink2);text-align:left}
+.breve-f{margin-top:7px;font:500 13.5px/1.4 Inter,system-ui,sans-serif}
+.erratas{background:rgba(128,128,128,.09)}.erratas .et{color:var(--ink2)}.er-i{color:var(--ink3)}
+.er{margin:0 0 16px;break-inside:avoid}.er p{margin:0 0 5px;text-align:left}.er-f{font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--ink3)}
+.er b{display:block;font:700 12.5px/1.4 Inter,system-ui,sans-serif;color:var(--ink3)}
+@media screen and (min-width:701px){article[data-sec]>.sumario{column-span:all;font-size:21px}}
+@media(max-width:700px){.sumario{font-size:18.5px}}
+</style>"""

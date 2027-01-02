@@ -144,15 +144,76 @@ def partes(it):
     if not isinstance(extra, dict):
         raise SystemExit("contenido.py: el noveno campo de «%s...» tiene que ser un diccionario "
                          "con las claves «viene» y «hacer»." % texto(it[3])[:60])
-    raras = set(extra) - {"viene", "hacer", "grafico", "cli"}
+    raras = set(extra) - {"viene", "hacer", "grafico", "cli", "entrada", "breve", "impacto", "analisis"}
     if raras:
         raise SystemExit("contenido.py: el asunto «%s...» trae claves que no existen: %s. "
-                         "Solo valen «viene», «hacer», «grafico» y «cli»." % (texto(it[3])[:60], ", ".join(sorted(raras))))
+                         "Solo valen «viene», «hacer», «grafico», «cli», «entrada», «breve», «impacto» y «analisis»." % (texto(it[3])[:60], ", ".join(sorted(raras))))
     return tuple(it[:8]) + (extra,)
 
 
 # «¿Qué se sabe?» de una ficha nueva. Si un dato no consta, se escribe que no consta.
 FICHA_SABE = ("Hecho", "Vía de entrada", "Datos afectados", "Alcance", "Descartado", "Sin aclarar")
+
+
+# ── Libro de estilo, desde la 020 (David, 02/01/2027: «un periódico serio»). Ver ESTILO.md ──
+_NOSOTROS = _re.compile(r"edici[oó]n 0?\d{2,3}\b|este bolet[ií]n|esta casa|esta misma edici[oó]n|\blagunas?\b|"
+                        r"no (?:se ha|se han|hemos) podido|(?:lecci[oó]n|dato|m[eé]todo) de (?:m[eé]todo|detecci[oó]n)|prueba de control", _re.I)
+_CHILLON = _re.compile(r"\b(?:brutal|bombazo|impactantes?|escándalo|pánico|caos|apocal[ií]ptico|demoledor)\b", _re.I)
+_IMPACTOS = ("Personas:", "Dinero:", "Servicio:", "Plazo:", "Sanción:", "Primera vez:")
+
+
+def periodico(num, items, bulos, entrada, clave_1, clave_2, err, avi):
+    largas = 0
+    for it in items:
+        sec, marcas, urg, tit, cambio, porque, leer, aviso, x = partes(it)
+        nom = "Asunto «%s...»" % texto(tit)[:48]
+        breve = bool(x.get("breve"))
+        n = _palabras(texto(tit))
+        if n > 14:
+            err.append("%s: titular de %d palabras. Como mucho 14: quién y qué." % (nom, n))
+        ent = texto(x.get("entrada") or "")
+        tope = 60 if breve else 45
+        if not ent:
+            err.append("%s: falta la entradilla («entrada»), una o dos frases." % nom)
+        elif _palabras(ent) > tope:
+            err.append("%s: entradilla de %d palabras. Como mucho %d." % (nom, _palabras(ent), tope))
+        if breve:
+            if urg:
+                err.append("%s: un breve no puede ser prioritario." % nom)
+            if texto(cambio) or texto(porque):
+                err.append("%s: un breve solo lleva titular, entradilla y fuente. Deja vacíos los demás campos." % nom)
+        else:
+            largas += 1
+            tot = sum(_palabras(texto(h or "")) for h in (x.get("viene"), cambio, porque, x.get("hacer"), x.get("analisis"), aviso))
+            if tot > 600:
+                err.append("%s: %d palabras. Como mucho 600; el objetivo es 450." % (nom, tot))
+            elif tot > 450:
+                avi.append("%s: %d palabras. El objetivo es 450." % (nom, tot))
+        if urg and not (x.get("impacto") or "").startswith(_IMPACTOS):
+            err.append("%s: es prioritario y no dice su impacto. Campo «impacto», que empiece por %s y lleve el dato." % (nom, ", ".join(_IMPACTOS)))
+        for h in (tit, x.get("entrada"), x.get("viene"), cambio, porque, x.get("hacer"), x.get("analisis"), aviso):
+            p = texto(h or "")
+            for rx, q in ((_NOSOTROS, "habla de nosotros, no de la noticia"), (_CHILLON, "es sensacionalista")):
+                m = rx.search(p)
+                if m:
+                    err.append("%s: «%s» %s. Ver ESTILO.md." % (nom, m.group(0), q))
+    if largas > 10:
+        err.append("Hay %d noticias desarrolladas. Como mucho 10: pasa las demás a breves." % largas)
+    try:
+        from contenido import TITS as _t, TITULAR as _tt
+    except ImportError:
+        _t, _tt = {}, []
+    for nombre, h, tope in ([("ENTRADA", entrada, 70), ("CLAVE_1", clave_1, 90), ("CLAVE_2", clave_2, 90)]
+                            + [("TITS[%s]" % k, v, 30) for k, v in _t.items()] + [("TITULAR", t[0], 14) for t in _tt]):
+        n = _palabras(texto(h or ""))
+        if n > tope:
+            err.append("%s: %d palabras. Como mucho %d. «%s...»" % (nombre, n, tope, texto(h)[:40]))
+        m = _NOSOTROS.search(texto(h or "")) or _re.search(r"[Cc]orrección|corregirnos|[Nn]os equivocamos", texto(h or ""))
+        if m:
+            err.append("%s: «%s». Las correcciones van en ERRATAS, no en portada." % (nombre, m.group(0)))
+    for b in bulos:
+        if _re.search(r"este bolet[ií]n|Nos equivocamos", texto(b[0]) + " " + texto(b[1])):
+            err.append("Bulo «%s...»: es un error nuestro. Va en ERRATAS." % texto(b[0])[:48])
 
 
 def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1="", clave_2=""):
@@ -172,13 +233,15 @@ def revisa(num, items, incidentes=(), bulos=(), lagunas="", entrada="", clave_1=
         if urg and not extra.get("grafico"):
             avi.append("%s: es prioritario y no lleva gráfico. Los tres primeros de la portada "
                        "deben llevarlo; el resto, cuando el asunto se deje dibujar." % nom)
-        if num >= DESDE and "cli" not in extra:
+        if num >= DESDE and "cli" not in extra and not extra.get("breve"):
             avi.append("%s: no declara a qué clientes afecta. Añade \"cli\": [...] o \"cli\": \"todos\"." % nom)
         vistas = set()
         for campo, h in (("¿De dónde viene?", extra.get("viene", "")),
                          ("¿Qué ha cambiado?", cambio), ("¿Por qué te importa?", porque),
                          ("¿Qué hago con esto?", extra.get("hacer", "")), ("nota", aviso or "")):
             revisa_texto(h, "%s, %s" % (nom, campo), err, avi, _sig, vistas)
+    if num >= 20:
+        periodico(num, items, bulos, entrada, clave_1, clave_2, err, avi)
     if num >= 20:   # David, 02/01/2027: lo que el lector no entiende o no le sirve
         def _vet(nombre, h):
             pl = texto(h or "")

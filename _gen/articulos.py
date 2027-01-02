@@ -199,7 +199,7 @@ addEventListener("scroll",function(){if(!x.hidden)cierra();},{passive:true});
 function bd(k){var i=new Image();i.className="bdr";i.alt="";i.loading="lazy";i.onerror=function(){i.remove();};i.src="https://flagcdn.com/"+k.toLowerCase()+".svg";return i;}
 function banderas(){var P={},p=(function(){try{return JSON.parse(document.getElementById("ci-j").textContent).pai;}catch(e){return {};}})();
  document.querySelectorAll(".inc[data-id]:not([data-bd]),tr[data-inc]:not([data-bd])").forEach(function(r){r.dataset.bd="1";var w=r.tagName==="TR"?r.querySelector("td.ent em"):r.querySelector(".meta>b"),k=(typeof PAI==="object"&&PAI[r.dataset.id])||[];if(w)k.filter(function(c){return c!=="ZZ";}).reverse().forEach(function(c){w.insertBefore(bd(c),w.firstChild);});});
- document.querySelectorAll("article[data-sec]:not([data-bd])").forEach(function(a){a.dataset.bd="1";var w=a.querySelector(".ante");if(!w)return;var t=w.textContent.replace(/\u00ad/g,""),k=Object.keys(p).filter(function(c){return c!=="ZZ"&&t.indexOf(p[c])>=0;}).slice(0,3);
+ document.querySelectorAll("article[data-sec]:not([data-bd]),article[data-breve]:not([data-bd])").forEach(function(a){a.dataset.bd="1";var w=a.querySelector(".ante");if(!w)return;var t=w.textContent.replace(/\u00ad/g,""),k=Object.keys(p).filter(function(c){return c!=="ZZ"&&t.indexOf(p[c])>=0;}).slice(0,3);
   if(!k.length)k=a.dataset.sec==="es"?["ES"]:a.dataset.sec==="eu"?["EU"]:[];var z=w.querySelector(".prio,span");k.reverse().forEach(function(c){var b=bd(c);if(z&&z===w.firstElementChild&&!w.firstChild.nodeValue)z.after(b);else w.insertBefore(b,w.firstChild);});});}
 function todo(){marca(main);banderas();}
 setTimeout(todo,60);

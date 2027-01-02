@@ -7,6 +7,8 @@ from contenido import (SEC, SEC_DARK, HOT, HOTBG, ITEMS, PLAZOS, BULOS,
                        SILENCIO, TITULAR, TITULAR_TXT, ENTRADA, CLAVE_1, CLAVE_2, counts,
                        NUM, FECHA_ISO, FECHA_TXT, PERIODO, TITS)
 from glosario import entradas as GLOS, CATS as GCATS
+import contenido as _cont
+ERRATAS = getattr(_cont, "ERRATAS", [])
 from mapa import EST, ETIQ, CLARO, REJILLA, PAIS, NORMAS, D as MAPA
 from incidentes import (INCIDENTES, FICHAS, TABLA, BULOS, BULOS_TIT, LAGUNAS,
                         SECTORES, TIPOS, VECTORES,
@@ -737,10 +739,10 @@ def render(eds, permalink=False):
     # ── SECCIONES ──
     for k in SEC:
         A(f'<section id="t-{k}" hidden><div class="sec-h" data-sec="{k}" style="background:var(--{k})">'
-          f'{icono(k)}<h3>{SEC[k][3]}</h3><span>{counts[k]} asuntos</span></div><div class="col">')
+          f'{icono(k)}<h3>{SEC[k][3]}</h3><span>{counts[k]} {"asunto" if counts[k] == 1 else "asuntos"}</span></div><div class="col">')
         for _it in ITEMS:
             sec, marcas, urg, tit, cambio, porque, leer, aviso, extra = redaccion.partes(_it)
-            if sec != k: continue
+            if sec != k or extra.get("breve"): continue
             v = set()
             pri = f'<span class="pri" style="background:var(--{k})">Prioritario</span>' if urg else ''
             lk = leer.replace("@L", f"style=color:var(--{k})").replace("%%", "%")
@@ -760,6 +762,9 @@ def render(eds, permalink=False):
             b_hacer = (f'<h4 class="ladillo hacer-h" style="color:var(--{k})">¿Qué hago con esto?</h4>'
                        f'<p class="hacer">{h_hacer}</p>') if hacer else ""
             b_graf = grafico.render(extra["grafico"], k, sid) if extra.get("grafico") else ""
+            b_ent = f'<div class="sumario">{marcar(extra["entrada"], v, contexto=ctx)}</div>' if extra.get("entrada") else ""
+            b_ana = (f'<div class="analisis"><h4 class="ladillo">Análisis</h4><p>{marcar(extra["analisis"], v, contexto=ctx)}</p></div>'
+                     if extra.get("analisis") else "")
             A(f'<article id="a-{sid}" data-sec="{k}"{utiles.perfiles(extra.get("cli"), sid) if UTIL else ""}>'
               f'<p class="ante" style="color:var(--{k})">{pri}{marcas}</p>'
               f'<div class="tit-w"><h3 class="titular">{tit}</h3>'
@@ -768,18 +773,29 @@ def render(eds, permalink=False):
               f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
               f'stroke-linecap="round"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.1-2.1a3 3 0 1 0-4.3-4.3l-1.2 1.2"/>'
               f'<path d="M9.4 6.6a3 3 0 0 0-4.3 0L3 8.7a3 3 0 1 0 4.3 4.3l1.2-1.2"/></svg></button></div>'
-              f'{b_graf}{b_viene}'
+              f'{b_ent}{b_graf}{b_viene}'
               f'<h4 class="ladillo" style="color:var(--{k})">¿Qué ha cambiado?</h4>'
               f'<p>{h_cambio}</p>'
               f'<aside class="why" style="background:var(--{k}-t)">'
               f'<h4 class="ladillo" style="color:var(--{k})">¿Por qué te importa?</h4>'
               f'<p>{h_porque}</p></aside>'
-              f'{b_hacer}'
+              f'{b_hacer}{b_ana}'
               f'<div class="read"><h4 class="ladillo" style="color:var(--{k})">¿Dónde leerlo?</h4>'
               f'<p class="izq">{marcar(lk, v, contexto=ctx)}</p></div>')
             if aviso:
                 A(f'<p class="warn" style="border-left-color:var(--{k})">{marcar(aviso, v, contexto=ctx)}</p>')
             A('</article>')
+        _br = [redaccion.partes(i) for i in ITEMS if i[0] == k and redaccion.partes(i)[8].get("breve")]
+        if _br:
+            A(f'<h3 class="breves-h" style="color:var(--{k})">Breves</h3><div class="breves">')
+            for _, marcas, _u, tit, _c, _p, leer, _a, extra in _br:
+                v, sid = set(), slug(tit)
+                lk = leer.replace("@L", f"style=color:var(--{k})").replace("%%", "%")
+                A(f'<article id="a-{sid}" data-breve{utiles.perfiles(extra.get("cli"), sid) if UTIL else ""}>'
+                  f'<p class="ante" style="color:var(--{k})">{marcas}</p><h4 class="breve-t">{tit}</h4>'
+                  f'<div class="breve-p">{marcar(extra["entrada"], v, contexto=tit + extra["entrada"])}</div>'
+                  f'<div class="breve-f">{lk}</div></article>')
+            A('</div>')
         A('</div></section>')
 
 
@@ -1156,6 +1172,12 @@ def render(eds, permalink=False):
     for _i, (f_, t) in enumerate(BULOS):
         v = set()
         A(utiles.bulo_html(f_, t, BULOS_TIT[_i] if _i < len(BULOS_TIT) else "", lambda h: marcar(h, v)))
+    if ERRATAS:
+        A('</div><div class="col panel erratas"><span class="et">Fe de errores</span>'
+          '<p class="er-i">Lo que publicamos mal y cómo es en realidad.</p>')
+        for _fe, _ed, _mal, _bien in ERRATAS:
+            A(f'<div class="er"><p class="er-f">{_fe} · edición {int(_ed):03d}</p>'
+              f'<p><b>Decíamos</b> {marcar(_mal, set())}</p><p><b>Lo correcto</b> {marcar(_bien, set())}</p></div>')
     A(f'</div><div class="col panel sil" style="background:var(--fin-t)">'
       f'<span class="et" style="color:var(--fin)">Comprobado y sin novedad</span>')
     for b, t in SILENCIO:
@@ -1389,7 +1411,7 @@ def render(eds, permalink=False):
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'
       '</script>' + (f'<script>{grafico.JS}</script>' if HAY_GRAF else '')
       + (f'<script>{utiles.JS}</script>{utiles.medir(NUM)}' if UTIL else '') + utiles.hemeroteca(FECHA_ISO)
-      + (f'<style id="ancho">{utiles.ANCHO}{utiles.CAL_CSS}</style><script id="ci-js">{utiles.CAL_JS}</script>{utiles.NUEVA}{articulos.bloque()}' if UTIL else '') + '</body></html>')
+      + (f'<style id="ancho">{utiles.ANCHO}{utiles.CAL_CSS}</style><script id="ci-js">{utiles.CAL_JS}</script>{utiles.NUEVA}{articulos.bloque()}{utiles.PERIODICO if NUM >= 20 else ""}' if UTIL else '') + '</body></html>')
     return "".join(o)
 
 ARCHIVO_AP = []

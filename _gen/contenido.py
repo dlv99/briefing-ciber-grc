@@ -1607,6 +1607,10 @@ ITEMS += [
 # escribe y no se renderiza: está pendiente de arreglo en la plantilla.
 BULOS = []
 
+# ══════════ FE DE ERRORES ══════════ (ESTILO.md, punto 5)
+# (fecha de la corrección, edición en la que salió, qué decíamos, qué es lo correcto). Se vacía cada lunes.
+ERRATAS = []
+
 # ══════════ COMPROBADO Y SIN NOVEDAD ══════════
 SILENCIO = [
  ("BOE", f"Revisados por la interfaz de datos abiertos, con recorrido recursivo del árbol, los sumarios del 21 al "

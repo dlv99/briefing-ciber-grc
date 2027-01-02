@@ -9,6 +9,11 @@ haría que fuese degradándose.
 > MANDAN SOBRE EL PROMPT de la tarea semanal donde choquen con él.** Están enteras en la sección
 > «Reglas de redacción y de gráficos», un poco más abajo. Lo que cambia respecto del prompt:
 >
+> 0. **LIBRO DE ESTILO: `_gen/ESTILO.md`. LÉELO ENTERO ANTES DE ESCRIBIR** (David, 02/01/2027: «vamos a plantear que es un
+>    periódico serio» y «noticias impactantes»). Rige desde la 020 y manda sobre todo lo demás. En corto: titular de 14
+>    palabras como mucho, entradilla obligatoria, de 8 a 10 noticias desarrolladas y el resto breves, impacto declarado con
+>    un dato, nada sobre nosotros, y los errores en `ERRATAS`. Copia `modelo_periodico.py`. `redaccion.py` aborta si no se cumple:
+>    si da errores, se reescribe el texto; no se tocan los límites. «Asunto» pasa a ser «noticia» al escribir para el lector.
 > 1. **PASO 1.** Menos asuntos y mejor investigados. Cada prioritario: fuente primaria leída entera,
 >    dos fuentes independientes más, cronología, lo que la fuente no dice y búsqueda de España.
 > 2. **PASO 3.** Campo `hoy` en los casos que se mueven. Y una corrección al propio prompt: habla de
@@ -39,9 +44,17 @@ haría que fuese degradándose.
 >    edición, aunque sea en una línea; una ley nueva es asunto prioritario; (c) todo incidente con consecuencia
 >    conocido desde la edición anterior entra en el registro con su etiqueta. Si uno se descarta por alcance, se
 >    dice cuál y por qué en el resumen de cierre. «Menos asuntos» nunca significa callar un movimiento de estos.
-> 10. **Para la 020:** la ley francesa 2026-1234 va a la portada (qué cambia, a quién alcanza, dónde inscribirse en
->    ClubSSI, filiales de grupos españoles), con el proyecto irlandés y el búlgaro. Suecia pasa a verde en CER el
->    1 de enero. En `CLAVE_2`, la corrección del mapa de la 019.
+> 10. **Para la 020** (preparado el 02/01/2027; vuelve a abrir cada fuente, porque todo se mueve). Suecia ya está en verde.
+>    **Portada propuesta, por impacto:** (1) detenido por el ciberataque a Tráfico y qué sigue caído; (2) la oleada contra la
+>    administración francesa, que la Fiscalía de París atribuye por ahora a un mismo autor, sin dar por buenas las cifras del
+>    atacante; (3) Francia ya tiene ley de NIS2: a quién alcanza y dónde inscribirse si tienes filial. **Siguientes:** el
+>    banco BNG y las ayudas sociales en Países Bajos; Xchanging (DXC), un proveedor con unas 30 entidades financieras en
+>    Italia; Orlen y Tauron en Polonia; Phoenix Contact y Michelin, por suministro; segundo acceso a la Agencia Tributaria;
+>    primera multa de NIS2 en Rumanía. Lo demás de la libreta, en breves. El proyecto irlandés y el búlgaro, en un breve.
+>    **Para `ERRATAS`, de la 019:** que España no tenía multas de DORA (las tiene en parte: punto 17); que su proyecto de ley no
+>    llegó a las Cortes (llegó en julio y caducó en octubre); que Bélgica tenía autoridad del CRA registrada y Eslovenia y Letonia
+>    no (es al revés); que Francia no tenía ley de NIS2 (la publicó el 24 de diciembre); y la extracción de datos en Tráfico, que
+>    la Guardia Civil ya da por hecha.
 > 11. **Lee la libreta de la vigilancia diaria** (desde el 29/12/2026): `vigilancia/pendiente-para-la-edicion.md`,
 >    en el proyecto «Briefing GRC», con la herramienta Projects. Trae los movimientos de transposición y los
 >    incidentes de la semana con su fuente. Todo lo que contiene entra en la edición o se explica en el resumen
