@@ -53,6 +53,8 @@ haría que fuese degradándose.
 >    (sustantivo, sin repetir la frase falsa) y su texto empieza por el veredicto en negrita, sigue con
 >    «<b>Lo que circula:</b>» y después sus puntos con título. La página lo pinta en viñetas sola.
 >    En toda la edición, un párrafo con «<b>Título:</b> detalle» sale en puntos: escribe un título por idea.
+> 18. **Sin párrafo de «Limitaciones de acceso» en el pie** (David, 02/01/2027). Si una fuente no se abre, se dice en el
+>    asunto afectado y en ningún otro sitio. No volver a ponerlo.
 > 17. **DORA en España: sí hay multas para una parte del sector** (leído en el BOE el 02/01/2027). Ley 6/2023, arts. 308 y
 >    324: lista y multas propias, CNMV. RDL 8/2023, art. 4: procesadores y sistemas de pago, solo capítulo II, Banco de
 >    España. Ley 10/2014, arts. 92.f y 93.d: cláusula general sobre reglamentos de la Unión, sin nombrar DORA. Ley 20/2015:
