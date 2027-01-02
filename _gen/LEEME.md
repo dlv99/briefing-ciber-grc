@@ -45,12 +45,13 @@ haría que fuese degradándose.
 >    conocido desde la edición anterior entra en el registro con su etiqueta. Si uno se descarta por alcance, se
 >    dice cuál y por qué en el resumen de cierre. «Menos asuntos» nunca significa callar un movimiento de estos.
 > 10. **Para la 020** (preparado el 02/01/2027; vuelve a abrir cada fuente, porque todo se mueve). Suecia ya está en verde.
->    **Portada propuesta, por impacto:** (1) detenido por el ciberataque a Tráfico y qué sigue caído; (2) la oleada contra la
+>    **Portada APROBADA por David (02/01/2027), en este orden:** (1) detenido por el ciberataque a Tráfico y qué sigue caído; (2) la oleada contra la
 >    administración francesa, que la Fiscalía de París atribuye por ahora a un mismo autor, sin dar por buenas las cifras del
 >    atacante; (3) Francia ya tiene ley de NIS2: a quién alcanza y dónde inscribirse si tienes filial. **Siguientes:** el
 >    banco BNG y las ayudas sociales en Países Bajos; Xchanging (DXC), un proveedor con unas 30 entidades financieras en
 >    Italia; Orlen y Tauron en Polonia; Phoenix Contact y Michelin, por suministro; segundo acceso a la Agencia Tributaria;
 >    primera multa de NIS2 en Rumanía. Lo demás de la libreta, en breves. El proyecto irlandés y el búlgaro, en un breve.
+>    Solo cambia si de aquí al lunes pasa algo con más impacto; en ese caso, se dice en el resumen de cierre qué y por qué.
 >    **Para `ERRATAS`, de la 019:** que España no tenía multas de DORA (las tiene en parte: punto 17); que su proyecto de ley no
 >    llegó a las Cortes (llegó en julio y caducó en octubre); que Bélgica tenía autoridad del CRA registrada y Eslovenia y Letonia
 >    no (es al revés); que Francia no tenía ley de NIS2 (la publicó el 24 de diciembre); y la extracción de datos en Tráfico, que
