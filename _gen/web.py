@@ -549,11 +549,15 @@ align-items:start;margin:22px 0 0;max-width:none}}
 .euromapa .ctx{{fill:var(--hair);stroke:var(--rule);stroke-width:1;pointer-events:none}}
 .euromapa path,.euromapa circle{{stroke-width:1.6;stroke-linejoin:round;cursor:pointer;
 transition:filter .12s,stroke-width .12s;vector-effect:non-scaling-stroke}}
+.euromapa .sol{{stroke:var(--paper);stroke-width:1.8}}
+.ficha p b{{display:inline;font:inherit;font-weight:600;margin:0}}
 .euromapa path:hover,.euromapa circle:hover,.euromapa .act{{stroke:var(--ink)!important;
 stroke-width:2.6;filter:brightness(1.12)}}
 .euromapa path:focus,.euromapa circle:focus{{outline:none;stroke:var(--ink)!important;stroke-width:3}}
 .euromapa .ray{{fill-opacity:.34}}
 .euromapa .mini{{stroke-width:2.4}}
+.euromapa.fijo .act{{stroke-width:4}}.euromapa.fijo path:not(.act):hover,.euromapa.fijo circle:not(.act):hover{{filter:none;stroke-width:1.6}}
+.suelta{{margin-top:12px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 13px/1.3 var(--san);text-decoration:underline;cursor:pointer}}
 .pie-m{{margin:12px 0 0;font:500 12px/1.5 var(--san);color:var(--ink3)}}
 .ficha{{margin:22px 0 0;padding:17px 19px;border:1px solid var(--rule);border-radius:4px;
 background:var(--paper);min-height:120px}}
@@ -1097,7 +1101,7 @@ def render(eds, permalink=False):
             A(f'<circle class="mini" id="m-{cod}" cx="{p["cx"]}" cy="{p["cy"]}" r="13" '
               f'data-c="{cod}" tabindex="0" role="button" aria-label="{PAIS[cod]}">'
               f'<title>{PAIS[cod]}</title></circle>')
-    A('</svg><p class="pie-m">Pasa el ratón o navega con el tabulador. '
+    A('</svg><p class="pie-m">Pasa el ratón o navega con el tabulador; un clic deja el país fijo. '
       'Luxemburgo y Malta llevan marca circular por tamaño. '
       'Proyección oficial europea, ETRS89 / LAEA.</p></div>'
       '<div><div class="leyenda"><h4>Reparto</h4><div id="leg"></div>'
@@ -1105,7 +1109,7 @@ def render(eds, permalink=False):
       '<p style="margin:11px 0 0;font:500 12.5px/1.4 var(--san);color:var(--ink3)">'
       '27 Estados miembros</p></div>'
       '<div class="ficha" id="ficha"><div class="ficha-v">Pasa el ratón por un país '
-      'para ver su situación.</div></div></div></div>'
+      'para ver su situación. Haz clic para dejarlo fijo.</div></div></div></div>'
       '<p class="nota-n col" id="notaN"></p>'
       '<details class="tabla-v col"><summary>Ver los 27 en tabla</summary>'
       '<table><thead><tr><th></th><th>País</th><th>Estado</th><th>Detalle</th></tr></thead>'
@@ -1342,7 +1346,7 @@ def render(eds, permalink=False):
       'for(const c in D){const e=D[c][0];cont[e]=(cont[e]||0)+1;'
       'const E=GEO.est[e];["p-","m-"].forEach(pre=>{const el=document.getElementById(pre+c);'
       'if(!el)return;el.setAttribute("fill",E.r==="hueco"?"transparent":E.c);'
-      'el.setAttribute("stroke",E.c);el.classList.toggle("ray",E.r==="rayado");});}'
+      'el.setAttribute("stroke",E.c);el.classList.toggle("ray",E.r==="rayado");el.classList.toggle("sol",E.r==="solido");});}'
       'const orden=["completa","parcial","ninguna","tjue","desc"];'
       'document.getElementById("leg").innerHTML=orden.filter(k=>cont[k]).map(k=>{'
       'const E=GEO.est[k];const sw=E.r==="solido"?"background:"+E.c+";color:#fff"'
@@ -1361,15 +1365,25 @@ def render(eds, permalink=False):
       'document.getElementById("ficha").innerHTML="<div class=ficha-h><img class=bnd-g src=\'"'
       '+F(c)+"\' alt=\'\' onerror=this.remove()><div><b>"+GEO.pais[c]+"</b><span class=st style=\'background:"'
       '+E.c+"\'>"+E.s+" "+E.l+"</span></div></div><p>"+D[1]+"</p>";}'
+      'let cVis="",cFij="";const fEl=document.getElementById("ficha"),mEl=document.querySelector(".euromapa");'
+      'function muestra(c){cVis=c;ficha(c);document.querySelectorAll(".act").forEach(x=>x.classList.remove("act"));'
+      'document.querySelectorAll("#p-"+c+",#m-"+c).forEach(x=>x.classList.add("act"));'
+      'mEl.classList.toggle("fijo",!!cFij);'
+      'if(cFij){const b=document.createElement("button");b.type="button";b.className="suelta";'
+      'b.textContent="País fijado. Soltar";b.onclick=()=>suelta();fEl.appendChild(b);}}'
+      'function suelta(){if(!cFij)return;cFij="";muestra(cVis);}'
       'document.querySelectorAll("[data-c]").forEach(el=>{const c=el.dataset.c;'
       'if(!GEO.pais[c])return;'
-      'const on=()=>{ficha(c);document.querySelectorAll(".act").forEach(x=>x.classList.remove("act"));'
-      'document.querySelectorAll("#p-"+c+",#m-"+c).forEach(x=>x.classList.add("act"));};'
+      'const on=()=>{if(!cFij)muestra(c);};'
+      'const fija=e=>{e.stopPropagation();if(cFij===c)suelta();else{cFij=c;muestra(c);}};'
       'el.addEventListener("mouseenter",on);el.addEventListener("focus",on);'
-      'el.addEventListener("click",on);});'
+      'el.addEventListener("click",fija);'
+      'el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fija(e);}});});'
+      'mEl.addEventListener("click",suelta);'
+      'addEventListener("keydown",e=>{if(e.key==="Escape")suelta();});'
       'document.querySelectorAll(".norm").forEach(b=>b.onclick=()=>{'
       'document.querySelectorAll(".norm").forEach(o=>o.setAttribute("aria-pressed",o===b));'
-      'pinta(b.dataset.n);});'
+      'pinta(b.dataset.n);if(cVis)muestra(cVis);});'
       'pinta("nis2");'
       'go(location.hash.slice(1)||"portada");'
       'addEventListener("hashchange",()=>{if(!q.value)go(location.hash.slice(1)||"portada")});'

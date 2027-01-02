@@ -550,10 +550,11 @@ document.addEventListener("DOMContentLoaded",function(){
  }
  // ── pantalla ancha: todo párrafo con «Título: detalle» va en puntos ──
  if(ANCHA){
-  var rot=function(p){if(p.querySelector(".bul")||p.closest(".inc,.ficha,.arch,.fbar,.bu,.hist,table,button,summary")||["ante","cif","meta","pie","firma","titular"].some(function(c){return p.classList.contains(c);}))return;
+  var rot=function(p){if(p.querySelector(".bul")||p.closest(".inc,.arch,.fbar,.bu,.hist,table,button,summary")||["ante","cif","meta","pie","firma","titular"].some(function(c){return p.classList.contains(c);}))return;
    var n=[].filter.call(p.querySelectorAll("b"),function(b){return /:\s*$/.test(b.textContent)||/^\s*:/.test((b.nextSibling||{}).nodeValue||"");}).length;
    if(n>1||(n===1&&/^<b>[^<]*:<\/b>/.test(p.innerHTML.trim())))enPuntos(p,60);};
   [].forEach.call(document.querySelectorAll("main p"),rot);
+  var fm=document.getElementById("ficha");if(fm&&window.MutationObserver)new MutationObserver(function(){[].forEach.call(fm.querySelectorAll("p"),rot);}).observe(fm,{childList:true});
   if(window.MutationObserver)[].forEach.call(document.querySelectorAll("#notaN,#explN"),function(el){new MutationObserver(function(){rot(el);}).observe(el,{childList:true});});
  }
  // ── al abrir: enlaces directos ──
